@@ -1,0 +1,59 @@
+\documentclass[UTF8,fontset=fandol,11pt]{ctexart}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{booktabs,tabularx,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{ptr Harness：A/B/C 试运行适配说明}
+\author{ptr}
+\date{2026 年 11 月 17 日}
+\begin{document}
+\maketitle
+\noindent\textbf{提交状态：源码准备与离线验证完成；尚未构建或上传容器，尚未进行平台试运行。}
+
+\section{系统目标与模型角色}
+Harness 以平台提供的 CPU 工业模型为父检查点，在公开训练和验证投影上自主续训。A 为六类气体识别，以 Macro-F1 为主指标；B、C 分别预测分钟和循环单位的剩余寿命，以 RMSE 为主指标。
+
+驱动模型为平台允许的基础模型 \texttt{Qwen/Qwen3.8-27B}。本版本未微调 Qwen 权重。Qwen 阅读当前验证诊断、历史实验与既有路线摘要，返回结构化路线选择与理由；NumPy 执行器负责实际训练与测量，Qwen 的文本不是评分数据。
+
+\section{运行与决策流程}
+使用官方 \texttt{contest\_harness==1.0.2} 和 \texttt{contest.harness.workspace.v2}。官方入口模板不变，提供分类与回归的训练、预测接口。
+
+每轮首先校验父检查点哈希，加载本轮公开投影并检查训练与验证 ID 无交集；随后读取宿主历史与持久状态，发起一次真实宿主模型请求。模型从有界路线中选择，Harness 在时间与 epoch 预算内续训，保留最优候选。候选通过本地验证后交宿主重新测量；主指标改善且辅助指标不退步才接纳，否则保留父模型。完成记录引用实际读取的历史 ID 和本轮真实模型回执。
+
+每数据集最多十轮，每轮训练最多 64 epochs，最长 600 秒，同时预留宿主候选验证时间并服从更低的轮次时间预算。所有计算在 CPU 上完成。参数、Adam 和标准化器继承自父模型；扩充特征与隐藏层时保持迁移瞬间的预测函数不变。
+
+\section{已适配训练路线}
+\noindent\begin{tabularx}{\textwidth}{lX}
+\toprule
+任务 & 路线 \\
+\midrule
+A & 输入 dropout、类别加权、隐藏层扩至 64、低学习率续训。\\
+B & signed-log 和训练集拟合的 physics 特征、晚期高估惩罚、低学习率续训。\\
+C & 训练集拟合工况特征、隐藏层扩至 128、正则化、晚期惩罚、低学习率续训。\\
+\bottomrule
+\end{tabularx}
+
+公开投影没有可信的轴承或发动机身份，因此禁用依赖真实设备分组的配对、MixUp 和辅助目标，不从匿名样本 ID 推断身份。A 的历史 pair adapter 尚未移植到阶段变化的公共投影接口。本版本以接口试运行为目的，并不声称完整重现此前本地最佳路线。
+
+\section{数据、状态和凭据边界}
+镜像仅包含源码、官方 SDK、依赖和路线知识摘要，不包含历史训练权重、训练数据、API Key 或密码。每轮使用平台挂载的父检查点和公开数据。模型调用通过 \texttt{rnd.model()}，密钥由平台宿主持有。只在 \texttt{/workspace} 写入工作文件，跨轮状态通过 SDK 保存；预测只读取选定的 \texttt{/model} 产物，逐行返回结果，不等待 EOF。
+
+训练代码来源为赛事官方 CPU 基线及 ptr 已有续训实现；官方 SDK 未修改。历史实验记录：\url{https://swanlab.cn/@ptr/industrial-cpu-continuation}。该链接记录 CPU 和 Harness 实验，不是 Qwen 权重微调记录。
+
+\section{验证证据与局限}
+官方 SDK 的 15 项离线协议测试通过。A、B、C 各完成三轮真实公开数据训练，验证了参数及优化器继承、迁移前后预测一致、检查点重载复测、状态与历史继承及逐行刷新。测试使用明确标注的离线模型和宿主替身，\textbf{不属于平台真实模型调用，不消耗平台次数，也不构成比赛成绩}。
+
+适配检查中的选定公开验证结果如下，完整轮次记录附于 \texttt{verification.json}：
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+任务 & 主指标 & 辅助指标\\
+\midrule
+A & Macro-F1 0.719784 & Accuracy 0.887460\\
+B & RMSE 260.125122 分钟 & MAE 206.154232 分钟\\
+C & RMSE 46.572474 循环 & MAE 32.282209 循环\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+这些数值用于接口适配验证，不能替代此前本地最佳或平台评测。尚未执行 Linux/amd64 容器内部验证，也未测试隐藏数据。源码仓库链接与 Docker 构建环境仍待提供。下一步由构建脚本生成单个 Linux/amd64 镜像并使用 \texttt{docker save} 导出未压缩 tar；仅提交试运行，不启动正式评测。
+\end{document}

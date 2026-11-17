@@ -1,0 +1,293 @@
+{
+  "scope": "OFFLINE simulated host/Qwen; real public-data training, not platform results",
+  "datasets": {
+    "A": {
+      "rounds": [
+        {
+          "round": 1,
+          "profile": "A-Qwen",
+          "family": "capacity64",
+          "parent_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "model_call_id": "offline-call-1",
+          "model_reply": "{\"family\": \"capacity64\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+          "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+          "decision": "Host validation improved with secondary metric guard",
+          "selected_artifact_id": "offline-candidate-1",
+          "host_candidate": {
+            "macro_f1": 0.7197843075399111,
+            "accuracy": 0.887459807073955
+          },
+          "training": {
+            "parent": {
+              "macro_f1": 0.7140297220788709,
+              "accuracy": 0.8786173633440515
+            },
+            "selected": {
+              "macro_f1": 0.7197843075399111,
+              "accuracy": 0.887459807073955
+            },
+            "best_epoch": 10,
+            "epochs": 35,
+            "migration_max_delta": 0.0,
+            "optimizer_preserved": true,
+            "seconds": 0.07908962498186156,
+            "grouped_augmentation_enabled": false
+          }
+        },
+        {
+          "round": 2,
+          "profile": "A-Qwen",
+          "family": "clean_polish",
+          "parent_sha256": "728691f4b6cbbd2bf9bdb6929f13021b6ad7a8f82e2f36b99e0f190d426ce702",
+          "model_call_id": "offline-call-2",
+          "model_reply": "{\"family\": \"clean_polish\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+          "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+          "decision": "Local validation gate failed; retain parent",
+          "selected_artifact_id": "offline-parent-2",
+          "host_candidate": null,
+          "training": {
+            "parent": {
+              "macro_f1": 0.7197843075399111,
+              "accuracy": 0.887459807073955
+            },
+            "selected": {
+              "macro_f1": 0.7197843075399111,
+              "accuracy": 0.887459807073955
+            },
+            "best_epoch": 0,
+            "epochs": 16,
+            "migration_max_delta": 0.0,
+            "optimizer_preserved": true,
+            "seconds": 0.027642292028758675,
+            "grouped_augmentation_enabled": false
+          }
+        },
+        {
+          "round": 3,
+          "profile": "A-Qwen",
+          "family": "balanced_continuation",
+          "parent_sha256": "728691f4b6cbbd2bf9bdb6929f13021b6ad7a8f82e2f36b99e0f190d426ce702",
+          "model_call_id": "offline-call-3",
+          "model_reply": "{\"family\": \"balanced_continuation\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+          "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+          "decision": "Local validation gate failed; retain parent",
+          "selected_artifact_id": "offline-parent-3",
+          "host_candidate": null,
+          "training": {
+            "parent": {
+              "macro_f1": 0.7197843075399111,
+              "accuracy": 0.887459807073955
+            },
+            "selected": {
+              "macro_f1": 0.7197843075399111,
+              "accuracy": 0.887459807073955
+            },
+            "best_epoch": 0,
+            "epochs": 25,
+            "migration_max_delta": 0.0,
+            "optimizer_preserved": true,
+            "seconds": 0.05530520802130923,
+            "grouped_augmentation_enabled": false
+          }
+        }
+      ],
+      "streaming_flush": true,
+      "selected": {
+        "macro_f1": 0.7197843075399111,
+        "accuracy": 0.887459807073955
+      }
+    },
+    "B": {
+      "rounds": [
+        {
+          "round": 1,
+          "profile": "B-Qwen",
+          "family": "log_physics",
+          "parent_sha256": "c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+          "model_call_id": "offline-call-1",
+          "model_reply": "{\"family\": \"log_physics\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+          "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+          "decision": "Host validation improved with secondary metric guard",
+          "selected_artifact_id": "offline-candidate-1",
+          "host_candidate": {
+            "rmse": 260.12512158116493,
+            "mae": 206.15423157230828
+          },
+          "training": {
+            "parent": {
+              "rmse": 681.1598326043113,
+              "mae": 563.1058414514887
+            },
+            "selected": {
+              "rmse": 260.12512158116493,
+              "mae": 206.15423157230828
+            },
+            "best_epoch": 59,
+            "epochs": 64,
+            "migration_max_delta": 0.0,
+            "optimizer_preserved": true,
+            "seconds": 6.820989208994433,
+            "grouped_augmentation_enabled": false
+          }
+        },
+        {
+          "round": 2,
+          "profile": "B-Qwen",
+          "family": "clean_polish",
+          "parent_sha256": "01e79f9271c246cf29b27e9590fdde239b0be408ae419bec39af94329678cd44",
+          "model_call_id": "offline-call-2",
+          "model_reply": "{\"family\": \"clean_polish\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+          "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+          "decision": "Local validation gate failed; retain parent",
+          "selected_artifact_id": "offline-parent-2",
+          "host_candidate": null,
+          "training": {
+            "parent": {
+              "rmse": 260.12512158116493,
+              "mae": 206.15423157230828
+            },
+            "selected": {
+              "rmse": 260.12512158116493,
+              "mae": 206.15423157230828
+            },
+            "best_epoch": 0,
+            "epochs": 16,
+            "migration_max_delta": 0.0,
+            "optimizer_preserved": true,
+            "seconds": 1.613887750019785,
+            "grouped_augmentation_enabled": false
+          }
+        },
+        {
+          "round": 3,
+          "profile": "B-Qwen",
+          "family": "late_penalty",
+          "parent_sha256": "01e79f9271c246cf29b27e9590fdde239b0be408ae419bec39af94329678cd44",
+          "model_call_id": "offline-call-3",
+          "model_reply": "{\"family\": \"late_penalty\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+          "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+          "decision": "Local validation gate failed; retain parent",
+          "selected_artifact_id": "offline-parent-3",
+          "host_candidate": null,
+          "training": {
+            "parent": {
+              "rmse": 260.12512158116493,
+              "mae": 206.15423157230828
+            },
+            "selected": {
+              "rmse": 260.12512158116493,
+              "mae": 206.15423157230828
+            },
+            "best_epoch": 0,
+            "epochs": 16,
+            "migration_max_delta": 0.0,
+            "optimizer_preserved": true,
+            "seconds": 1.6891217079828493,
+            "grouped_augmentation_enabled": false
+          }
+        }
+      ],
+      "streaming_flush": true,
+      "selected": {
+        "rmse": 260.12512158116493,
+        "mae": 206.15423157230828
+      }
+    },
+    "C": {
+      "rounds": [
+        {
+          "round": 1,
+          "profile": "C-Qwen",
+          "family": "condition_capacity",
+          "parent_sha256": "98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+          "model_call_id": "offline-call-1",
+          "model_reply": "{\"family\": \"condition_capacity\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+          "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+          "decision": "Host validation improved with secondary metric guard",
+          "selected_artifact_id": "offline-candidate-1",
+          "host_candidate": {
+            "rmse": 46.572473839530176,
+            "mae": 32.28220915507759
+          },
+          "training": {
+            "parent": {
+              "rmse": 52.86857256611151,
+              "mae": 38.89982982666355
+            },
+            "selected": {
+              "rmse": 46.572473839530176,
+              "mae": 32.28220915507759
+            },
+            "best_epoch": 46,
+            "epochs": 61,
+            "migration_max_delta": 1.1368683772161603e-13,
+            "optimizer_preserved": true,
+            "seconds": 31.170075208006892,
+            "grouped_augmentation_enabled": false
+          }
+        },
+        {
+          "round": 2,
+          "profile": "C-Qwen",
+          "family": "clean_polish",
+          "parent_sha256": "493980f8c73d54221242baffc7236eb077b3d5f71eeb2c03c22150f33e7b452e",
+          "model_call_id": "offline-call-2",
+          "model_reply": "{\"family\": \"clean_polish\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+          "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+          "decision": "Local validation gate failed; retain parent",
+          "selected_artifact_id": "offline-parent-2",
+          "host_candidate": null,
+          "training": {
+            "parent": {
+              "rmse": 46.572473839530176,
+              "mae": 32.28220915507759
+            },
+            "selected": {
+              "rmse": 46.572473839530176,
+              "mae": 32.28220915507759
+            },
+            "best_epoch": 0,
+            "epochs": 22,
+            "migration_max_delta": 0.0,
+            "optimizer_preserved": true,
+            "seconds": 9.733266833005473,
+            "grouped_augmentation_enabled": false
+          }
+        },
+        {
+          "round": 3,
+          "profile": "C-Qwen",
+          "family": "late_penalty",
+          "parent_sha256": "493980f8c73d54221242baffc7236eb077b3d5f71eeb2c03c22150f33e7b452e",
+          "model_call_id": "offline-call-3",
+          "model_reply": "{\"family\": \"late_penalty\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+          "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+          "decision": "Local validation gate failed; retain parent",
+          "selected_artifact_id": "offline-parent-3",
+          "host_candidate": null,
+          "training": {
+            "parent": {
+              "rmse": 46.572473839530176,
+              "mae": 32.28220915507759
+            },
+            "selected": {
+              "rmse": 46.572473839530176,
+              "mae": 32.28220915507759
+            },
+            "best_epoch": 0,
+            "epochs": 16,
+            "migration_max_delta": 0.0,
+            "optimizer_preserved": true,
+            "seconds": 8.068311958981212,
+            "grouped_augmentation_enabled": false
+          }
+        }
+      ],
+      "streaming_flush": true,
+      "selected": {
+        "rmse": 46.572473839530176,
+        "mae": 32.28220915507759
+      }
+    }
+  }
+}

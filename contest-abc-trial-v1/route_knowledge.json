@@ -1,0 +1,46 @@
+{
+  "A": {
+    "prior_local_best": {
+      "macro_f1": 0.9292141966524108,
+      "accuracy": 0.9742765273311897
+    },
+    "routes": [
+      "input dropout .15",
+      "class weight Acetaldehyde 2",
+      "function-preserving 32 to 64 expansion",
+      "joint pair adapter .0005 plus parent .0002"
+    ],
+    "current_trial_routes": "Backbone continuation, dropout, weighting and capacity expansion. Pair adapter is not yet ported to stage-changing public projections.",
+    "scope": "Prior local public validation only; not a platform result or guaranteed reproduction."
+  },
+  "B": {
+    "prior_local_best": {
+      "rmse_minutes": 200.9167821022624,
+      "mae_minutes": 163.26457622108114
+    },
+    "routes": [
+      "signed-log features",
+      "training-fitted physics features",
+      "l2 .003 noise .03 dropout .05",
+      "late overprediction weight 3",
+      "same-bearing differences and auxiliary head"
+    ],
+    "current_trial_routes": "Log/physics features and late loss. Grouped pairing and group-normalized auxiliary targets unavailable without authenticated bearing membership.",
+    "scope": "Prior local public validation only; not a platform result or guaranteed reproduction."
+  },
+  "C": {
+    "prior_local_best": {
+      "rmse_cycles": 45.99507146076092,
+      "mae_cycles": 32.03923370426093
+    },
+    "routes": [
+      "training-fitted condition sensors",
+      "hidden 128 preserving parent function",
+      "l2 .00003 noise .01 dropout .01 saturation .0005",
+      "late curriculum",
+      "clean polish"
+    ],
+    "current_trial_routes": "Condition expansion, regularization and late loss. No pairing based on anonymous IDs.",
+    "scope": "Prior local public validation only; not a platform result or guaranteed reproduction."
+  }
+}
