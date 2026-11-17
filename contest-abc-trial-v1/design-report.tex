@@ -4,10 +4,10 @@
 \hypersetup{colorlinks=true,urlcolor=blue}
 \title{ptr Harness：A/B/C 试运行适配说明}
 \author{ptr}
-\date{2026 年 11 月 17 日}
+\date{2026 年 11 月 18 日}
 \begin{document}
 \maketitle
-\noindent\textbf{提交状态：源码准备与离线验证完成；尚未构建或上传容器，尚未进行平台试运行。}
+\noindent\textbf{提交状态：Linux/amd64 镜像已构建并上传，平台已确认镜像可用；容器内 A/B/C 各三轮离线训练与逐行预测检查通过。平台试运行尚未启动。}
 
 \section{系统目标与模型角色}
 Harness 以平台提供的 CPU 工业模型为父检查点，在公开训练和验证投影上自主续训。A 为六类气体识别，以 Macro-F1 为主指标；B、C 分别预测分钟和循环单位的剩余寿命，以 RMSE 为主指标。
@@ -42,7 +42,7 @@ C & 训练集拟合工况特征、隐藏层扩至 128、正则化、晚期惩罚
 \section{验证证据与局限}
 官方 SDK 的 15 项离线协议测试通过。A、B、C 各完成三轮真实公开数据训练，验证了参数及优化器继承、迁移前后预测一致、检查点重载复测、状态与历史继承及逐行刷新。测试使用明确标注的离线模型和宿主替身，\textbf{不属于平台真实模型调用，不消耗平台次数，也不构成比赛成绩}。
 
-适配检查中的选定公开验证结果如下，完整轮次记录附于 \texttt{verification.json}：
+适配检查中的选定公开验证结果如下，Linux 容器轮次记录附于 \texttt{linux-verification.json}：
 \begin{center}
 \begin{tabular}{lll}
 \toprule
@@ -55,5 +55,5 @@ C & RMSE 46.572474 循环 & MAE 32.282209 循环\\
 \end{tabular}
 \end{center}
 
-这些数值用于接口适配验证，不能替代此前本地最佳或平台评测。尚未执行 Linux/amd64 容器内部验证，也未测试隐藏数据。源码仓库链接与 Docker 构建环境仍待提供。下一步由构建脚本生成单个 Linux/amd64 镜像并使用 \texttt{docker save} 导出未压缩 tar；仅提交试运行，不启动正式评测。
+这些数值用于接口适配验证，不能替代此前本地最佳或平台评测。已在 Linux/amd64、只读根文件系统及无网络容器中完成同一套 A/B/C 各三轮测试，记录见 \texttt{linux-verification.json}。镜像由 \texttt{docker save} 导出，平台已确认可用。尚未测试隐藏数据；离线宿主与模型仍为测试替身。下一步仅提交一次平台试运行，检验真实模型调用和宿主流程，不启动正式评测。\par 源码：\url{https://github.com/resplendent-ct/ptr/tree/main/contest-abc-trial-v1}。仓库当前为私有，评审访问仍需配置权限。
 \end{document}
