@@ -1,0 +1,81 @@
+{
+  "prepared_date": "2026-11-18",
+  "status": "prepared_locally_not_submitted",
+  "sdk": "1.0.4",
+  "tasks": {
+    "A": {
+      "metrics": {
+        "macro_f1": 0.9625479058963172
+      },
+      "target_passed": true,
+      "unchanged": true
+    },
+    "B": {
+      "metrics": {
+        "rmse": 170.66139691806154,
+        "mae": 133.2491909829732
+      },
+      "target_passed": true,
+      "unchanged": true
+    },
+    "C": {
+      "metrics": {
+        "rmse": 45.51573000321212,
+        "mae": 31.75282046101651,
+        "bias": -1.2910330712912337
+      },
+      "fast_metrics": {
+        "rmse": 45.524170066387846,
+        "mae": 31.8309598948057,
+        "bias": -0.666731103295009
+      },
+      "historical_best": 45.99507146076092,
+      "target": 41.395564314684826,
+      "required_relative_error_reduction": 0.1,
+      "relative_error_reduction": 0.010421583059344375,
+      "target_passed": false,
+      "validation_rows": 23049,
+      "validation_scope": "Repeatedly used public development validation; no hidden test result"
+    }
+  },
+  "qwen": {
+    "expected_host_model_name": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "base_model": "Qwen/Qwen3.8-27B",
+    "sampler": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "continuation_state": "trio://run_dlx3qfyp236g/weights/ptr-budget50-state-e3-20261118",
+    "selected_epoch": 3,
+    "new_optimizer_updates": 36,
+    "binding_policy": "Exact sampler binding required. No automatic fallback to the base model. Platform acceptance of this sampler must be checked before launch.",
+    "prior_test": {
+      "valid_rate": 1.0,
+      "oracle_accuracy": 0.5833333333333334,
+      "normalized_regret": 0.008209871301582353
+    },
+    "latest_test": {
+      "valid_rate": 1.0,
+      "oracle_accuracy": 0.6666666666666666,
+      "normalized_regret": 0.01815328266014289
+    },
+    "caveat": "Route accuracy improved but normalized regret worsened. Industrial gains are not isolated causal effects of Qwen fine-tuning."
+  },
+  "profiles": [
+    "A-Tuning",
+    "B-Tuning",
+    "C-Tuning"
+  ],
+  "public_validation_only": true,
+  "goal_achieved": false,
+  "platform_algorithms": "Verified v3 bounded continuation routes; latest local research predictors are separate attachments.",
+  "platform_trial_started": false,
+  "platform_formal_started": false,
+  "budget": {
+    "shared_total_cny": 50,
+    "previous_conservative_reserved_cny": 7.394804160000001,
+    "planned_trial_reservation_cny": 38,
+    "reservation_applied": false,
+    "maximum_model_calls": 30,
+    "max_output_tokens_per_call": 1024,
+    "user_context_utf8_byte_limit": 16000,
+    "trial_cost_check": "Before launch check platform model pricing and host token/quota limits. Reservation is not actual billing."
+  }
+}
