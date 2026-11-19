@@ -39,6 +39,22 @@ python -m unittest discover -s tests -v
 
 中断后用相同的实验 ID 和 `--runs` 路径恢复。四个命令也可以通过 `python -m rsi` 调用。人工阶段支持 adopt、edit、rewrite、skip 和 stop，也支持对应中文选项。edit 接受以 `changes` 数组为单位的 JSON Merge Patch，rewrite 接受完整的 `{"changes":[...]}`。两条路径都重新验证白名单和旧值。终止保留已封存结果。EOF 或 Ctrl+C 会暂停，之后可继续。
 
+### 查看逐轮决策路径
+
+**本地 RSI 实验。** 终端等待人工决策时，打开它打印的 `runs/<exp_id>/decisions.html`。点开节点即可查看提问时的基线、允许修改的参数范围、预算、模型公开理由与预期效果。在终端输入人工方案。揭晓后，页面并排显示模型与人工方案、diff、各个种子的配对成绩和晋级 checkpoint。使用 `next_node_policy: ask` 时，在终端选择下一节点前刷新页面即可看到已揭晓的对照。多轮页面顶部可以直接跳到任一轮。暂停或结束后可执行 `rsi report <exp_id>`，重新生成决策页和内嵌决策视图的完整报告。
+
+**比赛 harness。** 将该次运行导出的 `saved-state` 放在本地，用下列命令生成单文件 HTML。页面列出每轮的模型绑定、模型选择与理由、调用重试、公开验证指标、harness 的最终选择及产物 ID。
+
+```sh
+rsi contest-view saved-state/history-A.json --output contest-A.html
+```
+
+v9 旧记录可直接读取。为了在后续比赛运行中查看实际提供给模型的每个候选、未运行的选项及每次重试的原文，可从已加载的 v9 镜像构建独立版本。构建后用新镜像运行时，保存的状态中会包含 `A-round-1-model-inputs.json` 一类文件。将它们与同次运行的 `history-A.json` 放在一起，仍使用上面的命令。B、C 使用各自的历史文件。
+
+```sh
+docker build -t ptr-harness:decision-trace-v1 artifacts/contest-decision-trace-v1
+```
+
 ### 接入真实训练和驱动
 
 生产入口在 `artifacts/contest-abc-parentfix-v9/harness.py`。官方 SDK 分派 `describe/train/predict`，`contest_submission.train(rnd)` 按宿主摘要选择父 checkpoint，通过 `rnd.model(...)` 发送消息，`execute` 训练，`measure` 评分。任务 A 使用 macro-F1 和准确率，任务 B/C 使用 RMSE 和 MAE。生产流程按验证表现选择 checkpoint，并把包含成绩的 trace 写入 `training.json`。
@@ -52,6 +68,9 @@ $env:RSI_SEAL_KEY = python -c "from cryptography.fernet import Fernet; print(Fer
 ```
 
 ### 假设与默认值
+
+- 本地决策页按轮读取公开事件与该轮起点元数据。只有本轮的 `score_revealed` 事件能提供分支成绩。页面在人工交互点和生成报告时写出，已经打开的浏览器标签需要手动刷新。
+- 本地可搜索范围由配置声明，比赛可选策略来自实际请求。历史文件缺少请求副本时，页面注明候选清单缺失。公开理由来自模型的结构化返回；驱动来源取自运行记录。比赛视图按调用 ID 匹配候选和回执，公开验证指标沿用产物中的原始名称。新比赛版本复用 v9 的选择、训练、评测和 SDK，额外保存每次有回执的 harness 提问。
 
 - 每个种子在每个节点各有一份 checkpoint，保存权重、优化器及计数器。A 和 B 从同一份逐字节复制的状态开始，使用相同的种子序列和线程设置。每次晋级一起继承所选分支的全部种子。每个节点包含配置和数据摘要、代码 commit 和源码摘要、运行环境、已揭晓历史。
 - 白名单采用扁平训练参数名。默认开放学习率；A 可在配置中再开放 `input_dropout`。新参数需要受信任适配器实现其训练语义并给出安全范围。方案只能提交数值变更。训练和评测脚本路径、数据路径、预算和种子均由运行者控制。

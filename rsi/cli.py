@@ -37,11 +37,21 @@ def main(argv=None):
             cmd.add_argument("--dry-run", action="store_true")
         if name in ("run", "resume"):
             cmd.add_argument("--auto-human", choices=["adopt", "skip", "stop"], help="mock runs only")
+    contest = sub.add_parser("contest-view", help="render an exported contest saved-state history")
+    contest.add_argument("history", type=Path)
+    contest.add_argument("--output", type=Path)
     args = p.parse_args(argv)
-    if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}", args.exp_id):
-        p.error("Invalid experiment ID")
-    root = (args.runs / args.exp_id).resolve()
     try:
+        if args.command == "contest-view":
+            from .contest_view import contest_report
+
+            output = args.output or args.history.with_suffix(".html")
+            contest_report(args.history, output)
+            print(output.resolve())
+            return 0
+        if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}", args.exp_id):
+            p.error("Invalid experiment ID")
+        root = (args.runs / args.exp_id).resolve()
         if args.command == "run":
             c = configuration(args.config, args.dry_run)
             if args.auto_human and c["backend"] != "mock":
