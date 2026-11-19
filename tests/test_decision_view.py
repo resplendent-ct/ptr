@@ -20,6 +20,7 @@ class LocalView(unittest.TestCase):
             root = Path(tmp) / "paired"
             c = configuration(None, True)
             c["rounds"] = 2
+            c["next_node_policy"] = "ask"
             initialize(root, c)
             original_call = planning.call
 
@@ -51,8 +52,16 @@ class LocalView(unittest.TestCase):
                     for literal in (str(score), f"{score:.8f}"):
                         self.assertNotIn(literal, html)
 
-            answers = iter(["edit", '{"changes":[]}', "skip"])
-            Experiment(root, ask=lambda _: next(answers)).run()
+            answers = iter(["edit", '{"changes":[]}', "A", "skip", "B"])
+
+            def decide(question):
+                if "下一节点" in question:
+                    current = (root / "decisions.html").read_text(encoding="utf-8")
+                    self.assertIn("已揭晓，待选择", current)
+                    self.assertIn("A − B", current)
+                return next(answers)
+
+            Experiment(root, ask=decide).run()
             report(root)
             events = Journal(root).events
             for path in public_files:

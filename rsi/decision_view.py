@@ -7,7 +7,6 @@ from statistics import mean
 
 from .storage import atomic, read
 
-
 STYLE = """
 :root{color-scheme:light;font-family:"Source Sans 3","Microsoft YaHei",system-ui,sans-serif;color:#202f36;background:#f7f8f5}
 *{box-sizing:border-box}body{max-width:1020px;margin:2.5rem auto;padding:0 1.25rem 3rem;line-height:1.6}
@@ -22,6 +21,9 @@ code,td{font-variant-numeric:tabular-nums}p,summary,td,th{overflow-wrap:anywhere
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:.3rem 0 .85rem}
 th,td{text-align:left;padding:.35rem .55rem;border-bottom:1px solid #dce3df}th{color:#344e49}
 .route{color:#21594c;font-weight:700}.meta{color:#485d60}img{max-width:100%;height:auto}
+.path{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 1rem}
+.path a,.path-end{padding:.2rem .6rem;background:white;border:1px solid #bacdc7;border-radius:.3rem}
+.path a{color:#21594c}.path span{color:#465d58}.path a:focus-visible{outline:2px solid #236b61}
 @media(max-width:600px){body{margin:1rem auto;padding:0 .6rem}.branches{grid-template-columns:1fr}.inside{padding:.7rem}}
 """
 
@@ -60,10 +62,23 @@ def round_card(title, content, opened):
     )
 
 
+def navigation(stops, end):
+    if len(stops) < 2:
+        return ""
+    links = []
+    for k, label, outcome in stops:
+        links.append(f'<a href="#round-{k}">{esc(label)}</a>')
+        if outcome:
+            links.append(f"<span>经 {esc(outcome)} →</span>")
+    if end:
+        links.append(f'<strong class="path-end">{esc(end)}</strong>')
+    return '<nav class="path" aria-label="逐轮搜索路径">' + "".join(links) + "</nav>"
+
+
 def plan_text(plan):
     if not plan["changes"]:
         return "沿用起点参数"
-    return "，".join(f"{v['path']} {v['from']} → {v['to']}" for v in plan["changes"])
+    return "，".join(f"{v['path']} {v['from']:.12g} → {v['to']:.12g}" for v in plan["changes"])
 
 
 ACTIONS = {"adopt": "采纳", "edit": "修改", "rewrite": "改写", "skip": "不训练，沿用基线", "stop": "终止"}
@@ -82,7 +97,10 @@ def local_round(root, c, k, events, opened):
     space = c["mutable_space"]
     evidence = table(
         ["可修改项", "起点值", "允许范围"],
-        [(name, node["parameters"][name], f"{low} 至 {high}") for name, (low, high) in space.items()],
+        [
+            (name, f"{node['parameters'][name]:.12g}", f"{low:.12g} 至 {high:.12g}")
+            for name, (low, high) in space.items()
+        ],
     )
     budget = c["budget"]
     seeds = node["seeds"]
@@ -90,7 +108,7 @@ def local_round(root, c, k, events, opened):
         f"起点基线均值 {mean(node['baseline']):.8g} · 每种子上限 {budget['steps']} 步"
         f" · 每分支 {budget['seconds']} 秒 · 种子 {', '.join(map(str, seeds))}"
     )
-    context = f'<p class="meta">{esc(meta)}</p>{evidence}'
+    context = f'<p class="meta" id="round-{k}">{esc(meta)}</p>{evidence}'
     if node["history"]:
         context += detail(
             "决策时已揭晓的历史",
@@ -106,6 +124,9 @@ def local_round(root, c, k, events, opened):
         p = e["payload"]
         if e["event"] == "prompt_sent":
             context += detail(f"第 {p['attempt'] + 1} 次提问原文", "<pre>" + pretty(p["messages"]) + "</pre>")
+        elif e["event"] == "llm_response_raw":
+            receipt = {key: p[key] for key in ("call_id", "usage", "finish_reason") if key in p}
+            context += detail(f"第 {p['attempt'] + 1} 次模型调用回执", "<pre>" + pretty(receipt) + "</pre>")
         elif e["event"] == "plan_rejected":
             who = "人工" if e["branch"] == "B" else "模型"
             context += f"<p>{who}方案校验未通过 · {esc(p['error'])}</p>"
@@ -164,6 +185,20 @@ def local_round(root, c, k, events, opened):
             else f"已选 {choice['selected']}，等待保存节点"
         )
         result += f'<p class="route">{esc(path)} · 选择策略 {esc(choice["policy"])}</p>'
+        selected = choice["selected"]
+        if done:
+            files = (
+                node["files"]
+                if selected == "B" and action == "skip"
+                else records[("train_finished", selected)]["files"]
+            )
+            result += detail(
+                "所选 checkpoint 摘要",
+                table(
+                    ["文件", "SHA-256"],
+                    [(name, sha) for name, sha in files.items() if name.endswith(".npz")],
+                ),
+            )
     elif ended:
         path = f"已结束 · {ended['reason']}"
     elif revealed:
@@ -184,6 +219,12 @@ def local_view(root, c, events):
     driver = "模拟驱动（mock）" if c["driver"] == "mock" else c["model"]
     metric = "模拟分数 ↑" if c["backend"] == "mock" else ("Macro-F1 ↑" if c["task"] == "A" else "RMSE ↓")
     body = f"<p>{esc(root.name)} · 任务 {esc(c['task'])} · {esc(driver)} · {metric}</p>"
+    chosen = {e["round"]: e["payload"]["selected"] for e in events if e["event"] == "next_node_chosen"}
+    completed = {e["round"]: e["payload"]["next_node"] for e in events if e["event"] == "round_complete"}
+    if started:
+        body += navigation(
+            [(k, f"N{k}", chosen.get(k)) for k in sorted(started)], completed.get(max(started))
+        )
     for k, items in sorted(rounds.items()):
         body += local_round(root, c, k, items, k == max(started))
     return body if rounds else body + "<p>尚未发送本次实验的第一轮提问。</p>"

@@ -14,6 +14,7 @@ from cryptography.fernet import Fernet
 
 from . import planning
 from .config import ROOT, V9, environment
+from .decision_view import write_local_view
 from .storage import (
     Journal,
     atomic,
@@ -440,8 +441,6 @@ class Experiment:
 
         self.once("rollback_done", restore)
         if not self.automatic and not self.rows("human_decision"):
-            from .decision_view import write_local_view
-
             write_local_view(root, c, self.j.events)
             print(f"本轮盲评决策页  {root / 'decisions.html'}", flush=True)
         decision = self.once(
@@ -485,6 +484,8 @@ class Experiment:
         def choose():
             policy = c["next_node_policy"]
             if policy == "ask":
+                write_local_view(root, c, self.j.events)
+                print(f"已揭晓 · 配对成绩  {root / 'decisions.html'}", flush=True)
                 label = ""
                 while label not in ("A", "B"):
                     label = self.ask("下一节点 A / B > ").strip().upper()
