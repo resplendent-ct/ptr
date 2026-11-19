@@ -1,0 +1,101 @@
+import json
+import math
+import os
+import urllib.request
+from hashlib import sha256
+
+from .storage import encoded
+
+SYSTEM = ("你是一个训练方案设计者。你会收到当前实验的目标、当前节点的状态、已经揭晓的历史轮次结果，"
+          "以及你被允许修改的参数范围。请基于这些信息提出下一轮训练方案。你只能修改“可修改项”里列出的内容，"
+          "不得触碰评测相关的任何内容。你看不到尚未揭晓的成绩，也不要去猜测它。请严格按给定的 JSON 格式输出。")
+SCHEMA = {"analysis": "当前状况摘要", "plan": {"changes": [{"path": "...", "from": 0, "to": 0}]},
+          "expected_effect": "预期效果与依据", "risks": "风险", "confidence": 0.0, "rationale": "简明决策理由"}
+
+
+def messages(c, node, error=None):
+    sections = [("实验目标", c["goal"]), ("当前节点摘要", {k: v for k, v in node.items() if k != "history"}),
+                ("历史轮次（仅含已揭晓结果）", node["history"]), ("可修改项与范围", c["mutable_space"]),
+                ("本轮预算", c["budget"]), ("输出格式（JSON）", SCHEMA)]
+    if error:
+        sections.append(("上次校验错误，请修正", error))
+    body = "\n\n".join("# " + title + "\n" + (v if isinstance(v, str) else encoded(v).decode())
+                       for title, v in sections)
+    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": body}]
+
+
+def unique(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate JSON key")
+    return result
+
+
+def number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def apply(plan, current, space):
+    if not isinstance(plan, dict) or plan.keys() != {"changes"} or not isinstance(plan["changes"], list):
+        raise ValueError("Expected plan.changes array")
+    new = current.copy()
+    seen = set()
+    for change in plan["changes"]:
+        if not isinstance(change, dict) or change.keys() != {"path", "from", "to"}:
+            raise ValueError("Expected path/from/to")
+        path = change["path"]
+        if not isinstance(path, str) or path not in space or path in seen:
+            raise ValueError("Forbidden or duplicate path: " + str(path))
+        value = change["to"]
+        if not number(change["from"]) or change["from"] != current[path]:
+            raise ValueError("Stale starting value: " + path)
+        low, high = space[path]
+        if not number(value) or not low <= value <= high:
+            raise ValueError("Value outside allowed range: " + path)
+        seen.add(path)
+        new[path] = value
+    return new
+
+
+def parse(raw, current, space):
+    result = json.loads(raw, object_pairs_hook=unique)
+    if not isinstance(result, dict) or result.keys() != SCHEMA.keys():
+        raise ValueError("Reply must match the output schema")
+    for field in ("analysis", "rationale", "risks", "expected_effect"):
+        if not isinstance(result[field], str) or not result[field].strip():
+            raise ValueError("Missing text: " + field)
+    if not number(result["confidence"]) or not 0 <= result["confidence"] <= 1:
+        raise ValueError("confidence outside [0,1]")
+    apply(result["plan"], current, space)
+    return result
+
+
+def call(c, prompt, current, request_id):
+    if c["driver"] == "mock":
+        path = next(iter(c["mutable_space"]))
+        low, high = c["mutable_space"][path]
+        value = max(low, min(high, current[path] * 1.2))
+        result = dict(SCHEMA, analysis="Inspect the current baseline.", rationale="Test a bounded parameter increase.",
+                      expected_effect="Measure paired validation change.", risks="May overshoot.", confidence=0.55,
+                      plan={"changes": [{"path": path, "from": current[path], "to": value}]})
+        return dict(content=encoded(result).decode(), usage={"completion_tokens": 0, "prompt_tokens": 0},
+                    call_id=request_id, thinking=[], finish_reason="stop")
+    body = dict(model=c["model"], messages=prompt, temperature=0, max_tokens=c["budget"]["output_tokens"])
+    headers = {"Content-Type": "application/json", "Idempotency-Key": request_id}
+    if os.environ.get("RSI_API_KEY"):
+        headers["Authorization"] = "Bearer " + os.environ["RSI_API_KEY"]
+    req = urllib.request.Request(c["endpoint"], data=encoded(body), headers=headers)
+    with urllib.request.urlopen(req, timeout=c["budget"]["seconds"]) as response:
+        data = json.loads(response.read(1_000_001))
+    choice = data["choices"][0]
+    message = choice["message"]
+    # Provider-supplied public content and explanation/summary blocks retain their wire structure.
+    content = message.get("content")
+    blocks = [v for v in content if v.get("type") in ("thinking", "reasoning_summary")] if isinstance(content, list) else []
+    for field in ("thinking", "reasoning_content", "reasoning_summary"):
+        if field in message:
+            blocks.append({field: message[field]})
+    if isinstance(content, list):
+        content = "".join(v.get("text", "") for v in content if v.get("type") in ("text", "output_text"))
+    return dict(content=content, thinking=blocks, usage=data.get("usage", {}), call_id=data.get("id"),
+                finish_reason=choice.get("finish_reason"), message=message)
