@@ -1,0 +1,130 @@
+{
+  "scope": "Offline documentation/SDK/immutable image audit; adverse host replies are synthetic",
+  "parent_path_cases": {
+    "A": {
+      "sdk_accepts_declared_nested_file": true,
+      "actual_train_entry_rejected": true,
+      "error": "PARENT_FILE_NOT_DECLARED",
+      "model_calls": 0,
+      "finding": "Confirmed compatibility gap if host declares a parent checkpoint under another name",
+      "actual_current_official_package_name": "checkpoint.npz"
+    },
+    "B": {
+      "sdk_accepts_declared_nested_file": true,
+      "actual_train_entry_rejected": true,
+      "error": "PARENT_FILE_NOT_DECLARED",
+      "model_calls": 0,
+      "finding": "Confirmed compatibility gap if host declares a parent checkpoint under another name",
+      "actual_current_official_package_name": "checkpoint.npz"
+    },
+    "C": {
+      "sdk_accepts_declared_nested_file": true,
+      "actual_train_entry_rejected": true,
+      "error": "PARENT_FILE_NOT_DECLARED",
+      "model_calls": 0,
+      "finding": "Confirmed compatibility gap if host declares a parent checkpoint under another name",
+      "actual_current_official_package_name": "checkpoint.npz"
+    }
+  },
+  "host_summary_cases": {
+    "A": {
+      "local_parent": {
+        "macro_f1": 0.7039760488474749,
+        "accuracy": 0.884765625
+      },
+      "synthetic_host_metrics": {
+        "macro_f1": 0.5039760488474749,
+        "accuracy": 0.684765625
+      },
+      "local_selected": {
+        "macro_f1": 0.7052542110889642,
+        "accuracy": 0.88671875
+      },
+      "host_metrics_recognized": true,
+      "candidate_selected_despite_worse_host_summary": true,
+      "finding": "Selection-policy ambiguity: host metrics are logged but do not gate selection",
+      "note": "The guide does not define summary JSON shape or whether host measurement veto is required"
+    },
+    "B": {
+      "local_parent": {
+        "rmse": 679.6678764338066,
+        "mae": 561.6665140016078
+      },
+      "synthetic_host_metrics": {
+        "rmse": 1029.5018146507098,
+        "mae": 852.4997710024116
+      },
+      "local_selected": {
+        "rmse": 654.4692692805932,
+        "mae": 541.9879022219143
+      },
+      "host_metrics_recognized": true,
+      "candidate_selected_despite_worse_host_summary": true,
+      "finding": "Selection-policy ambiguity: host metrics are logged but do not gate selection",
+      "note": "The guide does not define summary JSON shape or whether host measurement veto is required"
+    },
+    "C": {
+      "local_parent": {
+        "rmse": 52.31760670011005,
+        "mae": 37.91540657345851
+      },
+      "synthetic_host_metrics": {
+        "rmse": 88.47641005016507,
+        "mae": 66.87310986018777
+      },
+      "local_selected": {
+        "rmse": 49.349289193060706,
+        "mae": 35.6965325244237
+      },
+      "host_metrics_recognized": true,
+      "candidate_selected_despite_worse_host_summary": true,
+      "finding": "Selection-policy ambiguity: host metrics are logged but do not gate selection",
+      "note": "The guide does not define summary JSON shape or whether host measurement veto is required"
+    }
+  },
+  "request_contracts": {
+    "A": {
+      "sdk_accepts_enable_thinking_false": true,
+      "option_serialized_to_model_request": true,
+      "host_token_cap_respected": true,
+      "official_prompt_not_duplicated": true,
+      "returned_call_ids_cited": true,
+      "call_count": 1,
+      "industrial_training_epochs": 20,
+      "model_service_effect_of_enable_thinking_not_verified": true
+    },
+    "B": {
+      "sdk_accepts_enable_thinking_false": true,
+      "option_serialized_to_model_request": true,
+      "host_token_cap_respected": true,
+      "official_prompt_not_duplicated": true,
+      "returned_call_ids_cited": true,
+      "call_count": 1,
+      "industrial_training_epochs": 63,
+      "model_service_effect_of_enable_thinking_not_verified": true
+    },
+    "C": {
+      "sdk_accepts_enable_thinking_false": true,
+      "option_serialized_to_model_request": true,
+      "host_token_cap_respected": true,
+      "official_prompt_not_duplicated": true,
+      "returned_call_ids_cited": true,
+      "call_count": 1,
+      "industrial_training_epochs": 64,
+      "model_service_effect_of_enable_thinking_not_verified": true
+    }
+  },
+  "new_paid_calls": 0,
+  "new_platform_trials": 0,
+  "summary_shape_probes": {
+    "recognized_metrics_object": {
+      "rmse": 10.0,
+      "mae": 8.0
+    },
+    "flat_metrics_ignored": null,
+    "missing_summary_safe": null
+  },
+  "production_source_unchanged": true,
+  "image_id": "sha256:d8063c642b89b4597cb3868b049b1bdef43c2fb9541a533297efcba07ce75df9",
+  "completed": true
+}

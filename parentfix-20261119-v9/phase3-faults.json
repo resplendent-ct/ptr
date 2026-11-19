@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "training_failure_cases": {
+    "always_truncated": {
+      "passed": true,
+      "error": "MODEL_REPLY_TRUNCATED",
+      "simulated_model_calls": 2,
+      "training_or_artifact_upload": false,
+      "protocol_error_frame": true
+    },
+    "always_empty": {
+      "passed": true,
+      "error": "MODEL_REPLY_EMPTY",
+      "simulated_model_calls": 2,
+      "training_or_artifact_upload": false,
+      "protocol_error_frame": true
+    },
+    "always_malformed": {
+      "passed": true,
+      "error": "MODEL_REPLY_JSON",
+      "simulated_model_calls": 2,
+      "training_or_artifact_upload": false,
+      "protocol_error_frame": true
+    },
+    "always_bad_family": {
+      "passed": true,
+      "error": "MODEL_REPLY_SCHEMA",
+      "simulated_model_calls": 2,
+      "training_or_artifact_upload": false,
+      "protocol_error_frame": true
+    },
+    "always_tool_call": {
+      "passed": true,
+      "error": "MODEL_REPLY_FINISH",
+      "simulated_model_calls": 2,
+      "training_or_artifact_upload": false,
+      "protocol_error_frame": true
+    },
+    "always_rpc_mismatch": {
+      "passed": true,
+      "error": "RPC_MISMATCH",
+      "simulated_model_calls": 1,
+      "training_or_artifact_upload": false,
+      "protocol_error_frame": true
+    },
+    "bad_parent_digest": {
+      "passed": true,
+      "error": "PARENT_DIGEST_MISMATCH",
+      "simulated_model_calls": 0,
+      "training_or_artifact_upload": false,
+      "protocol_error_frame": true
+    },
+    "bad_model_binding": {
+      "passed": true,
+      "error": "PARTICIPANT_EXCEPTION",
+      "simulated_model_calls": 0,
+      "training_or_artifact_upload": false,
+      "protocol_error_frame": true
+    },
+    "round11": {
+      "passed": true,
+      "error": "PARTICIPANT_EXCEPTION",
+      "simulated_model_calls": 0,
+      "training_or_artifact_upload": false,
+      "protocol_error_frame": true
+    }
+  },
+  "prediction_failure_cases": {
+    "A-empty_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "A-target_derived_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "A-boolean_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "A-nonfinite_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "A-task_mismatch": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "B-empty_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "B-target_derived_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "B-boolean_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "B-nonfinite_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "B-task_mismatch": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "C-empty_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "C-target_derived_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "C-boolean_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "C-nonfinite_inputs": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    },
+    "C-task_mismatch": {
+      "passed": true,
+      "returncode": 1,
+      "no_invalid_prediction_emitted": true
+    }
+  },
+  "official_input_flatten_ast_unchanged_for_all_tasks": true,
+  "original_production_cli": true,
+  "network": "none",
+  "paid_model_calls": 0,
+  "platform_trial_launches": 0
+}

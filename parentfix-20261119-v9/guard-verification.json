@@ -1,0 +1,536 @@
+{
+  "passed": true,
+  "scope": "Offline host/model; real SDK and official parent checkpoints",
+  "normal_routes": [
+    "A-dropout_continuation",
+    "A-balanced_continuation",
+    "A-clean_polish",
+    "A-capacity64",
+    "B-log_physics",
+    "B-late_penalty",
+    "B-clean_polish",
+    "C-condition_capacity",
+    "C-late_penalty",
+    "C-clean_polish"
+  ],
+  "rejected_fault_cases": [
+    {
+      "dataset": "A",
+      "family": "dropout_continuation",
+      "case": "noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "dropout_continuation",
+      "case": "counters_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "dropout_continuation",
+      "case": "moments_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "dropout_continuation",
+      "case": "bad_steps",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "dropout_continuation",
+      "case": "bad_epoch",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "dropout_continuation",
+      "case": "nonfinite",
+      "error": "TRAINING_STATE_INVALID",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "dropout_continuation",
+      "case": "late_noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "balanced_continuation",
+      "case": "noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "balanced_continuation",
+      "case": "counters_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "balanced_continuation",
+      "case": "moments_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "balanced_continuation",
+      "case": "bad_steps",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "balanced_continuation",
+      "case": "bad_epoch",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "balanced_continuation",
+      "case": "nonfinite",
+      "error": "TRAINING_STATE_INVALID",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "balanced_continuation",
+      "case": "late_noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "clean_polish",
+      "case": "noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "clean_polish",
+      "case": "counters_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "clean_polish",
+      "case": "moments_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "clean_polish",
+      "case": "bad_steps",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "clean_polish",
+      "case": "bad_epoch",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "clean_polish",
+      "case": "nonfinite",
+      "error": "TRAINING_STATE_INVALID",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "clean_polish",
+      "case": "late_noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "capacity64",
+      "case": "noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "capacity64",
+      "case": "counters_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "capacity64",
+      "case": "moments_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "capacity64",
+      "case": "bad_steps",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "capacity64",
+      "case": "bad_epoch",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "capacity64",
+      "case": "nonfinite",
+      "error": "TRAINING_STATE_INVALID",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "capacity64",
+      "case": "late_noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "A",
+      "family": "capacity64",
+      "case": "new_units_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "log_physics",
+      "case": "noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "log_physics",
+      "case": "counters_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "log_physics",
+      "case": "moments_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "log_physics",
+      "case": "bad_steps",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "log_physics",
+      "case": "bad_epoch",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "log_physics",
+      "case": "nonfinite",
+      "error": "TRAINING_STATE_INVALID",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "log_physics",
+      "case": "late_noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "log_physics",
+      "case": "new_units_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "late_penalty",
+      "case": "noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "late_penalty",
+      "case": "counters_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "late_penalty",
+      "case": "moments_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "late_penalty",
+      "case": "bad_steps",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "late_penalty",
+      "case": "bad_epoch",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "late_penalty",
+      "case": "nonfinite",
+      "error": "TRAINING_STATE_INVALID",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "late_penalty",
+      "case": "late_noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "clean_polish",
+      "case": "noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "clean_polish",
+      "case": "counters_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "clean_polish",
+      "case": "moments_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "clean_polish",
+      "case": "bad_steps",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "clean_polish",
+      "case": "bad_epoch",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "clean_polish",
+      "case": "nonfinite",
+      "error": "TRAINING_STATE_INVALID",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "B",
+      "family": "clean_polish",
+      "case": "late_noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "condition_capacity",
+      "case": "noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "condition_capacity",
+      "case": "counters_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "condition_capacity",
+      "case": "moments_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "condition_capacity",
+      "case": "bad_steps",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "condition_capacity",
+      "case": "bad_epoch",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "condition_capacity",
+      "case": "nonfinite",
+      "error": "TRAINING_STATE_INVALID",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "condition_capacity",
+      "case": "late_noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "condition_capacity",
+      "case": "new_units_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "late_penalty",
+      "case": "noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "late_penalty",
+      "case": "counters_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "late_penalty",
+      "case": "moments_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "late_penalty",
+      "case": "bad_steps",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "late_penalty",
+      "case": "bad_epoch",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "late_penalty",
+      "case": "nonfinite",
+      "error": "TRAINING_STATE_INVALID",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "late_penalty",
+      "case": "late_noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "clean_polish",
+      "case": "noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "clean_polish",
+      "case": "counters_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "clean_polish",
+      "case": "moments_only",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "clean_polish",
+      "case": "bad_steps",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "clean_polish",
+      "case": "bad_epoch",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "clean_polish",
+      "case": "nonfinite",
+      "error": "TRAINING_STATE_INVALID",
+      "no_candidate_state_or_finish": true
+    },
+    {
+      "dataset": "C",
+      "family": "clean_polish",
+      "case": "late_noop",
+      "error": "TRAINING_NO_UPDATE",
+      "no_candidate_state_or_finish": true
+    }
+  ],
+  "explicit_retain_datasets": [
+    "A",
+    "B",
+    "C"
+  ],
+  "paid_calls": 0,
+  "platform_trials": 0
+}

@@ -1,0 +1,72 @@
+{
+  "A": {
+    "prior_local_best": {
+      "macro_f1": 0.9625479058963172
+    },
+    "routes": [
+      "input dropout .15",
+      "class weight Acetaldehyde 2",
+      "function-preserving 32 to 64 expansion",
+      "joint pair adapter .0005 plus parent .0002"
+    ],
+    "current_trial_routes": "Backbone continuation, dropout, weighting and capacity expansion. Pair adapter is not yet ported to stage-changing public projections.",
+    "scope": "Prior local public validation only; not a platform result or guaranteed reproduction.",
+    "latest_research_routes": [
+      "source-trained shape kernel classification expert",
+      "source-trained toluene specialist",
+      "retained backbone, scaler and optimizer state"
+    ],
+    "local_metric_scope": "Repeatedly reused public development validation. Not a platform result, not a fresh holdout, and not a guaranteed platform reproduction.",
+    "platform_port_scope": "The platform executor retains the independently verified v3 continuation routes. Research adapters and local trained weights are supplied in the separate reproducibility artifact; they are not silently substituted for the platform parent.",
+    "target_passed_on_local_development": true
+  },
+  "B": {
+    "prior_local_best": {
+      "rmse": 170.66139691806154,
+      "mae": 133.2491909829732
+    },
+    "routes": [
+      "signed-log features",
+      "training-fitted physics features",
+      "l2 .003 noise .03 dropout .05",
+      "late overprediction weight 3",
+      "same-bearing differences and auxiliary head"
+    ],
+    "current_trial_routes": "Log/physics features and late loss. Grouped pairing and group-normalized auxiliary targets unavailable without authenticated bearing membership.",
+    "scope": "Prior local public validation only; not a platform result or guaranteed reproduction.",
+    "latest_research_routes": [
+      "source-selected top-20 features, polynomial ridge residual",
+      "source-trained shallow-tree residual",
+      "retained backbone, scaler and optimizer state"
+    ],
+    "local_metric_scope": "Repeatedly reused public development validation. Not a platform result, not a fresh holdout, and not a guaranteed platform reproduction.",
+    "platform_port_scope": "The platform executor retains the independently verified v3 continuation routes. Research adapters and local trained weights are supplied in the separate reproducibility artifact; they are not silently substituted for the platform parent.",
+    "target_passed_on_local_development": true
+  },
+  "C": {
+    "prior_local_best": {
+      "rmse": 45.51573000321212,
+      "mae": 31.75282046101651,
+      "bias": -1.2910330712912337
+    },
+    "routes": [
+      "training-fitted condition sensors",
+      "hidden 128 preserving parent function",
+      "l2 .00003 noise .01 dropout .01 saturation .0005",
+      "late curriculum",
+      "clean polish"
+    ],
+    "current_trial_routes": "Condition expansion, regularization and late loss. No pairing based on anonymous IDs.",
+    "scope": "Prior local public validation only; not a platform result or guaranteed reproduction.",
+    "latest_research_routes": [
+      "PLS and joint Gaussian mixture of current sensors and source RUL",
+      "source-unit and RUL-bin prototypes with learned metric",
+      "prototype residual boosting",
+      "optional public TabPFN-v2 source-context regression"
+    ],
+    "local_metric_scope": "Repeatedly reused public development validation. Not a platform result, not a fresh holdout, and not a guaranteed platform reproduction.",
+    "platform_port_scope": "The platform executor retains the independently verified v3 continuation routes. Research adapters and local trained weights are supplied in the separate reproducibility artifact; they are not silently substituted for the platform parent.",
+    "target_passed_on_local_development": false,
+    "fixed_target_rmse": 41.395564314684826
+  }
+}

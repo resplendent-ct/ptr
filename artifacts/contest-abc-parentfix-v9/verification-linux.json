@@ -1,0 +1,40 @@
+{
+  "image": "ptr-harness:parentfix-abc-v9-sdk104",
+  "image_id": "sha256:e61cbebc2b4c08f1e27ee5166427964166ba531cb000aaff8587b4231395fa23",
+  "platform": "linux/amd64",
+  "description": {
+    "protocol": "contest.harness.workspace.v2",
+    "model_access": "host_gateway_rpc",
+    "sdk": "contest_harness",
+    "sdk_version": "1.0.4",
+    "tasks": [
+      "classification",
+      "regression"
+    ]
+  },
+  "network": "none",
+  "root_read_only": true,
+  "cpu_limit": 2,
+  "memory_limit_gib": 4,
+  "datasets": {
+    "A": {
+      "predictions": 3,
+      "flushed_before_next_input": true,
+      "maximum_difference_from_local": 6.938893903907228e-17,
+      "passed": true
+    },
+    "B": {
+      "predictions": 3,
+      "flushed_before_next_input": true,
+      "maximum_difference_from_local": 2.2737367544323206e-13,
+      "passed": true
+    },
+    "C": {
+      "predictions": 3,
+      "flushed_before_next_input": true,
+      "maximum_difference_from_local": 2.842170943040401e-14,
+      "passed": true
+    }
+  },
+  "scope": "Offline image version and streaming prediction checks; not platform scores"
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "F1",
+    "kind": "confirmed_conditional_compatibility_gap",
+    "call": "rnd.parent.path",
+    "file": "contest_submission.py",
+    "line": 260,
+    "title": "训练入口写死父检查点文件名",
+    "observed": "清单仅声明 weights/parent.npz 时，官方 SDK 能按清单读取，但当前 A/B/C 的 train 均报 PARENT_FILE_NOT_DECLARED；发生在模型调用之前。",
+    "impact": "当前提供的基线及自生成候选均叫 checkpoint.npz，所以不是已证明当前平台必然触发的故障；但文档允许的其他声明路径无法兼容。",
+    "recommendation": "按父产物 checkpoint_paths 声明选择文件，再调用 rnd.parent.path 并核对指定父摘要；不得扫描目录或改用其他权重。多个检查点时须明确主文件与摘要的对应关系。",
+    "evidence": "call-audit-results.json",
+    "guide_lines": [
+      61,
+      63
+    ]
+  },
+  {
+    "id": "U1",
+    "kind": "documented_contract_incomplete",
+    "call": "rnd.submit_candidate / rnd.finish",
+    "file": "contest_submission.py",
+    "line": 313,
+    "title": "宿主验证摘要结构与冲突时的选择规则未明确",
+    "observed": "代码只识别 submitted.summary.metrics 的若干字段。模拟返回更差且可识别的宿主指标时，A/B/C 仍选择本地改善的候选；宿主摘要只被记录，未参与晋升门槛。",
+    "uncertain": "文档没有给出摘要 JSON schema、父模型宿主测量的取法，也未明确宿主和本地测量冲突时是否必须保留父模型。不能把当前行为直接定性为违规，也不能确认满足平台期望。",
+    "request_to_platform": "请给出 candidate_response 的完整示例或 schema，并说明本地验证与宿主摘要冲突时的选择约束，以及 summary 缺失的处理规则。",
+    "evidence": "call-audit-results.json",
+    "guide_lines": [
+      129,
+      145,
+      158
+    ]
+  },
+  {
+    "id": "U2",
+    "kind": "service_semantics_not_offline_verifiable",
+    "call": "rnd.model(enable_thinking=False)",
+    "file": "model_decisions.py",
+    "line": 84,
+    "title": "参数传输正确，实际关闭思考的效果仍未确认",
+    "observed": "官方 SDK 明确允许 enable_thinking；三组真实 SDK 请求均发送 False，temperature=0，max_tokens 不超过本轮上限，call_id 引用正确，没有重复官方提示。",
+    "uncertain": "离线测试不执行 PyTRiO 服务，不能证明宿主最终转发或当前 Sampler 确实遵循该开关。此前真实请求回执可证明调用成立，不能单凭回执证明该参数生效。",
+    "request_to_platform": "请确认当前宿主对该 Sampler 如何处理 enable_thinking，是否保留原值、忽略或映射到其他参数。",
+    "evidence": "call-audit-results.json",
+    "guide_lines": [
+      80,
+      85,
+      92
+    ]
+  },
+  {
+    "id": "U3",
+    "kind": "runtime_budget_assumption",
+    "call": "rnd.wall_seconds -> execute -> rnd.submit_candidate",
+    "file": "contest_submission.py",
+    "line": 301,
+    "title": "结束阶段预留45秒是本地估计",
+    "observed": "SDK 的 wall_seconds 字段可缺失，代码在存在时扣除已用时间和45秒；否则训练最多600秒。候选提交包含宿主预测验证，代码没有对该 RPC 另设中断重试。",
+    "uncertain": "两份文档均未定义 wall_seconds 是否总会下发及其精确计时起点，也未保证候选验证、状态上传和finish能在45秒完成。没有证据表明已经发生超时，但离线无法保证真实宿主耗时。",
+    "request_to_platform": "请确认 wall_seconds 的语义、是否含模型请求与候选验证耗时，以及官方建议的结束阶段预留时间。",
+    "evidence": "sources/embedded-full-guide.md",
+    "guide_lines": [
+      112
+    ]
+  },
+  {
+    "id": "D1",
+    "kind": "documentation_discrepancy",
+    "title": "下载版与网页完整文档的资源段落不同",
+    "observed": "下载版写新建环境2核/4GiB；网页完整文档写试运行优先16核后8核、32GiB，正式评测仍2核/4GiB。两份文档其余文本逐行一致。",
+    "impact": "现有离线测试按正式评测较低的2核/4GiB运行，不依赖试运行更大资源。实际分配以当次宿主配置为准。",
+    "evidence": "sources/guide-diff.txt",
+    "guide_lines": [
+      43
+    ]
+  }
+]
