@@ -439,6 +439,11 @@ class Experiment:
             return {"workspace": work.name, "files": tree(work)}
 
         self.once("rollback_done", restore)
+        if not self.automatic and not self.rows("human_decision"):
+            from .decision_view import write_local_view
+
+            write_local_view(root, c, self.j.events)
+            print(f"本轮盲评决策页  {root / 'decisions.html'}", flush=True)
         decision = self.once(
             "human_decision",
             lambda: human_choice(

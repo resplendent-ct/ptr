@@ -7,6 +7,7 @@ import tempfile
 
 import yaml
 
+from .decision_view import page, write_local_view
 from .storage import Journal, atomic
 
 
@@ -138,11 +139,8 @@ def render(root):
     ax.set_xlabel("Added + removed JSON lines")
     ax.xaxis.set_major_locator(AutoLocator())
     ax.scatter([sizes[k] for k in x], series("A_B", "mean"))
-    md = ["# RSI 实验报告"]
-    body = [
-        "<!doctype html><html lang='zh'><meta charset='utf-8'><title>RSI 实验报告</title>",
-        "<style>body{max-width:960px;margin:2rem auto;font:16px/1.55 system-ui;padding:0 1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f6;padding:1rem}img{max-width:100%}</style><h1>RSI 实验报告</h1>",
-    ]
+    md = ["# RSI 实验报告", "[逐轮决策路径](decisions.html)"]
+    body = ["<h2>逐轮决策路径</h2>", write_local_view(root, c, events), "<h2>实验图表</h2>"]
     for name, title, fig in figures:
         png = io.BytesIO()
         fig.savefig(png, format="png", dpi=120)
@@ -157,4 +155,4 @@ def render(root):
         tag = "pre" if code else "p"
         body.append(f"<h2>{html.escape(title)}</h2><{tag}>{html.escape(content)}</{tag}>")
     atomic(root / "report.md", ("\n\n".join(md) + "\n").encode())
-    atomic(root / "report.html", ("\n".join(body) + "</html>").encode())
+    atomic(root / "report.html", page("RSI 实验报告", "\n".join(body)).encode())
