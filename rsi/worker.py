@@ -22,8 +22,8 @@ def mock(seed, state, params, train, budget):
 
 
 def ptr(seed, state, params, train, budget, c, inputs):
-    from .config import V9
-    sys.path[:0] = [str(V9), str(V9 / "official-sdk")]
+    source = inputs / "v9"
+    sys.path[:0] = [str(source), str(source / "official-sdk")]
     import contest_submission as app
     key = c["task"]
     model = app.backend(key).load(state)
@@ -59,7 +59,9 @@ def ptr(seed, state, params, train, budget, c, inputs):
         used = model.meta["steps"] - start
         if used != per_epoch * epochs:
             raise ValueError("Unexpected optimizer step count")
-        model.save(state)
+        pending = state.with_suffix(".pending.npz")
+        model.save(pending)
+        pending.replace(state)
         model = app.backend(key).load(state)
     metrics = app.measure(key, model, valid)
     return metrics["macro_f1" if key == "A" else "rmse"], used
