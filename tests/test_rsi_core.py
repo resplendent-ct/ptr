@@ -1,7 +1,9 @@
 import tempfile
 import unittest
 from pathlib import Path
+
 from cryptography.fernet import Fernet
+
 from rsi.planning import apply
 from rsi.storage import Journal, seal, unseal
 
@@ -20,7 +22,7 @@ class Core(unittest.TestCase):
             self.assertNotIn(b"0.123456789", p.read_bytes())
             self.assertEqual(unseal(p, key, commitment)["scores"], scores)
             with self.assertRaises(ValueError):
-                unseal(p, key, "0"*64)
+                unseal(p, key, "0" * 64)
             p.write_bytes(p.read_bytes()[:-10])
             with self.assertRaises(ValueError):
                 unseal(p, key, commitment)

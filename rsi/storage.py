@@ -1,18 +1,21 @@
 """Crash boundaries: publish artifacts first, then append a durable event."""
+
 import contextlib
 import hashlib
 import json
 import os
-from pathlib import Path
 import secrets
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from pathlib import Path
 
 from cryptography.fernet import Fernet, InvalidToken
 
 
 def encoded(value):
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return json.dumps(
+        value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode()
 
 
 def digest(data):
@@ -54,9 +57,11 @@ def exclusive(root):
         try:
             if os.name == "nt":
                 import msvcrt
+
                 msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
             else:
                 import fcntl
+
                 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as exc:
             raise ValueError("Experiment is busy") from exc
@@ -74,8 +79,14 @@ class Journal:
         self.events = [json.loads(line) for line in data[:end].splitlines()]
 
     def append(self, k, kind, node, branch=None, **payload):
-        event = dict(ts=datetime.now(timezone.utc).isoformat(), round=k, event=kind,
-                     node_id=node, branch=branch, payload=payload)
+        event = {
+            "ts": datetime.now(UTC).isoformat(),
+            "round": k,
+            "event": kind,
+            "node_id": node,
+            "branch": branch,
+            "payload": payload,
+        }
         with self.path.open("ab") as stream:
             stream.write(encoded(event) + b"\n")
             stream.flush()
@@ -84,10 +95,11 @@ class Journal:
         return payload
 
 
-def seal(path, key, scores):
+def seal(path, key, scores, training_curve=None):
     nonce = secrets.token_bytes(32)
     commitment = digest(encoded(scores) + nonce)
-    atomic(path, Fernet(key).encrypt(encoded(dict(scores=scores, nonce=nonce.hex()))))
+    record = {"scores": scores, "nonce": nonce.hex(), "training_curve": training_curve or []}
+    atomic(path, Fernet(key).encrypt(encoded(record)))
     return commitment
 
 

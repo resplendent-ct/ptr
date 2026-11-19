@@ -3,11 +3,10 @@ import html
 import io
 import json
 import os
-from pathlib import Path
-import statistics
 import tempfile
 
 import yaml
+
 from .storage import Journal, atomic
 
 
@@ -26,88 +25,136 @@ def report(root):
 
 def render(root):
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+
     events = Journal(root).events
-    c = yaml.safe_load((root/"config.snapshot.yaml").read_bytes())
-    rounds = sorted({e["round"] for e in events if e["event"]=="prompt_sent"})
-    comps = {e["round"]:e["payload"] for e in events if e["event"]=="comparison"}
-    selected = {e["round"]:e["payload"]["selected"] for e in events if e["event"]=="next_node_chosen"}
+    c = yaml.safe_load((root / "config.snapshot.yaml").read_bytes())
+    rounds = sorted({e["round"] for e in events if e["event"] == "prompt_sent"})
+    comps = {e["round"]: e["payload"] for e in events if e["event"] == "comparison"}
+    selected = {e["round"]: e["payload"]["selected"] for e in events if e["event"] == "next_node_chosen"}
     x = sorted(comps)
-    direction = -1 if c["backend"]=="ptr" and c["task"] in ("B","C") else 1
-    measure = "mock score" if c["backend"]=="mock" else "macro-F1" if direction==1 else "RMSE"
-    def series(label,field):
+    direction = -1 if c["backend"] == "ptr" and c["task"] in ("B", "C") else 1
+    measure = "mock score" if c["backend"] == "mock" else "macro-F1" if direction == 1 else "RMSE"
+
+    def series(label, field):
         return [comps[k][label][field] for k in x]
+
     sections = []
+
     def section(title, text, code=False):
-        sections.append((title,text,code))
-    reason = next((e["payload"]["reason"] for e in events if e["event"]=="experiment_ended"),"in progress")
-    section("实验",f"{root.name} | 后端 {c['backend']} | 驱动 {c['driver']} | 指标 {measure} | 状态 {reason}")
+        sections.append((title, text, code))
+
+    reason = next((e["payload"]["reason"] for e in events if e["event"] == "experiment_ended"), "in progress")
+    section(
+        "实验", f"{root.name} | 后端 {c['backend']} | 驱动 {c['driver']} | 指标 {measure} | 状态 {reason}"
+    )
     if selected:
         ks = sorted(selected)
-        gain = direction * (comps[ks[-1]][selected[ks[-1]]]["mean"]-comps[ks[0]]["baseline"]["mean"])
-        section("沿所选路径的结论",f"已选择 {len(ks)} 轮，最终相对初始基线的改善为 {gain:+.8g}。区间为种子间最小值至最大值。"
-                + (" 单种子仅作描述。" if len(c["seeds"])==1 else " A−B 按相同种子配对。"))
+        gain = direction * (comps[ks[-1]][selected[ks[-1]]]["mean"] - comps[ks[0]]["baseline"]["mean"])
+        diffs = [comps[k]["A_B"]["mean"] * direction for k in ks]
+        wins = sum(v > 0 for v in diffs)
+        ties = sum(v == 0 for v in diffs)
+        section(
+            "沿所选路径的结论",
+            f"已选择 {len(ks)} 轮，最终相对初始基线的改善为 {gain:+.8g}。"
+            f"按主指标的均值，模型方案领先 {wins} 轮，人工方案领先 {len(ks) - wins - ties} 轮，平分 {ties} 轮。"
+            "区间为种子间最小值至最大值。"
+            + (" 单种子仅作描述。" if len(c["seeds"]) == 1 else " A−B 按相同种子配对。"),
+        )
     else:
-        section("沿所选路径的结论","尚无已选择的完整轮次。")
+        section("沿所选路径的结论", "尚无已选择的完整轮次。")
     for k in rounds:
-        public = [e for e in events if e["round"]==k and e["event"] in
-                  ("prompt_sent","plan_rejected","llm_response_raw","plan_parsed","human_decision","rollback_done",
-                   "train_started","train_finished","score_sealed","score_revealed","comparison","next_node_chosen")]
+        public = [
+            e
+            for e in events
+            if e["round"] == k
+            and e["event"]
+            in (
+                "prompt_sent",
+                "plan_rejected",
+                "llm_response_raw",
+                "plan_parsed",
+                "human_decision",
+                "rollback_done",
+                "train_started",
+                "train_finished",
+                "score_sealed",
+                "score_revealed",
+                "comparison",
+                "next_node_chosen",
+            )
+        ]
         for e in public:
-            section(f"第 {k} 轮 · {e['event']}" + (" · "+e["branch"] if e["branch"] else ""),
-                    json.dumps(e["payload"],ensure_ascii=False,indent=2),True)
+            section(
+                f"第 {k} 轮 · {e['event']}" + (" · " + e["branch"] if e["branch"] else ""),
+                json.dumps(e["payload"], ensure_ascii=False, indent=2),
+                True,
+            )
     figures = []
-    def figure(name,title,ylabel):
-        fig,ax=plt.subplots(figsize=(7.8,3.2),layout="constrained")
-        ax.set(title=title,xlabel="Round",ylabel=ylabel)
-        ax.grid(axis="y",alpha=.2)
+
+    def figure(name, title, ylabel):
+        fig, ax = plt.subplots(figsize=(7.8, 3.2), layout="constrained")
+        ax.set(title=title, xlabel="Round", ylabel=ylabel)
+        ax.grid(axis="y", alpha=0.2)
         if x:
             ax.set_xticks(x)
-        figures.append((name,title,fig))
+        figures.append((name, title, fig))
         return ax
-    ax=figure("scores","Paired scores by round",measure)
-    for label in ("baseline","A","B"):
-        ax.plot(x,series(label,"mean"),marker="o",label=label)
-        ax.fill_between(x,series(label,"low"),series(label,"high"),alpha=.12)
+
+    ax = figure("scores", "Paired scores by round", measure)
+    for label in ("baseline", "A", "B"):
+        ax.plot(x, series(label, "mean"), marker="o", label=label)
+        ax.fill_between(x, series(label, "low"), series(label, "high"), alpha=0.12)
     ax.legend()
-    ax=figure("paired-difference","Paired mean difference","A minus B")
-    ax.bar(x,series("A_B","mean"))
-    ax.axhline(0,color="#555",lw=.8)
-    ax=figure("cumulative","Cumulative selected-path improvement","Improvement")
-    ks=sorted(selected)
-    gains = [direction*(comps[k][selected[k]]["mean"]-comps[ks[0]]["baseline"]["mean"]) for k in ks]
-    ax.plot([0]+ks,[0]+gains,marker="o")
-    ax=figure("budget","Score and measured compute time",measure)
+    ax = figure("paired-difference", "Paired mean difference", "A minus B")
+    ax.bar(x, series("A_B", "mean"))
+    ax.axhline(0, color="#555", lw=0.8)
+    ax = figure("cumulative", "Cumulative selected-path improvement", "Improvement")
+    ks = sorted(selected)
+    gains = [direction * (comps[k][selected[k]]["mean"] - comps[ks[0]]["baseline"]["mean"]) for k in ks]
+    ax.plot([0] + ks, [0] + gains, marker="o")
+    ax = figure("budget", "Score and measured compute time", measure)
     ax.set_xlabel("Worker seconds per branch")
-    ax.set_xticks([],minor=False)
+    ax.set_xticks([], minor=False)
     from matplotlib.ticker import AutoLocator
+
     ax.xaxis.set_major_locator(AutoLocator())
-    times={(e["round"],e["branch"]):e["payload"]["seconds"] for e in events if e["event"]=="train_finished"}
-    for label in ("A","B"):
-        ax.scatter([times.get((k,label),0) for k in x],series(label,"mean"),label=label)
+    times = {
+        (e["round"], e["branch"]): e["payload"]["seconds"] for e in events if e["event"] == "train_finished"
+    }
+    for label in ("A", "B"):
+        ax.scatter([times.get((k, label), 0) for k in x], series(label, "mean"), label=label)
     ax.legend()
-    ax=figure("edit-size","Human edits and paired difference","A minus B")
-    sizes={e["round"]:sum(s.startswith(("+","-")) and not s.startswith(("+++","---")) for s in e["payload"]["diff"])
-           for e in events if e["event"]=="human_decision"}
+    ax = figure("edit-size", "Human edits and paired difference", "A minus B")
+    sizes = {
+        e["round"]: sum(
+            s.startswith(("+", "-")) and not s.startswith(("+++", "---")) for s in e["payload"]["diff"]
+        )
+        for e in events
+        if e["event"] == "human_decision"
+    }
     ax.set_xlabel("Added + removed JSON lines")
     ax.xaxis.set_major_locator(AutoLocator())
-    ax.scatter([sizes[k] for k in x],series("A_B","mean"))
-    md=["# RSI 实验报告"]
-    body=["<!doctype html><html lang='zh'><meta charset='utf-8'><title>RSI 实验报告</title>",
-          "<style>body{max-width:960px;margin:2rem auto;font:16px/1.55 system-ui;padding:0 1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f6;padding:1rem}img{max-width:100%}</style><h1>RSI 实验报告</h1>"]
-    for name,title,fig in figures:
-        png=io.BytesIO()
-        fig.savefig(png,format="png",dpi=120)
+    ax.scatter([sizes[k] for k in x], series("A_B", "mean"))
+    md = ["# RSI 实验报告"]
+    body = [
+        "<!doctype html><html lang='zh'><meta charset='utf-8'><title>RSI 实验报告</title>",
+        "<style>body{max-width:960px;margin:2rem auto;font:16px/1.55 system-ui;padding:0 1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f5f6;padding:1rem}img{max-width:100%}</style><h1>RSI 实验报告</h1>",
+    ]
+    for name, title, fig in figures:
+        png = io.BytesIO()
+        fig.savefig(png, format="png", dpi=120)
         plt.close(fig)
-        data=png.getvalue()
-        atomic(root/"charts"/(name+".png"),data)
+        data = png.getvalue()
+        atomic(root / "charts" / (name + ".png"), data)
         md.append(f"![{title}](charts/{name}.png)")
         body.append(f"<img alt='{title}' src='data:image/png;base64,{base64.b64encode(data).decode()}'>")
-    for title,content,code in sections:
+    for title, content, code in sections:
         # Indented Markdown code blocks also safely contain arbitrary model-provided backticks.
-        md += ["## "+title,"\n".join("    "+s for s in content.splitlines()) if code else content]
-        tag="pre" if code else "p"
+        md += ["## " + title, "\n".join("    " + s for s in content.splitlines()) if code else content]
+        tag = "pre" if code else "p"
         body.append(f"<h2>{html.escape(title)}</h2><{tag}>{html.escape(content)}</{tag}>")
-    atomic(root/"report.md",("\n\n".join(md)+"\n").encode())
-    atomic(root/"report.html",("\n".join(body)+"</html>").encode())
+    atomic(root / "report.md", ("\n\n".join(md) + "\n").encode())
+    atomic(root / "report.html", ("\n".join(body) + "</html>").encode())

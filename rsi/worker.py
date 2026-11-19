@@ -1,11 +1,12 @@
 """One trusted compute process. JSON via pipes; no evaluation files or logs."""
+
 import importlib
 import json
 import math
-from pathlib import Path
 import random
 import sys
 import time
+from pathlib import Path
 
 
 def mock(seed, state, params, train, budget):
@@ -15,23 +16,28 @@ def mock(seed, state, params, train, budget):
         rng = random.Random((seed << 32) + weight["updates"])
         steps = budget["steps"]
         rate = params["learning_rate"] * (1 - params.get("input_dropout", 0))
-        weight["w"] += (1 - weight["w"]) * (1-math.exp(-rate*steps)) * rng.uniform(0.92, 1.08)
+        weight["w"] += (1 - weight["w"]) * (1 - math.exp(-rate * steps)) * rng.uniform(0.92, 1.08)
         weight["updates"] += steps
         state.write_text(json.dumps(weight), encoding="utf-8")
-    return 1 - (1-weight["w"])**2, steps
+    loss = (1 - weight["w"]) ** 2
+    return 1 - loss, steps, [loss] if train else []
 
 
 def ptr(seed, state, params, train, budget, c, inputs):
     source = inputs / "v9"
     sys.path[:0] = [str(source), str(source / "official-sdk")]
     import contest_submission as app
+
     key = c["task"]
     model = app.backend(key).load(state)
+
     def data(name):
         with (inputs / name).open(encoding="utf-8") as stream:
             return app.rows_data((json.loads(line) for line in stream if line.strip()), model)
+
     valid = data("validation.jsonl")
     used = 0
+    losses = []
     if train:
         training = data("train.jsonl")
         if set(training["ids"]) & set(valid["ids"]):
@@ -51,10 +57,16 @@ def ptr(seed, state, params, train, budget, c, inputs):
         for _ in range(epochs):
             previous = app.epoch_snapshot(model, model)
             if key == "A":
-                model.fit(training["x"], training["y"], 1, class_weights=plan["class_weights"],
-                          input_dropout=plan["input_dropout"])
+                loss = model.fit(
+                    training["x"],
+                    training["y"],
+                    1,
+                    class_weights=plan["class_weights"],
+                    input_dropout=plan["input_dropout"],
+                )[0]
             else:
-                worker.fit_epoch(model, training, plan)
+                loss, _ = worker.fit_epoch(model, training, plan)
+            losses.append(float(loss))
             app.require_epoch_update(model, previous)
         used = model.meta["steps"] - start
         if used != per_epoch * epochs:
@@ -64,25 +76,43 @@ def ptr(seed, state, params, train, budget, c, inputs):
         pending.replace(state)
         model = app.backend(key).load(state)
     metrics = app.measure(key, model, valid)
-    return metrics["macro_f1" if key == "A" else "rmse"], used
+    return metrics["macro_f1" if key == "A" else "rmse"], used, losses
 
 
 def main():
     request = json.load(sys.stdin)
     work, inputs = Path.cwd(), Path(request["inputs"])
     c, training = request["config"], request["train"]
-    scores, steps = [], []
+    scores, steps, curves = [], [], []
     started = time.monotonic()
     for seed in c["seeds"]:
         state = work / f"{seed}.npz"
         args = (seed, state, request["parameters"], training, c["budget"])
-        value, used = mock(*args) if c["backend"] == "mock" else ptr(*args, c, inputs)
+        value, used, losses = mock(*args) if c["backend"] == "mock" else ptr(*args, c, inputs)
         if not math.isfinite(value):
             raise ValueError("Non-finite evaluation")
         scores.append(value)
         steps.append(used)
-    print(json.dumps(dict(scores=scores, steps=steps, seconds=time.monotonic()-started), allow_nan=False))
+        curves.append(losses)
+    print(
+        json.dumps(
+            {
+                "scores": scores,
+                "steps": steps,
+                "training_curve": curves,
+                "seconds": time.monotonic() - started,
+            },
+            allow_nan=False,
+        )
+    )
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:  # noqa: BLE001 - sanitize exceptions at the private process boundary
+        trace = exc.__traceback__
+        while trace.tb_next is not None:
+            trace = trace.tb_next
+        print(json.dumps({"error_type": type(exc).__name__, "function": trace.tb_frame.f_code.co_name}))
+        raise SystemExit(1)
