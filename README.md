@@ -20,6 +20,55 @@ v9 按父产物清单和平台指定摘要选择训练检查点，支持更名�
 
 ## 使用项目
 
+### 本地 RSI 盲评实验
+
+在仓库根目录安装 Python 3.11+ 的可编辑包。下面的三轮演示使用模拟驱动、模拟训练和三个配对种子，B 自动选择不训练。去掉 `--auto-human skip` 即可交互决策。实验 ID 在同一个 `--runs` 目录内唯一。
+
+```sh
+python -m venv .venv
+# Linux/macOS
+source .venv/bin/activate
+# Windows PowerShell 可改用 .\.venv\Scripts\Activate.ps1
+python -m pip install -e .
+rsi run demo --dry-run --auto-human skip
+rsi status demo
+rsi resume demo
+rsi report demo
+python -m unittest discover -s tests -v
+```
+
+中断后用相同的实验 ID 和 `--runs` 路径恢复。四个命令也可以通过 `python -m rsi` 调用。人工阶段支持 adopt、edit、rewrite、skip 和 stop，也支持对应中文选项。edit 接受以 `changes` 数组为单位的 JSON Merge Patch，rewrite 接受完整的 `{"changes":[...]}`。两条路径都重新验证白名单和旧值。终止保留已封存结果。EOF 或 Ctrl+C 会暂停，之后可继续。
+
+### 接入真实训练和驱动
+
+生产入口在 `artifacts/contest-abc-parentfix-v9/harness.py`。官方 SDK 分派 `describe/train/predict`，`contest_submission.train(rnd)` 按宿主摘要选择父 checkpoint，通过 `rnd.model(...)` 发送消息，`execute` 训练，`measure` 评分。任务 A 使用 macro-F1 和准确率，任务 B/C 使用 RMSE 和 MAE。生产流程按验证表现选择 checkpoint，并把包含成绩的 trace 写入 `training.json`。
+
+RSI 的独立 CLI 用 `rsi/worker.py` 调用相同模型、`rows_data`、`plans_for`、单轮优化器更新、更新检查和 `measure`。它在固定预算后评估最终 checkpoint。模型驱动可连接兼容 Chat Completions 的 HTTP 网关。比赛平台的 `trio://` 模型绑定通过宿主 SDK 可用，本地 CLI 需要单独配置可访问的网关及其模型名。
+
+以 `rsi.example.yaml` 为起点，设置开发包目录、任务和网关，再运行 `rsi run study --config rsi.example.yaml`。开发包中需要 `checkpoint.npz`、`public/train.jsonl` 和 `public/validation.jsonl`。实验会复制这些输入、冻结评测源码、记录文件摘要。真实训练也可以设 `driver: mock` 离线测试。HTTP 凭据只通过 `RSI_API_KEY` 环境变量提供，URL 中勿放凭据。真实实验的 `RSI_SEAL_KEY` 由运行者保存并在恢复时提供。以下命令在 PowerShell 中创建实验密钥，不向终端打印。
+
+```powershell
+$env:RSI_SEAL_KEY = python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+```
+
+### 假设与默认值
+
+- 每个种子在每个节点各有一份 checkpoint，保存权重、优化器及计数器。A 和 B 从同一份逐字节复制的状态开始，使用相同的种子序列和线程设置。每次晋级一起继承所选分支的全部种子。每个节点包含配置和数据摘要、代码 commit 和源码摘要、运行环境、已揭晓历史。
+- 白名单采用扁平训练参数名。默认开放学习率；A 可在配置中再开放 `input_dropout`。新参数需要受信任适配器实现其训练语义并给出安全范围。方案只能提交数值变更。训练和评测脚本路径、数据路径、预算和种子均由运行者控制。
+- 每种子默认最多 128 个优化器步、1 个完整 epoch，每分支上限为 120 秒（含启动和评测）。每轮预留两支相同预算；人工选 skip 时 B 沿用基线且花费为零。训练分支不调用语言模型，两个分支的训练 token 均为零。规划调用有独立的输出 token 上限与校验重试次数。为防止崩溃后超支，总步数按每次已启动训练的上限扣减。人工输入的等待时间不计训练预算。
+- `best` 在 A/B 中依主指标均值选择。分类和 mock 越大越好，回归 RMSE 越小越好，平分选 A。`llm` 固定选 A，`human` 固定选 B，`ask` 在揭晓后询问。每轮报告逐种子原始成绩、均值、最小至最大区间，以及同种子的配对差；区间描述实际观测范围。单种子输出仅供描述。
+- 模型提示词、网关返回的正文和可见思考块、用量、结构化方案和 `rationale` 进入事件记录。模型未提供的块保持为空。网关请求发出后若回执丢失，恢复会要求运行者决定是否以同一请求 ID 重发。服务商能否去重取决于其网关实现。
+- 以独立工作目录运行受信任的训练代码。Fernet 加密成绩和随机的 32 字节 nonce。承诺为规范 JSON 的 UTF-8 字节拼接 nonce 原始字节后的 SHA-256。公开事件先写承诺，揭晓事件写入原值和十六进制 nonce。mock 默认在 `sealed/mock.key` 存放演示密钥。持有密钥或管理进程权限的人员可以主动解密；正式盲评应由独立运行账号保管密钥及私有 checkpoint，让决策人仅接触公开交互和报告。
+- 日志按单写者锁串行追加，恢复时修复未写完的末行。完整分支先原子发布，再记完成事件。未发布的工作目录可能在强制退出后留下；重试从已校验节点重新开始，消耗新的尝试预算。代码或环境摘要改变时恢复会报错。公开日志在揭晓前扫描，已公开的相同数值可能合法重复。
+
+每个实验在 `runs/<exp_id>/` 下保存 `config.snapshot.yaml`、`events.jsonl`、终端日志、节点、只读输入、分支和封存文件。结束自动生成 `report.md`、带内嵌 PNG 的 `report.html` 以及 `charts/` 中的五张图。随时可以重新生成报告。生成物和开发包由 Git 忽略。
+
+`budget.round_steps` 和 `budget.round_seconds` 可进一步限制每轮累计工作量。默认允许四次分支尝试的步数，以及 `(5 + retries) × seconds` 的主动工作时长。调度器按每次任务的上限预留额度，进程被强制结束后也会保留这笔预留。每次训练及 HTTP 规划请求均有独立的子进程超时。
+
+要单独复跑已经揭晓的分支，可以在相同 checkout 和环境里用 `shutil.copytree` 将 `nodes/N<k>/state` 复制到新的临时目录。将 `config.snapshot.yaml`、临时目录、实验的 `inputs/`、对应 `train_started.payload.parameters` 和 `True` 依次传给 `rsi.experiment.compute`，返回的 `scores` 顺序和配置的种子一致。可将结果与 `score_revealed` 逐种子核对，并核对 checkpoint 摘要。直接读取 `events.jsonl` 或打开 HTML 即可查看已记录的决策和差值。
+
+### 使用比赛项目
+
 1. 克隆本仓库。生产源码位于 `artifacts/contest-abc-parentfix-v9/`。
 2. 直接从版本下载区获取镜像，核对 `SHA256SUMS` 后用 Docker 加载；或者进入源码目录执行 `sh build-image.sh` 重建。
 3. 需要数据验证时，将官方A/B/C开发包分别放在仓库根目录的 `cpu-a-guide-20261110-v1`、`cpu-b-rul-20261110-v1`、`cpu-c-guide-20261110-v1` 中。数据不随本次交付重复上传。
