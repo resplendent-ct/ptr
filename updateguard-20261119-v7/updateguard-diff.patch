@@ -1,0 +1,61 @@
+--- v4/contest_submission.py
++++ v5/contest_submission.py
+@@ -116,6 +116,36 @@
+     model.validate()
+ 
+ 
++def epoch_snapshot(model, parent):
++    """Observe the inherited backbone, excluding units added by migration."""
++    return dict(steps=model.meta['steps'], epochs=model.meta['epochs'],
++                params={name:model.params[name][tuple(slice(0,n) for n in parent.params[name].shape)].copy()
++                        for name in ('w1', 'b1', 'w2', 'b2')})
++
++
++def require_epoch_update(model, previous):
++    """Fail before metrics, candidate writes, or a successful round receipt."""
++    from contest_harness.errors import HarnessError
++    steps, epochs = model.meta.get('steps'), model.meta.get('epochs')
++    if type(steps) is not int or type(epochs) is not int or steps <= previous['steps'] or epochs != previous['epochs']+1:
++        raise HarnessError('TRAINING_NO_UPDATE', 'Training did not advance optimizer steps and exactly one epoch')
++    for group in ('params', 'first', 'second'):
++        if any(not np.isfinite(value).all() for value in getattr(model, group).values()):
++            raise HarnessError('TRAINING_STATE_INVALID', 'Nonfinite parameters or optimizer state after training')
++    changed = []
++    for name, old in previous['params'].items():
++        current = model.params[name][tuple(slice(0,n) for n in old.shape)]
++        if current.shape != old.shape:
++            raise HarnessError('TRAINING_STATE_INVALID', 'Inherited backbone shape changed during training')
++        if not np.array_equal(current, old):
++            changed.append(name)
++    if not changed:
++        raise HarnessError('TRAINING_NO_UPDATE', 'Training did not update any inherited backbone parameter')
++    return dict(steps_before=previous['steps'], steps_after=steps,
++                epochs_before=previous['epochs'], epochs_after=epochs,
++                inherited_parameter_tensors_changed=changed)
++
++
+ def execute(key, model, training, validation, plan, directory, seconds):
+     before = measure(key, model, validation)
+     original = copy.deepcopy(model)
+@@ -141,10 +171,12 @@
+     for epoch in range(1, plan['max_epochs']+1):
+         if time.monotonic()-start >= seconds:
+             break
++        previous = epoch_snapshot(model, original)
+         if key == 'A':
+             loss = model.fit(training['x'], training['y'], 1, class_weights=plan['class_weights'], input_dropout=plan['input_dropout'])[0]
+         else:
+             loss, _ = worker.fit_epoch(model, training, plan)
++        update = require_epoch_update(model, previous)
+         value = measure(key, model, validation)
+         if improves(key, value, before) and (not best_epoch or improves(key, value, selected)):
+             pending = directory/'pending.npz'
+@@ -154,7 +186,7 @@
+         progress = score > monitor+1e-6 if key == 'A' else score < monitor-.001
+         if progress:
+             monitor = score; last_progress = epoch
+-        trace.append(dict(epoch=epoch, metrics=value, loss=float(loss), steps=model.meta['steps']))
++        trace.append(dict(epoch=epoch, metrics=value, loss=float(loss), steps=model.meta['steps'], update=update))
+         if epoch >= 12 and epoch-last_progress >= plan['patience']:
+             break
+     if not trace:
