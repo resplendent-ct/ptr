@@ -72,6 +72,26 @@
   },
   "promoted_to_production": false,
   "platform_submitted": false,
-  "external_scored": false,
-  "audit_scored": false
+  "external_scored": true,
+  "audit_scored": false,
+  "external_scored_during_training": false,
+  "external_followup": {
+    "report": "output/external_validation_20261120/v15-v16-followup/REPORT.md",
+    "models_frozen_before_evaluation": true,
+    "selection_changed": false,
+    "audit_scored": false,
+    "B_direct": {
+      "rmse": 449.8318524786125,
+      "mae": 333.1545703697433
+    },
+    "B_residual": {
+      "rmse": 589.9817116705207,
+      "mae": 449.15489834076016
+    },
+    "C": {
+      "rmse": 110.10906989392099,
+      "mae": 85.23231523844413,
+      "checkpoint_changed": false
+    }
+  }
 }
