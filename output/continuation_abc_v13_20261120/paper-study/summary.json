@@ -1,0 +1,150 @@
+{
+  "preregistration_sha256": "5874abdb75cce1920d55f687420c886dffca3f8965d92e59652bd3e0eaa3f983",
+  "tasks": {
+    "A": {
+      "arms": {
+        "erm": {
+          "metrics": {
+            "macro_f1": {
+              "mean": 0.9703479657650808,
+              "std": 0.0
+            },
+            "accuracy": {
+              "mean": 0.9863344051446945,
+              "std": 0.0
+            }
+          },
+          "improves_parent": 0,
+          "mean_seconds": 0.35778829203142476
+        },
+        "sam": {
+          "metrics": {
+            "macro_f1": {
+              "mean": 0.9703479657650808,
+              "std": 0.0
+            },
+            "accuracy": {
+              "mean": 0.9863344051446945,
+              "std": 0.0
+            }
+          },
+          "improves_parent": 0,
+          "mean_seconds": 0.3741547920120259
+        }
+      },
+      "selected_method": "retain_source_parent",
+      "final_checkpoint": "output/continuation_a_v12_20261120/final-rounds/A/round-8/candidate/checkpoint.npz",
+      "sha256": "b667ab5abf92fa78aba161ecebfbac3ee4730c8873bd45378ab8da139caf8ab8",
+      "parent_metrics": {
+        "macro_f1": 0.971671744074722,
+        "accuracy": 0.9871382636655949
+      }
+    },
+    "B": {
+      "arms": {
+        "equal_group": {
+          "metrics": {
+            "rmse": {
+              "mean": 193.24315747648362,
+              "std": 0.18558117096090748
+            },
+            "mae": {
+              "mean": 150.75574170334218,
+              "std": 0.19683246555395248
+            }
+          },
+          "improves_parent": 0,
+          "mean_seconds": 1.6224681669846177
+        },
+        "erm": {
+          "metrics": {
+            "rmse": {
+              "mean": 192.14618971363748,
+              "std": 0.14686578517659216
+            },
+            "mae": {
+              "mean": 149.8943390912747,
+              "std": 0.17292765795468523
+            }
+          },
+          "improves_parent": 0,
+          "mean_seconds": 0.8991704306875666
+        },
+        "group_dro": {
+          "metrics": {
+            "rmse": {
+              "mean": 193.25622240877559,
+              "std": 0.18597062340384288
+            },
+            "mae": {
+              "mean": 150.76418900245633,
+              "std": 0.19731606869499269
+            }
+          },
+          "improves_parent": 0,
+          "mean_seconds": 1.5938874722924083
+        }
+      },
+      "selected_method": "retain_source_parent",
+      "final_checkpoint": "output/continuation_abc_v13_20261120/B-historical-training/wide_grouped/checkpoint.npz",
+      "sha256": "7a301755f22cd488537970598e11cfd2196fce3088b612408113a571d5716854",
+      "parent_metrics": {
+        "rmse": 177.96691184684482,
+        "mae": 138.57162853954028
+      }
+    },
+    "C": {
+      "arms": {
+        "equal_group": {
+          "metrics": {
+            "rmse": {
+              "mean": 46.35798117871392,
+              "std": 0.014153540353859908
+            },
+            "mae": {
+              "mean": 32.091972560184665,
+              "std": 0.02363034208778134
+            }
+          },
+          "improves_parent": 0,
+          "mean_seconds": 11.540908403034942
+        },
+        "erm": {
+          "metrics": {
+            "rmse": {
+              "mean": 46.373811869794,
+              "std": 0.028099225329826116
+            },
+            "mae": {
+              "mean": 32.25840082859122,
+              "std": 0.03249404184569187
+            }
+          },
+          "improves_parent": 0,
+          "mean_seconds": 4.863863958356281
+        },
+        "group_dro": {
+          "metrics": {
+            "rmse": {
+              "mean": 46.33102236983799,
+              "std": 0.012154320391996317
+            },
+            "mae": {
+              "mean": 32.09644660440521,
+              "std": 0.023767751807338727
+            }
+          },
+          "improves_parent": 0,
+          "mean_seconds": 11.490066402669376
+        }
+      },
+      "selected_method": "retain_source_parent",
+      "final_checkpoint": "output/continuation_abc_v13_20261120/C-source-replay/checkpoint.npz",
+      "sha256": "c2e541c3692c3b142d48561ef70836fc423de74f74b4f591bba1a271b6e0c56e",
+      "parent_metrics": {
+        "rmse": 45.99590252002409,
+        "mae": 32.04008513701806
+      }
+    }
+  }
+}

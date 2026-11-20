@@ -1,0 +1,1742 @@
+{
+  "status": "research_complete_not_promoted",
+  "package": "artifacts/contest-abc-historical-v13",
+  "source_archive": "artifacts/contest-abc-historical-v13-source.zip",
+  "source_sha256": "5efdf8cde5126af9c4fecc53b5e67dd89d8f2a969300a6004c786632d0d6bb63",
+  "source_files": 84,
+  "historical_targets_met": {
+    "A": true,
+    "B": false,
+    "C": false
+  },
+  "paper_methods_promoted": false,
+  "external_models_selected": false,
+  "audit_scored": false,
+  "unit_tests": 49,
+  "official_sdk_tests": 18,
+  "update_guard": {
+    "passed": true,
+    "scope": "Offline host/model; real SDK and official parent checkpoints",
+    "normal_routes": [
+      "A-dropout_continuation",
+      "A-balanced_continuation",
+      "A-clean_polish",
+      "A-capacity64",
+      "A-gain_robust",
+      "A-shape_pair",
+      "A-frequency_balance",
+      "B-log_physics",
+      "B-late_penalty",
+      "B-clean_polish",
+      "B-physical_residual",
+      "B-bearing_pairs",
+      "C-condition_capacity",
+      "C-late_penalty",
+      "C-clean_polish"
+    ],
+    "rejected_fault_cases": [
+      {
+        "dataset": "A",
+        "family": "dropout_continuation",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "dropout_continuation",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "dropout_continuation",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "dropout_continuation",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "dropout_continuation",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "dropout_continuation",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "dropout_continuation",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "balanced_continuation",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "balanced_continuation",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "balanced_continuation",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "balanced_continuation",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "balanced_continuation",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "balanced_continuation",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "balanced_continuation",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "clean_polish",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "clean_polish",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "clean_polish",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "clean_polish",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "clean_polish",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "clean_polish",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "clean_polish",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "capacity64",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "capacity64",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "capacity64",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "capacity64",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "capacity64",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "capacity64",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "capacity64",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "capacity64",
+        "case": "new_units_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "gain_robust",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "gain_robust",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "gain_robust",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "gain_robust",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "gain_robust",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "gain_robust",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "gain_robust",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "shape_pair",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "shape_pair",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "shape_pair",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "shape_pair",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "shape_pair",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "shape_pair",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "shape_pair",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "shape_pair",
+        "case": "new_units_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "frequency_balance",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "frequency_balance",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "frequency_balance",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "frequency_balance",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "frequency_balance",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "frequency_balance",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "A",
+        "family": "frequency_balance",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "log_physics",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "log_physics",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "log_physics",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "log_physics",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "log_physics",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "log_physics",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "log_physics",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "log_physics",
+        "case": "new_units_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "late_penalty",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "late_penalty",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "late_penalty",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "late_penalty",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "late_penalty",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "late_penalty",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "late_penalty",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "clean_polish",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "clean_polish",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "clean_polish",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "clean_polish",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "clean_polish",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "clean_polish",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "clean_polish",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "physical_residual",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "physical_residual",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "physical_residual",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "physical_residual",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "physical_residual",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "physical_residual",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "physical_residual",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "physical_residual",
+        "case": "new_units_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "bearing_pairs",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "bearing_pairs",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "bearing_pairs",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "bearing_pairs",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "bearing_pairs",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "bearing_pairs",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "B",
+        "family": "bearing_pairs",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "condition_capacity",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "condition_capacity",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "condition_capacity",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "condition_capacity",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "condition_capacity",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "condition_capacity",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "condition_capacity",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "condition_capacity",
+        "case": "new_units_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "late_penalty",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "late_penalty",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "late_penalty",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "late_penalty",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "late_penalty",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "late_penalty",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "late_penalty",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "clean_polish",
+        "case": "noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "clean_polish",
+        "case": "counters_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "clean_polish",
+        "case": "moments_only",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "clean_polish",
+        "case": "bad_steps",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "clean_polish",
+        "case": "bad_epoch",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "clean_polish",
+        "case": "nonfinite",
+        "error": "TRAINING_STATE_INVALID",
+        "no_candidate_state_or_finish": true
+      },
+      {
+        "dataset": "C",
+        "family": "clean_polish",
+        "case": "late_noop",
+        "error": "TRAINING_NO_UPDATE",
+        "no_candidate_state_or_finish": true
+      }
+    ],
+    "explicit_retain_datasets": [
+      "A",
+      "B",
+      "C"
+    ],
+    "paid_calls": 0,
+    "platform_trials": 0
+  },
+  "prediction": {
+    "image": "ptr-harness:research-abc-v13-sdk104",
+    "baseline": {
+      "A": {
+        "root": {
+          "passed": true,
+          "rows": 1244,
+          "flushed_before_next_request": true,
+          "max_delta": 8.881784197001252e-16
+        },
+        "nested": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 2.220446049250313e-16
+        },
+        "outside": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 2.220446049250313e-16
+        },
+        "symlink": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 2.220446049250313e-16
+        },
+        "relative": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 2.220446049250313e-16
+        },
+        "unset": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 2.220446049250313e-16
+        }
+      },
+      "B": {
+        "root": {
+          "passed": true,
+          "rows": 1679,
+          "flushed_before_next_request": true,
+          "max_delta": 9.094947017729282e-13
+        },
+        "nested": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 7.958078640513122e-13
+        },
+        "outside": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 7.958078640513122e-13
+        },
+        "symlink": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 7.958078640513122e-13
+        },
+        "relative": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 7.958078640513122e-13
+        },
+        "unset": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 7.958078640513122e-13
+        }
+      },
+      "C": {
+        "root": {
+          "passed": true,
+          "rows": 23049,
+          "flushed_before_next_request": true,
+          "max_delta": 2.2737367544323206e-13
+        },
+        "nested": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 8.526512829121202e-14
+        },
+        "outside": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 8.526512829121202e-14
+        },
+        "symlink": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 8.526512829121202e-14
+        },
+        "relative": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 8.526512829121202e-14
+        },
+        "unset": {
+          "passed": true,
+          "rows": 15,
+          "flushed_before_next_request": true,
+          "max_delta": 8.526512829121202e-14
+        }
+      }
+    },
+    "routes": {
+      "A-dropout_continuation": {
+        "declared_files": 21,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 2.498001805406602e-16
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 2.498001805406602e-16
+          }
+        }
+      },
+      "A-balanced_continuation": {
+        "declared_files": 21,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 3.3306690738754696e-16
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 3.3306690738754696e-16
+          }
+        }
+      },
+      "A-clean_polish": {
+        "declared_files": 21,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 2.498001805406602e-16
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 2.498001805406602e-16
+          }
+        }
+      },
+      "A-capacity64": {
+        "declared_files": 21,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 3.3306690738754696e-16
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 3.3306690738754696e-16
+          }
+        }
+      },
+      "A-gain_robust": {
+        "declared_files": 21,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 2.498001805406602e-16
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 2.498001805406602e-16
+          }
+        }
+      },
+      "A-shape_pair": {
+        "declared_files": 21,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 3.3306690738754696e-16
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 3.3306690738754696e-16
+          }
+        }
+      },
+      "A-frequency_balance": {
+        "declared_files": 21,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 2.220446049250313e-16
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 2.220446049250313e-16
+          }
+        }
+      },
+      "B-log_physics": {
+        "declared_files": 24,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 3.410605131648481e-13
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 3.410605131648481e-13
+          }
+        }
+      },
+      "B-late_penalty": {
+        "declared_files": 24,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 3.410605131648481e-13
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 3.410605131648481e-13
+          }
+        }
+      },
+      "B-clean_polish": {
+        "declared_files": 24,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 5.684341886080801e-13
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 5.684341886080801e-13
+          }
+        }
+      },
+      "B-physical_residual": {
+        "declared_files": 24,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 9.094947017729282e-13
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 9.094947017729282e-13
+          }
+        }
+      },
+      "B-bearing_pairs": {
+        "declared_files": 24,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 1.1368683772161603e-12
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 1.1368683772161603e-12
+          }
+        }
+      },
+      "C-condition_capacity": {
+        "declared_files": 24,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 8.526512829121202e-14
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 8.526512829121202e-14
+          }
+        }
+      },
+      "C-late_penalty": {
+        "declared_files": 24,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 1.4210854715202004e-13
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 1.4210854715202004e-13
+          }
+        }
+      },
+      "C-clean_polish": {
+        "declared_files": 24,
+        "epochs": 2,
+        "layouts": {
+          "nested": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 5.684341886080802e-14
+          },
+          "outside": {
+            "passed": true,
+            "rows": 12,
+            "flushed_before_next_request": true,
+            "max_delta": 5.684341886080802e-14
+          }
+        }
+      }
+    },
+    "old_code_controls": {
+      "A-root": {
+        "passed": true,
+        "rows": 2,
+        "flushed_before_next_request": true,
+        "max_delta": 6.938893903907228e-17
+      },
+      "A-outside": {
+        "passed": true,
+        "returncode": 1,
+        "no_prediction_emitted": true
+      },
+      "B-root": {
+        "passed": true,
+        "rows": 2,
+        "flushed_before_next_request": true,
+        "max_delta": 2.2737367544323206e-13
+      },
+      "B-outside": {
+        "passed": true,
+        "returncode": 1,
+        "no_prediction_emitted": true
+      },
+      "C-root": {
+        "passed": true,
+        "rows": 2,
+        "flushed_before_next_request": true,
+        "max_delta": 0.0
+      },
+      "C-outside": {
+        "passed": true,
+        "returncode": 1,
+        "no_prediction_emitted": true
+      }
+    },
+    "failures": {
+      "A": {
+        "missing": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        },
+        "directory": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        },
+        "blank": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        },
+        "corrupt": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        }
+      },
+      "B": {
+        "missing": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        },
+        "directory": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        },
+        "blank": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        },
+        "corrupt": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        }
+      },
+      "C": {
+        "missing": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        },
+        "directory": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        },
+        "blank": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        },
+        "corrupt": {
+          "passed": true,
+          "returncode": 1,
+          "no_prediction_emitted": true
+        }
+      }
+    },
+    "resources": {
+      "network": "none",
+      "root_read_only": true,
+      "cpu": 2,
+      "memory_gib": 4
+    },
+    "paid_calls": 0,
+    "platform_trials": 0,
+    "passed": true,
+    "image_id": "sha256:e455cfbe7da4be1c2a0cbf81957621f60f2d4f9875b60214b75d057152fe9fb7"
+  },
+  "parent_contract": {
+    "image": "ptr-harness:research-abc-v13-sdk104",
+    "actual_original_sdk_cli": true,
+    "normal": {
+      "A": {
+        "standard": {
+          "passed": true,
+          "epochs": 18,
+          "inherited_parent_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "selected_checkpoint_sha256": "5379cc5b90962cb31b5792d938af1de8f7ab7b0d0647a99c38fb062571e3a89a",
+          "same_numeric_trace_as_standard": true,
+          "model_calls": 1
+        },
+        "nested": {
+          "passed": true,
+          "epochs": 18,
+          "inherited_parent_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "selected_checkpoint_sha256": "5379cc5b90962cb31b5792d938af1de8f7ab7b0d0647a99c38fb062571e3a89a",
+          "same_numeric_trace_as_standard": true,
+          "model_calls": 1
+        },
+        "multi": {
+          "passed": true,
+          "epochs": 18,
+          "inherited_parent_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+          "selected_checkpoint_sha256": "5379cc5b90962cb31b5792d938af1de8f7ab7b0d0647a99c38fb062571e3a89a",
+          "same_numeric_trace_as_standard": true,
+          "model_calls": 1
+        }
+      },
+      "B": {
+        "standard": {
+          "passed": true,
+          "epochs": 64,
+          "inherited_parent_sha256": "c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+          "selected_checkpoint_sha256": "06150d2b4e21d72d2c26ffa640e803c09f777f01b3352b4478bc689c2d08ea59",
+          "same_numeric_trace_as_standard": true,
+          "model_calls": 1
+        },
+        "nested": {
+          "passed": true,
+          "epochs": 64,
+          "inherited_parent_sha256": "c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+          "selected_checkpoint_sha256": "06150d2b4e21d72d2c26ffa640e803c09f777f01b3352b4478bc689c2d08ea59",
+          "same_numeric_trace_as_standard": true,
+          "model_calls": 1
+        },
+        "multi": {
+          "passed": true,
+          "epochs": 64,
+          "inherited_parent_sha256": "c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+          "selected_checkpoint_sha256": "06150d2b4e21d72d2c26ffa640e803c09f777f01b3352b4478bc689c2d08ea59",
+          "same_numeric_trace_as_standard": true,
+          "model_calls": 1
+        }
+      },
+      "C": {
+        "standard": {
+          "passed": true,
+          "epochs": 20,
+          "inherited_parent_sha256": "98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+          "selected_checkpoint_sha256": "caa77cbf5e72f3a5cfc227fedad08d0e8426d09f56039ad70d35e186b4bf7d53",
+          "same_numeric_trace_as_standard": true,
+          "model_calls": 1
+        },
+        "nested": {
+          "passed": true,
+          "epochs": 20,
+          "inherited_parent_sha256": "98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+          "selected_checkpoint_sha256": "caa77cbf5e72f3a5cfc227fedad08d0e8426d09f56039ad70d35e186b4bf7d53",
+          "same_numeric_trace_as_standard": true,
+          "model_calls": 1
+        },
+        "multi": {
+          "passed": true,
+          "epochs": 20,
+          "inherited_parent_sha256": "98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+          "selected_checkpoint_sha256": "caa77cbf5e72f3a5cfc227fedad08d0e8426d09f56039ad70d35e186b4bf7d53",
+          "same_numeric_trace_as_standard": true,
+          "model_calls": 1
+        }
+      }
+    },
+    "probes": {
+      "A": {
+        "prefixed": {
+          "passed": true,
+          "selected_path": "/previous/weights/renamed-parent.npz"
+        },
+        "identical": {
+          "passed": true,
+          "selected_path": "/previous/weights/renamed-parent.npz"
+        },
+        "reversed": {
+          "passed": true,
+          "selected_path": "/previous/weights/renamed-parent.npz"
+        }
+      },
+      "B": {
+        "prefixed": {
+          "passed": true,
+          "selected_path": "/previous/weights/renamed-parent.npz"
+        },
+        "identical": {
+          "passed": true,
+          "selected_path": "/previous/weights/renamed-parent.npz"
+        },
+        "reversed": {
+          "passed": true,
+          "selected_path": "/previous/weights/renamed-parent.npz"
+        }
+      },
+      "C": {
+        "prefixed": {
+          "passed": true,
+          "selected_path": "/previous/weights/renamed-parent.npz"
+        },
+        "identical": {
+          "passed": true,
+          "selected_path": "/previous/weights/renamed-parent.npz"
+        },
+        "reversed": {
+          "passed": true,
+          "selected_path": "/previous/weights/renamed-parent.npz"
+        }
+      }
+    },
+    "failures": {
+      "A": {
+        "tampered": {
+          "passed": true,
+          "error": "PARENT_DIGEST_MISMATCH",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "missing": {
+          "passed": true,
+          "error": "PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "no_match": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_NOT_DECLARED",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "code_only": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_NOT_DECLARED",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "duplicate_entry": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "duplicate_path": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "missing_entry": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "invalid_digest": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "unsafe": {
+          "passed": true,
+          "error": "PARENT_PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "symlink": {
+          "passed": true,
+          "error": "PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "identical_first_missing": {
+          "passed": true,
+          "error": "PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        }
+      },
+      "B": {
+        "tampered": {
+          "passed": true,
+          "error": "PARENT_DIGEST_MISMATCH",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "missing": {
+          "passed": true,
+          "error": "PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "no_match": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_NOT_DECLARED",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "code_only": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_NOT_DECLARED",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "duplicate_entry": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "duplicate_path": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "missing_entry": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "invalid_digest": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "unsafe": {
+          "passed": true,
+          "error": "PARENT_PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "symlink": {
+          "passed": true,
+          "error": "PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "identical_first_missing": {
+          "passed": true,
+          "error": "PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        }
+      },
+      "C": {
+        "tampered": {
+          "passed": true,
+          "error": "PARENT_DIGEST_MISMATCH",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "missing": {
+          "passed": true,
+          "error": "PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "no_match": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_NOT_DECLARED",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "code_only": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_NOT_DECLARED",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "duplicate_entry": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "duplicate_path": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "missing_entry": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "invalid_digest": {
+          "passed": true,
+          "error": "PARENT_CHECKPOINT_INVALID",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "unsafe": {
+          "passed": true,
+          "error": "PARENT_PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "symlink": {
+          "passed": true,
+          "error": "PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        },
+        "identical_first_missing": {
+          "passed": true,
+          "error": "PATH_UNSAFE",
+          "model_calls": 0,
+          "no_upload_or_finish": true
+        }
+      }
+    },
+    "legacy_controls": {
+      "A": {
+        "passed": true,
+        "training_trace_identical": true,
+        "parent_primary_nonregressing": true,
+        "selected_checkpoint_sha256_identical": true
+      },
+      "B": {
+        "passed": true,
+        "training_trace_identical": true,
+        "parent_primary_nonregressing": true,
+        "selected_checkpoint_sha256_identical": true
+      },
+      "C": {
+        "passed": true,
+        "training_trace_identical": true,
+        "parent_primary_nonregressing": true,
+        "selected_checkpoint_sha256_identical": false
+      }
+    },
+    "new_paid_calls": 0,
+    "new_platform_trials": 0,
+    "passed": true,
+    "image_id": "sha256:e455cfbe7da4be1c2a0cbf81957621f60f2d4f9875b60214b75d057152fe9fb7"
+  },
+  "paper_study": "paper-study/summary.json",
+  "external_evaluation": "../external_validation_20261120/model-evaluation/results.json",
+  "swanlab_verified": [
+    {
+      "name": "A-paper-methods-fixed-endpoints-20261120",
+      "profile": "A-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/w351ta91",
+      "verified_series": 9,
+      "verified_points": 54,
+      "passed": true
+    },
+    {
+      "name": "B-paper-methods-fixed-endpoints-20261120",
+      "profile": "B-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/xbjjb58q",
+      "verified_series": 9,
+      "verified_points": 81,
+      "passed": true
+    },
+    {
+      "name": "C-paper-methods-fixed-endpoints-20261120",
+      "profile": "C-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/1kpqiy6b",
+      "verified_series": 9,
+      "verified_points": 81,
+      "passed": true
+    },
+    {
+      "name": "B-external-generalization-diagnostic-20261120",
+      "profile": "B-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/fuuquh7j",
+      "verified_series": 5,
+      "verified_points": 60,
+      "passed": true
+    },
+    {
+      "name": "C-external-generalization-diagnostic-20261120",
+      "profile": "C-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/hq0jbmmy",
+      "verified_series": 5,
+      "verified_points": 60,
+      "passed": true
+    },
+    {
+      "name": "B-source-continuation-stage2-catalog-20261120",
+      "profile": "B-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/qke2n80e",
+      "verified_series": 4,
+      "verified_points": 152,
+      "passed": true
+    },
+    {
+      "name": "C-source-continuation-stage2-catalog-20261120",
+      "profile": "C-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/ju9t636o",
+      "verified_series": 4,
+      "verified_points": 44,
+      "passed": true
+    }
+  ],
+  "platform_submitted": false,
+  "paid_calls": 0,
+  "budget_reset": false
+}
