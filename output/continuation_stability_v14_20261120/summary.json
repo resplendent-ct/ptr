@@ -1,0 +1,425 @@
+{
+  "preregistration_sha256": "c9bcce9b40e271779092326fd5ebe856f30715ae34508af31a71a8066c1f60a2",
+  "tasks": {
+    "A": {
+      "parent_metrics": {
+        "macro_f1": 0.971671744074722,
+        "accuracy": 0.9871382636655949
+      },
+      "arms": {
+        "matched": {
+          "source_mean": {
+            "macro_f1": 0.9678920346711019,
+            "accuracy": 0.9820706281348003
+          },
+          "source_parent_mean": {
+            "macro_f1": 0.9776634135231318,
+            "accuracy": 0.9865150725792446
+          },
+          "source_wins": 0,
+          "source_eligible": false,
+          "full": [
+            {
+              "seed": 42,
+              "metrics": {
+                "macro_f1": 0.9716333159064283,
+                "accuracy": 0.9871382636655949
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/A-full-matched-seed42/checkpoint.npz",
+              "sha256": "d27c9b966022e9afb23e8577c21e60743bf97fdb2c6737790a5e7af43518dbcb"
+            },
+            {
+              "seed": 43,
+              "metrics": {
+                "macro_f1": 0.9716333159064283,
+                "accuracy": 0.9871382636655949
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/A-full-matched-seed43/checkpoint.npz",
+              "sha256": "c2da948a2e1694b62c885128fd7ab8148fc5cd34b841c2628a7b1dac3d20f403"
+            },
+            {
+              "seed": 44,
+              "metrics": {
+                "macro_f1": 0.9716333159064283,
+                "accuracy": 0.9871382636655949
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/A-full-matched-seed44/checkpoint.npz",
+              "sha256": "6db9620ecb132aad371e23fe7e72cfdcba76b603a9ae811248695def27e4e7b6"
+            }
+          ],
+          "development_mean": {
+            "macro_f1": 0.9716333159064283,
+            "accuracy": 0.9871382636655949
+          },
+          "development_std": {
+            "macro_f1": 0.0,
+            "accuracy": 0.0
+          },
+          "development_wins": 0,
+          "eligible": false
+        },
+        "l2sp": {
+          "source_mean": {
+            "macro_f1": 0.9678920346711019,
+            "accuracy": 0.9820706281348003
+          },
+          "source_parent_mean": {
+            "macro_f1": 0.9776634135231318,
+            "accuracy": 0.9865150725792446
+          },
+          "source_wins": 0,
+          "source_eligible": false,
+          "full": [
+            {
+              "seed": 42,
+              "metrics": {
+                "macro_f1": 0.9716333159064283,
+                "accuracy": 0.9871382636655949
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/A-full-l2sp-seed42/checkpoint.npz",
+              "sha256": "a9f144ceb81ce76f397bd534268f2e15dd09455e9710b6654b843143baa81b7e"
+            },
+            {
+              "seed": 43,
+              "metrics": {
+                "macro_f1": 0.9716333159064283,
+                "accuracy": 0.9871382636655949
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/A-full-l2sp-seed43/checkpoint.npz",
+              "sha256": "a514655ea66a7ea96297a4a1f4644b25b14d16ed1ef38c095113890201bd8cc9"
+            },
+            {
+              "seed": 44,
+              "metrics": {
+                "macro_f1": 0.9716333159064283,
+                "accuracy": 0.9871382636655949
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/A-full-l2sp-seed44/checkpoint.npz",
+              "sha256": "5f7b5bea82c95a2fe547dd207f78dac2b1732dd758d52b680bf51dadbfcaeae9"
+            }
+          ],
+          "development_mean": {
+            "macro_f1": 0.9716333159064283,
+            "accuracy": 0.9871382636655949
+          },
+          "development_std": {
+            "macro_f1": 0.0,
+            "accuracy": 0.0
+          },
+          "development_wins": 0,
+          "eligible": false
+        }
+      },
+      "selected_arm": "retain_parent",
+      "selected_metrics": {
+        "macro_f1": 0.971671744074722,
+        "accuracy": 0.9871382636655949
+      },
+      "selected_checkpoint": "output/continuation_a_v12_20261120/final-rounds/A/round-8/candidate/checkpoint.npz",
+      "selected_sha256": "b667ab5abf92fa78aba161ecebfbac3ee4730c8873bd45378ab8da139caf8ab8"
+    },
+    "B": {
+      "parent_metrics": {
+        "rmse": 177.96691184684482,
+        "mae": 138.57162853954028,
+        "device_mean_rmse": 180.18680028049093,
+        "worst_device_rmse": 263.2648343288703
+      },
+      "arms": {
+        "matched": {
+          "source_mean": {
+            "rmse": 303.27342935460746,
+            "mae": 228.4452658213593,
+            "device_mean_rmse": 210.95097082817315,
+            "worst_device_rmse": 378.723046622473
+          },
+          "source_parent_mean": {
+            "rmse": 141.55106449935624,
+            "mae": 103.21782851057246,
+            "device_mean_rmse": 124.68503665742229,
+            "worst_device_rmse": 168.34211097517803
+          },
+          "source_wins": 0,
+          "source_eligible": false,
+          "full": [
+            {
+              "seed": 42,
+              "metrics": {
+                "rmse": 187.12632083341413,
+                "mae": 146.02197120082164,
+                "device_mean_rmse": 201.2715265904443,
+                "worst_device_rmse": 308.2984091894577
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/B-full-matched-seed42/checkpoint.npz",
+              "sha256": "043978282967cdbadf51eb0f27fb33ac5ee23ceace4b2676fd5f1ee05cc49528"
+            },
+            {
+              "seed": 43,
+              "metrics": {
+                "rmse": 187.61122234903763,
+                "mae": 146.34137889384965,
+                "device_mean_rmse": 202.7381611161869,
+                "worst_device_rmse": 309.25323487508984
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/B-full-matched-seed43/checkpoint.npz",
+              "sha256": "657d25ffdf9e9de71b0b85f382b7b017e42472493aa94626cfb858204f5f7246"
+            },
+            {
+              "seed": 44,
+              "metrics": {
+                "rmse": 187.3770860710018,
+                "mae": 146.3810904697936,
+                "device_mean_rmse": 202.10007219930367,
+                "worst_device_rmse": 308.245240622182
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/B-full-matched-seed44/checkpoint.npz",
+              "sha256": "68604663b0ecc53fc2028b55abc75892af3e8db3f47a173d5f4c7f6d7041a492"
+            }
+          ],
+          "development_mean": {
+            "rmse": 187.37154308448453,
+            "mae": 146.24814685482164,
+            "device_mean_rmse": 202.03658663531164,
+            "worst_device_rmse": 308.5989615622432
+          },
+          "development_std": {
+            "rmse": 0.2424982752271472,
+            "mae": 0.1968776832521437,
+            "device_mean_rmse": 0.7353754283708361,
+            "worst_device_rmse": 0.5672406015652036
+          },
+          "development_wins": 0,
+          "eligible": false
+        },
+        "l2sp": {
+          "source_mean": {
+            "rmse": 295.7436220984491,
+            "mae": 222.71104240758208,
+            "device_mean_rmse": 206.80769448525533,
+            "worst_device_rmse": 368.85906961495584
+          },
+          "source_parent_mean": {
+            "rmse": 141.55106449935624,
+            "mae": 103.21782851057246,
+            "device_mean_rmse": 124.68503665742229,
+            "worst_device_rmse": 168.34211097517803
+          },
+          "source_wins": 0,
+          "source_eligible": false,
+          "full": [
+            {
+              "seed": 42,
+              "metrics": {
+                "rmse": 187.0674799115974,
+                "mae": 145.96003557917848,
+                "device_mean_rmse": 201.08114937714944,
+                "worst_device_rmse": 307.83424226961125
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/B-full-l2sp-seed42/checkpoint.npz",
+              "sha256": "43f6da8424c750bbd85dde1c799978a4820469b42d202d010d8903869d428f51"
+            },
+            {
+              "seed": 43,
+              "metrics": {
+                "rmse": 187.5037756487109,
+                "mae": 146.24283811682963,
+                "device_mean_rmse": 202.50750066941274,
+                "worst_device_rmse": 308.83427103519233
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/B-full-l2sp-seed43/checkpoint.npz",
+              "sha256": "23f2e59fbde9c048e5ba81e93803da2325a14fa003a2af3fd6115079e699d295"
+            },
+            {
+              "seed": 44,
+              "metrics": {
+                "rmse": 187.2571390711533,
+                "mae": 146.24574215414265,
+                "device_mean_rmse": 201.849961615329,
+                "worst_device_rmse": 307.8423684539047
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/B-full-l2sp-seed44/checkpoint.npz",
+              "sha256": "a82921f23b41de8cc5f387452b0c4612c61040aaa4ba8daccd5daba2aafe8d20"
+            }
+          ],
+          "development_mean": {
+            "rmse": 187.27613154382053,
+            "mae": 146.1495386167169,
+            "device_mean_rmse": 201.81287055396373,
+            "worst_device_rmse": 308.1702939195695
+          },
+          "development_std": {
+            "rmse": 0.21876706349303876,
+            "mae": 0.16412086791569222,
+            "device_mean_rmse": 0.7138986709332017,
+            "worst_device_rmse": 0.5750354043630413
+          },
+          "development_wins": 0,
+          "eligible": false
+        }
+      },
+      "selected_arm": "retain_parent",
+      "selected_metrics": {
+        "rmse": 177.96691184684482,
+        "mae": 138.57162853954028,
+        "device_mean_rmse": 180.18680028049093,
+        "worst_device_rmse": 263.2648343288703
+      },
+      "selected_checkpoint": "output/continuation_abc_v13_20261120/B-historical-training/wide_grouped/checkpoint.npz",
+      "selected_sha256": "7a301755f22cd488537970598e11cfd2196fce3088b612408113a571d5716854"
+    },
+    "C": {
+      "parent_metrics": {
+        "rmse": 45.99590252002409,
+        "mae": 32.04008513701806,
+        "device_mean_rmse": 38.5669475664558,
+        "worst_device_rmse": 123.12605654999216
+      },
+      "arms": {
+        "matched": {
+          "source_mean": {
+            "rmse": 50.99740160883397,
+            "mae": 35.83749024801907,
+            "device_mean_rmse": 42.528366415525845,
+            "worst_device_rmse": 133.42478723208055
+          },
+          "source_parent_mean": {
+            "rmse": 49.61421147979922,
+            "mae": 35.04621297240318,
+            "device_mean_rmse": 41.7243406280252,
+            "worst_device_rmse": 123.4008883497318
+          },
+          "source_wins": 0,
+          "source_eligible": false,
+          "full": [
+            {
+              "seed": 42,
+              "metrics": {
+                "rmse": 46.27391276757038,
+                "mae": 32.2183457087252,
+                "device_mean_rmse": 38.74572624353222,
+                "worst_device_rmse": 128.3858394523801
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/C-full-matched-seed42/checkpoint.npz",
+              "sha256": "9a3dd0f52055e0612f83cf0302dd0a47c30b80505d90106361e825c6e542ecf5"
+            },
+            {
+              "seed": 43,
+              "metrics": {
+                "rmse": 46.28485802611446,
+                "mae": 32.20028137773189,
+                "device_mean_rmse": 38.71874384739169,
+                "worst_device_rmse": 128.23041467083425
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/C-full-matched-seed43/checkpoint.npz",
+              "sha256": "a3071c4c9504aa87c575c97d84793d3f5941ea691bb66dff2c464fe9ee0b692f"
+            },
+            {
+              "seed": 44,
+              "metrics": {
+                "rmse": 46.304575153228036,
+                "mae": 32.20346715915727,
+                "device_mean_rmse": 38.70897152631756,
+                "worst_device_rmse": 128.77440411474174
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/C-full-matched-seed44/checkpoint.npz",
+              "sha256": "b533db243f1bccf04077d85e4520cca9b77ef39d1f5ed7a94a86c9cf1c93d344"
+            }
+          ],
+          "development_mean": {
+            "rmse": 46.287781982304296,
+            "mae": 32.20736474853812,
+            "device_mean_rmse": 38.724480539080496,
+            "worst_device_rmse": 128.46355274598537
+          },
+          "development_std": {
+            "rmse": 0.015538906441727071,
+            "mae": 0.009642272335672287,
+            "device_mean_rmse": 0.019037056837430878,
+            "worst_device_rmse": 0.2801975120748366
+          },
+          "development_wins": 0,
+          "eligible": false
+        },
+        "l2sp": {
+          "source_mean": {
+            "rmse": 50.67177691900492,
+            "mae": 35.66061008667106,
+            "device_mean_rmse": 42.35211719750982,
+            "worst_device_rmse": 131.5476576394765
+          },
+          "source_parent_mean": {
+            "rmse": 49.61421147979922,
+            "mae": 35.04621297240318,
+            "device_mean_rmse": 41.7243406280252,
+            "worst_device_rmse": 123.4008883497318
+          },
+          "source_wins": 0,
+          "source_eligible": false,
+          "full": [
+            {
+              "seed": 42,
+              "metrics": {
+                "rmse": 46.265697662678996,
+                "mae": 32.21092625270891,
+                "device_mean_rmse": 38.7400096178178,
+                "worst_device_rmse": 128.3692529671081
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/C-full-l2sp-seed42/checkpoint.npz",
+              "sha256": "1b28ab2cd1be609c6c5800f9277a3c20654c4b0f450f3f8425e7ac08911494d3"
+            },
+            {
+              "seed": 43,
+              "metrics": {
+                "rmse": 46.27738749534148,
+                "mae": 32.19429802360702,
+                "device_mean_rmse": 38.714483723393506,
+                "worst_device_rmse": 128.24673194699486
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/C-full-l2sp-seed43/checkpoint.npz",
+              "sha256": "9539da381ab3602b9c8e3021f74fd75429dee7edbc0ac8c550f113de35b431ac"
+            },
+            {
+              "seed": 44,
+              "metrics": {
+                "rmse": 46.29869604207356,
+                "mae": 32.198874566484164,
+                "device_mean_rmse": 38.70649713621544,
+                "worst_device_rmse": 128.7736114344779
+              },
+              "checkpoint": "output/continuation_stability_v14_20261120/jobs/C-full-l2sp-seed44/checkpoint.npz",
+              "sha256": "71c20b5579b8f261bf37c55ac357d0d0dcf488bd4e708d4fbef7deeb27035477"
+            }
+          ],
+          "development_mean": {
+            "rmse": 46.280593733364675,
+            "mae": 32.201366280933364,
+            "device_mean_rmse": 38.72033015914224,
+            "worst_device_rmse": 128.4631987828603
+          },
+          "development_std": {
+            "rmse": 0.016731205346983614,
+            "mae": 0.008589585638347106,
+            "device_mean_rmse": 0.017504491252539063,
+            "worst_device_rmse": 0.27571699404572386
+          },
+          "development_wins": 0,
+          "eligible": false
+        }
+      },
+      "selected_arm": "retain_parent",
+      "selected_metrics": {
+        "rmse": 45.99590252002409,
+        "mae": 32.04008513701806,
+        "device_mean_rmse": 38.5669475664558,
+        "worst_device_rmse": 123.12605654999216
+      },
+      "selected_checkpoint": "output/continuation_abc_v13_20261120/C-source-replay/checkpoint.npz",
+      "selected_sha256": "c2e541c3692c3b142d48561ef70836fc423de74f74b4f591bba1a271b6e0c56e"
+    }
+  },
+  "completed_jobs": 36,
+  "epochs": 2304,
+  "external_validation_scored": false,
+  "audit_scored": false,
+  "platform_submitted": false
+}
