@@ -1,0 +1,124 @@
+{
+  "image": "ptr-harness:recovery-v22-sdk104",
+  "image_id": "sha256:13b1e78a5a5052cc121a5f68afb28b1045192646936ac896a471bcd5d60c630d",
+  "paid_calls": 0,
+  "official_platform_run": false,
+  "predictions": {
+    "A": {
+      "nested": {
+        "passed": true,
+        "rows": 56,
+        "flushed_before_next_request": true,
+        "max_delta": 2.6381674622655282e-14
+      },
+      "outside": {
+        "passed": true,
+        "rows": 56,
+        "flushed_before_next_request": true,
+        "max_delta": 2.6381674622655282e-14
+      },
+      "unset": {
+        "passed": true,
+        "rows": 56,
+        "flushed_before_next_request": true,
+        "max_delta": 2.6381674622655282e-14
+      },
+      "missing": {
+        "passed": true,
+        "returncode": 1,
+        "no_prediction_emitted": true
+      }
+    },
+    "B": {
+      "nested": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 1.5916157281026244e-12
+      },
+      "outside": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 1.5916157281026244e-12
+      },
+      "unset": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 1.5916157281026244e-12
+      },
+      "missing": {
+        "passed": true,
+        "returncode": 1,
+        "no_prediction_emitted": true
+      }
+    },
+    "C": {
+      "nested": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 5.684341886080802e-14
+      },
+      "outside": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 5.684341886080802e-14
+      },
+      "unset": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 5.684341886080802e-14
+      },
+      "missing": {
+        "passed": true,
+        "returncode": 1,
+        "no_prediction_emitted": true
+      }
+    }
+  },
+  "training": {
+    "A": {
+      "route": "margin_features",
+      "epochs": 64,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "selected": {
+        "macro_f1": 0.935421378965193,
+        "accuracy": 0.9807073954983923
+      },
+      "simulated_model_calls": 1
+    },
+    "B": {
+      "route": "log_physics",
+      "epochs": 64,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "selected": {
+        "rmse": 260.1251215811645,
+        "mae": 206.15423157230788
+      },
+      "simulated_model_calls": 1
+    },
+    "C": {
+      "route": "condition_capacity",
+      "epochs": 61,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "selected": {
+        "rmse": 46.35680059263512,
+        "mae": 32.494655969505736,
+        "nasa_score": 6839957937.226283
+      },
+      "simulated_model_calls": 1
+    }
+  },
+  "linux_A_temporal": {
+    "macro_f1": 0.8764484476178079,
+    "accuracy": 0.9057492931196984
+  },
+  "passed": true
+}

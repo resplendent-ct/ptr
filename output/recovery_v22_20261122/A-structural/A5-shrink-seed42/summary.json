@@ -1,0 +1,1573 @@
+{
+  "id": "A5-shrink",
+  "seed": 42,
+  "config": {
+    "id": "A5-shrink",
+    "spec": {
+      "static_shrink": 0.3
+    }
+  },
+  "metrics": {
+    "old": {
+      "macro_f1": 0.9371837635961899,
+      "accuracy": 0.9815112540192926,
+      "diagnostics": {
+        "classes": [
+          "Ethanol",
+          "Ethylene",
+          "Ammonia",
+          "Acetaldehyde",
+          "Acetone",
+          "Toluene"
+        ],
+        "support": [
+          164,
+          334,
+          100,
+          109,
+          532,
+          5
+        ],
+        "per_class_f1": [
+          0.9453376205787781,
+          0.9895366218236173,
+          0.9345794392523364,
+          0.9863013698630136,
+          0.9981167608286252,
+          0.7692307692307693
+        ],
+        "per_class_recall": [
+          0.8963414634146342,
+          0.9910179640718563,
+          1.0,
+          0.9908256880733946,
+          0.9962406015037594,
+          1.0
+        ],
+        "confusion": [
+          [
+            147,
+            4,
+            11,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            331,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            100,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            108,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            530,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ]
+      }
+    },
+    "temporal": {
+      "macro_f1": 0.8073832752714937,
+      "accuracy": 0.8633364750235627,
+      "diagnostics": {
+        "classes": [
+          "Ethanol",
+          "Ethylene",
+          "Ammonia",
+          "Acetaldehyde",
+          "Acetone",
+          "Toluene"
+        ],
+        "support": [
+          971,
+          1147,
+          358,
+          345,
+          956,
+          467
+        ],
+        "per_class_f1": [
+          0.8976930792377131,
+          0.9289914066033469,
+          0.4408014571948998,
+          0.8502824858757062,
+          0.889651790093183,
+          0.8368794326241135
+        ],
+        "per_class_recall": [
+          0.92173017507724,
+          0.8953792502179599,
+          0.33798882681564246,
+          0.8724637681159421,
+          0.948744769874477,
+          0.8843683083511777
+        ],
+        "confusion": [
+          [
+            895,
+            21,
+            5,
+            4,
+            31,
+            15
+          ],
+          [
+            1,
+            1027,
+            50,
+            0,
+            68,
+            1
+          ],
+          [
+            108,
+            1,
+            121,
+            0,
+            52,
+            76
+          ],
+          [
+            2,
+            6,
+            10,
+            301,
+            25,
+            1
+          ],
+          [
+            9,
+            9,
+            5,
+            12,
+            907,
+            14
+          ],
+          [
+            8,
+            0,
+            0,
+            46,
+            0,
+            413
+          ]
+        ]
+      }
+    },
+    "by_batch": {
+      "3": {
+        "macro_f1": 0.7638719433629656,
+        "accuracy": 0.9205548549810845,
+        "diagnostics": {
+          "classes": [
+            "Ethanol",
+            "Ethylene",
+            "Ammonia",
+            "Acetaldehyde",
+            "Acetone",
+            "Toluene"
+          ],
+          "support": [
+            365,
+            490,
+            216,
+            240,
+            275,
+            0
+          ],
+          "per_class_f1": [
+            0.9735744089012517,
+            0.9919028340080972,
+            0.6822157434402333,
+            0.987603305785124,
+            0.947935368043088,
+            0.0
+          ],
+          "per_class_recall": [
+            0.958904109589041,
+            1.0,
+            0.5416666666666666,
+            0.9958333333333333,
+            0.96,
+            0.0
+          ],
+          "confusion": [
+            [
+              350,
+              7,
+              5,
+              2,
+              0,
+              1
+            ],
+            [
+              0,
+              490,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              117,
+              0,
+              18,
+              76
+            ],
+            [
+              0,
+              0,
+              0,
+              239,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              5,
+              3,
+              264,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "4": {
+        "macro_f1": 0.6070180464675271,
+        "accuracy": 0.8322981366459627,
+        "diagnostics": {
+          "classes": [
+            "Ethanol",
+            "Ethylene",
+            "Ammonia",
+            "Acetaldehyde",
+            "Acetone",
+            "Toluene"
+          ],
+          "support": [
+            64,
+            43,
+            12,
+            30,
+            12,
+            0
+          ],
+          "per_class_f1": [
+            0.9291338582677166,
+            0.9647058823529412,
+            0.3076923076923077,
+            0.7346938775510204,
+            0.7058823529411765,
+            0.0
+          ],
+          "per_class_recall": [
+            0.921875,
+            0.9534883720930233,
+            0.3333333333333333,
+            0.6,
+            1.0,
+            0.0
+          ],
+          "confusion": [
+            [
+              59,
+              0,
+              0,
+              1,
+              4,
+              0
+            ],
+            [
+              0,
+              41,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              4,
+              0,
+              4,
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              1,
+              10,
+              18,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "5": {
+        "macro_f1": 0.5582554751858549,
+        "accuracy": 0.7817258883248731,
+        "diagnostics": {
+          "classes": [
+            "Ethanol",
+            "Ethylene",
+            "Ammonia",
+            "Acetaldehyde",
+            "Acetone",
+            "Toluene"
+          ],
+          "support": [
+            28,
+            40,
+            20,
+            46,
+            63,
+            0
+          ],
+          "per_class_f1": [
+            0.8,
+            0.9523809523809523,
+            0.0,
+            0.825,
+            0.7721518987341772,
+            0.0
+          ],
+          "per_class_recall": [
+            0.7142857142857143,
+            1.0,
+            0.0,
+            0.717391304347826,
+            0.9682539682539683,
+            0.0
+          ],
+          "confusion": [
+            [
+              20,
+              3,
+              0,
+              0,
+              3,
+              2
+            ],
+            [
+              0,
+              40,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              33,
+              11,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              61,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "6": {
+        "macro_f1": 0.6240199552050684,
+        "accuracy": 0.8330434782608696,
+        "diagnostics": {
+          "classes": [
+            "Ethanol",
+            "Ethylene",
+            "Ammonia",
+            "Acetaldehyde",
+            "Acetone",
+            "Toluene"
+          ],
+          "support": [
+            514,
+            574,
+            110,
+            29,
+            606,
+            467
+          ],
+          "per_class_f1": [
+            0.848816029143898,
+            0.8652751423149905,
+            0.0,
+            0.23157894736842105,
+            0.8837209302325582,
+            0.9147286821705426
+          ],
+          "per_class_recall": [
+            0.9066147859922179,
+            0.794425087108014,
+            0.0,
+            0.3793103448275862,
+            0.9405940594059405,
+            0.8843683083511777
+          ],
+          "confusion": [
+            [
+              466,
+              11,
+              0,
+              1,
+              24,
+              12
+            ],
+            [
+              1,
+              456,
+              50,
+              0,
+              67,
+              0
+            ],
+            [
+              100,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              11,
+              13,
+              0
+            ],
+            [
+              9,
+              8,
+              0,
+              8,
+              570,
+              11
+            ],
+            [
+              8,
+              0,
+              0,
+              46,
+              0,
+              413
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "passed": false,
+  "trace": [
+    {
+      "epoch": 1,
+      "loss": 1.8142228682438768,
+      "update": {
+        "steps_before": 184,
+        "steps_after": 188,
+        "epochs_before": 46,
+        "epochs_after": 47,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 1.3366625907945902,
+      "update": {
+        "steps_before": 188,
+        "steps_after": 192,
+        "epochs_before": 47,
+        "epochs_after": 48,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 1.2112302988398416,
+      "update": {
+        "steps_before": 192,
+        "steps_after": 196,
+        "epochs_before": 48,
+        "epochs_after": 49,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 1.1608819826015155,
+      "update": {
+        "steps_before": 196,
+        "steps_after": 200,
+        "epochs_before": 49,
+        "epochs_after": 50,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": 1.1336261338856404,
+      "update": {
+        "steps_before": 200,
+        "steps_after": 204,
+        "epochs_before": 50,
+        "epochs_after": 51,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 6,
+      "loss": 1.1154208315302099,
+      "update": {
+        "steps_before": 204,
+        "steps_after": 208,
+        "epochs_before": 51,
+        "epochs_after": 52,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 7,
+      "loss": 1.1141815040780019,
+      "update": {
+        "steps_before": 208,
+        "steps_after": 212,
+        "epochs_before": 52,
+        "epochs_after": 53,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 8,
+      "loss": 1.1020302110022213,
+      "update": {
+        "steps_before": 212,
+        "steps_after": 216,
+        "epochs_before": 53,
+        "epochs_after": 54,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 9,
+      "loss": 1.0925328870299726,
+      "update": {
+        "steps_before": 216,
+        "steps_after": 220,
+        "epochs_before": 54,
+        "epochs_after": 55,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 10,
+      "loss": 1.0781654540729986,
+      "update": {
+        "steps_before": 220,
+        "steps_after": 224,
+        "epochs_before": 55,
+        "epochs_after": 56,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 11,
+      "loss": 1.0642612980498534,
+      "update": {
+        "steps_before": 224,
+        "steps_after": 228,
+        "epochs_before": 56,
+        "epochs_after": 57,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 12,
+      "loss": 1.0506400050384554,
+      "update": {
+        "steps_before": 228,
+        "steps_after": 232,
+        "epochs_before": 57,
+        "epochs_after": 58,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 13,
+      "loss": 1.0375567145657834,
+      "update": {
+        "steps_before": 232,
+        "steps_after": 236,
+        "epochs_before": 58,
+        "epochs_after": 59,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 14,
+      "loss": 1.0248234778674261,
+      "update": {
+        "steps_before": 236,
+        "steps_after": 240,
+        "epochs_before": 59,
+        "epochs_after": 60,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 15,
+      "loss": 1.0128278879147576,
+      "update": {
+        "steps_before": 240,
+        "steps_after": 244,
+        "epochs_before": 60,
+        "epochs_after": 61,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 16,
+      "loss": 1.0012051712289223,
+      "update": {
+        "steps_before": 244,
+        "steps_after": 248,
+        "epochs_before": 61,
+        "epochs_after": 62,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 17,
+      "loss": 0.9900487862730157,
+      "update": {
+        "steps_before": 248,
+        "steps_after": 252,
+        "epochs_before": 62,
+        "epochs_after": 63,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 18,
+      "loss": 0.9781985964058859,
+      "update": {
+        "steps_before": 252,
+        "steps_after": 256,
+        "epochs_before": 63,
+        "epochs_after": 64,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 19,
+      "loss": 0.9665116514760622,
+      "update": {
+        "steps_before": 256,
+        "steps_after": 260,
+        "epochs_before": 64,
+        "epochs_after": 65,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 20,
+      "loss": 0.9547529901104355,
+      "update": {
+        "steps_before": 260,
+        "steps_after": 264,
+        "epochs_before": 65,
+        "epochs_after": 66,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 21,
+      "loss": 0.9431825114825998,
+      "update": {
+        "steps_before": 264,
+        "steps_after": 268,
+        "epochs_before": 66,
+        "epochs_after": 67,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 22,
+      "loss": 0.9317077568825654,
+      "update": {
+        "steps_before": 268,
+        "steps_after": 272,
+        "epochs_before": 67,
+        "epochs_after": 68,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 23,
+      "loss": 0.9209948954118202,
+      "update": {
+        "steps_before": 272,
+        "steps_after": 276,
+        "epochs_before": 68,
+        "epochs_after": 69,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 24,
+      "loss": 0.909675952976142,
+      "update": {
+        "steps_before": 276,
+        "steps_after": 280,
+        "epochs_before": 69,
+        "epochs_after": 70,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 25,
+      "loss": 0.8983483172189797,
+      "update": {
+        "steps_before": 280,
+        "steps_after": 284,
+        "epochs_before": 70,
+        "epochs_after": 71,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 26,
+      "loss": 0.8873766918501569,
+      "update": {
+        "steps_before": 284,
+        "steps_after": 288,
+        "epochs_before": 71,
+        "epochs_after": 72,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 27,
+      "loss": 0.8761924457923533,
+      "update": {
+        "steps_before": 288,
+        "steps_after": 292,
+        "epochs_before": 72,
+        "epochs_after": 73,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 28,
+      "loss": 0.8653978577957446,
+      "update": {
+        "steps_before": 292,
+        "steps_after": 296,
+        "epochs_before": 73,
+        "epochs_after": 74,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 29,
+      "loss": 0.8550031408910361,
+      "update": {
+        "steps_before": 296,
+        "steps_after": 300,
+        "epochs_before": 74,
+        "epochs_after": 75,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 30,
+      "loss": 0.8442527491323191,
+      "update": {
+        "steps_before": 300,
+        "steps_after": 304,
+        "epochs_before": 75,
+        "epochs_after": 76,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 31,
+      "loss": 0.8339087900301894,
+      "update": {
+        "steps_before": 304,
+        "steps_after": 308,
+        "epochs_before": 76,
+        "epochs_after": 77,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 32,
+      "loss": 0.8237075369251569,
+      "update": {
+        "steps_before": 308,
+        "steps_after": 312,
+        "epochs_before": 77,
+        "epochs_after": 78,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 33,
+      "loss": 0.8138949187626078,
+      "update": {
+        "steps_before": 312,
+        "steps_after": 316,
+        "epochs_before": 78,
+        "epochs_after": 79,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 34,
+      "loss": 0.8035570634220512,
+      "update": {
+        "steps_before": 316,
+        "steps_after": 320,
+        "epochs_before": 79,
+        "epochs_after": 80,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 35,
+      "loss": 0.7935942258949684,
+      "update": {
+        "steps_before": 320,
+        "steps_after": 324,
+        "epochs_before": 80,
+        "epochs_after": 81,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 36,
+      "loss": 0.7840959970531378,
+      "update": {
+        "steps_before": 324,
+        "steps_after": 328,
+        "epochs_before": 81,
+        "epochs_after": 82,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 37,
+      "loss": 0.7750268209713536,
+      "update": {
+        "steps_before": 328,
+        "steps_after": 332,
+        "epochs_before": 82,
+        "epochs_after": 83,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 38,
+      "loss": 0.7652306027106828,
+      "update": {
+        "steps_before": 332,
+        "steps_after": 336,
+        "epochs_before": 83,
+        "epochs_after": 84,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 39,
+      "loss": 0.7551938357820981,
+      "update": {
+        "steps_before": 336,
+        "steps_after": 340,
+        "epochs_before": 84,
+        "epochs_after": 85,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 40,
+      "loss": 0.7452207242791358,
+      "update": {
+        "steps_before": 340,
+        "steps_after": 344,
+        "epochs_before": 85,
+        "epochs_after": 86,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 41,
+      "loss": 0.7354432406740575,
+      "update": {
+        "steps_before": 344,
+        "steps_after": 348,
+        "epochs_before": 86,
+        "epochs_after": 87,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 42,
+      "loss": 0.7257630002869243,
+      "update": {
+        "steps_before": 348,
+        "steps_after": 352,
+        "epochs_before": 87,
+        "epochs_after": 88,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 43,
+      "loss": 0.7161916486053155,
+      "update": {
+        "steps_before": 352,
+        "steps_after": 356,
+        "epochs_before": 88,
+        "epochs_after": 89,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 44,
+      "loss": 0.7069876177810216,
+      "update": {
+        "steps_before": 356,
+        "steps_after": 360,
+        "epochs_before": 89,
+        "epochs_after": 90,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 45,
+      "loss": 0.6978991300893755,
+      "update": {
+        "steps_before": 360,
+        "steps_after": 364,
+        "epochs_before": 90,
+        "epochs_after": 91,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 46,
+      "loss": 0.6894252772151014,
+      "update": {
+        "steps_before": 364,
+        "steps_after": 368,
+        "epochs_before": 91,
+        "epochs_after": 92,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 47,
+      "loss": 0.6806518622231363,
+      "update": {
+        "steps_before": 368,
+        "steps_after": 372,
+        "epochs_before": 92,
+        "epochs_after": 93,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 48,
+      "loss": 0.6719448175337843,
+      "update": {
+        "steps_before": 372,
+        "steps_after": 376,
+        "epochs_before": 93,
+        "epochs_after": 94,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 49,
+      "loss": 0.6634921703097105,
+      "update": {
+        "steps_before": 376,
+        "steps_after": 380,
+        "epochs_before": 94,
+        "epochs_after": 95,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 50,
+      "loss": 0.6547741454346008,
+      "update": {
+        "steps_before": 380,
+        "steps_after": 384,
+        "epochs_before": 95,
+        "epochs_after": 96,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 51,
+      "loss": 0.6461467386347199,
+      "update": {
+        "steps_before": 384,
+        "steps_after": 388,
+        "epochs_before": 96,
+        "epochs_after": 97,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 52,
+      "loss": 0.6375221451755619,
+      "update": {
+        "steps_before": 388,
+        "steps_after": 392,
+        "epochs_before": 97,
+        "epochs_after": 98,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 53,
+      "loss": 0.6287988189668339,
+      "update": {
+        "steps_before": 392,
+        "steps_after": 396,
+        "epochs_before": 98,
+        "epochs_after": 99,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 54,
+      "loss": 0.6207226783994775,
+      "update": {
+        "steps_before": 396,
+        "steps_after": 400,
+        "epochs_before": 99,
+        "epochs_after": 100,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 55,
+      "loss": 0.6123872041603198,
+      "update": {
+        "steps_before": 400,
+        "steps_after": 404,
+        "epochs_before": 100,
+        "epochs_after": 101,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 56,
+      "loss": 0.6041025173198872,
+      "update": {
+        "steps_before": 404,
+        "steps_after": 408,
+        "epochs_before": 101,
+        "epochs_after": 102,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 57,
+      "loss": 0.5960673529895648,
+      "update": {
+        "steps_before": 408,
+        "steps_after": 412,
+        "epochs_before": 102,
+        "epochs_after": 103,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 58,
+      "loss": 0.5878420207002304,
+      "update": {
+        "steps_before": 412,
+        "steps_after": 416,
+        "epochs_before": 103,
+        "epochs_after": 104,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 59,
+      "loss": 0.5798401702661318,
+      "update": {
+        "steps_before": 416,
+        "steps_after": 420,
+        "epochs_before": 104,
+        "epochs_after": 105,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 60,
+      "loss": 0.5718229031673233,
+      "update": {
+        "steps_before": 420,
+        "steps_after": 424,
+        "epochs_before": 105,
+        "epochs_after": 106,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 61,
+      "loss": 0.5642707162254447,
+      "update": {
+        "steps_before": 424,
+        "steps_after": 428,
+        "epochs_before": 106,
+        "epochs_after": 107,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 62,
+      "loss": 0.5568308868504118,
+      "update": {
+        "steps_before": 428,
+        "steps_after": 432,
+        "epochs_before": 107,
+        "epochs_after": 108,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 63,
+      "loss": 0.5497025298045932,
+      "update": {
+        "steps_before": 432,
+        "steps_after": 436,
+        "epochs_before": 108,
+        "epochs_after": 109,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    },
+    {
+      "epoch": 64,
+      "loss": 0.5422884541254095,
+      "update": {
+        "steps_before": 436,
+        "steps_after": 440,
+        "epochs_before": 109,
+        "epochs_after": 110,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      }
+    }
+  ],
+  "selected_checkpoint": "output/recovery_v22_20261122/A-structural/A5-shrink-seed42/endpoint.npz",
+  "sha256": "c6dc8cce23d5859533d89c50836b7eca36f23d64a0ce7b4faae50cc21e280d40",
+  "migration_max_delta": 0.0,
+  "optimizer_preserved": true
+}

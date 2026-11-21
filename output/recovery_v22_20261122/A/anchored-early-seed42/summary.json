@@ -1,0 +1,942 @@
+{
+  "id": "anchored-early",
+  "seed": 42,
+  "original_seed": 42,
+  "metrics": {
+    "old": {
+      "macro_f1": 0.935421378965193,
+      "accuracy": 0.9807073954983923,
+      "diagnostics": {
+        "classes": [
+          "Ethanol",
+          "Ethylene",
+          "Ammonia",
+          "Acetaldehyde",
+          "Acetone",
+          "Toluene"
+        ],
+        "support": [
+          164,
+          334,
+          100,
+          109,
+          532,
+          5
+        ],
+        "per_class_f1": [
+          0.9419354838709677,
+          0.9910179640718563,
+          0.9259259259259259,
+          0.9863013698630136,
+          0.9981167608286252,
+          0.7692307692307693
+        ],
+        "per_class_recall": [
+          0.8902439024390244,
+          0.9910179640718563,
+          1.0,
+          0.9908256880733946,
+          0.9962406015037594,
+          1.0
+        ],
+        "confusion": [
+          [
+            146,
+            3,
+            13,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            331,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            100,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            108,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            530,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ]
+      }
+    },
+    "temporal": {
+      "macro_f1": 0.8764484476178079,
+      "accuracy": 0.9057492931196984,
+      "diagnostics": {
+        "classes": [
+          "Ethanol",
+          "Ethylene",
+          "Ammonia",
+          "Acetaldehyde",
+          "Acetone",
+          "Toluene"
+        ],
+        "support": [
+          971,
+          1147,
+          358,
+          345,
+          956,
+          467
+        ],
+        "per_class_f1": [
+          0.9237851662404092,
+          0.9531802120141343,
+          0.645367412140575,
+          0.8854961832061069,
+          0.9015338941118258,
+          0.9493278179937953
+        ],
+        "per_class_recall": [
+          0.9299691040164778,
+          0.9407149084568439,
+          0.5642458100558659,
+          0.8405797101449275,
+          0.952928870292887,
+          0.9828693790149893
+        ],
+        "confusion": [
+          [
+            903,
+            22,
+            5,
+            4,
+            27,
+            10
+          ],
+          [
+            1,
+            1079,
+            46,
+            0,
+            20,
+            1
+          ],
+          [
+            60,
+            1,
+            202,
+            1,
+            76,
+            18
+          ],
+          [
+            5,
+            7,
+            10,
+            290,
+            31,
+            2
+          ],
+          [
+            8,
+            8,
+            5,
+            14,
+            911,
+            10
+          ],
+          [
+            7,
+            0,
+            0,
+            1,
+            0,
+            459
+          ]
+        ]
+      }
+    },
+    "by_batch": {
+      "3": {
+        "macro_f1": 0.7757730742617541,
+        "accuracy": 0.9413619167717528,
+        "diagnostics": {
+          "classes": [
+            "Ethanol",
+            "Ethylene",
+            "Ammonia",
+            "Acetaldehyde",
+            "Acetone",
+            "Toluene"
+          ],
+          "support": [
+            365,
+            490,
+            216,
+            240,
+            275,
+            0
+          ],
+          "per_class_f1": [
+            0.9763560500695411,
+            0.9919028340080972,
+            0.7946666666666666,
+            0.987603305785124,
+            0.9041095890410958,
+            0.0
+          ],
+          "per_class_recall": [
+            0.9616438356164384,
+            1.0,
+            0.6898148148148148,
+            0.9958333333333333,
+            0.96,
+            0.0
+          ],
+          "confusion": [
+            [
+              351,
+              7,
+              5,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              490,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              149,
+              0,
+              45,
+              18
+            ],
+            [
+              0,
+              0,
+              0,
+              239,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              5,
+              3,
+              264,
+              3
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "4": {
+        "macro_f1": 0.6599274767378215,
+        "accuracy": 0.8633540372670807,
+        "diagnostics": {
+          "classes": [
+            "Ethanol",
+            "Ethylene",
+            "Ammonia",
+            "Acetaldehyde",
+            "Acetone",
+            "Toluene"
+          ],
+          "support": [
+            64,
+            43,
+            12,
+            30,
+            12,
+            0
+          ],
+          "per_class_f1": [
+            0.9523809523809523,
+            0.9655172413793104,
+            0.5333333333333333,
+            0.7083333333333334,
+            0.8,
+            0.0
+          ],
+          "per_class_recall": [
+            0.9375,
+            0.9767441860465116,
+            0.6666666666666666,
+            0.5666666666666667,
+            1.0,
+            0.0
+          ],
+          "confusion": [
+            [
+              60,
+              0,
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              42,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              8,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              10,
+              17,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "5": {
+        "macro_f1": 0.5565117482098615,
+        "accuracy": 0.7766497461928934,
+        "diagnostics": {
+          "classes": [
+            "Ethanol",
+            "Ethylene",
+            "Ammonia",
+            "Acetaldehyde",
+            "Acetone",
+            "Toluene"
+          ],
+          "support": [
+            28,
+            40,
+            20,
+            46,
+            63,
+            0
+          ],
+          "per_class_f1": [
+            0.8727272727272727,
+            0.9523809523809523,
+            0.0,
+            0.7466666666666667,
+            0.7672955974842768,
+            0.0
+          ],
+          "per_class_recall": [
+            0.8571428571428571,
+            1.0,
+            0.0,
+            0.6086956521739131,
+            0.9682539682539683,
+            0.0
+          ],
+          "confusion": [
+            [
+              24,
+              3,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              40,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              28,
+              15,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              61,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "6": {
+        "macro_f1": 0.7326621174196343,
+        "accuracy": 0.8952173913043479,
+        "diagnostics": {
+          "classes": [
+            "Ethanol",
+            "Ethylene",
+            "Ammonia",
+            "Acetaldehyde",
+            "Acetone",
+            "Toluene"
+          ],
+          "support": [
+            514,
+            574,
+            110,
+            29,
+            606,
+            467
+          ],
+          "per_class_f1": [
+            0.8872037914691943,
+            0.9176470588235294,
+            0.44776119402985076,
+            0.25,
+            0.9198717948717948,
+            0.9734888653234358
+          ],
+          "per_class_recall": [
+            0.9105058365758755,
+            0.8832752613240418,
+            0.4090909090909091,
+            0.20689655172413793,
+            0.9471947194719472,
+            0.9828693790149893
+          ],
+          "confusion": [
+            [
+              468,
+              12,
+              0,
+              1,
+              24,
+              9
+            ],
+            [
+              1,
+              507,
+              46,
+              0,
+              20,
+              0
+            ],
+            [
+              55,
+              0,
+              45,
+              1,
+              9,
+              0
+            ],
+            [
+              2,
+              5,
+              0,
+              6,
+              15,
+              1
+            ],
+            [
+              8,
+              7,
+              0,
+              10,
+              574,
+              7
+            ],
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              459
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "passed": false,
+  "training": {
+    "parent": {
+      "macro_f1": 0.935421378965193,
+      "accuracy": 0.9807073954983923
+    },
+    "selected": {
+      "macro_f1": 0.935421378965193,
+      "accuracy": 0.9807073954983923
+    },
+    "best_epoch": 0,
+    "epochs": 16,
+    "dictionary_growth": {
+      "dynamic": {
+        "old_centers": 445,
+        "added": 0,
+        "uncovered_source_rows": 0,
+        "remaining_uncovered": 0
+      },
+      "static": {
+        "old_centers": 445,
+        "added": 0,
+        "uncovered_source_rows": 0,
+        "remaining_uncovered": 0
+      }
+    },
+    "migration_max_delta": 0.0,
+    "optimizer_preserved": true,
+    "trace": [
+      {
+        "epoch": 1,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.532052120143629,
+        "steps": 444,
+        "update": {
+          "steps_before": 440,
+          "steps_after": 444,
+          "epochs_before": 110,
+          "epochs_after": 111,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 2,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.5260803113177864,
+        "steps": 448,
+        "update": {
+          "steps_before": 444,
+          "steps_after": 448,
+          "epochs_before": 111,
+          "epochs_after": 112,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 3,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.5205925933109452,
+        "steps": 452,
+        "update": {
+          "steps_before": 448,
+          "steps_after": 452,
+          "epochs_before": 112,
+          "epochs_after": 113,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 4,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.5156761487459068,
+        "steps": 456,
+        "update": {
+          "steps_before": 452,
+          "steps_after": 456,
+          "epochs_before": 113,
+          "epochs_after": 114,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 5,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.5110041987952232,
+        "steps": 460,
+        "update": {
+          "steps_before": 456,
+          "steps_after": 460,
+          "epochs_before": 114,
+          "epochs_after": 115,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 6,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.5068802035440352,
+        "steps": 464,
+        "update": {
+          "steps_before": 460,
+          "steps_after": 464,
+          "epochs_before": 115,
+          "epochs_after": 116,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 7,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.5030970986734633,
+        "steps": 468,
+        "update": {
+          "steps_before": 464,
+          "steps_after": 468,
+          "epochs_before": 116,
+          "epochs_after": 117,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 8,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.4995280322191875,
+        "steps": 472,
+        "update": {
+          "steps_before": 468,
+          "steps_after": 472,
+          "epochs_before": 117,
+          "epochs_after": 118,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 9,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.49611961069258104,
+        "steps": 476,
+        "update": {
+          "steps_before": 472,
+          "steps_after": 476,
+          "epochs_before": 118,
+          "epochs_after": 119,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 10,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.49284253277990475,
+        "steps": 480,
+        "update": {
+          "steps_before": 476,
+          "steps_after": 480,
+          "epochs_before": 119,
+          "epochs_after": 120,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 11,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.48989015591891083,
+        "steps": 484,
+        "update": {
+          "steps_before": 480,
+          "steps_after": 484,
+          "epochs_before": 120,
+          "epochs_after": 121,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 12,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.48660241073922117,
+        "steps": 488,
+        "update": {
+          "steps_before": 484,
+          "steps_after": 488,
+          "epochs_before": 121,
+          "epochs_after": 122,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 13,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.4836923086378063,
+        "steps": 492,
+        "update": {
+          "steps_before": 488,
+          "steps_after": 492,
+          "epochs_before": 122,
+          "epochs_after": 123,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 14,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.48087740324177963,
+        "steps": 496,
+        "update": {
+          "steps_before": 492,
+          "steps_after": 496,
+          "epochs_before": 123,
+          "epochs_after": 124,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 15,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.4781517972300119,
+        "steps": 500,
+        "update": {
+          "steps_before": 496,
+          "steps_after": 500,
+          "epochs_before": 124,
+          "epochs_after": 125,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      },
+      {
+        "epoch": 16,
+        "metrics": {
+          "macro_f1": 0.935421378965193,
+          "accuracy": 0.9807073954983923
+        },
+        "loss": 0.47551511616106723,
+        "steps": 504,
+        "update": {
+          "steps_before": 500,
+          "steps_after": 504,
+          "epochs_before": 125,
+          "epochs_after": 126,
+          "inherited_parameter_tensors_changed": [
+            "w1",
+            "b1",
+            "w2",
+            "b2"
+          ]
+        },
+        "range_allowed": true,
+        "life_ranges": null
+      }
+    ],
+    "search_complete": true,
+    "seconds": 1.4160497500561178,
+    "group_source": null,
+    "grouped_augmentation_enabled": false
+  },
+  "selected_checkpoint": "output/platform_margin_v21_20261121/replay/A/round-3/candidate/checkpoint.npz",
+  "sha256": "16bbfd5cc694445f1dfbb18dbfa0ddb6f8f76f97a7e7207901db2f9d21c2603f"
+}

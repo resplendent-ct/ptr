@@ -1,0 +1,443 @@
+{
+  "scope": "OFFLINE simulated host and model receipts; real SDK frames, source-only training and public validation. Not platform run.",
+  "dataset": "A",
+  "initial_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+  "rounds": [
+    {
+      "round": 1,
+      "route": "capacity64",
+      "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-1/candidate/checkpoint.npz",
+      "checkpoint_sha256": "728691f4b6cbbd2bf9bdb6929f13021b6ad7a8f82e2f36b99e0f190d426ce702",
+      "metrics": {
+        "macro_f1": 0.7197843075399111,
+        "accuracy": 0.887459807073955
+      },
+      "training": {
+        "parent": {
+          "macro_f1": 0.7140297220788709,
+          "accuracy": 0.8786173633440515
+        },
+        "selected": {
+          "macro_f1": 0.7197843075399111,
+          "accuracy": 0.887459807073955
+        },
+        "best_epoch": 10,
+        "epochs": 26,
+        "dictionary_growth": null,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 0.1032776670763269,
+        "group_source": null,
+        "grouped_augmentation_enabled": false
+      },
+      "model_calls": 1,
+      "history_ids": []
+    },
+    {
+      "round": 2,
+      "route": "shape_pair",
+      "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-2/candidate/checkpoint.npz",
+      "checkpoint_sha256": "9300e1972da79eedf033ee3202c087ed38e4d6ee8eb0f9d44f428cbb8efd3b10",
+      "metrics": {
+        "macro_f1": 0.9239549458073109,
+        "accuracy": 0.9686495176848875
+      },
+      "training": {
+        "parent": {
+          "macro_f1": 0.7197843075399111,
+          "accuracy": 0.887459807073955
+        },
+        "selected": {
+          "macro_f1": 0.9239549458073109,
+          "accuracy": 0.9686495176848875
+        },
+        "best_epoch": 7,
+        "epochs": 23,
+        "dictionary_growth": null,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 0.4066249579191208,
+        "group_source": null,
+        "grouped_augmentation_enabled": false
+      },
+      "model_calls": 1,
+      "history_ids": [
+        "offline-history-1"
+      ]
+    },
+    {
+      "round": 3,
+      "route": "margin_features",
+      "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-3/candidate/checkpoint.npz",
+      "checkpoint_sha256": "89fb15c5338b0da2cbc46c051d000d574cfdf3ece69e751ce2bec9338774b263",
+      "metrics": {
+        "macro_f1": 0.9346644709393702,
+        "accuracy": 0.979903536977492
+      },
+      "training": {
+        "parent": {
+          "macro_f1": 0.9239549458073109,
+          "accuracy": 0.9686495176848875
+        },
+        "selected": {
+          "macro_f1": 0.9346644709393702,
+          "accuracy": 0.979903536977492
+        },
+        "best_epoch": 64,
+        "epochs": 64,
+        "dictionary_growth": null,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 6.148623499902897,
+        "group_source": null,
+        "grouped_augmentation_enabled": false
+      },
+      "model_calls": 1,
+      "history_ids": [
+        "offline-history-1",
+        "offline-history-2"
+      ]
+    },
+    {
+      "round": 4,
+      "route": "margin_C50_damped",
+      "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-4/candidate/checkpoint.npz",
+      "checkpoint_sha256": "9f5ec1bcfb3e5829a33404c3a5177c85e9ee22b3d958f3d584332aa624e6f187",
+      "metrics": {
+        "macro_f1": 0.9358922606260879,
+        "accuracy": 0.9807073954983923
+      },
+      "training": {
+        "parent": {
+          "macro_f1": 0.9346644709393702,
+          "accuracy": 0.979903536977492
+        },
+        "selected": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "best_epoch": 12,
+        "epochs": 12,
+        "dictionary_growth": {
+          "dynamic": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          },
+          "static": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          }
+        },
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 1.304124707938172,
+        "group_source": null,
+        "grouped_augmentation_enabled": false
+      },
+      "model_calls": 1,
+      "history_ids": [
+        "offline-history-1",
+        "offline-history-2",
+        "offline-history-3"
+      ]
+    },
+    {
+      "round": 5,
+      "route": "margin_C100_damped",
+      "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-4/candidate/checkpoint.npz",
+      "checkpoint_sha256": "9f5ec1bcfb3e5829a33404c3a5177c85e9ee22b3d958f3d584332aa624e6f187",
+      "metrics": {
+        "macro_f1": 0.9358922606260879,
+        "accuracy": 0.9807073954983923
+      },
+      "training": {
+        "parent": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "selected": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "dictionary_growth": {
+          "dynamic": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          },
+          "static": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          }
+        },
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 0.5190006250049919,
+        "group_source": null,
+        "grouped_augmentation_enabled": false
+      },
+      "model_calls": 1,
+      "history_ids": [
+        "offline-history-1",
+        "offline-history-2",
+        "offline-history-3",
+        "offline-history-4"
+      ]
+    },
+    {
+      "round": 6,
+      "route": "fusion_lr2e-06",
+      "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-4/candidate/checkpoint.npz",
+      "checkpoint_sha256": "9f5ec1bcfb3e5829a33404c3a5177c85e9ee22b3d958f3d584332aa624e6f187",
+      "metrics": {
+        "macro_f1": 0.9358922606260879,
+        "accuracy": 0.9807073954983923
+      },
+      "training": {
+        "parent": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "selected": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "best_epoch": 0,
+        "epochs": 16,
+        "dictionary_growth": {
+          "dynamic": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          },
+          "static": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          }
+        },
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 1.563224249985069,
+        "group_source": null,
+        "grouped_augmentation_enabled": false
+      },
+      "model_calls": 1,
+      "history_ids": [
+        "offline-history-1",
+        "offline-history-2",
+        "offline-history-3",
+        "offline-history-4",
+        "offline-history-5"
+      ]
+    },
+    {
+      "round": 7,
+      "route": "fusion_lr1e-05",
+      "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-4/candidate/checkpoint.npz",
+      "checkpoint_sha256": "9f5ec1bcfb3e5829a33404c3a5177c85e9ee22b3d958f3d584332aa624e6f187",
+      "metrics": {
+        "macro_f1": 0.9358922606260879,
+        "accuracy": 0.9807073954983923
+      },
+      "training": {
+        "parent": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "selected": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "best_epoch": 0,
+        "epochs": 16,
+        "dictionary_growth": {
+          "dynamic": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          },
+          "static": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          }
+        },
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 1.5712541249813512,
+        "group_source": null,
+        "grouped_augmentation_enabled": false
+      },
+      "model_calls": 1,
+      "history_ids": [
+        "offline-history-1",
+        "offline-history-2",
+        "offline-history-3",
+        "offline-history-4",
+        "offline-history-5",
+        "offline-history-6"
+      ]
+    },
+    {
+      "round": 8,
+      "route": "fusion_lr2e-05",
+      "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-4/candidate/checkpoint.npz",
+      "checkpoint_sha256": "9f5ec1bcfb3e5829a33404c3a5177c85e9ee22b3d958f3d584332aa624e6f187",
+      "metrics": {
+        "macro_f1": 0.9358922606260879,
+        "accuracy": 0.9807073954983923
+      },
+      "training": {
+        "parent": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "selected": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "best_epoch": 0,
+        "epochs": 16,
+        "dictionary_growth": {
+          "dynamic": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          },
+          "static": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          }
+        },
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 1.9177962079411373,
+        "group_source": null,
+        "grouped_augmentation_enabled": false
+      },
+      "model_calls": 1,
+      "history_ids": [
+        "offline-history-1",
+        "offline-history-2",
+        "offline-history-3",
+        "offline-history-4",
+        "offline-history-5",
+        "offline-history-6",
+        "offline-history-7"
+      ]
+    },
+    {
+      "round": 9,
+      "route": "margin_C50_damped",
+      "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-4/candidate/checkpoint.npz",
+      "checkpoint_sha256": "9f5ec1bcfb3e5829a33404c3a5177c85e9ee22b3d958f3d584332aa624e6f187",
+      "metrics": {
+        "macro_f1": 0.9358922606260879,
+        "accuracy": 0.9807073954983923
+      },
+      "training": {
+        "parent": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "selected": {
+          "macro_f1": 0.9358922606260879,
+          "accuracy": 0.9807073954983923
+        },
+        "best_epoch": 0,
+        "epochs": 12,
+        "dictionary_growth": {
+          "dynamic": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          },
+          "static": {
+            "old_centers": 445,
+            "added": 0,
+            "uncovered_source_rows": 0,
+            "remaining_uncovered": 0
+          }
+        },
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 1.4751105830073357,
+        "group_source": null,
+        "grouped_augmentation_enabled": false
+      },
+      "model_calls": 1,
+      "history_ids": [
+        "offline-history-1",
+        "offline-history-2",
+        "offline-history-3",
+        "offline-history-4",
+        "offline-history-5",
+        "offline-history-6",
+        "offline-history-7",
+        "offline-history-8"
+      ]
+    },
+    {
+      "round": 10,
+      "route": "retain_parent",
+      "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-4/candidate/checkpoint.npz",
+      "checkpoint_sha256": "9f5ec1bcfb3e5829a33404c3a5177c85e9ee22b3d958f3d584332aa624e6f187",
+      "metrics": {
+        "macro_f1": 0.9358922606260879,
+        "accuracy": 0.9807073954983923
+      },
+      "training": null,
+      "model_calls": 1,
+      "history_ids": [
+        "offline-history-1",
+        "offline-history-2",
+        "offline-history-3",
+        "offline-history-4",
+        "offline-history-5",
+        "offline-history-6",
+        "offline-history-7",
+        "offline-history-8",
+        "offline-history-9"
+      ]
+    }
+  ],
+  "selected_checkpoint": "output/recovery_v22_20261122/replay/A/round-4/candidate/checkpoint.npz",
+  "selected_sha256": "9f5ec1bcfb3e5829a33404c3a5177c85e9ee22b3d958f3d584332aa624e6f187",
+  "source_rows": 445,
+  "seconds": 26.07146491704043,
+  "paid_calls": 0,
+  "platform_submissions": 0,
+  "local_temporal_development": {
+    "macro_f1": 0.8822366568769326,
+    "accuracy": 0.9076343072573044
+  },
+  "temporal_data_used_by_runtime": false,
+  "sealed_test_scored": false
+}

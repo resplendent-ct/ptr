@@ -1,0 +1,108 @@
+{
+  "parent_sha256": "16bbfd5cc694445f1dfbb18dbfa0ddb6f8f76f97a7e7207901db2f9d21c2603f",
+  "configs": [
+    {
+      "id": "lr2e-05-fixed",
+      "learning_rate": 2e-05,
+      "fixed_endpoint": true,
+      "anchor": 1.0,
+      "weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "lr2e-05-early",
+      "learning_rate": 2e-05,
+      "fixed_endpoint": false,
+      "anchor": 1.0,
+      "weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "lr0.0001-fixed",
+      "learning_rate": 0.0001,
+      "fixed_endpoint": true,
+      "anchor": 1.0,
+      "weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "lr0.0001-early",
+      "learning_rate": 0.0001,
+      "fixed_endpoint": false,
+      "anchor": 1.0,
+      "weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "balanced-early",
+      "learning_rate": 2e-05,
+      "fixed_endpoint": false,
+      "anchor": 1.0,
+      "weights": [
+        0.9077852576871218,
+        0.8699440907831005,
+        0.9452905887549897,
+        1.5723301886761007,
+        1.0293317295817757,
+        1.0011254927591506
+      ]
+    },
+    {
+      "id": "anchored-early",
+      "learning_rate": 2e-05,
+      "fixed_endpoint": false,
+      "anchor": 5.0,
+      "weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "max_epochs": 48,
+  "patience": 16,
+  "training": "Batch1 only",
+  "development": "Batch2 early stop; Batch3-6 development ranking; all reused, not independent tests.",
+  "sealed_batches": [
+    7,
+    8,
+    9,
+    10
+  ],
+  "sealed_scored": false,
+  "selection": "Require old and temporal Macro-F1 >= parent and accuracy >= parent, plus temporal accuracy strictly improves. Rank temporal accuracy. Confirm chosen arm on seeds42/43/44; deploy fixed seed42 only if all pass.",
+  "hidden_accuracy_target": 0.9,
+  "source_rows": 445,
+  "data_sha256": {
+    "cpu-a-guide-20261110-v1/public/train.jsonl": "c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+    "cpu-a-guide-20261110-v1/public/validation.jsonl": "6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee",
+    "data/local-temporal-validation-20261121/validation.jsonl": "ec5b882d3674794ae97ccf7518414a5ab02d5ebb9d71bb8edec3945127b0f482"
+  }
+}
