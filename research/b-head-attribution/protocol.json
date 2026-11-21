@@ -1,0 +1,14 @@
+{
+  "parent": "official B checkpoint c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+  "reference": "research/rsi-stage-search/b-paired.json",
+  "hypothesis": "The source-trained polynomial prediction head accounts for the bulk of the v15 gain over clean_polish on the official public validation projection.",
+  "endpoint_intervention": "Predict twice from the same trained v15 checkpoint, with its learned mixture and with polynomial influence zero. Preserve all trained arrays, and use all validation rows for both predictions.",
+  "prospective_change": "Compare the existing 0.10 mixture against 0.25 (the existing v15 checkpoint schema maximum), without fitting the weight or searching a grid on validation.",
+  "control": "v15_anchor",
+  "candidate": "v15_poly25",
+  "seeds": [42, 43, 44],
+  "replication_seeds": [142, 143, 144],
+  "paired_budget_per_seed": {"epochs": 32, "optimizer_steps": 1760, "learning_rate": 0.00001},
+  "promotion_evidence": "Mean RMSE and MAE improve against 0.10 on both seed sets, at least two paired seeds improve on both metrics per set, and both arms have identical trained tensors and zero-head predictions for each seed. Report all devices, the equal-device error and losses even if aggregate improves.",
+  "boundary": "Only the official B train and public validation splits. Simulated proposer, prespecified control. New seeds measure optimizer sensitivity on the same devices. No hidden or external audit data, paid service, or contest deployment."
+}
