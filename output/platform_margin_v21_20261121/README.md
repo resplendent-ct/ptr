@@ -1,3 +1,7 @@
+## Platform launch receipt
+
+2026-11-21 21:41:11 +08:00: platform submission **v6** (source v21, image 6) passed basic validation and one trial entered preparation, step 1/4. Quota is now 5/10 used, 5 remaining. Hidden scores and compliance review are pending. No formal evaluation or second trial was started. See `submission-receipt.json`.
+
 # v21: source-only margin continuation and one real Qwen round
 
 A Batch 3-6 pooled development accuracy is **90.57%**, Macro-F1 **0.876448** from the official checkpoint replay. The one real Qwen-directed 16-epoch continuation endpoint scored **90.48%** and was rejected by the parent guard; the 90.57% parent was retained. Local v20 best is 90.95%, a different training chain. These are not platform hidden scores.
