@@ -29,4 +29,4 @@
 
 后续经用户单独授权完成的 Batch 3–6 本地验证，进一步显示 v17 泛化很差，详见 `../A_batch_audit_20261121/local-validation/REPORT.md`。这次新验证不用于追溯改选本轮失败候选。
 
-所有失败方案和逐 epoch 曲线已同步 [SwanLab](https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/i49wmpiw)。源程序为 `training/A_drift_v18_20261121/experiment.py`；本轮没有付费模型调用，没有平台提交或试运行。
+所有失败方案和逐 epoch 曲线已同步 [SwanLab](https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/i49wmpiw)。源程序为 `training/A_drift_v18_20261121/experiment.py`；这 9 组抗漂移试验没有付费模型调用，没有平台提交或试运行。后续另行完成的一次 Qwen 固定方案复现见 `../A_batch_audit_20261121/qwen-reproduction/REPORT.md`。

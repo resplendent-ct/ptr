@@ -46,6 +46,6 @@
 
 ## 本次执行状态
 
-新验证完成 1 次（两个预先冻结的模型各预测一遍）；封存测试评测 0 次；平台提交和试运行 0 次。Qwen 已准备好固定复现请求，当前因缺少可用凭据、读取浏览器密钥页被自动审批拒绝而等待用户明确授权，尚未调用。其最高费用预留估计为 ¥0.03305752，沿用已有 ¥50 总预算，不重置额度，也不把预留当实际账单。
+新验证完成 1 次（两个预先冻结的模型各预测一遍）；封存测试评测 0 次；平台提交和试运行 0 次。用户补充凭据使用授权并提供凭据后，已完成 **1 次真实 Qwen Sampler 请求及 64 epoch 本地续训复现**。复现后的参数、Adam 状态、元数据、检查点 SHA-256 与原 v17 完全一致。此次响应记录为输入 508 token、输出 48 token；最高费用预留为 ¥0.03305752，沿用已有 ¥50 总预算，累计预留 ¥7.42786168，不把预留当实际账单。没有再次评测新验证集。详细记录见 [Qwen 复现报告](qwen-reproduction/REPORT.md)。
 
-SwanLab：[审计记录](https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/4fvpukou)、[新验证记录](https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/m0txuowt)、[抗漂移实验](https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/i49wmpiw)。抗漂移试验先于新验证，全部仅用官方 Batch 1 训练、Batch 2 开发检查，9 组均未过保留门槛，未替换 v17。
+SwanLab：[审计记录](https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/4fvpukou)、[新验证记录](https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/m0txuowt)、[抗漂移实验](https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/i49wmpiw)、[Qwen 复现](https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/urxrpfx7)，全部已回读核验。抗漂移试验先于新验证，全部仅用官方 Batch 1 训练、Batch 2 开发检查，9 组均未过保留门槛，未替换 v17。
