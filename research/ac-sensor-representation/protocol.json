@@ -1,0 +1,12 @@
+{
+  "seeds": [42,43,44],
+  "hypothesis_A": "Removing the per-measurement across-sensor common log-amplitude for each of eight descriptors can improve transfer to later batches.",
+  "hypothesis_C": "The same sensor deviation has different meaning across operating settings. A source-fitted within-regime sensor representation should improve held-engine RUL prediction.",
+  "controls": {"A": ["gas_absolute", "gas_relative"], "C": ["engine_global", "engine_regime"]},
+  "training": "Official parent and train split only. Both arms use matched clean_polish backbone updates, learning rate 0.0001, seed and single source-only ridge fit. No validation tuning. Fixed output blend 80% readout, 20% continued backbone.",
+  "epochs": {"A": 4, "C": 2},
+  "readout": "A: Gaussian kernel ridge on source log magnitudes with a 0.1 diagonal penalty. C: 192 Gaussian landmarks plus linear and squared sensor terms and six condition indicators, ridge with unit penalty. Same source landmark indices in both arms.",
+  "validation_A": "Report Batch 2 and the previously opened local Batch 3-6, per batch and pooled six-class Macro-F1 and accuracy. Batch 7-10 remain sealed. Support a relative-feature claim only if it beats the absolute head on pooled temporal F1 and accuracy in >=2/3 seeds (including seed 42) and in the mean.",
+  "validation_C": "Official engine-disjoint validation. Require lower pooled RMSE and non-increasing MAE in >=2/3 seeds including seed 42 and mean. Report all four FD subsets, number of engines improved, NASA and p95 overestimate. Compare to the published retained developmental C checkpoint separately.",
+  "deployment": "Local research candidates. Compare both with their true matched backbone (head off) and prior reported scores. Retain negative results; no paid or competition runs."
+}
