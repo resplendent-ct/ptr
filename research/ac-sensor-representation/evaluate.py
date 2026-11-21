@@ -136,6 +136,8 @@ def verify(root, task, temporal, stage, replication):
         "parent_sha256": parent_hash,
         "code": node["environment"],
         "seeds": node["seeds"],
+        "stage": stage,
+        "selected_on_official": event("next_node_chosen")["selected"],
         "parent": previous,
         "arms": {},
     }
@@ -199,6 +201,24 @@ def verify(root, task, temporal, stage, replication):
             for name, p in data.items():
                 score, devices = evaluate(task, model, p)
                 item[name] = score
+                if stage == "pair" and label == "A":
+                    base = model.predict_backbone(p[0])
+                    fitted = model.predict(p[0])
+                    pair = [model.meta["classes"].index(k) for k in ("Ethanol", "Acetaldehyde")]
+                    inside = np.isin(base.argmax(1), pair)
+                    np.testing.assert_array_equal(fitted[~inside], base[~inside])
+                    np.testing.assert_array_equal(
+                        np.delete(fitted, pair, axis=1), np.delete(base, pair, axis=1)
+                    )
+                    np.testing.assert_allclose(
+                        fitted[:, pair].sum(1), base[:, pair].sum(1), atol=1e-14, rtol=0
+                    )
+                    item[name]["scope_check"] = {
+                        "eligible_rows": int(inside.sum()),
+                        "unchanged_outside": int((~inside).sum()),
+                        "changed_class": int((fitted.argmax(1) != base.argmax(1)).sum()),
+                    }
+                    item["matched_readout_sha256"] = heads[seed]
                 if label == "B":
                     item[name + "_backbone"] = evaluate(task, model, p, True)[0]
                 if name == "official":
@@ -216,8 +236,26 @@ def verify(root, task, temporal, stage, replication):
             if i == 0:
                 item["sdk_declared_code_files"] = sdk_check(app, task, state, data["official"][3], model)
             records.append(item)
-        result["arms"][route] = {"commitment": commitment, "records": records}
+        result["arms"][route] = {
+            "commitment": commitment,
+            "nonce": sealed["nonce"],
+            "committed_payload": {k: sealed[k] for k in ("scores", "metrics")},
+            "records": records,
+        }
     return result
+
+
+def publish(path, result):
+    if path.suffix == ".jsonl":
+        lines = [{"event": "experiment", **{k: v for k, v in result.items() if k != "arms"}}]
+        for route, data in result["arms"].items():
+            lines.append(
+                {"event": "commitment", "route": route, **{k: v for k, v in data.items() if k != "records"}}
+            )
+            lines.extend({"event": "endpoint", "route": route, **record} for record in data["records"])
+        atomic(path, b"\n".join(encoded(line) for line in lines) + b"\n")
+    else:
+        atomic(path, (json.dumps(result, indent=2, allow_nan=False) + "\n").encode())
 
 
 if __name__ == "__main__":
@@ -229,14 +267,4 @@ if __name__ == "__main__":
     parser.add_argument("--replication", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    atomic(
-        args.output,
-        (
-            json.dumps(
-                verify(args.run, args.task, args.temporal, args.stage, args.replication),
-                indent=2,
-                allow_nan=False,
-            )
-            + "\n"
-        ).encode(),
-    )
+    publish(args.output, verify(args.run, args.task, args.temporal, args.stage, args.replication))
