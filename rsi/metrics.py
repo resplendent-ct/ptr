@@ -1,5 +1,6 @@
 """Public validation diagnostics and paired promotion at fixed seed endpoints."""
 
+import copy
 import math
 from statistics import mean
 
@@ -38,6 +39,22 @@ def validation_metrics(task, model, data, metadata):
             break
         groups.setdefault(key, []).append(i)
     result["devices"] = {key: errors(err[indices]) for key, indices in groups.items()}
+    if task == "B":
+        if groups:
+            for key, indices in groups.items():
+                result["devices"][key]["rows"] = len(indices)
+            result["equal_device_rmse"] = math.sqrt(mean(d["rmse"] ** 2 for d in result["devices"].values()))
+        head = model.meta.get("source_polynomial")
+        if head:
+            # An intervention on the trained endpoint. All trained arrays and other heads are identical.
+            off = copy.copy(model)
+            off.meta = model.meta | {"source_polynomial": head | {"strength": 0.0}}
+            off_err = off.predict(data["x"]) - target
+            result["polynomial_ablation"] = {
+                "strength": head["strength"],
+                "off": errors(off_err),
+                "off_devices": {key: errors(off_err[indices]) for key, indices in groups.items()},
+            }
     if task == "C":
         result.update(
             nasa=float(np.expm1(np.where(err < 0, -err / 13, err / 10)).sum()),
@@ -47,7 +64,10 @@ def validation_metrics(task, model, data, metadata):
 
 
 def brief(metrics):
-    result = {k: v for k, v in metrics.items() if k != "devices"}
+    result = {k: v for k, v in metrics.items() if k not in ("devices", "polynomial_ablation")}
+    if "polynomial_ablation" in metrics:
+        ablation = metrics["polynomial_ablation"]
+        result["polynomial_head"] = {"strength": ablation["strength"], "off": ablation["off"]}
     if metrics.get("devices"):
         name, worst = max(metrics["devices"].items(), key=lambda item: item[1]["rmse"])
         result["worst_device"] = {"name": name, **worst}
@@ -58,9 +78,13 @@ def paired_diagnostics(base, branch):
     """Pair by seed first, then summarize changes over the same public examples."""
     pairs = list(zip(branch, base, strict=True))
     changes = {}
-    for name in ("accuracy", "mae", "nasa", "overestimate_p95"):
-        if name in base[0]:
+    for name in ("accuracy", "mae", "nasa", "overestimate_p95", "equal_device_rmse"):
+        if name in base[0] and all(name in m for m in branch):
             changes[name] = mean(m[name] - b[name] for m, b in pairs)
+    if all("polynomial_ablation" in m for m in branch):
+        changes["polynomial_off_minus_on"] = {
+            k: mean(m["polynomial_ablation"]["off"][k] - m[k] for m in branch) for k in ("rmse", "mae")
+        }
     if base[0].get("devices"):
         devices = {
             k: mean(m["devices"][k]["rmse"] - b["devices"][k]["rmse"] for m, b in pairs)
