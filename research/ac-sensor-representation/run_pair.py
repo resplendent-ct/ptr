@@ -15,11 +15,18 @@ from rsi.storage import read
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=("A", "C"))
-    parser.add_argument("stage", choices=("primary", "followup"))
+    parser.add_argument("stage", choices=("primary", "followup", "pair"))
     parser.add_argument("--runs", type=Path, default=Path("runs"))
     args = parser.parse_args()
     cfg = yaml.safe_load((ROOT / f"rsi.{args.task.lower()}-sensors.yaml").read_bytes())
     cfg["dataset"] = str(ROOT / cfg["dataset"])
+    if args.stage == "pair":
+        if args.task != "A":
+            parser.error("The pair-scope experiment is A only")
+        recipe = read(Path(__file__).with_name("pair-scope.json"))
+        cfg["mutable_space"]["route"] = [recipe["control"], recipe["candidate"]]
+        cfg["parameters"]["route"] = recipe["control"]
+        cfg["goal"] = recipe["hypothesis"]
     if args.stage == "followup":
         recipe = read(Path(__file__).with_name("followup.json"))[args.task]
         cfg["mutable_space"]["route"] = [recipe["control"], recipe["candidate"]]

@@ -109,6 +109,10 @@ def verify(root, task, temporal, stage):
         recipe = read(Path(__file__).with_name("followup.json"))[task]
         routes = [recipe["control"], recipe["candidate"]]
         parent_hash = recipe.get("parent_sha256", parent_hash)
+    if stage == "pair":
+        require(task == "A", "The pair-scope experiment is A only")
+        recipe = read(Path(__file__).with_name("pair-scope.json"))
+        routes = [recipe["control"], recipe["candidate"]]
     require(
         all(node["files"][f"{s}.npz"] == parent_hash for s in node["seeds"]), "Unexpected initial checkpoint"
     )
@@ -213,7 +217,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=("A", "C"))
     parser.add_argument("run", type=Path)
-    parser.add_argument("--stage", choices=("primary", "followup"), default="primary")
+    parser.add_argument("--stage", choices=("primary", "followup", "pair"), default="primary")
     parser.add_argument("--temporal", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

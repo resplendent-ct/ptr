@@ -2,7 +2,7 @@
 
 import numpy as np
 
-KINETIC_ROUTES = ("gas_dynamics", "gas_kinetics")
+KINETIC_ROUTES = ("gas_dynamics", "gas_kinetics", "gas_pair_kinetics")
 GAS_ROUTES = ("gas_absolute", "gas_relative", *KINETIC_ROUTES)
 ENGINE_ROUTES = ("engine_global", "engine_regime", "engine_residual")
 SENSOR_FORMAT = "ptr.sensor-readout.v1"
@@ -24,7 +24,7 @@ def gas_signal(x, route):
         measured = measured - measured.mean(axis=1, keepdims=True)
     if route in KINETIC_ROUTES:
         dynamics = measured[:, :, 2:]
-        measured = dynamics - measured[:, :, :1] if route == "gas_kinetics" else dynamics
+        measured = dynamics if route == "gas_dynamics" else dynamics - measured[:, :, :1]
     return measured.reshape(len(x), -1)
 
 
@@ -228,6 +228,17 @@ class SensorReadoutMixin:
         if h["route"] in GAS_ROUTES:
             p = np.maximum(out, 1e-6)
             p /= p.sum(1, keepdims=True)
+            if h["route"] == "gas_pair_kinetics":
+                pair = [self.meta["classes"].index(k) for k in ("Ethanol", "Acetaldehyde")]
+                rows = np.flatnonzero(np.isin(base.argmax(1), pair))
+                selected = np.ix_(rows, pair)
+                prior = base[selected]
+                evidence = p[selected]
+                result = base.copy()
+                result[selected] = 0.2 * prior + 0.8 * prior.sum(1, keepdims=True) * evidence / evidence.sum(
+                    1, keepdims=True
+                )
+                return result
             return 0.2 * base + 0.8 * p
         if h["route"] == "engine_residual":
             return np.maximum(0, base + 0.8 * out[:, 0] * self.meta["target_scale"])
