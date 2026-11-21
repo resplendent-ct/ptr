@@ -183,6 +183,19 @@ def local_round(root, c, k, events, opened):
         )
         result = table(["种子", "基线", "模型 A", "人工 B", "A − B"], values)
         comp = records.get(("comparison", None), {})
+        if effects := comp.get("bearing_comparison"):
+            devices = effects["devices"]
+            result += (
+                f"<p>按单根轴承的配对 RMSE，模型方案领先 {effects['devices_favoring_A']} 根，"
+                f"人工方案领先 {effects['devices_favoring_B']} 根，共 {len(devices)} 根。</p>"
+            )
+            result += table(
+                ["轴承", "验证行数", "样本占比", "RMSE 差（A − B，分钟）"],
+                [
+                    (name, d["rows"], f"{d['row_share']:.1%}", f"{d['rmse_A_minus_B']:+.3f}")
+                    for name, d in devices.items()
+                ],
+            )
         if any(comp.get("diagnostics", {}).values()):
             result += detail(
                 "相对父节点的诊断指标变化（分支减基线）", "<pre>" + pretty(comp["diagnostics"]) + "</pre>"

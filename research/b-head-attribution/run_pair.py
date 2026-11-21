@@ -27,8 +27,17 @@ def main():
         path = Path(temp) / "config.yaml"
         path.write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
         # The no-change control is fixed before branch A starts and receives the same training budget.
-        cmd = [sys.executable, "-m", "rsi", "run", f"head-{args.sample}",
-               "--runs", str(args.runs.resolve()), "--config", str(path)]
+        cmd = [
+            sys.executable,
+            "-m",
+            "rsi",
+            "run",
+            f"head-{args.sample}",
+            "--runs",
+            str(args.runs.resolve()),
+            "--config",
+            str(path),
+        ]
         subprocess.run(cmd, input=b'edit\n{"changes":[]}\n', check=True)
 
 

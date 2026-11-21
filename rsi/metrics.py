@@ -103,6 +103,34 @@ def paired_diagnostics(base, branch):
     return changes
 
 
+def paired_bearing_effects(branch_a, branch_b):
+    """Explain the A/B difference on matched devices after both endpoints are revealed."""
+    pairs = list(zip(branch_a, branch_b, strict=True))
+    devices = pairs[0][0].get("devices", {}) if pairs else {}
+    if not devices or any("rows" not in d for d in devices.values()):
+        return {}
+    counts = {name: d["rows"] for name, d in devices.items()}
+    for a, b in pairs:
+        for endpoint in (a, b):
+            if {k: d.get("rows") for k, d in endpoint.get("devices", {}).items()} != counts:
+                return {}  # Legacy or incomplete diagnostics cannot establish a matched projection.
+    total = sum(counts.values())
+    effects = {}
+    for name, rows in counts.items():
+        rmse_pairs = [(a["devices"][name]["rmse"], b["devices"][name]["rmse"]) for a, b in pairs]
+        effects[name] = {
+            "rows": rows,
+            "row_share": rows / total,
+            "rmse_A_minus_B": mean(x - y for x, y in rmse_pairs),
+            "pooled_mse_A_minus_B_contribution": rows / total * mean(x * x - y * y for x, y in rmse_pairs),
+        }
+    return {
+        "devices": effects,
+        "devices_favoring_A": sum(d["rmse_A_minus_B"] < 0 for d in effects.values()),
+        "devices_favoring_B": sum(d["rmse_A_minus_B"] > 0 for d in effects.values()),
+    }
+
+
 def guarded_choice(config, baseline, revealed):
     synthetic = config["backend"] == "mock"
     up = synthetic or config["task"] == "A"

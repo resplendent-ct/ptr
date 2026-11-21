@@ -47,6 +47,13 @@ def ptr(seed, state, params, train, budget, c, inputs):
         training = data("train.jsonl")
         if set(training["ids"]) & set(valid["ids"]):
             raise ValueError("Training and validation IDs overlap")
+        if (
+            key == "B"
+            and training.get("group_membership_known")
+            and valid.get("group_membership_known")
+            and set(training["groups"]) & set(valid["groups"])
+        ):
+            raise ValueError("Training and validation bearings overlap")
         per_epoch = math.ceil(len(training["y"]) / model.meta["batch_size"])
         epochs = min(budget["epochs"], budget["steps"] // per_epoch)
         if epochs < 1:
