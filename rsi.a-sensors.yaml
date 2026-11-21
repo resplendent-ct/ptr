@@ -1,0 +1,13 @@
+goal: 检验同一次气体测量中去除共同幅度对时间漂移的影响
+backend: ptr
+driver: mock
+task: A
+dataset: cpu-a-guide-20261110-v1
+rounds: 1
+seeds: [42, 43, 44]
+next_node_policy: best_guarded
+parameters: {learning_rate: 0.0001, route: gas_absolute}
+mutable_space:
+  route: [gas_absolute, gas_relative]
+  learning_rate: [0.0001, 0.0001]
+budget: {epochs: 4, steps: 16, seconds: 360, total_steps: 96}
