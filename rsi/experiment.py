@@ -13,7 +13,7 @@ import yaml
 from cryptography.fernet import Fernet
 
 from . import planning
-from .config import ROOT, V9, environment
+from .config import ROOT, environment, runtime_for
 from .decision_view import write_local_view
 from .storage import (
     Journal,
@@ -112,10 +112,14 @@ def _build(root, c):
         inputs = stage / "inputs"
         if c["backend"] == "ptr":
             data = Path(c["dataset"])
-            for path in V9.rglob("*.py"):
-                destination = inputs / "v9" / path.relative_to(V9)
+            runtime = runtime_for(c)
+            for path in runtime.rglob("*.py"):
+                destination = inputs / "runtime" / path.relative_to(runtime)
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, destination)
+            if "route" in c["mutable_space"]:
+                protocol = read(ROOT / "output/continuation_averaging_v15_20261120/protocol.json")
+                atomic(inputs / "v15-plan.json", encoded(protocol["plans"]["B"]))
             for name in ("train", "validation"):
                 dst = inputs / (name + ".jsonl")
                 shutil.copyfile(data / "public" / dst.name, dst)
@@ -133,6 +137,7 @@ def _build(root, c):
             "node_id": "N1",
             "parameters": c["parameters"],
             "baseline": base["scores"],
+            "metrics": base["metrics"],
             "history": [],
             "environment": environment(),
             "seeds": c["seeds"],
@@ -376,7 +381,13 @@ class Experiment:
             try:
                 result = compute(c, work, root / "inputs", params, True)
                 inspect_node(root, k, self.j)
-                commitment = seal(sealed, self.key, result.pop("scores"), result.pop("training_curve"))
+                commitment = seal(
+                    sealed,
+                    self.key,
+                    result.pop("scores"),
+                    result.pop("training_curve"),
+                    result.pop("metrics"),
+                )
                 atomic(work / "parameters.json", encoded(params))
                 receipt = dict(commitment=commitment, files=tree(work), **result)
                 atomic(work / "receipt.json", encoded(receipt))
@@ -467,7 +478,7 @@ class Experiment:
             result = {}
             for label in ("A", "B"):
                 if skip and label == "B":
-                    result[label] = {"scores": node["baseline"]}
+                    result[label] = {"scores": node["baseline"], "metrics": node.get("metrics", [])}
                 else:
                     seal_info = self.rows("score_sealed", label)[0]
                     result[label] = unseal(
@@ -478,7 +489,18 @@ class Experiment:
 
         revealed = self.once("score_revealed", reveal)
         pair = [revealed[b]["scores"] for b in ("A", "B")]
-        comp = self.once("comparison", lambda: comparison(pair, node["baseline"]))
+
+        def compare():
+            from .metrics import paired_diagnostics
+
+            stats = comparison(pair, node["baseline"])
+            if node.get("metrics"):
+                stats["diagnostics"] = {
+                    b: paired_diagnostics(node["metrics"], revealed[b]["metrics"]) for b in ("A", "B")
+                }
+            return stats
+
+        comp = self.once("comparison", compare)
         up = c["backend"] == "mock" or c["task"] == "A"
 
         def choose():
@@ -489,6 +511,10 @@ class Experiment:
                 label = ""
                 while label not in ("A", "B"):
                     label = self.ask("下一节点 A / B > ").strip().upper()
+            elif policy == "best_guarded":
+                from .metrics import guarded_choice
+
+                return guarded_choice(c, node["metrics"], revealed) | {"policy": policy}
             elif policy == "best":
                 label = "A" if comp["A_B"]["mean"] * (1 if up else -1) >= 0 else "B"
             else:
@@ -497,7 +523,11 @@ class Experiment:
 
         chosen = self.once("next_node_chosen", choose)["selected"]
         selected = root / "branches" / f"{k}-{chosen}"
-        src = root / "nodes" / f"N{k}" / "state" if skip and chosen == "B" else selected
+        src = (
+            root / "nodes" / f"N{k}" / "state"
+            if chosen == "baseline" or (skip and chosen == "B")
+            else selected
+        )
         dest = root / "nodes" / f"N{k + 1}"
         history = {
             "round": k,
@@ -522,7 +552,8 @@ class Experiment:
                 meta = node | {
                     "node_id": dest.name,
                     "parameters": read(state / "parameters.json"),
-                    "baseline": revealed[chosen]["scores"],
+                    "baseline": node["baseline"] if chosen == "baseline" else revealed[chosen]["scores"],
+                    "metrics": node["metrics"] if chosen == "baseline" else revealed[chosen]["metrics"],
                     "files": tree(state),
                     "training_summary": metrics,
                     "history": node["history"] + [history],

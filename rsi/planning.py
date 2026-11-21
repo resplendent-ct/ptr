@@ -24,6 +24,10 @@ SCHEMA = {
 
 def messages(c, node, error=None):
     summary = {k: node[k] for k in ("node_id", "parameters", "baseline", "seeds", "training_summary")}
+    if node.get("metrics"):
+        from .metrics import brief
+
+        summary["public_diagnostics"] = [brief(m) for m in node["metrics"]]
     summary.update(
         data_sha256=digest(encoded(node["data"])),
         code_commit=node["environment"]["commit"],
@@ -70,10 +74,11 @@ def apply(plan, current, space):
         if not isinstance(path, str) or path not in space or path in seen:
             raise ValueError("Forbidden or duplicate path: " + str(path))
         value = change["to"]
-        if not number(change["from"]) or change["from"] != current[path]:
+        if type(change["from"]) is bool or change["from"] != current[path]:
             raise ValueError("Stale starting value: " + path)
         low, high = space[path]
-        if not number(value) or not low <= value <= high:
+        allowed = value in space[path] if path == "route" else number(value) and low <= value <= high
+        if not allowed:
             raise ValueError("Value outside allowed range: " + path)
         seen.add(path)
         new[path] = value
@@ -95,13 +100,19 @@ def parse(raw, current, space):
 
 def call(c, prompt, current, request_id):
     if c["driver"] == "mock":
-        path = next(iter(c["mutable_space"]))
+        path = "route" if "route" in c["mutable_space"] else next(iter(c["mutable_space"]))
         low, high = c["mutable_space"][path]
-        value = max(low, min(high, current[path] * 1.2))
+        value = (
+            (high if current[path] == low else low)
+            if path == "route"
+            else max(low, min(high, current[path] * 1.2))
+        )
         result = dict(
             SCHEMA,
             analysis="Inspect the current baseline.",
-            rationale="Test a bounded parameter increase.",
+            rationale="Compare the other registered route at the same budget."
+            if path == "route"
+            else "Test a bounded parameter increase.",
             expected_effect="Measure paired validation change.",
             risks="May overshoot.",
             confidence=0.55,

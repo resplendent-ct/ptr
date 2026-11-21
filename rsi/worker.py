@@ -24,16 +24,21 @@ def mock(seed, state, params, train, budget):
 
 
 def ptr(seed, state, params, train, budget, c, inputs):
-    source = inputs / "v9"
+    source = inputs / "runtime" if (inputs / "runtime").exists() else inputs / "v9"
     sys.path[:0] = [str(source), str(source / "official-sdk")]
     import contest_submission as app
 
     key = c["task"]
     model = app.backend(key).load(state)
 
+    metadata = []
+
     def data(name):
         with (inputs / name).open(encoding="utf-8") as stream:
-            return app.rows_data((json.loads(line) for line in stream if line.strip()), model)
+            rows = [json.loads(line) for line in stream if line.strip()]
+        if name == "validation.jsonl":
+            metadata.extend(row.get("meta") or {} for row in rows)
+        return app.rows_data(rows, model)
 
     valid = data("validation.jsonl")
     used = 0
@@ -47,14 +52,38 @@ def ptr(seed, state, params, train, budget, c, inputs):
         if epochs < 1:
             raise ValueError("Step budget cannot fit one complete epoch")
         model.meta["seed"] = seed
-        plan = app.plans_for(key, model)["clean_polish"] | params
+        anchored = params.get("route") == "v15_anchor"
+        teacher = None
+        if anchored:
+            from source_polynomial import initialize
+
+            plan = json.loads((inputs / "v15-plan.json").read_bytes())
+            plan.update(training_seed=seed, distill_weight=10.0, learning_rate=params["learning_rate"])
+            # Keep the inherited width. Migration appends zero-influence features without resetting Adam.
+            plan["hidden"] = model.meta["hidden"]
+        else:
+            plan = app.plans_for(key, model)["clean_polish"] | {
+                k: v for k, v in params.items() if k != "route"
+            }
         if key == "A":
             model.meta["learning_rate"] = plan["learning_rate"]
         else:
             worker = importlib.import_module(app.PACKAGES[key] + ".worker")
+            if anchored:
+                import numpy as np
+
+                parent_prediction = model.predict(training["x"])
             worker.migrate(model, training["x"], plan)
+            if anchored:
+                teacher = model.forward(model.normalized(training["x"]))[1][:, 0].copy()
+                initialize(
+                    model, training["x"], training["y"], {"count": 20, "alpha": 1000.0, "strength": 0.1}
+                )
+                np.testing.assert_allclose(
+                    model.predict(training["x"]), parent_prediction, rtol=1e-10, atol=1e-9
+                )
         start = model.meta["steps"]
-        for _ in range(epochs):
+        for epoch in range(epochs):
             previous = app.epoch_snapshot(model, model)
             if key == "A":
                 loss = model.fit(
@@ -64,6 +93,12 @@ def ptr(seed, state, params, train, budget, c, inputs):
                     class_weights=plan["class_weights"],
                     input_dropout=plan["input_dropout"],
                 )[0]
+            elif anchored:
+                rate = params["learning_rate"] * (
+                    0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * epoch / max(1, epochs - 1)))
+                )
+                plan["learning_rate"] = model.meta["learning_rate"] = rate
+                loss, _ = worker.fit_epoch(model, training, plan, teacher)
             else:
                 loss, _ = worker.fit_epoch(model, training, plan)
             losses.append(float(loss))
@@ -75,20 +110,27 @@ def ptr(seed, state, params, train, budget, c, inputs):
         model.save(pending)
         pending.replace(state)
         model = app.backend(key).load(state)
-    metrics = app.measure(key, model, valid)
-    return metrics["macro_f1" if key == "A" else "rmse"], used, losses
+    from .metrics import validation_metrics
+
+    metrics = validation_metrics(key, model, valid, metadata)
+    return metrics["macro_f1" if key == "A" else "rmse"], used, losses, metrics
 
 
 def main():
     request = json.load(sys.stdin)
     work, inputs = Path.cwd(), Path(request["inputs"])
     c, training = request["config"], request["train"]
-    scores, steps, curves = [], [], []
+    scores, steps, curves, metrics = [], [], [], []
     started = time.monotonic()
     for seed in c["seeds"]:
         state = work / f"{seed}.npz"
         args = (seed, state, request["parameters"], training, c["budget"])
-        value, used, losses = mock(*args) if c["backend"] == "mock" else ptr(*args, c, inputs)
+        if c["backend"] == "mock":
+            value, used, losses = mock(*args)
+            metrics.append({"score": value})
+        else:
+            value, used, losses, diagnostic = ptr(*args, c, inputs)
+            metrics.append(diagnostic)
         if not math.isfinite(value):
             raise ValueError("Non-finite evaluation")
         scores.append(value)
@@ -98,6 +140,7 @@ def main():
         json.dumps(
             {
                 "scores": scores,
+                "metrics": metrics,
                 "steps": steps,
                 "training_curve": curves,
                 "seconds": time.monotonic() - started,

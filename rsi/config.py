@@ -11,6 +11,14 @@ from .storage import digest, encoded, file_hash
 
 ROOT = Path(__file__).resolve().parents[1]
 V9 = ROOT / "artifacts/contest-abc-parentfix-v9"
+V15 = ROOT / "artifacts/contest-abc-averaging-v15"
+B_ROUTES = ["clean_polish", "v15_anchor"]
+
+
+def runtime_for(c):
+    return V15 if "route" in c["mutable_space"] and c["backend"] == "ptr" else V9
+
+
 DEFAULT = {
     "goal": "提高公开验证集表现",
     "backend": "ptr",
@@ -65,7 +73,7 @@ def configuration(path, dry):
             raise ValueError("PTR backend needs an official dataset directory")
         c["dataset"] = str(((path.parent if path else Path.cwd()) / c["dataset"]).resolve())
     if (
-        c["next_node_policy"] not in ("llm", "human", "best", "ask")
+        c["next_node_policy"] not in ("llm", "human", "best", "best_guarded", "ask")
         or c["task"] not in "ABC"
         or len(c["task"]) != 1
     ):
@@ -101,11 +109,16 @@ def configuration(path, dry):
     if (
         not isinstance(space, dict)
         or not space
-        or set(space) - allowed.keys()
+        or ("route" in space and "learning_rate" not in space)
+        or set(space) - allowed.keys() - ({"route"} if c["task"] == "B" else set())
         or space.keys() != c["parameters"].keys()
     ):
         raise ValueError("Only supported training parameters may be declared mutable")
     for name, bounds in space.items():
+        if name == "route":
+            if bounds != B_ROUTES or c["parameters"][name] not in B_ROUTES:
+                raise ValueError("Expected B routes clean_polish and v15_anchor")
+            continue
         if not isinstance(bounds, list) or len(bounds) != 2 or not all(number(v) for v in bounds):
             raise ValueError("Invalid range for " + name)
         low, high = bounds

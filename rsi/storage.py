@@ -95,10 +95,13 @@ class Journal:
         return payload
 
 
-def seal(path, key, scores, training_curve=None):
+def seal(path, key, scores, training_curve=None, metrics=None):
     nonce = secrets.token_bytes(32)
-    commitment = digest(encoded(scores) + nonce)
+    score_json = scores if metrics is None else {"scores": scores, "metrics": metrics}
+    commitment = digest(encoded(score_json) + nonce)
     record = {"scores": scores, "nonce": nonce.hex(), "training_curve": training_curve or []}
+    if metrics is not None:
+        record["metrics"] = metrics
     atomic(path, Fernet(key).encrypt(encoded(record)))
     return commitment
 
@@ -106,7 +109,10 @@ def seal(path, key, scores, training_curve=None):
 def unseal(path, key, commitment):
     try:
         record = json.loads(Fernet(key).decrypt(path.read_bytes()))
-        actual = digest(encoded(record["scores"]) + bytes.fromhex(record["nonce"]))
+        score_json = (
+            {k: record[k] for k in ("scores", "metrics")} if "metrics" in record else record["scores"]
+        )
+        actual = digest(encoded(score_json) + bytes.fromhex(record["nonce"]))
         if not secrets.compare_digest(actual, commitment):
             raise ValueError
     except (InvalidToken, ValueError, KeyError, OSError) as exc:

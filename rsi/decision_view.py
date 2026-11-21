@@ -78,7 +78,7 @@ def navigation(stops, end):
 def plan_text(plan):
     if not plan["changes"]:
         return "沿用起点参数"
-    return "，".join(f"{v['path']} {v['from']:.12g} → {v['to']:.12g}" for v in plan["changes"])
+    return "，".join(f"{v['path']} {v['from']} → {v['to']}" for v in plan["changes"])
 
 
 ACTIONS = {"adopt": "采纳", "edit": "修改", "rewrite": "改写", "skip": "不训练，沿用基线", "stop": "终止"}
@@ -98,7 +98,11 @@ def local_round(root, c, k, events, opened):
     evidence = table(
         ["可修改项", "起点值", "允许范围"],
         [
-            (name, f"{node['parameters'][name]:.12g}", f"{low:.12g} 至 {high:.12g}")
+            (
+                name,
+                node["parameters"][name],
+                f"{low} / {high}" if name == "route" else f"{low:.12g} 至 {high:.12g}",
+            )
             for name, (low, high) in space.items()
         ],
     )
@@ -178,7 +182,14 @@ def local_round(root, c, k, events, opened):
             )
         )
         result = table(["种子", "基线", "模型 A", "人工 B", "A − B"], values)
+        comp = records.get(("comparison", None), {})
+        if any(comp.get("diagnostics", {}).values()):
+            result += detail(
+                "相对父节点的诊断指标变化（分支减基线）", "<pre>" + pretty(comp["diagnostics"]) + "</pre>"
+            )
     if choice:
+        if choice.get("checks"):
+            result += detail("父节点晋级门槛与各分支判定", "<pre>" + pretty(choice["checks"]) + "</pre>")
         path = (
             f"{choice['selected']} → {done['next_node']}"
             if done
@@ -189,7 +200,7 @@ def local_round(root, c, k, events, opened):
         if done:
             files = (
                 node["files"]
-                if selected == "B" and action == "skip"
+                if selected == "baseline" or (selected == "B" and action == "skip")
                 else records[("train_finished", selected)]["files"]
             )
             result += detail(
