@@ -1,0 +1,141 @@
+{
+  "checked_at": "2026-11-21T13:46:09.210684+08:00",
+  "status": "no_compatible_independent_validation_dataset_identified",
+  "user_preference": "Prioritize compatible datasets; explain limitation if none found; no adaptation experiment authorized in this follow-up.",
+  "frozen_candidate": {
+    "path": "output/continuation_fusion_v17_20261121/jobs/A-fusion-anchor-lr2e-05-seed42/last.npz",
+    "sha256": "57f08552978f18cab53f004c7b990299d2151242dc006516283f23a581dcf950"
+  },
+  "requirements": {
+    "input_width": 128,
+    "sensor_count": 16,
+    "features_per_sensor": 8,
+    "feature_semantics": [
+      "maximal resistance change",
+      "change normalized by exposed resistance",
+      "rising EMA .001/.01/.1",
+      "decaying EMA .001/.01/.1"
+    ],
+    "classes": [
+      "Ethanol",
+      "Ethylene",
+      "Ammonia",
+      "Acetaldehyde",
+      "Acetone",
+      "Toluene"
+    ],
+    "independent_provenance": true,
+    "partial_class_dataset": "Could support only explicitly limited class-wise evaluation if measurement schema were compatible; none verified."
+  },
+  "candidates": [
+    {
+      "id": "uci270",
+      "url": "https://archive.ics.uci.edu/dataset/270/gas+sensor+array+drift+at+different+concentrations",
+      "reason": "原 UCI 224 的同一批 13,910 条观测增加浓度信息，不能作为新的独立来源。",
+      "status": "duplicate_source",
+      "accepted": false
+    },
+    {
+      "id": "uci1081",
+      "url": "https://archive.ics.uci.edu/dataset/1081/gas+sensor+array+low-concentration",
+      "reason": "已核验 90×9000 原生读数，10 个传感器；仅乙醇、丙酮、甲苯与 A 重合。",
+      "status": "incompatible_schema",
+      "accepted": false
+    },
+    {
+      "id": "uci308",
+      "url": "https://archive.ics.uci.edu/dataset/308/gas+sensor+array+under+flow+modulation",
+      "reason": "已核验 58×432 特征；每个传感器 27 项，原始响应已按基线归一化；纯气体仅乙醇和丙酮。",
+      "status": "incompatible_schema",
+      "accepted": false
+    },
+    {
+      "id": "uci361",
+      "url": "https://archive.ics.uci.edu/dataset/361/twin+gas+sensor+arrays",
+      "reason": "5 个 8 传感器阵列；TGS2611/2612/2610/2602，不是 A 的 16 传感器配置；气体为乙醇、乙烯、甲烷、CO。",
+      "status": "incompatible_schema",
+      "accepted": false
+    },
+    {
+      "id": "uci322",
+      "url": "https://archive.ics.uci.edu/dataset/322/gas+sensor+array+under+dynamic+gas+mixtures",
+      "reason": "16 个同型号系列传感器，但为连续混合气浓度任务；仅乙烯与 A 重合；无已核验的同定义 128 特征映射，不能当六分类验证。",
+      "status": "incompatible_task_and_extraction",
+      "accepted": false
+    },
+    {
+      "id": "uci251",
+      "url": "https://archive.ics.uci.edu/dataset/251/gas+sensor+arrays+in+open+sampling+settings",
+      "reason": "72 个传感器的开放风洞时序；不能直接对应 A 的固定 16 传感器特征。",
+      "status": "incompatible_schema",
+      "accepted": false
+    },
+    {
+      "id": "uci487",
+      "url": "https://archive.ics.uci.edu/dataset/487/gas+sensor+array+temperature+modulation",
+      "reason": "14 个温度调制传感器，目标为 CO 浓度，不在 A 六类内。",
+      "status": "incompatible_schema_and_task",
+      "accepted": false
+    },
+    {
+      "id": "zenodo13854443",
+      "url": "https://zenodo.org/records/13854443",
+      "reason": "已核验四个 MAT 的 37 列数值和数字标签；气体名称、列语义尚无确认。",
+      "status": "unverified_semantics",
+      "accepted": false
+    },
+    {
+      "id": "zenodo6821340",
+      "url": "https://zenodo.org/records/6821340",
+      "reason": "3 个 SGP40、各 4 子传感器、温度循环，标签为多种混合气浓度及湿度。",
+      "status": "incompatible_schema_and_task",
+      "accepted": false
+    },
+    {
+      "id": "zenodo15423482",
+      "url": "https://zenodo.org/records/15423482",
+      "reason": "两次跨年的 SGP40 实验；每个传感器四像素、温度循环、混合气浓度标签。",
+      "status": "incompatible_schema_and_task",
+      "accepted": false
+    },
+    {
+      "id": "zenodo15681119",
+      "url": "https://zenodo.org/records/15681119",
+      "reason": "62 个 MOX 传感器；二乙酰、2-苯乙醇、乙醇，仅乙醇与 A 重合。",
+      "status": "incompatible_schema_and_task",
+      "accepted": false
+    },
+    {
+      "id": "zenodo19557093",
+      "url": "https://zenodo.org/records/19557093",
+      "reason": "温度调制冗余阵列，8 种传感器、12 个重复及 16 种负载电阻；气体为乙醇、丙酮、丁酮。",
+      "status": "incompatible_schema_and_task",
+      "accepted": false
+    },
+    {
+      "id": "zenodo13283893",
+      "url": "https://zenodo.org/records/13283893",
+      "reason": "MQ2/MQ3/MQ5/MQ6/MQ7/MQ8/MQ135 传感器读数，非 A 的传感器体系。",
+      "status": "incompatible_schema",
+      "accepted": false
+    }
+  ],
+  "accepted_datasets": 0,
+  "evaluation_executed": false,
+  "new_scores": null,
+  "adaptation_trained": false,
+  "same_source_later_batches_used": false,
+  "external_audit_read": false,
+  "qwen": {
+    "requested_calls": 1,
+    "calls_made": 0,
+    "status": "not_called_prerequisite_unmet",
+    "prerequisite": "Complete a valid new A validation before the authorized one-call reproduction.",
+    "budget_reserved_cny": 0
+  },
+  "swanlab": {
+    "new_run_created": false,
+    "reason": "No valid evaluation or training occurred; no fabricated metrics uploaded."
+  },
+  "platform_submitted": false
+}

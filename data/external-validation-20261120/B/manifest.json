@@ -1,0 +1,84 @@
+{
+  "task": "B",
+  "source": {
+    "title": "FEMTO / PRONOSTIA complete Learning_set, fixed 120 snapshots per bearing",
+    "official_page": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+    "publication": "https://publiweb.femto-st.fr/tntnet/entries/1528/documents/author/data",
+    "mirror_repository": "Delta-R/phm-ieee-2012-data-challenge-dataset",
+    "mirror_commit": "577c77f1d8d284e2eadc8e17fe49d58907d7ad01",
+    "sampling_manifest_sha256": "c56e79cf17f761872ac26ecc936fcb4c1fca3dd6de2919bc76624919051a5223",
+    "source_file_integrity": "Every downloaded CSV matches its pinned Git blob SHA-1",
+    "labels": "Derived from complete observed failure trajectory, not arbitrary healthy/fault labels",
+    "label_unit": "minutes",
+    "input_features": 34,
+    "exact_public_input_overlap": 0,
+    "clock_checks": {
+      "Bearing1_1": {
+        "max_clock_grid_deviation_seconds": 0.0,
+        "first_snapshot": 1,
+        "last_snapshot": 2803
+      },
+      "Bearing1_2": {
+        "max_clock_grid_deviation_seconds": 0.0,
+        "first_snapshot": 1,
+        "last_snapshot": 871
+      },
+      "Bearing2_1": {
+        "max_clock_grid_deviation_seconds": 0.0,
+        "first_snapshot": 1,
+        "last_snapshot": 911
+      },
+      "Bearing2_2": {
+        "max_clock_grid_deviation_seconds": 0.0,
+        "first_snapshot": 1,
+        "last_snapshot": 797
+      },
+      "Bearing3_1": {
+        "max_clock_grid_deviation_seconds": 0.0,
+        "first_snapshot": 1,
+        "last_snapshot": 515
+      },
+      "Bearing3_2": {
+        "max_clock_grid_deviation_seconds": 0.0,
+        "first_snapshot": 1,
+        "last_snapshot": 1637
+      }
+    },
+    "compatibility_limit": "FEMTO uses 0.1-second windows versus XJTU 1.28-second windows; same 25.6 kHz and formulas, but spectral moments are window-length-sensitive. This is a cross-rig stress test, not identical-distribution validation.",
+    "raw_redistribution": "Not bundled into competition artifact or source repository; reproducible download manifest provided"
+  },
+  "fit_allowed": false,
+  "selection_allowed": false,
+  "grouping": "entire physical device; one bearing per operating condition per split",
+  "role": "external diagnostic plus sealed final audit; original validation remains development set",
+  "splits": {
+    "validation": {
+      "path": "data/external-validation-20261120/B/validation.jsonl",
+      "sha256": "a0867b5167afbf914da9b55bb693f511a006a599dc3243070ecb9a125b844e3d",
+      "rows": 360,
+      "groups": [
+        "FEMTO-Bearing1_1",
+        "FEMTO-Bearing2_1",
+        "FEMTO-Bearing3_1"
+      ],
+      "target_range": [
+        0.0,
+        467.0
+      ]
+    },
+    "audit": {
+      "path": "data/external-validation-20261120/B/audit.jsonl",
+      "sha256": "4acf8213610f4ccff392889b64f17ef855926409ebe187ab7be97f1b0b20a4d8",
+      "rows": 360,
+      "groups": [
+        "FEMTO-Bearing1_2",
+        "FEMTO-Bearing2_2",
+        "FEMTO-Bearing3_2"
+      ],
+      "target_range": [
+        0.0,
+        272.6666666666667
+      ]
+    }
+  }
+}

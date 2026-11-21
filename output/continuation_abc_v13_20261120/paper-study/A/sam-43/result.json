@@ -1,0 +1,585 @@
+{
+  "task": "A",
+  "arm": "sam",
+  "seed": 43,
+  "epochs": 32,
+  "plan": {
+    "learning_rate": 0.0002,
+    "hidden": 64,
+    "input_dropout": 0.0,
+    "class_weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "max_epochs": 64,
+    "patience": 16,
+    "pair_preserve_strength": true,
+    "sam_rho": 0.05
+  },
+  "metrics": {
+    "macro_f1": 0.9703479657650808,
+    "accuracy": 0.9863344051446945
+  },
+  "parent_metrics": {
+    "macro_f1": 0.971671744074722,
+    "accuracy": 0.9871382636655949
+  },
+  "parent_sha256": "b667ab5abf92fa78aba161ecebfbac3ee4730c8873bd45378ab8da139caf8ab8",
+  "checkpoint_sha256": "c2fb6ac0df4886600950b709b8c8cfffe8c8d1b4677877f5fc9c7a39634ffcde",
+  "seconds": 0.36369370901957154,
+  "migration_delta": 0.0,
+  "optimizer_preserved": true,
+  "validation_used_during_training": false,
+  "external_data_accessed": false,
+  "improves_parent": false,
+  "trace": [
+    {
+      "epoch": 1,
+      "loss": 0.6642408769877076,
+      "update": {
+        "steps_before": 276,
+        "steps_after": 280,
+        "epochs_before": 69,
+        "epochs_after": 70,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 2,
+      "loss": 0.6527797983340805,
+      "update": {
+        "steps_before": 280,
+        "steps_after": 284,
+        "epochs_before": 70,
+        "epochs_after": 71,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 3,
+      "loss": 0.6410842595208817,
+      "update": {
+        "steps_before": 284,
+        "steps_after": 288,
+        "epochs_before": 71,
+        "epochs_after": 72,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 4,
+      "loss": 0.6304695712454009,
+      "update": {
+        "steps_before": 288,
+        "steps_after": 292,
+        "epochs_before": 72,
+        "epochs_after": 73,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 5,
+      "loss": 0.6221281936428776,
+      "update": {
+        "steps_before": 292,
+        "steps_after": 296,
+        "epochs_before": 73,
+        "epochs_after": 74,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 6,
+      "loss": 0.6119325699821463,
+      "update": {
+        "steps_before": 296,
+        "steps_after": 300,
+        "epochs_before": 74,
+        "epochs_after": 75,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 7,
+      "loss": 0.6021164233196553,
+      "update": {
+        "steps_before": 300,
+        "steps_after": 304,
+        "epochs_before": 75,
+        "epochs_after": 76,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 8,
+      "loss": 0.5905730821410955,
+      "update": {
+        "steps_before": 304,
+        "steps_after": 308,
+        "epochs_before": 76,
+        "epochs_after": 77,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 9,
+      "loss": 0.5798142618676695,
+      "update": {
+        "steps_before": 308,
+        "steps_after": 312,
+        "epochs_before": 77,
+        "epochs_after": 78,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 10,
+      "loss": 0.569735239703358,
+      "update": {
+        "steps_before": 312,
+        "steps_after": 316,
+        "epochs_before": 78,
+        "epochs_after": 79,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 11,
+      "loss": 0.5595706578127673,
+      "update": {
+        "steps_before": 316,
+        "steps_after": 320,
+        "epochs_before": 79,
+        "epochs_after": 80,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 12,
+      "loss": 0.5498779690477841,
+      "update": {
+        "steps_before": 320,
+        "steps_after": 324,
+        "epochs_before": 80,
+        "epochs_after": 81,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 13,
+      "loss": 0.5401475043439905,
+      "update": {
+        "steps_before": 324,
+        "steps_after": 328,
+        "epochs_before": 81,
+        "epochs_after": 82,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 14,
+      "loss": 0.530727127160296,
+      "update": {
+        "steps_before": 328,
+        "steps_after": 332,
+        "epochs_before": 82,
+        "epochs_after": 83,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 15,
+      "loss": 0.5219776820136997,
+      "update": {
+        "steps_before": 332,
+        "steps_after": 336,
+        "epochs_before": 83,
+        "epochs_after": 84,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 16,
+      "loss": 0.5135890439621297,
+      "update": {
+        "steps_before": 336,
+        "steps_after": 340,
+        "epochs_before": 84,
+        "epochs_after": 85,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 17,
+      "loss": 0.5059623483409552,
+      "update": {
+        "steps_before": 340,
+        "steps_after": 344,
+        "epochs_before": 85,
+        "epochs_after": 86,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 18,
+      "loss": 0.49694165004835417,
+      "update": {
+        "steps_before": 344,
+        "steps_after": 348,
+        "epochs_before": 86,
+        "epochs_after": 87,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 19,
+      "loss": 0.48728148717637765,
+      "update": {
+        "steps_before": 348,
+        "steps_after": 352,
+        "epochs_before": 87,
+        "epochs_after": 88,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 20,
+      "loss": 0.47806763933154484,
+      "update": {
+        "steps_before": 352,
+        "steps_after": 356,
+        "epochs_before": 88,
+        "epochs_after": 89,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 21,
+      "loss": 0.4689306041265141,
+      "update": {
+        "steps_before": 356,
+        "steps_after": 360,
+        "epochs_before": 89,
+        "epochs_after": 90,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 22,
+      "loss": 0.46034407287858164,
+      "update": {
+        "steps_before": 360,
+        "steps_after": 364,
+        "epochs_before": 90,
+        "epochs_after": 91,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 23,
+      "loss": 0.45056346260877567,
+      "update": {
+        "steps_before": 364,
+        "steps_after": 368,
+        "epochs_before": 91,
+        "epochs_after": 92,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 24,
+      "loss": 0.44185300512601894,
+      "update": {
+        "steps_before": 368,
+        "steps_after": 372,
+        "epochs_before": 92,
+        "epochs_after": 93,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 25,
+      "loss": 0.43347262589035684,
+      "update": {
+        "steps_before": 372,
+        "steps_after": 376,
+        "epochs_before": 93,
+        "epochs_after": 94,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 26,
+      "loss": 0.4258320324958189,
+      "update": {
+        "steps_before": 376,
+        "steps_after": 380,
+        "epochs_before": 94,
+        "epochs_after": 95,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 27,
+      "loss": 0.4175676316832643,
+      "update": {
+        "steps_before": 380,
+        "steps_after": 384,
+        "epochs_before": 95,
+        "epochs_after": 96,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 28,
+      "loss": 0.4084080015682747,
+      "update": {
+        "steps_before": 384,
+        "steps_after": 388,
+        "epochs_before": 96,
+        "epochs_after": 97,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 29,
+      "loss": 0.39986655775193203,
+      "update": {
+        "steps_before": 388,
+        "steps_after": 392,
+        "epochs_before": 97,
+        "epochs_after": 98,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 30,
+      "loss": 0.39196567093253853,
+      "update": {
+        "steps_before": 392,
+        "steps_after": 396,
+        "epochs_before": 98,
+        "epochs_after": 99,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 31,
+      "loss": 0.3837980637488167,
+      "update": {
+        "steps_before": 396,
+        "steps_after": 400,
+        "epochs_before": 99,
+        "epochs_after": 100,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    },
+    {
+      "epoch": 32,
+      "loss": 0.3765132214995942,
+      "update": {
+        "steps_before": 400,
+        "steps_after": 404,
+        "epochs_before": 100,
+        "epochs_after": 101,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {}
+    }
+  ]
+}

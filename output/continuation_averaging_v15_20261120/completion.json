@@ -1,0 +1,129 @@
+{
+  "status": "completed_with_development_improvements",
+  "jobs": 30,
+  "epochs": 1440,
+  "optimizer_steps": 348032,
+  "A": {
+    "decision": "retain_historical_best",
+    "macro_f1": 0.971671744074722,
+    "accuracy": 0.9871382636655949
+  },
+  "B": {
+    "parent": {
+      "rmse": 177.96691184684482,
+      "mae": 138.57162853954028
+    },
+    "aggregate_best": {
+      "seed": 42,
+      "metrics": {
+        "rmse": 172.5828080526337,
+        "mae": 136.70630666262645
+      },
+      "checkpoint": {
+        "path": "output/continuation_averaging_v15_20261120/jobs/B-refine-anchor10.0-seed42/last.npz",
+        "sha256": "76f481612340044a87d55d4b2683576e0561a426f2f0ac3b9d5321d168a0f856"
+      },
+      "passed": true
+    },
+    "more_balanced": {
+      "seed": 42,
+      "metrics": {
+        "rmse": 175.86975377645422,
+        "mae": 138.15623532685538
+      },
+      "devices": {
+        "Bearing1_4": {
+          "rmse": 234.09588261114493,
+          "mae": 216.66052131204432
+        },
+        "Bearing2_4": {
+          "rmse": 112.19430700087462,
+          "mae": 70.90228916138388
+        },
+        "Bearing3_4": {
+          "rmse": 171.80342335991085,
+          "mae": 133.69890387388955
+        }
+      },
+      "checkpoint": {
+        "path": "output/continuation_trust_v16_20261120/jobs/B-residual-alpha1000.0-seed42/last.npz",
+        "sha256": "47d46f83bc65e9997d280e29f3b7068afd60bdaef9afcc23e0685bab340a6660"
+      },
+      "source_dispersion": 39.31033865356069,
+      "passed": true
+    },
+    "balanced_arm": "1000.0",
+    "aggregate_mean": {
+      "rmse": 172.57760367489846,
+      "mae": 136.70234513368146
+    },
+    "balanced_mean": {
+      "rmse": 175.88475949881868,
+      "mae": 138.1669735311515
+    }
+  },
+  "C": {
+    "parent": {
+      "rmse": 45.99590252002409,
+      "mae": 32.04008513701806
+    },
+    "selected_arm": "retain_parent",
+    "selected": null
+  },
+  "source_diagnostics": "Both B methods still regress in held source-device diagnostics; inherited parent saw held labels. No independent generalization claim.",
+  "swanlab": [
+    {
+      "name": "B-v15-source-polynomial-SWA-20261120",
+      "profile": "B-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/6ik1dulk",
+      "verified_series": 11,
+      "verified_points": 2568,
+      "passed": true
+    },
+    {
+      "name": "B-v15-source-device-diagnostic-20261120",
+      "profile": "B-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/wbu9bbwx",
+      "verified_series": 11,
+      "verified_points": 498,
+      "passed": true
+    },
+    {
+      "name": "C-v15-source-polynomial-SWA-20261120",
+      "profile": "C-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/eqx2q4wx",
+      "verified_series": 13,
+      "verified_points": 6936,
+      "passed": true
+    },
+    {
+      "name": "B-v16-source-residual-trust-20261120",
+      "profile": "B-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/bp79ruhg",
+      "verified_series": 11,
+      "verified_points": 1740,
+      "passed": true
+    },
+    {
+      "name": "B-v16-source-device-diagnostic-20261120",
+      "profile": "B-Tuning",
+      "url": "https://swanlab.cn/@ptr/industrial-cpu-continuation/runs/toruhora",
+      "verified_series": 11,
+      "verified_points": 498,
+      "passed": true
+    }
+  ],
+  "tests": {
+    "v15": 60,
+    "v16": 64,
+    "isolated_sdk_candidates": 7,
+    "averaged_resume_bit_identical": true
+  },
+  "production_promoted": false,
+  "platform_submitted": false,
+  "external_scored": false,
+  "audit_scored": false,
+  "paid_calls": 0,
+  "budget_reset": false,
+  "updated_at": "2026-11-20T11:32:52.273165+00:00"
+}

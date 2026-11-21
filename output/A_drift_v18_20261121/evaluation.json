@@ -1,0 +1,738 @@
+{
+  "parent": {
+    "clean": {
+      "macro_f1": 0.9723734213231513,
+      "accuracy": 0.9879421221864951
+    },
+    "synthetic": {
+      "gain-901": {
+        "macro_f1": 0.9629708132648584,
+        "accuracy": 0.9831189710610932
+      },
+      "gain-902": {
+        "macro_f1": 0.9554791202105998,
+        "accuracy": 0.9839228295819936
+      },
+      "gain-903": {
+        "macro_f1": 0.9072493033874313,
+        "accuracy": 0.9638263665594855
+      },
+      "kinetics-901": {
+        "macro_f1": 0.8318019772658006,
+        "accuracy": 0.907556270096463
+      },
+      "kinetics-902": {
+        "macro_f1": 0.9051278443452243,
+        "accuracy": 0.952572347266881
+      },
+      "kinetics-903": {
+        "macro_f1": 0.7906493700220595,
+        "accuracy": 0.8979099678456591
+      },
+      "mixed-901": {
+        "macro_f1": 0.9065530316888335,
+        "accuracy": 0.9557877813504824
+      },
+      "mixed-902": {
+        "macro_f1": 0.9195499061066964,
+        "accuracy": 0.9622186495176849
+      },
+      "mixed-903": {
+        "macro_f1": 0.7660540170764571,
+        "accuracy": 0.882636655948553
+      }
+    },
+    "synthetic_mean": {
+      "macro_f1": 0.8828261537075511,
+      "accuracy": 0.9432833154698107
+    }
+  },
+  "candidates": [
+    {
+      "id": "clean-control-seed42",
+      "arm": "clean-control",
+      "seed": 42,
+      "checkpoint": {
+        "path": "output/A_drift_v18_20261121/jobs/clean-control-seed42/checkpoint.npz",
+        "sha256": "4d6fcd1a139363484422ffd6531cf47dd6f0a3ee48e0d8d5f9a069f2885276d9"
+      },
+      "metrics": {
+        "clean": {
+          "macro_f1": 0.9585699014480705,
+          "accuracy": 0.9863344051446945
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9393407909970574,
+            "accuracy": 0.9823151125401929
+          },
+          "gain-902": {
+            "macro_f1": 0.9554791202105998,
+            "accuracy": 0.9839228295819936
+          },
+          "gain-903": {
+            "macro_f1": 0.894835353427261,
+            "accuracy": 0.9638263665594855
+          },
+          "kinetics-901": {
+            "macro_f1": 0.8363522629348727,
+            "accuracy": 0.9107717041800643
+          },
+          "kinetics-902": {
+            "macro_f1": 0.9179542673399549,
+            "accuracy": 0.9606109324758842
+          },
+          "kinetics-903": {
+            "macro_f1": 0.7604263563471384,
+            "accuracy": 0.887459807073955
+          },
+          "mixed-901": {
+            "macro_f1": 0.8783359575755814,
+            "accuracy": 0.9590032154340836
+          },
+          "mixed-902": {
+            "macro_f1": 0.9283628655603399,
+            "accuracy": 0.9678456591639871
+          },
+          "mixed-903": {
+            "macro_f1": 0.7421548839931108,
+            "accuracy": 0.8810289389067524
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.8725824287095462,
+          "accuracy": 0.9440871739907108
+        }
+      },
+      "passes": false
+    },
+    {
+      "id": "drift-backbone-seed42",
+      "arm": "drift-backbone",
+      "seed": 42,
+      "checkpoint": {
+        "path": "output/A_drift_v18_20261121/jobs/drift-backbone-seed42/checkpoint.npz",
+        "sha256": "58b45c4b8339a7b6c98354b8caf7e16b512fc8e5f6ba8161bd330bf2fbba06bc"
+      },
+      "metrics": {
+        "clean": {
+          "macro_f1": 0.9579391270498729,
+          "accuracy": 0.9855305466237942
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9421876384447447,
+            "accuracy": 0.9847266881028939
+          },
+          "gain-902": {
+            "macro_f1": 0.9554791202105998,
+            "accuracy": 0.9839228295819936
+          },
+          "gain-903": {
+            "macro_f1": 0.8916819246520641,
+            "accuracy": 0.954983922829582
+          },
+          "kinetics-901": {
+            "macro_f1": 0.8325091188604444,
+            "accuracy": 0.9083601286173634
+          },
+          "kinetics-902": {
+            "macro_f1": 0.9069310168444983,
+            "accuracy": 0.9533762057877814
+          },
+          "kinetics-903": {
+            "macro_f1": 0.7921783349556368,
+            "accuracy": 0.8971061093247589
+          },
+          "mixed-901": {
+            "macro_f1": 0.8773356882237802,
+            "accuracy": 0.9581993569131833
+          },
+          "mixed-902": {
+            "macro_f1": 0.91939544240304,
+            "accuracy": 0.9614147909967846
+          },
+          "mixed-903": {
+            "macro_f1": 0.7450940644978578,
+            "accuracy": 0.882636655948553
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.8736435943436296,
+          "accuracy": 0.9427474097892105
+        }
+      },
+      "passes": false
+    },
+    {
+      "id": "drift-joint-seed42",
+      "arm": "drift-joint",
+      "seed": 42,
+      "checkpoint": {
+        "path": "output/A_drift_v18_20261121/jobs/drift-joint-seed42/checkpoint.npz",
+        "sha256": "50681dd2362c0920248ef77bbe848ddf9ab672174b941a7921e8fc792e655fc3"
+      },
+      "metrics": {
+        "clean": {
+          "macro_f1": 0.9610772145708526,
+          "accuracy": 0.9887459807073955
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9418530518542036,
+            "accuracy": 0.9847266881028939
+          },
+          "gain-902": {
+            "macro_f1": 0.9569653425718162,
+            "accuracy": 0.9855305466237942
+          },
+          "gain-903": {
+            "macro_f1": 0.9157775038445147,
+            "accuracy": 0.9694533762057878
+          },
+          "kinetics-901": {
+            "macro_f1": 0.7785053717519997,
+            "accuracy": 0.8778135048231511
+          },
+          "kinetics-902": {
+            "macro_f1": 0.8798398967248793,
+            "accuracy": 0.9364951768488746
+          },
+          "kinetics-903": {
+            "macro_f1": 0.8350576939893699,
+            "accuracy": 0.9035369774919614
+          },
+          "mixed-901": {
+            "macro_f1": 0.8665168864533376,
+            "accuracy": 0.9155948553054662
+          },
+          "mixed-902": {
+            "macro_f1": 0.9144582286720878,
+            "accuracy": 0.9590032154340836
+          },
+          "mixed-903": {
+            "macro_f1": 0.7209840529119881,
+            "accuracy": 0.8866559485530546
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.867773114308244,
+          "accuracy": 0.9354233654876742
+        }
+      },
+      "passes": false
+    },
+    {
+      "id": "clean-control-seed43",
+      "arm": "clean-control",
+      "seed": 43,
+      "checkpoint": {
+        "path": "output/A_drift_v18_20261121/jobs/clean-control-seed43/checkpoint.npz",
+        "sha256": "75171fa4dff2db2bd6600bba8da67a3ee69598db6070ffb9210f166b51420c41"
+      },
+      "metrics": {
+        "clean": {
+          "macro_f1": 0.9585699014480705,
+          "accuracy": 0.9863344051446945
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9393407909970574,
+            "accuracy": 0.9823151125401929
+          },
+          "gain-902": {
+            "macro_f1": 0.9554791202105998,
+            "accuracy": 0.9839228295819936
+          },
+          "gain-903": {
+            "macro_f1": 0.894835353427261,
+            "accuracy": 0.9638263665594855
+          },
+          "kinetics-901": {
+            "macro_f1": 0.8363522629348727,
+            "accuracy": 0.9107717041800643
+          },
+          "kinetics-902": {
+            "macro_f1": 0.9179542673399549,
+            "accuracy": 0.9606109324758842
+          },
+          "kinetics-903": {
+            "macro_f1": 0.7629098468324207,
+            "accuracy": 0.8882636655948553
+          },
+          "mixed-901": {
+            "macro_f1": 0.8783359575755814,
+            "accuracy": 0.9590032154340836
+          },
+          "mixed-902": {
+            "macro_f1": 0.9283628655603399,
+            "accuracy": 0.9678456591639871
+          },
+          "mixed-903": {
+            "macro_f1": 0.7421548839931108,
+            "accuracy": 0.8810289389067524
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.8728583720967998,
+          "accuracy": 0.9441764916041442
+        }
+      },
+      "passes": false
+    },
+    {
+      "id": "drift-backbone-seed43",
+      "arm": "drift-backbone",
+      "seed": 43,
+      "checkpoint": {
+        "path": "output/A_drift_v18_20261121/jobs/drift-backbone-seed43/checkpoint.npz",
+        "sha256": "f8632a04996d62451cb9f58e4111b14911c3f1c5d1dc2a5efd8a3c520e8b118f"
+      },
+      "metrics": {
+        "clean": {
+          "macro_f1": 0.9588135581251142,
+          "accuracy": 0.9863344051446945
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9414125687140524,
+            "accuracy": 0.9839228295819936
+          },
+          "gain-902": {
+            "macro_f1": 0.9554791202105998,
+            "accuracy": 0.9839228295819936
+          },
+          "gain-903": {
+            "macro_f1": 0.925824819030252,
+            "accuracy": 0.9734726688102894
+          },
+          "kinetics-901": {
+            "macro_f1": 0.8330290971379016,
+            "accuracy": 0.9091639871382636
+          },
+          "kinetics-902": {
+            "macro_f1": 0.9069310168444983,
+            "accuracy": 0.9533762057877814
+          },
+          "kinetics-903": {
+            "macro_f1": 0.8019011406627884,
+            "accuracy": 0.9043408360128617
+          },
+          "mixed-901": {
+            "macro_f1": 0.8780448360952241,
+            "accuracy": 0.9590032154340836
+          },
+          "mixed-902": {
+            "macro_f1": 0.91939544240304,
+            "accuracy": 0.9614147909967846
+          },
+          "mixed-903": {
+            "macro_f1": 0.7406419355381542,
+            "accuracy": 0.8802250803858521
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.87807333073739,
+          "accuracy": 0.9454269381922116
+        }
+      },
+      "passes": false
+    },
+    {
+      "id": "drift-joint-seed43",
+      "arm": "drift-joint",
+      "seed": 43,
+      "checkpoint": {
+        "path": "output/A_drift_v18_20261121/jobs/drift-joint-seed43/checkpoint.npz",
+        "sha256": "312598e0df59ba62c9a71895c7af90053a69c1662454345c18757d4d8cf6cce0"
+      },
+      "metrics": {
+        "clean": {
+          "macro_f1": 0.9610772145708526,
+          "accuracy": 0.9887459807073955
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9418530518542036,
+            "accuracy": 0.9847266881028939
+          },
+          "gain-902": {
+            "macro_f1": 0.9582541480183276,
+            "accuracy": 0.9863344051446945
+          },
+          "gain-903": {
+            "macro_f1": 0.9009488825136779,
+            "accuracy": 0.9694533762057878
+          },
+          "kinetics-901": {
+            "macro_f1": 0.8264732125175108,
+            "accuracy": 0.8946945337620579
+          },
+          "kinetics-902": {
+            "macro_f1": 0.8681961330558848,
+            "accuracy": 0.9292604501607717
+          },
+          "kinetics-903": {
+            "macro_f1": 0.8127092175046792,
+            "accuracy": 0.8954983922829582
+          },
+          "mixed-901": {
+            "macro_f1": 0.8841848550696124,
+            "accuracy": 0.9356913183279743
+          },
+          "mixed-902": {
+            "macro_f1": 0.9110610807820811,
+            "accuracy": 0.9565916398713826
+          },
+          "mixed-903": {
+            "macro_f1": 0.7314944710524321,
+            "accuracy": 0.8842443729903537
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.8705750058187122,
+          "accuracy": 0.9373883529832082
+        }
+      },
+      "passes": false
+    },
+    {
+      "id": "clean-control-seed44",
+      "arm": "clean-control",
+      "seed": 44,
+      "checkpoint": {
+        "path": "output/A_drift_v18_20261121/jobs/clean-control-seed44/checkpoint.npz",
+        "sha256": "7e399f8713e3c17107638119487264491ce2ab5e2e16e83d57e5805c1c984fe1"
+      },
+      "metrics": {
+        "clean": {
+          "macro_f1": 0.9585699014480705,
+          "accuracy": 0.9863344051446945
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9393407909970574,
+            "accuracy": 0.9823151125401929
+          },
+          "gain-902": {
+            "macro_f1": 0.9554791202105998,
+            "accuracy": 0.9839228295819936
+          },
+          "gain-903": {
+            "macro_f1": 0.894835353427261,
+            "accuracy": 0.9638263665594855
+          },
+          "kinetics-901": {
+            "macro_f1": 0.8363522629348727,
+            "accuracy": 0.9107717041800643
+          },
+          "kinetics-902": {
+            "macro_f1": 0.9179542673399549,
+            "accuracy": 0.9606109324758842
+          },
+          "kinetics-903": {
+            "macro_f1": 0.7604263563471384,
+            "accuracy": 0.887459807073955
+          },
+          "mixed-901": {
+            "macro_f1": 0.8783359575755814,
+            "accuracy": 0.9590032154340836
+          },
+          "mixed-902": {
+            "macro_f1": 0.9283628655603399,
+            "accuracy": 0.9678456591639871
+          },
+          "mixed-903": {
+            "macro_f1": 0.7421548839931108,
+            "accuracy": 0.8810289389067524
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.8725824287095462,
+          "accuracy": 0.9440871739907108
+        }
+      },
+      "passes": false
+    },
+    {
+      "id": "drift-backbone-seed44",
+      "arm": "drift-backbone",
+      "seed": 44,
+      "checkpoint": {
+        "path": "output/A_drift_v18_20261121/jobs/drift-backbone-seed44/checkpoint.npz",
+        "sha256": "60fe012feb19e63e6c2c30d189aa472fffb782d7b9b170e983cb0314d1963bd3"
+      },
+      "metrics": {
+        "clean": {
+          "macro_f1": 0.9571624718034939,
+          "accuracy": 0.9847266881028939
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9421876384447447,
+            "accuracy": 0.9847266881028939
+          },
+          "gain-902": {
+            "macro_f1": 0.9567676453946098,
+            "accuracy": 0.9847266881028939
+          },
+          "gain-903": {
+            "macro_f1": 0.8995718374917617,
+            "accuracy": 0.9590032154340836
+          },
+          "kinetics-901": {
+            "macro_f1": 0.8325091188604444,
+            "accuracy": 0.9083601286173634
+          },
+          "kinetics-902": {
+            "macro_f1": 0.9081583786216231,
+            "accuracy": 0.9541800643086816
+          },
+          "kinetics-903": {
+            "macro_f1": 0.793031225623043,
+            "accuracy": 0.8979099678456591
+          },
+          "mixed-901": {
+            "macro_f1": 0.8780448360952241,
+            "accuracy": 0.9590032154340836
+          },
+          "mixed-902": {
+            "macro_f1": 0.91939544240304,
+            "accuracy": 0.9614147909967846
+          },
+          "mixed-903": {
+            "macro_f1": 0.7265959624160933,
+            "accuracy": 0.8794212218649518
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.8729180094833983,
+          "accuracy": 0.9431939978563774
+        }
+      },
+      "passes": false
+    },
+    {
+      "id": "drift-joint-seed44",
+      "arm": "drift-joint",
+      "seed": 44,
+      "checkpoint": {
+        "path": "output/A_drift_v18_20261121/jobs/drift-joint-seed44/checkpoint.npz",
+        "sha256": "24b88dd1f185aa5a435f1f1e3157ee7cc254cceb78317945859c488ca345a271"
+      },
+      "metrics": {
+        "clean": {
+          "macro_f1": 0.9610772145708526,
+          "accuracy": 0.9887459807073955
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9654889957285105,
+            "accuracy": 0.9855305466237942
+          },
+          "gain-902": {
+            "macro_f1": 0.9582541480183276,
+            "accuracy": 0.9863344051446945
+          },
+          "gain-903": {
+            "macro_f1": 0.8597064586809107,
+            "accuracy": 0.9477491961414791
+          },
+          "kinetics-901": {
+            "macro_f1": 0.7984107649368027,
+            "accuracy": 0.8882636655948553
+          },
+          "kinetics-902": {
+            "macro_f1": 0.8708100890608198,
+            "accuracy": 0.9308681672025724
+          },
+          "kinetics-903": {
+            "macro_f1": 0.7955670582295893,
+            "accuracy": 0.8866559485530546
+          },
+          "mixed-901": {
+            "macro_f1": 0.9085683501835504,
+            "accuracy": 0.9332797427652733
+          },
+          "mixed-902": {
+            "macro_f1": 0.9135360436489163,
+            "accuracy": 0.9581993569131833
+          },
+          "mixed-903": {
+            "macro_f1": 0.7022579012575112,
+            "accuracy": 0.8762057877813505
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.863622201082771,
+          "accuracy": 0.9325652018578062
+        }
+      },
+      "passes": false
+    }
+  ],
+  "arms": {
+    "clean-control": {
+      "mean": {
+        "clean": {
+          "macro_f1": 0.9585699014480705,
+          "accuracy": 0.9863344051446945
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9393407909970574,
+            "accuracy": 0.9823151125401929
+          },
+          "gain-902": {
+            "macro_f1": 0.9554791202105998,
+            "accuracy": 0.9839228295819936
+          },
+          "gain-903": {
+            "macro_f1": 0.894835353427261,
+            "accuracy": 0.9638263665594855
+          },
+          "kinetics-901": {
+            "macro_f1": 0.8363522629348727,
+            "accuracy": 0.9107717041800644
+          },
+          "kinetics-902": {
+            "macro_f1": 0.9179542673399549,
+            "accuracy": 0.9606109324758844
+          },
+          "kinetics-903": {
+            "macro_f1": 0.7612541865088991,
+            "accuracy": 0.887727759914255
+          },
+          "mixed-901": {
+            "macro_f1": 0.8783359575755814,
+            "accuracy": 0.9590032154340836
+          },
+          "mixed-902": {
+            "macro_f1": 0.9283628655603399,
+            "accuracy": 0.9678456591639871
+          },
+          "mixed-903": {
+            "macro_f1": 0.7421548839931108,
+            "accuracy": 0.8810289389067524
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.8726744098386306,
+          "accuracy": 0.944116946528522
+        }
+      },
+      "passed_seeds": 0,
+      "eligible": false
+    },
+    "drift-backbone": {
+      "mean": {
+        "clean": {
+          "macro_f1": 0.9579717189928271,
+          "accuracy": 0.9855305466237941
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9419292818678473,
+            "accuracy": 0.9844587352625939
+          },
+          "gain-902": {
+            "macro_f1": 0.9559086286052697,
+            "accuracy": 0.9841907824222936
+          },
+          "gain-903": {
+            "macro_f1": 0.9056928603913592,
+            "accuracy": 0.962486602357985
+          },
+          "kinetics-901": {
+            "macro_f1": 0.8326824449529302,
+            "accuracy": 0.9086280814576635
+          },
+          "kinetics-902": {
+            "macro_f1": 0.9073401374368731,
+            "accuracy": 0.9536441586280815
+          },
+          "kinetics-903": {
+            "macro_f1": 0.7957035670804894,
+            "accuracy": 0.8997856377277599
+          },
+          "mixed-901": {
+            "macro_f1": 0.8778084534714096,
+            "accuracy": 0.9587352625937835
+          },
+          "mixed-902": {
+            "macro_f1": 0.91939544240304,
+            "accuracy": 0.9614147909967846
+          },
+          "mixed-903": {
+            "macro_f1": 0.737443987484035,
+            "accuracy": 0.8807609860664524
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.8748783115214726,
+          "accuracy": 0.9437894486125998
+        }
+      },
+      "passed_seeds": 0,
+      "eligible": false
+    },
+    "drift-joint": {
+      "mean": {
+        "clean": {
+          "macro_f1": 0.9610772145708526,
+          "accuracy": 0.9887459807073955
+        },
+        "synthetic": {
+          "gain-901": {
+            "macro_f1": 0.9497316998123059,
+            "accuracy": 0.984994640943194
+          },
+          "gain-902": {
+            "macro_f1": 0.9578245462028239,
+            "accuracy": 0.9860664523043944
+          },
+          "gain-903": {
+            "macro_f1": 0.8921442816797011,
+            "accuracy": 0.9622186495176849
+          },
+          "kinetics-901": {
+            "macro_f1": 0.8011297830687711,
+            "accuracy": 0.8869239013933546
+          },
+          "kinetics-902": {
+            "macro_f1": 0.8729487062805279,
+            "accuracy": 0.932207931404073
+          },
+          "kinetics-903": {
+            "macro_f1": 0.8144446565745461,
+            "accuracy": 0.895230439442658
+          },
+          "mixed-901": {
+            "macro_f1": 0.8864233639021668,
+            "accuracy": 0.9281886387995714
+          },
+          "mixed-902": {
+            "macro_f1": 0.9130184510343616,
+            "accuracy": 0.9579314040728831
+          },
+          "mixed-903": {
+            "macro_f1": 0.7182454750739771,
+            "accuracy": 0.882368703108253
+          }
+        },
+        "synthetic_mean": {
+          "macro_f1": 0.8673234404032423,
+          "accuracy": 0.9351256401095629
+        }
+      },
+      "passed_seeds": 0,
+      "eligible": false
+    }
+  },
+  "selected": null,
+  "deployed_parent_replaced": false,
+  "new_validation": false,
+  "hidden_improvement_confirmed": false,
+  "qwen_calls": 0,
+  "platform_submitted": false
+}

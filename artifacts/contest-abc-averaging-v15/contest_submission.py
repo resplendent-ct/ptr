@@ -1,0 +1,512 @@
+"""A/B/C workspace-v2 submission. Credentials and model transport stay on the host."""
+import copy
+from functools import lru_cache
+import hashlib
+import importlib
+import json
+import math
+import os
+from pathlib import Path
+import shutil
+import time
+import uuid
+
+import numpy as np
+from input_schema import flatten
+from model_decisions import request_decision
+import continuation_policy as policy
+
+TASKS = ['classification', 'regression']
+PACKAGES = {'A': 'trial_a', 'B': 'harness_b_router_v17', 'C': 'harness_c_v6'}
+EXPECTED_MODEL = 'trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118'
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2), encoding='utf-8')
+
+
+def backend(key):
+    return importlib.import_module(PACKAGES[key] + '.model').Model
+
+
+def rows_data(rows, model):
+    paths = model.meta.get('raw_paths', model.meta['paths'])
+    classes = model.meta['classes']
+    x, y, ids, metadata = [], [], [], []
+    for row in rows:
+        schema, values = flatten(row['inputs'])
+        if schema != paths or not isinstance(row['id'], str) or not row['id']:
+            raise ValueError('Public row feature/identity contract mismatch')
+        target = row['answer']
+        if classes:
+            target = classes.index(target)
+        elif type(target) not in (int, float) or not math.isfinite(target) or target < 0:
+            raise ValueError('Invalid public regression target')
+        x.append(values); y.append(target); ids.append(row['id']); metadata.append(row.get('meta'))
+    if not y or len(set(ids)) != len(ids):
+        raise ValueError('Empty split or repeated public row IDs')
+    # Explicit source metadata may establish membership. Anonymous row IDs,
+    # target values and row positions never do. Metadata never enters predict.
+    groups = None; source = None
+    if not classes and all(isinstance(m, dict) for m in metadata):
+        if all(isinstance(m.get('bearing'), str) and m['bearing'].strip() for m in metadata):
+            groups = np.asarray([m['bearing'] for m in metadata]); source = 'meta.bearing'
+        elif all(isinstance(m.get('source_subset'), str) and m['source_subset'] and
+                 type(m.get('unit')) is int and m['unit'] > 0 for m in metadata):
+            groups = np.asarray([json.dumps([m['source_subset'], m['unit']]) for m in metadata])
+            source = 'meta.source_subset+meta.unit'
+    return dict(x=np.asarray(x, dtype=np.float64), y=np.asarray(y, dtype=np.int64 if classes else np.float64),
+                ids=ids, groups=groups, group_membership_known=groups is not None,
+                group_source=source, group_unavailable_reason=None if groups is not None else 'complete_explicit_physical_membership_not_provided')
+
+
+def measure(key, model, data):
+    prediction = model.predict(data['x'])
+    if key == 'A':
+        predicted = prediction.argmax(1)
+        cm = np.zeros((len(model.meta['classes']),)*2, dtype=np.int64)
+        np.add.at(cm, (data['y'], predicted), 1)
+        denom = cm.sum(0) + cm.sum(1)
+        f1 = np.divide(2*np.diag(cm), denom, out=np.zeros(len(cm)), where=denom > 0)
+        return dict(macro_f1=float(f1.mean()), accuracy=float(np.mean(predicted == data['y'])))
+    error = prediction - data['y']
+    return dict(rmse=float(np.sqrt(np.mean(error**2))), mae=float(np.mean(abs(error))))
+
+
+def improves(key, value, parent):
+    if key == 'A':
+        return value['macro_f1'] > parent['macro_f1'] + 1e-8 and value['accuracy'] >= parent['accuracy'] - 1e-12
+    return value['rmse'] < parent['rmse'] - .001 and value['mae'] <= parent['mae'] + 1e-9
+
+
+def plans_for(key, model, training=None):
+    if key == 'A':
+        plain = dict(learning_rate=.001, hidden=model.meta['hidden'], input_dropout=.15,
+                     class_weights=[1.]*len(model.meta['classes']), max_epochs=64, patience=16,
+                     pair_preserve_strength=bool(model.meta.get('gas_pair', {}).get('steps', 0)))
+        balanced = dict(plain, learning_rate=.0005)
+        if 'Acetaldehyde' in model.meta['classes']:
+            balanced['class_weights'] = [2. if x == 'Acetaldehyde' else 1. for x in model.meta['classes']]
+        result = {'dropout_continuation': plain, 'balanced_continuation': balanced,
+                  'clean_polish': dict(plain, input_dropout=0., learning_rate=.0002)}
+        if model.meta['hidden'] < 64:
+            result['capacity64'] = dict(balanced, hidden=64)
+        result['gain_robust'] = dict(balanced, amplitude_jitter=.15)
+        if training is not None and 'x' in training and all(name in model.meta['classes'] for name in ('Ethanol', 'Acetaldehyde')):
+            from gas_pair import shape
+            z = shape(training['x'])
+            if model.meta.get('gas_pair') or all(len(np.unique(z[training['y'] == model.meta['classes'].index(name)], axis=0)) >= 2 for name in ('Ethanol', 'Acetaldehyde')):
+                result['shape_pair'] = dict(balanced, learning_rate=.0002, input_dropout=0.,
+                    gas_pair=dict(ramp_epochs=12, learning_rate=.01))
+        if training is not None:
+            counts = np.bincount(training['y'], minlength=len(model.meta['classes']))
+            # Training labels alone set these weights; validation never fits them.
+            weights = np.clip(np.sqrt(max(float(counts.mean()), 1.) / np.maximum(counts, 1)), .5, 2.)
+            result['frequency_balance'] = dict(balanced, class_weights=weights.tolist())
+        if model.meta.get('gas_pair'):
+            result['shape_experts'] = dict(plain, input_dropout=0., learning_rate=.0001,
+                gas_experts=dict(alpha=1., ramp_epochs=8))
+        return result
+    module = importlib.import_module(PACKAGES[key] + '.engine')
+    common = dict(module.COMMON, hidden=model.meta['hidden'], learning_rate=.0005,
+                  features=model.meta.get('feature_transform', 'none'), max_epochs=64,
+                  min_epochs=12, patience=16, pair_weight=0., mixup_alpha=0.,
+                  mixup_probability=0., balance_power=0.)
+    if key == 'B':
+        common.update(l2=.003, noise=.03, dropout=.05, late_threshold=30.)
+        routes = {'log_physics': dict(common, features='raw_log_physics', learning_rate=.001),
+                  'late_penalty': dict(common, late_over_weight=3., learning_rate=.0002),
+                  'clean_polish': dict(common, noise=0., dropout=0., learning_rate=.0002)}
+    else:
+        common.update(features='condition_sensors', l2=.00003, noise=.01, dropout=.01, condition_balance_power=0.,
+                      rng_streams=1, augmentation_seed=808, saturation_weight=.0005)
+        routes = {'condition_capacity': dict(common, features='condition_sensors', hidden=128, learning_rate=.001),
+                  'late_penalty': dict(common, late_over_weight=.3, late_ramp_epochs=12),
+                  'clean_polish': dict(common, noise=0., dropout=0., learning_rate=.0001)}
+    if key == 'B':
+        routes['physical_residual'] = dict(common, features='raw_log_physics', learning_rate=.0002,
+            noise=0., dropout=0., late_over_weight=0., huber_delta=1., residual_l2=.003,
+            residual_branch=dict(kind='life_physical', count=30, learning_rate=.003))
+        if training is not None and training.get('group_membership_known'):
+            routes['bearing_pairs'] = dict(common, features='raw_log_physics', hidden=128,
+                learning_rate=.001, pair_weight=.2, pair_local_minutes=120., patience=24)
+    for name, plan in routes.items():
+        plan['strategy'] = name
+        module.validate({k:v for k,v in plan.items() if k not in ('residual_branch', 'residual_l2')} if key == 'B' else plan)
+    return routes
+
+
+def expand_a(model, width):
+    add = max(0, width-model.meta['hidden'])
+    if not add:
+        return
+    rng = np.random.default_rng(np.random.SeedSequence([model.meta['seed'], model.meta['steps'], 20261117]))
+    for group in (model.params, model.first, model.second):
+        extra = rng.normal(0, 1/math.sqrt(len(model.mean)), (len(model.mean), add)) if group is model.params else np.zeros((len(model.mean), add))
+        group['w1'] = np.concatenate([group['w1'], extra], axis=1)
+        group['b1'] = np.concatenate([group['b1'], np.zeros(add)])
+        group['w2'] = np.concatenate([group['w2'], np.zeros((add, len(model.meta['classes'])))])
+    model.meta.update(hidden=width, parameter_count=sum(x.size for x in model.params.values()))
+    model.validate()
+
+
+def epoch_snapshot(model, parent):
+    """Observe the inherited backbone, excluding units added by migration."""
+    return dict(steps=model.meta['steps'], epochs=model.meta['epochs'],
+                params={name:model.params[name][tuple(slice(0,n) for n in parent.params[name].shape)].copy()
+                        for name in ('w1', 'b1', 'w2', 'b2')})
+
+
+def require_epoch_update(model, previous):
+    """Fail before metrics, candidate writes, or a successful round receipt."""
+    from contest_harness.errors import HarnessError
+    steps, epochs = model.meta.get('steps'), model.meta.get('epochs')
+    if type(steps) is not int or type(epochs) is not int or steps <= previous['steps'] or epochs != previous['epochs']+1:
+        raise HarnessError('TRAINING_NO_UPDATE', 'Training did not advance optimizer steps and exactly one epoch')
+    for group in ('params', 'first', 'second'):
+        if any(not np.isfinite(value).all() for value in getattr(model, group).values()):
+            raise HarnessError('TRAINING_STATE_INVALID', 'Nonfinite parameters or optimizer state after training')
+    changed = []
+    for name, old in previous['params'].items():
+        current = model.params[name][tuple(slice(0,n) for n in old.shape)]
+        if current.shape != old.shape:
+            raise HarnessError('TRAINING_STATE_INVALID', 'Inherited backbone shape changed during training')
+        if not np.array_equal(current, old):
+            changed.append(name)
+    if not changed:
+        raise HarnessError('TRAINING_NO_UPDATE', 'Training did not update any inherited backbone parameter')
+    return dict(steps_before=previous['steps'], steps_after=steps,
+                epochs_before=previous['epochs'], epochs_after=epochs,
+                inherited_parameter_tensors_changed=changed)
+
+
+def execute(key, model, training, validation, plan, directory, seconds):
+    before = measure(key, model, validation)
+    original = copy.deepcopy(model)
+    predictions = model.predict(training['x'])
+    worker = None
+    if key == 'A':
+        expand_a(model, plan['hidden'])
+        model.meta['learning_rate'] = plan['learning_rate']
+    else:
+        worker = importlib.import_module(PACKAGES[key]+'.worker')
+        worker.migrate(model, training['x'], plan)
+    if key == 'A' and plan.get('gas_pair'):
+        from gas_pair import initialize
+        initialize(model, training['x'], training['y'], plan['gas_pair'])
+    if key == 'B' and plan.get('residual_branch'):
+        from residual_branch import initialize
+        initialize(model, training['x'], training['y'], plan['residual_branch'])
+    if key == 'A' and model.meta.get('gas_pair') and plan.get('pair_preserve_strength'):
+        model.meta['gas_pair']['preserve_strength'] = True
+    if key == 'B' and model.meta.get('residual_branch') and plan.get('residual_learning_rate'):
+        model.meta['residual_branch']['learning_rate'] = plan['residual_learning_rate']
+    if key == 'A':
+        if model.meta.get('gas_experts'):
+            for expert in model.meta['gas_experts'].values():expert['preserve_strength'] = True
+        elif plan.get('gas_experts'):
+            from gas_experts import initialize
+            initialize(model, training['x'], training['y'], plan['gas_experts'])
+    delta = float(np.max(abs(model.predict(training['x'])-predictions)))
+    if delta > 1e-8:
+        raise ValueError('Migration changed parent function')
+    for group in ('params', 'first', 'second'):
+        for name, old in getattr(original, group).items():
+            current = getattr(model, group)[name]
+            if not np.array_equal(current[tuple(slice(0,n) for n in old.shape)], old):
+                raise ValueError('Parent parameters or optimizer state were reset')
+    selected = copy.deepcopy(before); best_epoch = 0; trace = []
+    parent_ranges = policy.regression_ranges(original.predict(validation['x']), validation['y']) if key == 'B' else None
+    selected_ranges = parent_ranges; range_rejections = 0
+    score_key = 'macro_f1' if key == 'A' else 'rmse'
+    monitor = before[score_key]; last_progress = 0; start = time.monotonic(); stopped_early = False
+    for epoch in range(1, plan['max_epochs']+1):
+        if time.monotonic()-start >= seconds:
+            break
+        previous = epoch_snapshot(model, original)
+        if key == 'A':
+            loss = model.fit(training['x'], training['y'], 1, class_weights=plan['class_weights'],
+                             input_dropout=plan['input_dropout'], amplitude_jitter=plan.get('amplitude_jitter', 0.),sam_rho=plan.get('sam_rho',0.))[0]
+        else:
+            loss, _ = worker.fit_epoch(model, training, plan)
+        update = require_epoch_update(model, previous)
+        value = measure(key, model, validation)
+        # The secondary guard is anchored to the parent, not to an
+        # incidental earlier epoch. Rank all feasible epochs by the primary.
+        better = (value[score_key] > selected[score_key] + 1e-8 if key == 'A'
+                  else value[score_key] < selected[score_key] - .001)
+        value_ranges = None
+        if key == 'B' and improves(key, value, before):
+            value_ranges = policy.regression_ranges(model.predict(validation['x']), validation['y'])
+            range_rejections += int(not policy.ranges_preserved(value_ranges, parent_ranges))
+        if improves(key, value, before) and (not best_epoch or better):
+            pending = directory/'pending.npz'
+            model.save(pending); pending.replace(directory/'checkpoint.npz')
+            selected = value; best_epoch = epoch; selected_ranges = value_ranges
+        score = value[score_key]
+        progress = score > monitor+1e-6 if key == 'A' else score < monitor-.001
+        if progress:
+            monitor = score; last_progress = epoch
+        trace.append(dict(epoch=epoch, metrics=value, loss=float(loss), steps=model.meta['steps'], update=update))
+        if epoch >= 12 and epoch-last_progress >= plan['patience']:
+            stopped_early = True
+            break
+    if not trace:
+        raise RuntimeError('No time for a real training epoch')
+    result = dict(parent=before, selected=selected, best_epoch=best_epoch, epochs=len(trace),
+                  migration_max_delta=delta, optimizer_preserved=True, trace=trace,
+                  search_complete=stopped_early or len(trace) == plan['max_epochs'],
+                  seconds=time.monotonic()-start,
+                  group_source=training.get('group_source'),
+                  grouped_augmentation_enabled=bool(any(plan.get(k, 0) for k in ('pair_weight','mixup_alpha','balance_power','group_mean_weight','aux_weight','group_dro'))))
+    if key == 'B':
+        result['life_range_diagnostics'] = dict(parent=parent_ranges, selected=selected_ranges,
+                                               global_gain_with_range_regression_epochs=range_rejections,
+                                               enforced=False,
+                                               scope='Diagnostic only; strict range guards regressed overall RMSE in offline controls')
+    write_json(directory/'training.json', result)
+    if best_epoch:
+        loaded = backend(key).load(directory/'checkpoint.npz')
+        reloaded = measure(key, loaded, validation)
+        if any(not math.isclose(v, reloaded[k], rel_tol=1e-10, abs_tol=1e-10) for k,v in selected.items()):
+            raise ValueError('Reloaded candidate metrics differ')
+    return result
+
+
+def host_values(key, summary):
+    raw = summary.get('metrics', {}) if isinstance(summary, dict) else {}
+    fields = ('macro_f1','accuracy') if key == 'A' else ('rmse','mae')
+    value = {}
+    for field in fields:
+        aliases = [field] if key == 'A' else [field, field+('_minutes' if key == 'B' else '_cycles')]
+        matches = [raw[k] for k in aliases if k in raw]
+        if len(matches) != 1 or type(matches[0]) not in (int,float) or not math.isfinite(matches[0]) or matches[0] < 0:
+            return None
+        value[field] = matches[0]
+    return value
+
+
+def package_candidate(key, checkpoint, directory):
+    """Build the complete declared prediction artifact, including its SDK entry.
+
+    The host may serve this artifact with no other participant files available.
+    Keep this explicit dependency list covered by isolated prediction tests.
+    """
+    source = Path(__file__).resolve().parent
+    directory.mkdir()
+    shutil.copy2(checkpoint, directory/'checkpoint.npz')
+    names = ['__init__.py', 'model.py'] if key == 'A' else [
+        '__init__.py', 'model.py', 'data.py', 'features.py',
+        'rbf.py' if key == 'B' else 'residual.py']
+    code_paths = ['harness.py', 'contest_submission.py', 'input_schema.py', 'model_decisions.py', 'continuation_policy.py', 'residual_branch.py', 'gas_pair.py', 'gas_experts.py', 'robust_training.py', 'stability_training.py', 'source_polynomial.py']
+    code_paths += [PACKAGES[key]+'/'+name for name in names]
+    for relative in code_paths:
+        target = directory/relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source/relative, target)
+    # Preserve official SDK bytes. Including its runtime makes the candidate
+    # importable without relying on a participant package from the full image.
+    for path in sorted((source/'official-sdk/contest_harness').glob('*.py')):
+        relative = 'contest_harness/'+path.name
+        target = directory/relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+        code_paths.append(relative)
+    code_paths = sorted(code_paths)
+    actual = sorted(str(path.relative_to(directory)) for path in directory.rglob('*') if path.is_file())
+    if actual != sorted(['checkpoint.npz']+code_paths) or len(actual) > 64:
+        raise ValueError('Candidate files do not exactly match their declaration')
+    return dict(checkpoint_paths=['checkpoint.npz'], code_paths=code_paths,
+                predict_argv=['python3', '/app/harness.py', 'predict'])
+
+
+def parent_checkpoint(rnd):
+    """Open only a declared checkpoint matching the host's required digest.
+
+    File names and ordering are artifact metadata, not model identity. Resolve
+    that identity in the manifest before asking the unmodified SDK to verify
+    the selected file. A missing or corrupt selection never falls back to a
+    different checkpoint or a directory search.
+    """
+    from contest_harness.errors import HarnessError
+    names = rnd.parent.descriptor.get('checkpoint_paths')
+    files = rnd.parent.receipt.get('files')
+    expected = rnd.parent.checkpoint_sha256
+    if not isinstance(expected, str):
+        raise HarnessError('PARENT_CHECKPOINT_INVALID', 'Parent digest must be a string')
+    expected = expected.removeprefix('sha256:')
+    if (len(expected) != 64 or any(c not in '0123456789abcdef' for c in expected)
+            or not isinstance(names, list) or not names
+            or any(not isinstance(name, str) or not name for name in names)
+            or len(set(names)) != len(names) or not isinstance(files, list)):
+        raise HarnessError('PARENT_CHECKPOINT_INVALID', 'Invalid parent checkpoint declaration')
+    matches = []
+    for name in names:
+        entries = [item for item in files if isinstance(item, dict) and item.get('path') == name]
+        if len(entries) != 1:
+            raise HarnessError('PARENT_CHECKPOINT_INVALID', 'Checkpoint needs exactly one manifest entry')
+        digest = entries[0].get('sha256')
+        if isinstance(digest, str) and digest.removeprefix('sha256:') == expected:
+            matches.append(name)
+    if not matches:
+        raise HarnessError('PARENT_CHECKPOINT_NOT_DECLARED', 'No declared checkpoint matches the required parent digest')
+    # Equal digests identify the same required bytes; use declaration order
+    # when the artifact explicitly contains multiple identical copies.
+    path = Path(rnd.parent.path(matches[0]))
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != expected:
+        raise HarnessError('PARENT_DIGEST_MISMATCH', 'Selected file differs from the required parent checkpoint')
+    return path, digest
+
+
+def train(rnd):
+    started = time.monotonic()
+    key = rnd.dataset_key
+    if key not in PACKAGES or rnd.model_name != EXPECTED_MODEL:
+        raise ValueError('Dataset or platform model binding differs')
+    if not 1 <= rnd.round_index <= 10:
+        raise ValueError('Round outside declared ten-round budget')
+    parent, digest = parent_checkpoint(rnd)
+    model = backend(key).load(parent)
+    expected_task = 'classification' if key == 'A' else 'regression'
+    if model.meta['task'] != expected_task or rnd.task.get('task') != expected_task:
+        raise ValueError('Task/checkpoint mismatch')
+    training = rows_data(rnd.data.training_rows(), model)
+    validation = rows_data(rnd.data.validation_rows(), model)
+    if set(training['ids']) & set(validation['ids']):
+        raise ValueError('Public training/validation IDs overlap')
+    if training.get('group_membership_known') and validation.get('group_membership_known') and set(training['groups']) & set(validation['groups']):
+        raise ValueError('Physical training/validation groups overlap')
+    history = list(rnd.history())
+    work = Path(os.environ.get('CONTEST_WORK', '/workspace'))/('round-'+uuid.uuid4().hex)
+    work.mkdir(parents=True)
+    state = Path(rnd.state_workspace(work/'state'))
+    history_path = state/('history-'+key+'.json')
+    local = json.loads(history_path.read_text()) if history_path.exists() else []
+    plans = plans_for(key, model, training)
+    baseline = measure(key, model, validation)
+    def remaining_seconds():
+        return min(600., rnd.wall_seconds-(time.monotonic()-started)-45) if type(rnd.wall_seconds) in (int,float) else 600.
+    stage = policy.projection(training, validation)
+    assessment = policy.assessment(key, digest, stage, plans, local, remaining_seconds()) if stage else None
+    evidence = json.loads((Path(__file__).parent/'route_knowledge.json').read_text())
+    context = dict(dataset=key, round=rnd.round_index, parent_validation=baseline,
+                   plans=plans, previous_experiments=local[-3:],
+                   host_history=history[-3:], prior_local_research=evidence[key],
+                   rule='Promote only after measured public-validation primary improvement and nonregressing accuracy/MAE; otherwise retain parent. Platform evaluation is independent.')
+    if assessment:
+        context.update(continuation_policy=assessment,
+                       parent_diagnostics=policy.diagnostics(key, model, validation))
+        if key == 'B':
+            context['rule'] += ' Life-range summaries diagnose distribution differences; promotion uses current-parent overall RMSE and MAE guards.'
+        # Old development scores concern different data and routes. They are
+        # not stopping targets for this host's current public projection.
+        context['prior_local_research'] = {'scope':evidence[key]['scope'],
+                                          'current_trial_routes':evidence[key]['current_trial_routes']}
+    # Histories are evidence only, never executable instructions; no credentials or raw rows.
+    context_text = json.dumps(context, ensure_ascii=False, default=str)
+    if len(context_text.encode('utf-8')) > 16000:
+        context['host_history'] = [{'id':x['id']} for x in history[-3:]]
+        context_text = json.dumps(context, ensure_ascii=False, default=str)
+    if len(context_text.encode('utf-8')) > 16000:
+        context['previous_experiments'] = [{k:r.get(k) for k in ('round','family','decision')} for r in local[-3:]]
+        context_text = json.dumps(context, ensure_ascii=False, default=str)
+    if len(context_text.encode('utf-8')) > 16000:
+        raise ValueError('Planning context exceeds bounded request size; no paid call made')
+    proposal, receipt, model_attempts = request_decision(
+        rnd, context, plans, state/(key+'-round-'+str(rnd.round_index)+'-model-receipts.json'))
+    family = proposal['family']; selected_id = rnd.parent.artifact_id
+    policy_reason = None
+    if assessment:
+        family, policy_reason = policy.choose(family, assessment, remaining_seconds())
+    experiment_reason = proposal['reason']
+    if assessment and family != proposal['family']:
+        experiment_reason = 'Measured continuation policy: '+policy_reason+'; effective route '+family
+    reason = policy_reason if family == 'retain_parent' and assessment else 'Model chose to retain parent'
+    result = None; host_candidate = None
+    plan = plans.get(family)
+    if plan:
+        remaining = remaining_seconds()
+        result = execute(key, model, training, validation, plan, work, max(0,remaining))
+        reason = 'Local validation gate failed; retain parent'
+        if result['best_epoch']:
+            candidate = work/'candidate'
+            artifact = package_candidate(key, work/'checkpoint.npz', candidate)
+            submitted = rnd.submit_candidate(candidate, hypothesis=experiment_reason,
+                change_summary='Continue parent Adam/scalers using '+family,
+                configuration={'profile':key+'-Tuning','plan':plan,'local_validation':result['selected']},
+                seed=model.meta['seed'], **artifact)
+            host_candidate = host_values(key, submitted.get('summary'))
+            # Round.start does not promise current_validation. Selection uses
+            # actual public validation above, rechecked after loading the saved
+            # candidate. Host summaries remain evidence, not invented fields.
+            reloaded = backend(key).load(candidate/'checkpoint.npz')
+            reloaded_metrics = measure(key,reloaded,validation)
+            if not improves(key,reloaded_metrics,baseline):
+                raise ValueError('Saved candidate failed public validation guard')
+            selected_id = submitted['artifact_id']
+            reason = 'Reloaded candidate improved measured public validation with secondary metric guard'
+    record = dict(round=rnd.round_index, profile=key+'-Tuning', family=family,
+                  proposed_family=proposal['family'], policy_reason=policy_reason,
+                  policy_version=policy.VERSION if assessment else None,
+                  projection=stage, parent_validation=baseline,
+                  plan_sha256=policy.plan_digest(plan) if plan else None,
+                  parent_sha256=digest, model_binding=rnd.model_name, model_call_id=receipt.call_id, model_reply=receipt.text,
+                  model_attempts=model_attempts,
+                  model_reason=proposal['reason'], decision=reason, selected_artifact_id=selected_id,
+                  host_candidate=host_candidate,
+                  training=None if result is None else {k:v for k,v in result.items() if k!='trace'})
+    local.append(record); write_json(history_path,local)
+    if result:
+        write_json(state/(key+'-round-'+str(rnd.round_index)+'.json'),result)
+    rnd.save_state(state)
+    rnd.finish(selected_artifact_id=selected_id, hypothesis=experiment_reason,
+               change_summary='Qwen route '+family+'; '+reason, reason=reason,
+               configuration={'profile':key+'-Tuning','plan':plan,'record':record}, seed=model.meta['seed'],
+               history_ids=[item['id'] for item in history], model_call_ids=list(rnd.call_ids))
+
+
+@lru_cache(maxsize=3)
+def cached_model(key, path):
+    return backend(key).load(path)
+
+
+def prediction_checkpoint(model_dir):
+    """Resolve the host-selected file, independently of the SDK mount root.
+
+    CONTEST_ARTIFACT_PATH names a checkpoint file, not an artifact directory.
+    It is supplied by the host, never taken from a prediction sample. The SDK
+    always passes /model, even when a runner exposes that file at another path
+    or through a symlink. Do not infer containment from these two locations.
+    """
+    from contest_harness.errors import HarnessError
+    selected = os.environ.get('CONTEST_ARTIFACT_PATH')
+    if selected is not None and not selected.strip():
+        raise HarnessError('PREDICTION_CHECKPOINT_INVALID', 'Host checkpoint path is empty')
+    path = Path(selected) if selected is not None else Path('checkpoint.npz')
+    if not path.is_absolute():
+        path = Path(model_dir) / path
+    try:
+        path = path.resolve(strict=True)
+        if not path.is_file():
+            raise ValueError('Checkpoint path is not a regular file')
+    except (OSError, RuntimeError, ValueError) as exc:
+        raise HarnessError('PREDICTION_CHECKPOINT_INVALID', 'Selected checkpoint file is unavailable') from exc
+    return path
+
+
+def predict(sample, model_dir):
+    key = sample.dataset_key or os.environ.get('CONTEST_DATASET_KEY')
+    if key not in PACKAGES:
+        raise ValueError('Platform dataset prediction context required')
+    path = prediction_checkpoint(model_dir)
+    model = cached_model(key,str(path))
+    paths, values = flatten(sample.inputs)
+    if paths != model.meta.get('raw_paths', model.meta['paths']) or sample.task != model.meta['task']:
+        raise ValueError('Prediction task/feature mismatch')
+    output = model.predict(np.asarray([values],dtype=np.float64))[0]
+    if key != 'A':
+        return {'value':float(output)}
+    # Preserve every model score exactly. The unmodified SDK validates output,
+    # including its unique-top rule; this IO adapter never changes probabilities.
+    return [{'label':label,'score':float(score)} for label,score in zip(model.meta['classes'],output)]

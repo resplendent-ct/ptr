@@ -1,0 +1,20 @@
+{
+  "expected_host_model_name": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+  "base_model": "Qwen/Qwen3.8-27B",
+  "sampler": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+  "continuation_state": "trio://run_dlx3qfyp236g/weights/ptr-budget50-state-e3-20261118",
+  "selected_epoch": 3,
+  "new_optimizer_updates": 36,
+  "binding_policy": "Exact sampler binding required. No automatic fallback to the base model. Platform acceptance of this sampler must be checked before launch.",
+  "prior_test": {
+    "valid_rate": 1.0,
+    "oracle_accuracy": 0.5833333333333334,
+    "normalized_regret": 0.008209871301582353
+  },
+  "latest_test": {
+    "valid_rate": 1.0,
+    "oracle_accuracy": 0.6666666666666666,
+    "normalized_regret": 0.01815328266014289
+  },
+  "caveat": "Route accuracy improved but normalized regret worsened. Industrial gains are not isolated causal effects of Qwen fine-tuning."
+}

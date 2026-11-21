@@ -1,0 +1,1563 @@
+[
+  {
+    "path": "artifacts/ptr-training-code/README.md",
+    "line": 60,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      stream.npz                       # X, sample_id；没有 y",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/README.md",
+    "line": 64,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      evaluator_only/labels.npz        # 模拟测试流标签，仅评估端读取",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/README.md",
+    "line": 88,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "with np.load(folder / \"stream.npz\", allow_pickle=False) as stream:",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/cpu-a-guide-20261110-v1/TASK.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/cpu-b-rul-20261110-v1/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/audit_platform_packages.py",
+    "line": 32,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            group = [str(r[\"meta\"][\"source_batch\"]) for r in rows]",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/build_overview_pdf.py",
+    "line": 43,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "                    with np.load(p.parent / \"evaluator_only/labels.npz\") as oracle:",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/build_overview_pdf.py",
+    "line": 192,
+    "kind": "indirect_gas_loading",
+    "excerpt": "        rows.append([name, f\"{s['train']['rows']:,}\", f\"{s['validation']['rows']:,}\", f\"{s['stream']['rows']:,}\", d[\"feature_count\"]])",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/build_overview_pdf.py",
+    "line": 199,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    b.p(\"Gas：Batch 1 训练，Batch 2 验证，Batch 3-10 为模拟流。<br/>轴承：每种工况下轴承 1-3 训练、4 验证、5 为模拟流。<br/>发动机：官方训练设备按约 80%/20% 分为训练/验证；官方测试设备全部保留作模拟流。\", leading=17)",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/build_overview_pdf.py",
+    "line": 219,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    b.p(\"用 Batch 1 建初始分类器，以 Batch 2 选择模型和阈值；冻结方案后按 Batch 3-10 回放。演示不更新、固定周期更新、漂移触发更新三条路线，并记录每次更新使用了多少标签。\")",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/build_overview_pdf.py",
+    "line": 237,
+    "kind": "indirect_gas_loading",
+    "excerpt": "         ds[f\"cmapss/FD{i:03d}\"][\"info\"][\"splits\"][\"stream\"][\"entities\"],",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/build_overview_pdf.py",
+    "line": 242,
+    "kind": "indirect_gas_loading",
+    "excerpt": "        key=f\"cmapss/FD{i:03d}\"; f=ds[key][\"splits\"][\"stream\"][\"index\"]",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/build_overview_pdf.py",
+    "line": 249,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    b.p(\"末端 RMSE 使用 evaluator_only/endpoint_mask.npz；流式 RMSE 使用全部已预测周期。两种口径分别报告，不能混为同一分数。\")",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/build_overview_pdf.py",
+    "line": 287,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "        [\"stream.npz\", \"X、sample_id；按顺序提供输入\", \"独立评估端\"],",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/build_overview_pdf.py",
+    "line": 288,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "        [\"evaluator_only/labels.npz\", \"完整流标签，预算标注与计分\", \"独立评估端\"],",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/build_overview_pdf.py",
+    "line": 320,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "with np.load(folder / \"stream.npz\", allow_pickle=False) as z:",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/export_numeric_pdfs.py",
+    "line": 175,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "            with np.load(folder / \"evaluator_only/labels.npz\", allow_pickle=False) as labels:",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/finalize_package.py",
+    "line": 33,
+    "kind": "indirect_gas_loading",
+    "excerpt": "        lines.append(f\"| {t['dataset']} | {s['train']['rows']:,} | {s['validation']['rows']:,} | {s['stream']['rows']:,} | {t['feature_count']} | {target} |\")",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/finalize_package.py",
+    "line": 41,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "              \"- 流文件无 y，流索引无 target；标签另存 evaluator_only。独立检查已验证标签与 sample_id 同序。\",",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/prepare_data.py",
+    "line": 80,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "            oracle = out / \"evaluator_only\"",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/prepare_data.py",
+    "line": 110,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    source = ROOT / \"data/raw/gas/source.zip\"",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/prepare_data.py",
+    "line": 114,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            member = f\"Dataset/batch{b}.dat\"",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/prepare_data.py",
+    "line": 132,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    return emit(\"gas\", {\"train\": frames[0], \"validation\": frames[1], \"stream\": pd.concat(frames[2:], ignore_index=True)}, features,",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/prepare_data.py",
+    "line": 134,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "                 \"split\": \"batch1 train; batch2 validation; batch3..10 simulated held-out stream\",",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/prepare_data.py",
+    "line": 185,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            stream = splits[\"stream\"].reset_index(drop=True)",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/prepare_data.py",
+    "line": 188,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "            np.savez_compressed(ROOT / f\"data/processed/cmapss/{fd}/evaluator_only/endpoint_mask.npz\", mask=terminal)",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/validate_data.py",
+    "line": 30,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "                with np.load(folder / \"evaluator_only/labels.npz\", allow_pickle=False) as oracle:",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/validate_data.py",
+    "line": 76,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    with ZipFile(ROOT / \"data/raw/gas/source.zip\") as z:",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/validate_data.py",
+    "line": 82,
+    "kind": "indirect_gas_loading",
+    "excerpt": "                    tokens = [line.split() for line in z.read(f\"Dataset/batch{b}.dat\").decode().splitlines()]",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/validate_data.py",
+    "line": 113,
+    "kind": "indirect_gas_loading",
+    "excerpt": "        stream = frames[\"stream\"]",
+    "truncated": false
+  },
+  {
+    "path": "artifacts/ptr-training-code/scripts/validate_data.py",
+    "line": 115,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "        with np.load(folder / \"evaluator_only/endpoint_mask.npz\") as m:",
+    "truncated": false
+  },
+  {
+    "path": "cpu-a-guide-20261110-v1/TASK.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "docs/数据整理说明.md",
+    "line": 31,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "| 模拟测试流 | Batch 3–10 | 12,221 |",
+    "truncated": false
+  },
+  {
+    "path": "docs/数据整理说明.md",
+    "line": 56,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "- 每台测试设备的最后观测点掩码单独放在 `evaluator_only/endpoint_mask.npz`。常规末端 RUL 指标使用此掩码，流式指标可覆盖所有周期，二者不可混报。",
+    "truncated": false
+  },
+  {
+    "path": "docs/数据整理说明.md",
+    "line": 83,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "| `stream.npz` | 只有 `X` 与 `sample_id`；标签不在此文件 |",
+    "truncated": false
+  },
+  {
+    "path": "docs/数据整理说明.md",
+    "line": 84,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "| `evaluator_only/labels.npz` | 与流完全同序的 `sample_id`、`y`，仅评估端使用 |",
+    "truncated": false
+  },
+  {
+    "path": "docs/数据整理说明.md",
+    "line": 116,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "本包是本地开发资料，**将标签放入单独目录不是安全隔离**。原始文件、完整流、生命周期计数及审计报告均可能透露未来。正式评估应由独立评估端保管，只向模型/Agent 逐条发送当前样本、许可元数据及已公开的历史标签；不向模型容器挂载 `raw/`、完整 `stream*`、`evaluator_only/` 或审计报告。",
+    "truncated": false
+  },
+  {
+    "path": "harness/evaluation.py",
+    "line": 25,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "harness/evaluation.py",
+    "line": 26,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "output/cloud_linux_audit_20261119/cloud-results/capped/routes.py",
+    "line": 67,
+    "kind": "indirect_gas_loading",
+    "excerpt": "                checks['stream'] = driver.predict_stream(wire.candidate,key,chosen,label,wire.declaration,order_test=True)",
+    "truncated": false
+  },
+  {
+    "path": "output/continuation_ab_v11_20261120/probe_a.py",
+    "line": 4,
+    "kind": "indirect_gas_loading",
+    "excerpt": "tr=data['train'];va=data['validation'];base=model.predict(va['x']);yp=base.argmax(1);mask=np.isin(tr['y'],[0,3]);x=raw_features(tr['x'][mask],'gas_shape');v=raw_features(va['x'],'gas_shape');y=tr['y'][mask]",
+    "truncated": false
+  },
+  {
+    "path": "output/harness_annotated_mac_v1/harness/evaluation.py",
+    "line": 44,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "output/harness_annotated_mac_v1/harness/evaluation.py",
+    "line": 46,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "output/harness_annotated_mac_v1_完整逐行注释.txt",
+    "line": 871,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "output/harness_annotated_mac_v1_完整逐行注释.txt",
+    "line": 873,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "output/platform_submission_latest_20261118/repository-materials/research-training-source/qwen_budget50_20261118/common.py",
+    "line": 81,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            if task=='A':groups.append(str(meta['source_batch']));conditions.append(str(meta['source_batch']))",
+    "truncated": false
+  },
+  {
+    "path": "output/platform_updateguard_v7_20261119/cloud-results/routes.py",
+    "line": 67,
+    "kind": "indirect_gas_loading",
+    "excerpt": "                checks['stream'] = driver.predict_stream(wire.candidate,key,chosen,label,wire.declaration,order_test=True)",
+    "truncated": false
+  },
+  {
+    "path": "output/platform_updateguard_v7_20261119/validation/routes.py",
+    "line": 67,
+    "kind": "indirect_gas_loading",
+    "excerpt": "                checks['stream'] = driver.predict_stream(wire.candidate,key,chosen,label,wire.declaration,order_test=True)",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/README.md",
+    "line": 34,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      stream.npz                       # X, sample_id；没有 y",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/README.md",
+    "line": 38,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      evaluator_only/labels.npz        # 模拟测试流标签，仅评估端读取",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/README.md",
+    "line": 62,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "with np.load(folder / \"stream.npz\", allow_pickle=False) as stream:",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/docs/数据整理说明.md",
+    "line": 31,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "| 模拟测试流 | Batch 3–10 | 12,221 |",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/docs/数据整理说明.md",
+    "line": 56,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "- 每台测试设备的最后观测点掩码单独放在 `evaluator_only/endpoint_mask.npz`。常规末端 RUL 指标使用此掩码，流式指标可覆盖所有周期，二者不可混报。",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/docs/数据整理说明.md",
+    "line": 83,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "| `stream.npz` | 只有 `X` 与 `sample_id`；标签不在此文件 |",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/docs/数据整理说明.md",
+    "line": 84,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "| `evaluator_only/labels.npz` | 与流完全同序的 `sample_id`、`y`，仅评估端使用 |",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/docs/数据整理说明.md",
+    "line": 116,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "本包是本地开发资料，**将标签放入单独目录不是安全隔离**。原始文件、完整流、生命周期计数及审计报告均可能透露未来。正式评估应由独立评估端保管，只向模型/Agent 逐条发送当前样本、许可元数据及已公开的历史标签；不向模型容器挂载 `raw/`、完整 `stream*`、`evaluator_only/` 或审计报告。",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 20,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD001/evaluator_only/endpoint_mask.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 25,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD001/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 35,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD001/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 40,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD001/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 70,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD002/evaluator_only/endpoint_mask.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 75,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD002/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 85,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD002/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 90,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD002/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 120,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD003/evaluator_only/endpoint_mask.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 125,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD003/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 135,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD003/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 140,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD003/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 170,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD004/evaluator_only/endpoint_mask.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 175,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD004/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 185,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD004/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 190,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD004/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 220,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/gas/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 230,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/gas/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 230,
+    "kind": "indirect_gas_loading",
+    "excerpt": "      \"path\": \"data/processed/gas/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 235,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/gas/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 235,
+    "kind": "indirect_gas_loading",
+    "excerpt": "      \"path\": \"data/processed/gas/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 265,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/xjtu_sy/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 275,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/xjtu_sy/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/delivery_manifest.json",
+    "line": 280,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/xjtu_sy/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/gas.json",
+    "line": 140,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    \"split\": \"batch1 train; batch2 validation; batch3..10 simulated held-out stream\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/source_manifest.json",
+    "line": 4,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    \"path\": \"data/raw/gas/source.zip\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/reports/数据质量报告.md",
+    "line": 26,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "- 流文件无 y，流索引无 target；标签另存 evaluator_only。独立检查已验证标签与 sample_id 同序。",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/finalize_package.py",
+    "line": 33,
+    "kind": "indirect_gas_loading",
+    "excerpt": "        lines.append(f\"| {t['dataset']} | {s['train']['rows']:,} | {s['validation']['rows']:,} | {s['stream']['rows']:,} | {t['feature_count']} | {target} |\")",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/finalize_package.py",
+    "line": 41,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "              \"- 流文件无 y，流索引无 target；标签另存 evaluator_only。独立检查已验证标签与 sample_id 同序。\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/prepare_data.py",
+    "line": 80,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "            oracle = out / \"evaluator_only\"",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/prepare_data.py",
+    "line": 110,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    source = ROOT / \"data/raw/gas/source.zip\"",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/prepare_data.py",
+    "line": 114,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            member = f\"Dataset/batch{b}.dat\"",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/prepare_data.py",
+    "line": 132,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    return emit(\"gas\", {\"train\": frames[0], \"validation\": frames[1], \"stream\": pd.concat(frames[2:], ignore_index=True)}, features,",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/prepare_data.py",
+    "line": 134,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "                 \"split\": \"batch1 train; batch2 validation; batch3..10 simulated held-out stream\",",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/prepare_data.py",
+    "line": 185,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            stream = splits[\"stream\"].reset_index(drop=True)",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/prepare_data.py",
+    "line": 188,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "            np.savez_compressed(ROOT / f\"data/processed/cmapss/{fd}/evaluator_only/endpoint_mask.npz\", mask=terminal)",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/validate_data.py",
+    "line": 30,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "                with np.load(folder / \"evaluator_only/labels.npz\", allow_pickle=False) as oracle:",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/validate_data.py",
+    "line": 76,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    with ZipFile(ROOT / \"data/raw/gas/source.zip\") as z:",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/validate_data.py",
+    "line": 82,
+    "kind": "indirect_gas_loading",
+    "excerpt": "                    tokens = [line.split() for line in z.read(f\"Dataset/batch{b}.dat\").decode().splitlines()]",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/validate_data.py",
+    "line": 113,
+    "kind": "indirect_gas_loading",
+    "excerpt": "        stream = frames[\"stream\"]",
+    "truncated": false
+  },
+  {
+    "path": "output/工业模型自进化_数据整理包/scripts/validate_data.py",
+    "line": 115,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "        with np.load(folder / \"evaluator_only/endpoint_mask.npz\") as m:",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 20,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD001/evaluator_only/endpoint_mask.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 25,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD001/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 35,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD001/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 40,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD001/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 70,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD002/evaluator_only/endpoint_mask.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 75,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD002/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 85,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD002/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 90,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD002/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 120,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD003/evaluator_only/endpoint_mask.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 125,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD003/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 135,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD003/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 140,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD003/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 170,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD004/evaluator_only/endpoint_mask.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 175,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD004/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 185,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD004/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 190,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/cmapss/FD004/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 220,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/gas/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 230,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/gas/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 230,
+    "kind": "indirect_gas_loading",
+    "excerpt": "      \"path\": \"data/processed/gas/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 235,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/gas/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 235,
+    "kind": "indirect_gas_loading",
+    "excerpt": "      \"path\": \"data/processed/gas/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 265,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/xjtu_sy/evaluator_only/labels.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 275,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/xjtu_sy/stream.npz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/delivery_manifest.json",
+    "line": 280,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "      \"path\": \"data/processed/xjtu_sy/stream_index.csv.gz\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/gas.json",
+    "line": 140,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    \"split\": \"batch1 train; batch2 validation; batch3..10 simulated held-out stream\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/platform_package_audit.json",
+    "line": 33,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            \"source_batch\": 1,",
+    "truncated": false
+  },
+  {
+    "path": "reports/platform_package_audit.json",
+    "line": 50,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            \"source_batch\": 2,",
+    "truncated": false
+  },
+  {
+    "path": "reports/source_manifest.json",
+    "line": 4,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    \"path\": \"data/raw/gas/source.zip\",",
+    "truncated": false
+  },
+  {
+    "path": "reports/数据质量报告.md",
+    "line": 26,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "- 流文件无 y，流索引无 target；标签另存 evaluator_only。独立检查已验证标签与 sample_id 同序。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/research/01-physics/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/research/02-gain/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/research/03-pair-loss/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/research/04-physics-control/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/research/05-balanced-pair/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/research/06-wide-physics/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/research/07-short-condition-weight/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/research/08-early-stopping/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/research/09-global-residual/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/research/10-conditioned-residual/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/round-01/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/round-02/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/round-03/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/round-04/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/round-05/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/round-06/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/round-07/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/round-08/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/round-09/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "runs/B/round-10/source/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "scripts/audit_platform_packages.py",
+    "line": 32,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            group = [str(r[\"meta\"][\"source_batch\"]) for r in rows]",
+    "truncated": false
+  },
+  {
+    "path": "scripts/build_overview_pdf.py",
+    "line": 43,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "                    with np.load(p.parent / \"evaluator_only/labels.npz\") as oracle:",
+    "truncated": false
+  },
+  {
+    "path": "scripts/build_overview_pdf.py",
+    "line": 192,
+    "kind": "indirect_gas_loading",
+    "excerpt": "        rows.append([name, f\"{s['train']['rows']:,}\", f\"{s['validation']['rows']:,}\", f\"{s['stream']['rows']:,}\", d[\"feature_count\"]])",
+    "truncated": false
+  },
+  {
+    "path": "scripts/build_overview_pdf.py",
+    "line": 199,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    b.p(\"Gas：Batch 1 训练，Batch 2 验证，Batch 3-10 为模拟流。<br/>轴承：每种工况下轴承 1-3 训练、4 验证、5 为模拟流。<br/>发动机：官方训练设备按约 80%/20% 分为训练/验证；官方测试设备全部保留作模拟流。\", leading=17)",
+    "truncated": false
+  },
+  {
+    "path": "scripts/build_overview_pdf.py",
+    "line": 219,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    b.p(\"用 Batch 1 建初始分类器，以 Batch 2 选择模型和阈值；冻结方案后按 Batch 3-10 回放。演示不更新、固定周期更新、漂移触发更新三条路线，并记录每次更新使用了多少标签。\")",
+    "truncated": false
+  },
+  {
+    "path": "scripts/build_overview_pdf.py",
+    "line": 237,
+    "kind": "indirect_gas_loading",
+    "excerpt": "         ds[f\"cmapss/FD{i:03d}\"][\"info\"][\"splits\"][\"stream\"][\"entities\"],",
+    "truncated": false
+  },
+  {
+    "path": "scripts/build_overview_pdf.py",
+    "line": 242,
+    "kind": "indirect_gas_loading",
+    "excerpt": "        key=f\"cmapss/FD{i:03d}\"; f=ds[key][\"splits\"][\"stream\"][\"index\"]",
+    "truncated": false
+  },
+  {
+    "path": "scripts/build_overview_pdf.py",
+    "line": 249,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    b.p(\"末端 RMSE 使用 evaluator_only/endpoint_mask.npz；流式 RMSE 使用全部已预测周期。两种口径分别报告，不能混为同一分数。\")",
+    "truncated": false
+  },
+  {
+    "path": "scripts/build_overview_pdf.py",
+    "line": 287,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "        [\"stream.npz\", \"X、sample_id；按顺序提供输入\", \"独立评估端\"],",
+    "truncated": false
+  },
+  {
+    "path": "scripts/build_overview_pdf.py",
+    "line": 288,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "        [\"evaluator_only/labels.npz\", \"完整流标签，预算标注与计分\", \"独立评估端\"],",
+    "truncated": false
+  },
+  {
+    "path": "scripts/build_overview_pdf.py",
+    "line": 320,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "with np.load(folder / \"stream.npz\", allow_pickle=False) as z:",
+    "truncated": false
+  },
+  {
+    "path": "scripts/export_numeric_pdfs.py",
+    "line": 175,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "            with np.load(folder / \"evaluator_only/labels.npz\", allow_pickle=False) as labels:",
+    "truncated": false
+  },
+  {
+    "path": "scripts/finalize_package.py",
+    "line": 33,
+    "kind": "indirect_gas_loading",
+    "excerpt": "        lines.append(f\"| {t['dataset']} | {s['train']['rows']:,} | {s['validation']['rows']:,} | {s['stream']['rows']:,} | {t['feature_count']} | {target} |\")",
+    "truncated": false
+  },
+  {
+    "path": "scripts/finalize_package.py",
+    "line": 41,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "              \"- 流文件无 y，流索引无 target；标签另存 evaluator_only。独立检查已验证标签与 sample_id 同序。\",",
+    "truncated": false
+  },
+  {
+    "path": "scripts/prepare_data.py",
+    "line": 80,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "            oracle = out / \"evaluator_only\"",
+    "truncated": false
+  },
+  {
+    "path": "scripts/prepare_data.py",
+    "line": 110,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    source = ROOT / \"data/raw/gas/source.zip\"",
+    "truncated": false
+  },
+  {
+    "path": "scripts/prepare_data.py",
+    "line": 114,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            member = f\"Dataset/batch{b}.dat\"",
+    "truncated": false
+  },
+  {
+    "path": "scripts/prepare_data.py",
+    "line": 132,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "    return emit(\"gas\", {\"train\": frames[0], \"validation\": frames[1], \"stream\": pd.concat(frames[2:], ignore_index=True)}, features,",
+    "truncated": false
+  },
+  {
+    "path": "scripts/prepare_data.py",
+    "line": 134,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "                 \"split\": \"batch1 train; batch2 validation; batch3..10 simulated held-out stream\",",
+    "truncated": false
+  },
+  {
+    "path": "scripts/prepare_data.py",
+    "line": 185,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            stream = splits[\"stream\"].reset_index(drop=True)",
+    "truncated": false
+  },
+  {
+    "path": "scripts/prepare_data.py",
+    "line": 188,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "            np.savez_compressed(ROOT / f\"data/processed/cmapss/{fd}/evaluator_only/endpoint_mask.npz\", mask=terminal)",
+    "truncated": false
+  },
+  {
+    "path": "scripts/validate_data.py",
+    "line": 30,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "                with np.load(folder / \"evaluator_only/labels.npz\", allow_pickle=False) as oracle:",
+    "truncated": false
+  },
+  {
+    "path": "scripts/validate_data.py",
+    "line": 76,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    with ZipFile(ROOT / \"data/raw/gas/source.zip\") as z:",
+    "truncated": false
+  },
+  {
+    "path": "scripts/validate_data.py",
+    "line": 82,
+    "kind": "indirect_gas_loading",
+    "excerpt": "                    tokens = [line.split() for line in z.read(f\"Dataset/batch{b}.dat\").decode().splitlines()]",
+    "truncated": false
+  },
+  {
+    "path": "scripts/validate_data.py",
+    "line": 113,
+    "kind": "indirect_gas_loading",
+    "excerpt": "        stream = frames[\"stream\"]",
+    "truncated": false
+  },
+  {
+    "path": "scripts/validate_data.py",
+    "line": 115,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "        with np.load(folder / \"evaluator_only/endpoint_mask.npz\") as m:",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/artifacts/contest-sdk-disabled-qwen38/harness/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/artifacts/contest-sdk-disabled-qwen38/harness/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/artifacts/contest-sdk-disabled/harness/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/artifacts/contest-sdk-disabled/harness/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v10/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v10/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v11/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v11/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v12/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v12/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v13/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v13/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v2/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v2/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v3/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v3/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v4/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v4/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v5/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v5/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v6/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v6/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v7/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v7/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v8/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v8/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v9/evaluation.py",
+    "line": 27,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    train_groups = {r[\"meta\"][\"source_batch\"] for r in train}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/harness_v9/evaluation.py",
+    "line": 28,
+    "kind": "indirect_gas_loading",
+    "excerpt": "    val_groups = {r[\"meta\"][\"source_batch\"] for r in validation}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/local_host/abc.py",
+    "line": 154,
+    "kind": "indirect_gas_loading",
+    "excerpt": "                groups[split] = {str(r['meta']['source_batch']) for r in rows}",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/local_host/abc.py",
+    "line": 155,
+    "kind": "indirect_gas_loading",
+    "excerpt": "                block['groups'] = np.asarray([str(r['meta']['source_batch']) for r in rows])",
+    "truncated": false
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-1bbe334c7ecebd.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-64cfafdb34f9b9.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-6b74f5de8ef008.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-6d98a05775f13f.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-776fed30349f1f.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-87df872de257c9.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-96e10f2461f703.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-af987f9af165c6.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-afbc0d4500637a.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-b2a447be760794.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-bfe9e86518dfe8.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/A-f9e8f6ba58056d.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/ABC-63f0ec4fb3c963.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"\\\"\\\"\\\"Independent six-class metrics and continuation-state checks.\\\"\\\"\\\"\\nimport json\\nimport io\\nimport hashlib\\nimport math\\nfrom pathlib import Path\\n\\nfrom .storage import digest, parse_json, read_json, write_json\\n\\nCLASSES = [\\\"Ethanol\\\", \\\"Ethylene\\\", \\\"Ammonia\\\", \\\"Acetaldehyde\\\", \\\"Acetone\\\", \\\"Toluene\\\"]\\n\\n\\ndef rows(path):\\n    return [parse_json(line) for line in Path(path).read_text(encoding=\\\"utf-8\\\").splitlines() if line.strip()]\\n\\n\\ndef prepare_inputs(train_path, validation_path, request_path):\\n    train, validation = rows(train_path), rows(validation_path)\\n    if not train or not validation:\\n        raise ValueError(\\\"empty dataset\\\")\\n    for dataset in (train, validation):\\n        ids = [r[\\\"id\\\"] for r in dataset]\\n        if len(set(ids)) != len(ids) or any(r[\\\"answer\\\"] not in CLASSES for r in dataset):\\n            raise ValueError(\\\"invalid lab",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/ABC-ea7427de4a0ed8.json",
+    "line": 7,
+    "kind": "explicit_heldout_reference",
+    "excerpt": "  \"content\": \"# 数据整理说明\\n\\n整理日期：2026-11-10。版本：development-v1。随机种子：20261110。\\n\\n## 1. 与赛题的对应关系\\n\\n依据用户提供的《赛题规则》（本目录 `赛题规则.pdf` 第 2–5 页），系统需在漂移数据流上自动运行，并记录更新、评估和资源消耗。本次先交付数据层，为后续模型与 Harness 开发提供稳定输入。\\n\\n| 赛题要求 | 本次数据整理 | 仍需后续完成 |\\n|---|---|---|\\n| 官方训练、验证和隐藏测试流 | 用公开数据生成同类开发接口，明确标记为模拟划分 | 获取官方包与 SDK，适配其格式 |\\n| 漂移监测、归因、优化、上线与回滚 | 保留时间/批次/设备信息及稳定样本 ID | 实现监测器、候选模型评估、上线和回滚逻辑 |\\n| 小规模、预提取特征、CPU 可运行 | Gas 保留既有特征；C-MAPSS 保留传感器和工况；轴承提取 32 维特征 | 选择静态与持续更新算法 |\\n| 标注、算力、Token 预算 | 流标签与模型输入分开，协议预留预算字段 | 按官方数值实现计费、标签延迟和额度限制 |\\n| 完整实验记录与可复现性 | 版本、来源、哈希、固定划分、质量报告和重建脚本 | 训练/调参/评估时按官方规范记录到云平台 |\\n| 离线无人工干预评测 | 数据处理完成后可离线加载，不需要联网服务 | 构建系统镜像并在官方资源限制下验收 |\\n| 综合性能不低于静态基线 | 保留一致 train/validation/stream 供公平对照 | 训练静态基线并实测；本包不声称已达标 |\\n\\n官方预算、标签延迟、综合评分权重、SDK 字段和详细实验记录规范均未随材料提供，`data/protocol.json` 以 null/false 明示。文档中的划分和指标属于开发选择，不能作为官方评测规则引用。\\n\\n## 2. 各数据集的处理方式\\n\\n### UCI Gas：自然时间批次漂移\\n\\n来源：[UCI 数据页面](https://archiv",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/B-717f0ee7607250.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"# A：气体传感器漂移下的六类气体识别\\n\\n## 任务与输入\\n\\n数据来自 [UCI Gas Sensor Array Drift（#224）](https://archive.ics.uci.edu/dataset/224/gas)。根据一次气体测量的 128 个数值特征，预测气体类别。平台按原文件的特征编号 1–128 排序，不生成额外的寿命或阶段标签。JSONL 的 `inputs.features` 为长度 128 的数组；`answer` 为下表中的英文类别。\\n\\n| 原始类别编号 | answer | 中文名称 |\\n| --- | --- | --- |\\n| 1 | Ethanol | 乙醇 |\\n| 2 | Ethylene | 乙烯 |\\n| 3 | Ammonia | 氨 |\\n| 4 | Acetaldehyde | 乙醛 |\\n| 5 | Acetone | 丙酮 |\\n| 6 | Toluene | 甲苯 |\\n\\n## 标签如何生成\\n\\n原始 `.dat` 每行的第一个整数是官方类别编号，后面是 128 项 `编号:数值`。平台仅将该整数按上表映射为字符串，并保留全部有限特征。转换器检查每个特征编号恰好出现一次；不会根据浓度、时间、模型预测或经验阈值重标类别。转换代码为项目的 `scripts/prepare_gas_sensor.py`。\\n\\n训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。\\n\\n## 评价与续训\\n\\n主指标为 Macro-F1，越高越好；辅助查看 Accuracy 和混淆矩阵。分类预测输出每类的标签与分数，类别名称必须与上表一致。不要将输入中的某个连续数值",
+    "truncated": true
+  },
+  {
+    "path": "synced/windows-20261117-181103/training_memory/records/B-9535efa2db82f8.json",
+    "line": 7,
+    "kind": "indirect_gas_loading",
+    "excerpt": "  \"content\": \"# A：气体传感器漂移下的六类气体识别\\n\\n## 任务与输入\\n\\n数据来自 [UCI Gas Sensor Array Drift（#224）](https://archive.ics.uci.edu/dataset/224/gas)。根据一次气体测量的 128 个数值特征，预测气体类别。平台按原文件的特征编号 1–128 排序，不生成额外的寿命或阶段标签。JSONL 的 `inputs.features` 为长度 128 的数组；`answer` 为下表中的英文类别。\\n\\n| 原始类别编号 | answer | 中文名称 |\\n| --- | --- | --- |\\n| 1 | Ethanol | 乙醇 |\\n| 2 | Ethylene | 乙烯 |\\n| 3 | Ammonia | 氨 |\\n| 4 | Acetaldehyde | 乙醛 |\\n| 5 | Acetone | 丙酮 |\\n| 6 | Toluene | 甲苯 |\\n\\n## 标签如何生成\\n\\n原始 `.dat` 每行的第一个整数是官方类别编号，后面是 128 项 `编号:数值`。平台仅将该整数按上表映射为字符串，并保留全部有限特征。转换器检查每个特征编号恰好出现一次；不会根据浓度、时间、模型预测或经验阈值重标类别。转换代码为项目的 `scripts/prepare_gas_sensor.py`。\\n\\n训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。\\n\\n## 评价与续训\\n\\n主指标为 Macro-F1，越高越好；辅助查看 Accuracy 和混淆矩阵。分类预测输出每类的标签与分数，类别名称必须与上表一致。不要将输入中的某个连续数值",
+    "truncated": true
+  },
+  {
+    "path": "training/B/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "training/B_research/baselines/docs/A.md",
+    "line": 20,
+    "kind": "indirect_gas_loading",
+    "excerpt": "训练和验证保持批次与时间顺序隔离，不能随机混合所有批次再切分。本包只提供公开的 `public/train.jsonl` 和 `public/validation.jsonl`，实际样本数和摘要见 `training.json`；隐藏测试内容与名单不随包分发。`id`、`meta.source_batch`、`meta.source_index` 仅作追溯，不是参考模型输入。",
+    "truncated": false
+  },
+  {
+    "path": "training/qwen_budget50_20261118/common.py",
+    "line": 81,
+    "kind": "indirect_gas_loading",
+    "excerpt": "            if task=='A':groups.append(str(meta['source_batch']));conditions.append(str(meta['source_batch']))",
+    "truncated": false
+  }
+]

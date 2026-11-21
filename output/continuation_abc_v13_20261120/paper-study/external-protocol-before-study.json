@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "frozen_at": "2026-11-20",
+  "purpose": "Diagnose generalization independently of repeatedly reused public development validation",
+  "external_data_used_for_training": false,
+  "external_data_used_for_hyperparameter_selection": false,
+  "external_data_used_for_early_stopping": false,
+  "split_selection_uses_predictions": false,
+  "split_selection_uses_model_scores": false,
+  "evaluation_plan": "Freeze candidate code and checkpoint hashes before first external metric evaluation; compare official parent, v12 and the single final v13 candidate. Do not select among search trials using external scores. Reserve audit for one final pass.",
+  "original_validation_role": "development set used repeatedly for old historical comparisons",
+  "new_data_role": "cross-device external validation and separate whole-device audit; domain shift is not by itself proof of overfitting",
+  "audit_is_security_sealed": false,
+  "audit_note": "Operationally reserved by protocol, not cryptographically hidden; labels remain accessible to dataset owner.",
+  "A_status": "No independent compatible six-class 128-feature dataset found; do not claim external A validation",
+  "artifacts": {
+    "B": {
+      "manifest_sha256": "e931062692122d7579a35376633d32bf90afdf114f17d17aa17123a31158ca06",
+      "splits": {
+        "validation": {
+          "sha256": "a0867b5167afbf914da9b55bb693f511a006a599dc3243070ecb9a125b844e3d",
+          "rows": 360,
+          "devices": 3
+        },
+        "audit": {
+          "sha256": "4acf8213610f4ccff392889b64f17ef855926409ebe187ab7be97f1b0b20a4d8",
+          "rows": 360,
+          "devices": 3
+        }
+      }
+    },
+    "C": {
+      "manifest_sha256": "9050a1540f122b842bb08daec71a886060e20eb99a5320117734dcc641fc41f9",
+      "splits": {
+        "validation": {
+          "sha256": "3132bbc3c3a6b256414fb1905f51239051a761411b06c462a544479eb40b8fc9",
+          "rows": 13361,
+          "devices": 62
+        },
+        "audit": {
+          "sha256": "149b7d009b4e3a598f4f22c32f1e7f59e09eabb8e9afe5720c67acb5307920bf",
+          "rows": 32557,
+          "devices": 156
+        }
+      }
+    }
+  }
+}

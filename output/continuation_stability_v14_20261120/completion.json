@@ -1,0 +1,155 @@
+{
+  "status": "training_completed_and_verified",
+  "jobs": 36,
+  "epochs": 2304,
+  "source_archive": "artifacts/contest-abc-stability-v14-source.zip",
+  "source_sha256": "f0b319428dbea603fc43af7a02f74740d19d8a48b36afa4f5ada7f21030b0769",
+  "unit_tests": 56,
+  "isolated_prediction": {
+    "passed": true,
+    "results": [
+      {
+        "task": "A",
+        "arm": "matched",
+        "result": {
+          "passed": true,
+          "rows": 27,
+          "max_difference": 3.2448002618146177e-15,
+          "input_order_and_repeat_test": true,
+          "full_app_hidden": true,
+          "declared_files_only": true,
+          "context_only_dataset_selection": true,
+          "artifact_path_default": true,
+          "read_only": true,
+          "network": "none"
+        },
+        "declared_files": 22
+      },
+      {
+        "task": "A",
+        "arm": "l2sp",
+        "result": {
+          "passed": true,
+          "rows": 27,
+          "max_difference": 3.2578106878844437e-15,
+          "input_order_and_repeat_test": true,
+          "full_app_hidden": true,
+          "declared_files_only": true,
+          "context_only_dataset_selection": true,
+          "artifact_path_default": true,
+          "read_only": true,
+          "network": "none"
+        },
+        "declared_files": 22
+      },
+      {
+        "task": "B",
+        "arm": "matched",
+        "result": {
+          "passed": true,
+          "rows": 27,
+          "max_difference": 9.094947017729282e-13,
+          "input_order_and_repeat_test": true,
+          "full_app_hidden": true,
+          "declared_files_only": true,
+          "context_only_dataset_selection": true,
+          "artifact_path_default": true,
+          "read_only": true,
+          "network": "none"
+        },
+        "declared_files": 25
+      },
+      {
+        "task": "B",
+        "arm": "l2sp",
+        "result": {
+          "passed": true,
+          "rows": 27,
+          "max_difference": 1.3642420526593924e-12,
+          "input_order_and_repeat_test": true,
+          "full_app_hidden": true,
+          "declared_files_only": true,
+          "context_only_dataset_selection": true,
+          "artifact_path_default": true,
+          "read_only": true,
+          "network": "none"
+        },
+        "declared_files": 25
+      },
+      {
+        "task": "C",
+        "arm": "matched",
+        "result": {
+          "passed": true,
+          "rows": 27,
+          "max_difference": 4.263256414560601e-14,
+          "input_order_and_repeat_test": true,
+          "full_app_hidden": true,
+          "declared_files_only": true,
+          "context_only_dataset_selection": true,
+          "artifact_path_default": true,
+          "read_only": true,
+          "network": "none"
+        },
+        "declared_files": 25
+      },
+      {
+        "task": "C",
+        "arm": "l2sp",
+        "result": {
+          "passed": true,
+          "rows": 27,
+          "max_difference": 5.684341886080802e-14,
+          "input_order_and_repeat_test": true,
+          "full_app_hidden": true,
+          "declared_files_only": true,
+          "context_only_dataset_selection": true,
+          "artifact_path_default": true,
+          "read_only": true,
+          "network": "none"
+        },
+        "declared_files": 25
+      }
+    ],
+    "uses_training_rows_only": true,
+    "development_or_external_scored": false
+  },
+  "swanlab_verified_runs": 6,
+  "decisions": {
+    "A": {
+      "selected": "retain_parent",
+      "metrics": {
+        "macro_f1": 0.971671744074722,
+        "accuracy": 0.9871382636655949
+      },
+      "checkpoint_sha256": "b667ab5abf92fa78aba161ecebfbac3ee4730c8873bd45378ab8da139caf8ab8"
+    },
+    "B": {
+      "selected": "retain_parent",
+      "metrics": {
+        "rmse": 177.96691184684482,
+        "mae": 138.57162853954028,
+        "device_mean_rmse": 180.18680028049093,
+        "worst_device_rmse": 263.2648343288703
+      },
+      "checkpoint_sha256": "7a301755f22cd488537970598e11cfd2196fce3088b612408113a571d5716854"
+    },
+    "C": {
+      "selected": "retain_parent",
+      "metrics": {
+        "rmse": 45.99590252002409,
+        "mae": 32.04008513701806,
+        "device_mean_rmse": 38.5669475664558,
+        "worst_device_rmse": 123.12605654999216
+      },
+      "checkpoint_sha256": "c2e541c3692c3b142d48561ef70836fc423de74f74b4f591bba1a271b6e0c56e"
+    }
+  },
+  "external_validation_scored": false,
+  "audit_scored": false,
+  "platform_submitted": false,
+  "paid_calls": 0,
+  "budget_reset": false,
+  "report": "output/continuation_stability_v14_20261120/REPORT.md",
+  "updated_at": "2026-11-20T11:05:02.865553+00:00"
+}

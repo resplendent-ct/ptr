@@ -1,0 +1,1575 @@
+{
+  "task": "B",
+  "arm": "group_dro",
+  "seed": 43,
+  "epochs": 32,
+  "plan": {
+    "learning_rate": 0.0002,
+    "noise": 0.0,
+    "dropout": 0.0,
+    "l2": 0.003,
+    "features": "raw_log_physics",
+    "hidden": 128,
+    "pair_weight": 0.0,
+    "late_over_weight": 0.0,
+    "late_threshold": 30.0,
+    "max_epochs": 64,
+    "min_epochs": 12,
+    "patience": 16,
+    "min_delta": 0.001,
+    "balance_power": 0.0,
+    "saturation_weight": 0.0,
+    "migration_seed": 0,
+    "aux_weight": 0.0,
+    "consistency_weight": 0.0,
+    "mixup_alpha": 0.0,
+    "mixup_probability": 0.0,
+    "pair_local_fraction": 0.0,
+    "mixup_local_fraction": 0.0,
+    "pair_wide_fraction": 0.0,
+    "pair_wide_probability": 0.0,
+    "tail_mixup_scale": 1.0,
+    "mixup_decay_epochs": 0,
+    "mixup_end_probability": 0.0,
+    "tail_anchor_weight": 0.0,
+    "phase_isolated": 0,
+    "pair_local_minutes": 0.0,
+    "pair_wide_minutes": 0.0,
+    "freeze_encoder": 0,
+    "distill_weight": 0.0,
+    "projected_tail_weight": 0.0,
+    "group_mean_weight": 0.0,
+    "huber_delta": 0.0,
+    "rbf_centers": 0,
+    "freeze_backbone": 0,
+    "rbf_learning_rate": 0.003,
+    "rbf_l2": 0.001,
+    "strategy": "clean_polish",
+    "group_dro": {
+      "mixture": 0.25,
+      "eta": 0.01
+    }
+  },
+  "metrics": {
+    "rmse": 193.41320012176357,
+    "mae": 150.88356424222425
+  },
+  "parent_metrics": {
+    "rmse": 177.96691184684482,
+    "mae": 138.57162853954028
+  },
+  "parent_sha256": "7a301755f22cd488537970598e11cfd2196fce3088b612408113a571d5716854",
+  "checkpoint_sha256": "6786831b17ff92098f135c620bb89413957602c05f5cd748dc76c095a0524b5d",
+  "seconds": 1.5953345409361646,
+  "migration_delta": 0.0,
+  "optimizer_preserved": true,
+  "validation_used_during_training": false,
+  "external_data_accessed": false,
+  "improves_parent": false,
+  "trace": [
+    {
+      "epoch": 1,
+      "loss": 0.03427706403132234,
+      "update": {
+        "steps_before": 8525,
+        "steps_after": 8539,
+        "epochs_before": 565,
+        "epochs_after": 566,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11111670445120093,
+          0.11109526912095158,
+          0.11110105774910549,
+          0.1111079660199046,
+          0.11108884719590173,
+          0.11108928201084778,
+          0.1111349073518134,
+          0.11114068353511064,
+          0.11112528256516378
+        ],
+        "epochs": 1,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.055980402948322704,
+        "mean_source_group_risk": 0.02936740944074077
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 0.03335640323924752,
+      "update": {
+        "steps_before": 8539,
+        "steps_after": 8553,
+        "epochs_before": 566,
+        "epochs_after": 567,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11112006303566904,
+          0.11108005751134525,
+          0.11109465654929353,
+          0.1111103282789573,
+          0.11106587187179041,
+          0.11106800488853309,
+          0.11116056804898576,
+          0.11116492428486466,
+          0.11113552553056094
+        ],
+        "epochs": 2,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.049097463673445314,
+        "mean_source_group_risk": 0.02600677853897056
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 0.03325407172696207,
+      "update": {
+        "steps_before": 8553,
+        "steps_after": 8567,
+        "epochs_before": 567,
+        "epochs_after": 568,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11112113033478153,
+          0.11106752943295475,
+          0.11108774282143634,
+          0.1111164096747907,
+          0.1110450868428656,
+          0.11104894736432519,
+          0.11118823121334805,
+          0.11118087620022168,
+          0.11114404611527627
+        ],
+        "epochs": 3,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.049045972926619004,
+        "mean_source_group_risk": 0.024158106042622158
+      }
+    },
+    {
+      "epoch": 4,
+      "loss": 0.033121641217174876,
+      "update": {
+        "steps_before": 8567,
+        "steps_after": 8581,
+        "epochs_before": 568,
+        "epochs_after": 569,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11112038178279612,
+          0.11105561537841684,
+          0.11107945653074985,
+          0.11112394240331006,
+          0.11102523488335979,
+          0.11103110754726085,
+          0.11121681495302706,
+          0.11119557428788907,
+          0.11115187223319051
+        ],
+        "epochs": 4,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04902459740173033,
+        "mean_source_group_risk": 0.02331345856081192
+      }
+    },
+    {
+      "epoch": 5,
+      "loss": 0.032939853095498746,
+      "update": {
+        "steps_before": 8581,
+        "steps_after": 8595,
+        "epochs_before": 569,
+        "epochs_after": 570,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11111958163812365,
+          0.11104360145544781,
+          0.1110710107561201,
+          0.11113101394102468,
+          0.11100558114339752,
+          0.11101291751997525,
+          0.11124572721672644,
+          0.11121029401241733,
+          0.11116027231676721
+        ],
+        "epochs": 5,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04913600341480398,
+        "mean_source_group_risk": 0.023134207178844304
+      }
+    },
+    {
+      "epoch": 6,
+      "loss": 0.032867380807438035,
+      "update": {
+        "steps_before": 8595,
+        "steps_after": 8609,
+        "epochs_before": 570,
+        "epochs_after": 571,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11111836517311635,
+          0.11103216406567691,
+          0.1110627115072433,
+          0.1111385102411009,
+          0.11098624087376525,
+          0.11099504056900536,
+          0.11127485761702448,
+          0.11122407117168992,
+          0.11116803878137764
+        ],
+        "epochs": 6,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.049047153498296046,
+        "mean_source_group_risk": 0.022854387210828313
+      }
+    },
+    {
+      "epoch": 7,
+      "loss": 0.03274218827270903,
+      "update": {
+        "steps_before": 8609,
+        "steps_after": 8623,
+        "epochs_before": 571,
+        "epochs_after": 572,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11111692482341291,
+          0.11102077692394285,
+          0.11105359539036011,
+          0.1111456799618804,
+          0.11096713733563363,
+          0.11097724920874391,
+          0.11130434481598366,
+          0.11123780723554993,
+          0.11117648430449259
+        ],
+        "epochs": 7,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.049165207766835015,
+        "mean_source_group_risk": 0.02265680692592355
+      }
+    },
+    {
+      "epoch": 8,
+      "loss": 0.03260635692682058,
+      "update": {
+        "steps_before": 8623,
+        "steps_after": 8637,
+        "epochs_before": 572,
+        "epochs_after": 573,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.1111154005233492,
+          0.11100948511290325,
+          0.11104478868671927,
+          0.11115274613748545,
+          0.1109480370889587,
+          0.11095933733089897,
+          0.11133390659975094,
+          0.11125155954477946,
+          0.11118473897515471
+        ],
+        "epochs": 8,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04911979332524733,
+        "mean_source_group_risk": 0.022549561983615872
+      }
+    },
+    {
+      "epoch": 9,
+      "loss": 0.03256055305203446,
+      "update": {
+        "steps_before": 8637,
+        "steps_after": 8651,
+        "epochs_before": 573,
+        "epochs_after": 574,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.1111136526823417,
+          0.11099846846662038,
+          0.11103574892623057,
+          0.11115986649791763,
+          0.11092916079063138,
+          0.11094154266921159,
+          0.11136361779541128,
+          0.11126479711983064,
+          0.1111931450518048
+        ],
+        "epochs": 9,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04908804533321663,
+        "mean_source_group_risk": 0.022388924484632436
+      }
+    },
+    {
+      "epoch": 10,
+      "loss": 0.03246469383388419,
+      "update": {
+        "steps_before": 8651,
+        "steps_after": 8665,
+        "epochs_before": 574,
+        "epochs_after": 575,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11111171296474029,
+          0.11098739640053387,
+          0.11102652967626567,
+          0.11116686468770387,
+          0.11091030428907614,
+          0.11092383252905481,
+          0.11139345558062005,
+          0.1112782391510627,
+          0.1112016647209425
+        ],
+        "epochs": 10,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04912991433915964,
+        "mean_source_group_risk": 0.022322351114874746
+      }
+    },
+    {
+      "epoch": 11,
+      "loss": 0.03241621827985098,
+      "update": {
+        "steps_before": 8665,
+        "steps_after": 8679,
+        "epochs_before": 575,
+        "epochs_after": 576,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11110969615159222,
+          0.11097667542561712,
+          0.11101747162230255,
+          0.11117415924494277,
+          0.11089164672042862,
+          0.11090609241155945,
+          0.11142335340946895,
+          0.1112909573097763,
+          0.11120994770431208
+        ],
+        "epochs": 11,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.049008033653496805,
+        "mean_source_group_risk": 0.022152088490699703
+      }
+    },
+    {
+      "epoch": 12,
+      "loss": 0.032341044863013466,
+      "update": {
+        "steps_before": 8679,
+        "steps_after": 8693,
+        "epochs_before": 576,
+        "epochs_after": 577,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11110745332667553,
+          0.11096611939618829,
+          0.1110081486611067,
+          0.1111815531292132,
+          0.11087313337202219,
+          0.11088848954360819,
+          0.11145344081718454,
+          0.11130332440952928,
+          0.111218337344472
+        ],
+        "epochs": 12,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04903140124672667,
+        "mean_source_group_risk": 0.02201076494428052
+      }
+    },
+    {
+      "epoch": 13,
+      "loss": 0.03226124579265198,
+      "update": {
+        "steps_before": 8693,
+        "steps_after": 8707,
+        "epochs_before": 577,
+        "epochs_after": 578,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11110489490995251,
+          0.11095557771221357,
+          0.11099905474746126,
+          0.11118891798181003,
+          0.11085460322042824,
+          0.11087075896891882,
+          0.11148343852260108,
+          0.11131598565565509,
+          0.11122676828095948
+        ],
+        "epochs": 13,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.048914888412303036,
+        "mean_source_group_risk": 0.02198013505279484
+      }
+    },
+    {
+      "epoch": 14,
+      "loss": 0.03221643243031361,
+      "update": {
+        "steps_before": 8707,
+        "steps_after": 8721,
+        "epochs_before": 578,
+        "epochs_after": 579,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11110277503843329,
+          0.11094506362451158,
+          0.11098977078868032,
+          0.11119601088406937,
+          0.11083622865857515,
+          0.11085315113081008,
+          0.11151364462874436,
+          0.11132795993948837,
+          0.11123539530668744
+        ],
+        "epochs": 14,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.049065481339208954,
+        "mean_source_group_risk": 0.021949359903574116
+      }
+    },
+    {
+      "epoch": 15,
+      "loss": 0.03217406993325481,
+      "update": {
+        "steps_before": 8721,
+        "steps_after": 8735,
+        "epochs_before": 579,
+        "epochs_after": 580,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11110055002907203,
+          0.11093461805974673,
+          0.11098071008426087,
+          0.11120313213958528,
+          0.11081780518188028,
+          0.11083534411561362,
+          0.1115437698431313,
+          0.11134012367914496,
+          0.111243946867565
+        ],
+        "epochs": 15,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04893561097515546,
+        "mean_source_group_risk": 0.021897496616327398
+      }
+    },
+    {
+      "epoch": 16,
+      "loss": 0.03217890755893207,
+      "update": {
+        "steps_before": 8735,
+        "steps_after": 8749,
+        "epochs_before": 580,
+        "epochs_after": 581,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.1110975132131463,
+          0.11092442912029638,
+          0.11097131407466615,
+          0.1112107879222617,
+          0.11079956459277622,
+          0.11081777927334038,
+          0.11157393436929156,
+          0.11135237632750597,
+          0.11125230110671536
+        ],
+        "epochs": 16,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04879135306909789,
+        "mean_source_group_risk": 0.02172352238522955
+      }
+    },
+    {
+      "epoch": 17,
+      "loss": 0.0321506558734879,
+      "update": {
+        "steps_before": 8749,
+        "steps_after": 8763,
+        "epochs_before": 581,
+        "epochs_after": 582,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.111094552575379,
+          0.11091423994948056,
+          0.11096189258210912,
+          0.11121826676280992,
+          0.11078143384331722,
+          0.1108002290222032,
+          0.11160428218661049,
+          0.11136415217948753,
+          0.11126095089860287
+        ],
+        "epochs": 17,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.048893509193474106,
+        "mean_source_group_risk": 0.021666969710322573
+      }
+    },
+    {
+      "epoch": 18,
+      "loss": 0.03206037422277745,
+      "update": {
+        "steps_before": 8763,
+        "steps_after": 8777,
+        "epochs_before": 582,
+        "epochs_after": 583,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11109162776773791,
+          0.11090397790759422,
+          0.11095245651569383,
+          0.11122552798849838,
+          0.11076327218918885,
+          0.11078255543540881,
+          0.11163449047757035,
+          0.11137629149964047,
+          0.11126980021866709
+        ],
+        "epochs": 18,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.048791624095329666,
+        "mean_source_group_risk": 0.021695553969576595
+      }
+    },
+    {
+      "epoch": 19,
+      "loss": 0.03201485125376835,
+      "update": {
+        "steps_before": 8777,
+        "steps_after": 8791,
+        "epochs_before": 583,
+        "epochs_after": 584,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11108868509837187,
+          0.11089381520283033,
+          0.110943142911932,
+          0.11123284352559436,
+          0.11074515712569609,
+          0.11076486043598588,
+          0.11166490076532692,
+          0.11138814313639472,
+          0.11127845179786783
+        ],
+        "epochs": 19,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04887542931863558,
+        "mean_source_group_risk": 0.021603999596246547
+      }
+    },
+    {
+      "epoch": 20,
+      "loss": 0.03201904957867189,
+      "update": {
+        "steps_before": 8791,
+        "steps_after": 8805,
+        "epochs_before": 584,
+        "epochs_after": 585,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11108557409498168,
+          0.11088411224938548,
+          0.11093386528051298,
+          0.11124053287592359,
+          0.11072726274828319,
+          0.11074729891355063,
+          0.11169518285552174,
+          0.11139926951315025,
+          0.11128690146869036
+        ],
+        "epochs": 20,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04869520740346142,
+        "mean_source_group_risk": 0.021544603233056035
+      }
+    },
+    {
+      "epoch": 21,
+      "loss": 0.03199305670258577,
+      "update": {
+        "steps_before": 8805,
+        "steps_after": 8819,
+        "epochs_before": 585,
+        "epochs_after": 586,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11108260358960198,
+          0.11087407945197349,
+          0.11092454300677394,
+          0.11124787933929048,
+          0.11070924771871957,
+          0.11072962652295565,
+          0.11172563800693261,
+          0.11141087538733971,
+          0.1112955069764126
+        ],
+        "epochs": 21,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04880986573513157,
+        "mean_source_group_risk": 0.021509563515490642
+      }
+    },
+    {
+      "epoch": 22,
+      "loss": 0.03196782935730133,
+      "update": {
+        "steps_before": 8819,
+        "steps_after": 8833,
+        "epochs_before": 586,
+        "epochs_after": 587,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11107933992938067,
+          0.11086420673277421,
+          0.11091518188414272,
+          0.11125546467722536,
+          0.11069133641513834,
+          0.11071213154714188,
+          0.11175608481754114,
+          0.11142210427425202,
+          0.11130414972240367
+        ],
+        "epochs": 22,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04870129254669521,
+        "mean_source_group_risk": 0.021414264906032137
+      }
+    },
+    {
+      "epoch": 23,
+      "loss": 0.03189080662211683,
+      "update": {
+        "steps_before": 8833,
+        "steps_after": 8847,
+        "epochs_before": 587,
+        "epochs_after": 588,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11107590708825346,
+          0.11085433699458883,
+          0.1109058374988199,
+          0.11126312087918476,
+          0.11067345565854021,
+          0.11069451960651851,
+          0.11178661392562197,
+          0.11143341317327914,
+          0.11131279517519321
+        ],
+        "epochs": 23,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04870764106051969,
+        "mean_source_group_risk": 0.021352497629174655
+      }
+    },
+    {
+      "epoch": 24,
+      "loss": 0.031911457664741696,
+      "update": {
+        "steps_before": 8847,
+        "steps_after": 8861,
+        "epochs_before": 588,
+        "epochs_after": 589,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11107277046712401,
+          0.11084434308476188,
+          0.11089651782639039,
+          0.11127029412477628,
+          0.11065549416261601,
+          0.11067678317440609,
+          0.11181697686596172,
+          0.11144500476741803,
+          0.1113218155265456
+        ],
+        "epochs": 24,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.048675455058022156,
+        "mean_source_group_risk": 0.021474486840057257
+      }
+    },
+    {
+      "epoch": 25,
+      "loss": 0.031862957703544165,
+      "update": {
+        "steps_before": 8861,
+        "steps_after": 8875,
+        "epochs_before": 589,
+        "epochs_after": 590,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11106939720286739,
+          0.1108343800980089,
+          0.11088713878064867,
+          0.11127767832542088,
+          0.11063762733453991,
+          0.11065920115401018,
+          0.11184750454650559,
+          0.11145650814713572,
+          0.11133056441086271
+        ],
+        "epochs": 25,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04870516384557585,
+        "mean_source_group_risk": 0.021362495945075655
+      }
+    },
+    {
+      "epoch": 26,
+      "loss": 0.03183992451669621,
+      "update": {
+        "steps_before": 8875,
+        "steps_after": 8889,
+        "epochs_before": 590,
+        "epochs_after": 591,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11106618445641275,
+          0.11082464562039968,
+          0.11087778787725554,
+          0.11128524502638691,
+          0.11061987333361284,
+          0.11064156633667356,
+          0.11187808592734974,
+          0.11146735478180035,
+          0.11133925664010864
+        ],
+        "epochs": 26,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04866082121081767,
+        "mean_source_group_risk": 0.02127604613582094
+      }
+    },
+    {
+      "epoch": 27,
+      "loss": 0.031784578065104555,
+      "update": {
+        "steps_before": 8889,
+        "steps_after": 8903,
+        "epochs_before": 591,
+        "epochs_after": 592,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11106314609224101,
+          0.11081471110767264,
+          0.11086854872279835,
+          0.11129239849362615,
+          0.11060204922811641,
+          0.11062379110954994,
+          0.11190860619635037,
+          0.11147878648970139,
+          0.11134796255994371
+        ],
+        "epochs": 27,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.048685558925189054,
+        "mean_source_group_risk": 0.021360866920304852
+      }
+    },
+    {
+      "epoch": 28,
+      "loss": 0.03185605563941051,
+      "update": {
+        "steps_before": 8903,
+        "steps_after": 8917,
+        "epochs_before": 592,
+        "epochs_after": 593,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11105968812646265,
+          0.1108051036789089,
+          0.11085928506242647,
+          0.11130000756878407,
+          0.11058436976772874,
+          0.11060617699219284,
+          0.11193919213908342,
+          0.11148953582779243,
+          0.11135664083662056
+        ],
+        "epochs": 28,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04858840826375214,
+        "mean_source_group_risk": 0.021210997732130348
+      }
+    },
+    {
+      "epoch": 29,
+      "loss": 0.031806824994742425,
+      "update": {
+        "steps_before": 8917,
+        "steps_after": 8931,
+        "epochs_before": 593,
+        "epochs_after": 594,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11105578597199608,
+          0.11079537120793655,
+          0.11084984244181642,
+          0.1113077262924016,
+          0.11056674403098857,
+          0.1105887135601048,
+          0.11196989730263347,
+          0.11150067498970098,
+          0.11136524420242144
+        ],
+        "epochs": 29,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.048632085060800086,
+        "mean_source_group_risk": 0.02115364261956905
+      }
+    },
+    {
+      "epoch": 30,
+      "loss": 0.03175477334653151,
+      "update": {
+        "steps_before": 8931,
+        "steps_after": 8945,
+        "epochs_before": 594,
+        "epochs_after": 595,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.11105227136888951,
+          0.11078559889684507,
+          0.11084051808243639,
+          0.11131507681111531,
+          0.11054905415277444,
+          0.11057098582952242,
+          0.11200042514874055,
+          0.11151171131017543,
+          0.11137435839950079
+        ],
+        "epochs": 30,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04854989676214012,
+        "mean_source_group_risk": 0.021235487824299515
+      }
+    },
+    {
+      "epoch": 31,
+      "loss": 0.03178163322405494,
+      "update": {
+        "steps_before": 8945,
+        "steps_after": 8959,
+        "epochs_before": 595,
+        "epochs_after": 596,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.1110488566560134,
+          0.11077572097642487,
+          0.11083096807511161,
+          0.11132231730276097,
+          0.11053132592858746,
+          0.11055333110105967,
+          0.11203111557630259,
+          0.1115227732551421,
+          0.1113835911285973
+        ],
+        "epochs": 31,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04868203023989707,
+        "mean_source_group_risk": 0.021227907641872917
+      }
+    },
+    {
+      "epoch": 32,
+      "loss": 0.03174620899898015,
+      "update": {
+        "steps_before": 8959,
+        "steps_after": 8973,
+        "epochs_before": 596,
+        "epochs_after": 597,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "group_dro": {
+        "version": 1,
+        "optimizer": "epoch_exponentiated_gradient",
+        "partitions": [
+          "2477610debf3689132ca83f4109098e284d2e93249e8af44e047e370bdead4a7",
+          "394dfc5a8cacc9d25675a580758641420b6c064db0fd89de574be35949346ec8",
+          "3d238297c4130693dbf231bd5d1402dc51772e239ddc187cd541ef6c232dcb55",
+          "56d66aa4a3f9f902850d8bccc0e5d829cb1bc187b574c723b7a6fd6f468cab4d",
+          "607389bb3410c3c5023321213440b6afa69b21ec0004077b589918c40dea3ff8",
+          "680d239229d2ca327f68aded2ac4af064908bbea8b4bc5182b49e80f103cd850",
+          "69a4004997fa35edb1c365667cd6ee304e52f2ad9d3d70b858d7ab4c334e2730",
+          "95b2ce5195c02af77d987cd7c03c0ba01d0f7c144a069a283bab94b46c7d9621",
+          "b07f2bd632325c27ece1a4598fcb7c547320bcd32447f5fb00b09266fb087910"
+        ],
+        "probability": [
+          0.1110451074217968,
+          0.11076664020140589,
+          0.11082190303645385,
+          0.11133052277967082,
+          0.11051380587820286,
+          0.11053572737915036,
+          0.11206162726807165,
+          0.11153266520985138,
+          0.11139200082539644
+        ],
+        "epochs": 32,
+        "mixture": 0.25,
+        "eta": 0.01,
+        "worst_source_risk": 0.04843972230537839,
+        "mean_source_group_risk": 0.02115189153985304
+      }
+    }
+  ]
+}

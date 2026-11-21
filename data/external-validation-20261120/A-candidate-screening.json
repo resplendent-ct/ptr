@@ -1,0 +1,31 @@
+{
+  "status": "no_independent_drop_in_dataset_identified",
+  "candidates": [
+    {
+      "dataset": "UCI Gas Sensor Array Drift at Different Concentrations",
+      "url": "https://archive.ics.uci.edu/dataset/270/gas+sensor+array+drift+dataset+at+different+concentrations",
+      "status": "excluded_duplicate_source",
+      "reason": "An extension of existing 13,910 observations with concentration values; not independent new six-class evidence."
+    },
+    {
+      "dataset": "UCI Gas sensor array under flow modulation",
+      "url": "https://archive.ics.uci.edu/dataset/308/gas+sensor+array+under+flow+modulation",
+      "status": "excluded_incompatible_measurement",
+      "reason": "16 sensors but normalized response series and 432 extracted features, acetone/ethanol mixtures/air. Missing original resistance baseline prevents reconstructing the existing 128-feature units; six classes absent."
+    },
+    {
+      "dataset": "UCI Gas sensor array temperature modulation",
+      "url": "https://archive.ics.uci.edu/dataset/487/gas+sensor+array+temperature+modulation",
+      "status": "excluded_incompatible_task",
+      "reason": "14 temperature-modulated sensors measuring CO, outside current six gas labels and feature schema."
+    },
+    {
+      "dataset": "UCI Twin gas sensor arrays",
+      "url": "https://archive.ics.uci.edu/dataset/361/twin+gas+sensor+arrays",
+      "status": "excluded_incompatible_sensor_schema",
+      "reason": "Five replicas of an eight-sensor array, not the current fixed 16-sensor feature schema; not a drop-in validation set."
+    }
+  ],
+  "relabeling_or_padding_used": false,
+  "same_source_later_batches_rebranded_as_new": false
+}

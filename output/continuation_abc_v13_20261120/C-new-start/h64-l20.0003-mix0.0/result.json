@@ -1,0 +1,51 @@
+{
+  "name": "h64-l20.0003-mix0.0",
+  "plan": {
+    "learning_rate": 0.001,
+    "noise": 0.01,
+    "dropout": 0.01,
+    "l2": 0.0003,
+    "features": "condition_sensors",
+    "hidden": 64,
+    "pair_weight": 0.0,
+    "late_over_weight": 0.0,
+    "late_threshold": 30.0,
+    "max_epochs": 96,
+    "min_epochs": 12,
+    "patience": 24,
+    "min_delta": 0.001,
+    "mixup_alpha": 0.0,
+    "mixup_probability": 0.0,
+    "local_cycles": 0.0,
+    "balance_power": 0.0,
+    "augmentation_seed": 808,
+    "mixup_local_cycles": 0.0,
+    "rng_streams": 1,
+    "mixup_hold_epochs": 0,
+    "mixup_decay_epochs": 0,
+    "wide_cycles": 0.0,
+    "wide_probability": 0.0,
+    "pair_scope": "condition",
+    "saturation_weight": 0.0005,
+    "residual_order": 0,
+    "freeze_backbone": 0,
+    "residual_learning_rate": 0.001,
+    "residual_l2": 0.003,
+    "lr_decay_epochs": 0,
+    "lr_end_ratio": 1.0,
+    "condition_balance_power": 0.0,
+    "late_ramp_epochs": 0,
+    "strategy": "condition_capacity"
+  },
+  "parent": {
+    "rmse": 52.86857256611151,
+    "mae": 38.89982982666355
+  },
+  "selected": {
+    "rmse": 46.389903720645954,
+    "mae": 32.81920388814402
+  },
+  "best_epoch": 38,
+  "epochs": 62,
+  "seconds": 17.969551709014922
+}
