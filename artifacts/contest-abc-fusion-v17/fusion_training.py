@@ -1,0 +1,108 @@
+"""Source-only, fusion-aware continuation of A; no inference changes.
+
+The backbone receives gradients through the same probability fusion used at
+inference. Source experts use leave-one-label-out ridge predictions and the
+pair metric excludes exact source matches. All inherited Adam state survives.
+"""
+import math
+import numpy as np
+import gas_pair
+import gas_experts
+
+
+def ridge_loo(phi, regularizer, target):
+    """Exact deleted-observation predictions for a fixed feature map."""
+    gram=phi.T@phi+regularizer
+    solved=np.linalg.solve(gram,phi.T)
+    hat=phi@solved
+    leverage=np.diag(hat)
+    if np.any(1-leverage<=1e-8):raise ValueError('Unstable leave-one-out leverage')
+    return (hat@target-leverage[:,None]*target)/(1-leverage[:,None])
+
+
+def expert_evidence(model,x,y):
+    result={}
+    for name,state in model.meta['gas_experts'].items():
+        phi=gas_experts.features(x,state);c=np.asarray(state['centers'])
+        regularizer=state['alpha']*gas_experts.kernel(c,c,state['gamma'])+1e-8*np.eye(len(c))
+        target=np.eye(6)[y] if name=='shape_coef' else (y==5).astype(float)[:,None]
+        result[name]=ridge_loo(phi,regularizer,target)
+    return result
+
+
+def fused_loss(logits,y,state,pair_evidence,expert_output,weights=None):
+    """Return fused source CE and its exact gradient w.r.t. raw logits.
+
+    Discrete argmax gates are held constant locally, as in inference. Finite
+    differences are tested away from gate boundaries and clipping thresholds.
+    """
+    n=len(logits);base=gas_pair.softmax(logits);p=base.copy();tape=[]
+    pair=state['gas_pair']['pair'];s=state['gas_pair']['strength']
+    ids=np.flatnonzero(np.isin(p.argmax(1),pair))
+    if s and len(ids):
+        ix=np.ix_(ids,pair);old=p[ix].copy();mass=old.sum(1,keepdims=True)
+        q=gas_pair.softmax(np.log(np.maximum(old,1e-300))+s*pair_evidence[ids])
+        p[ix]=mass*q;tape.append(('pair',ix,old,mass,q))
+    for name,cfg in state['gas_experts'].items():
+        s=cfg['strength']
+        if not s:continue
+        if name=='shape_coef':
+            old=p.copy();q=np.maximum(expert_output[name],1e-4);q=q/q.sum(1,keepdims=True)
+            p=gas_pair.softmax((1-s)*np.log(np.maximum(old,1e-12))+s*np.log(q))
+            tape.append(('shape',old,p.copy(),s))
+        else:
+            ids=np.flatnonzero(p.argmax(1)==5);old=p[ids].copy()
+            a=np.clip(old[:,5],1e-12,1-1e-12);q=np.clip(expert_output[name][ids,0],1e-5,1-1e-5)
+            z=(1-s)*np.log(a/(1-a))+s*np.log(q/(1-q));v=1/(1+np.exp(-z))
+            mass=old[:,:5].sum(1,keepdims=True);r=old[:,:5]/mass
+            p[ids,:5]=(1-v[:,None])*r;p[ids,5]=v
+            tape.append(('toluene',ids,old,a,v,mass,r,s))
+    weight=np.ones(n) if weights is None else np.asarray(weights)[y]
+    weight=weight/weight.sum();value=p[np.arange(n),y]
+    loss=-float(weight@np.log(np.maximum(value,1e-300)))
+    g=np.zeros_like(p);g[np.arange(n),y]=-weight/np.maximum(value,1e-300)
+    for op in reversed(tape):
+        if op[0]=='toluene':
+            _,ids,old,a,v,mass,r,s=op;u=g[ids].copy();mean=(u[:,:5]*r).sum(1)
+            g[ids,:5]=(1-v[:,None])/mass*(u[:,:5]-mean[:,None])
+            g[ids,5]=(u[:,5]-mean)*(1-s)*v*(1-v)/(a*(1-a))
+            g[ids,5]*=(old[:,5]>1e-12)&(old[:,5]<1-1e-12)
+        elif op[0]=='shape':
+            _,old,out,s=op;delta=out*(g-(g*out).sum(1,keepdims=True))
+            g=(1-s)*delta/np.maximum(old,1e-12);g*=old>1e-12
+        else:
+            _,ix,old,mass,q=op;u=g[ix].copy();mean=(u*q).sum(1,keepdims=True)
+            g[ix]=mean+mass*q*(u-mean)/np.maximum(old,1e-300)
+    gradient=base*(g-(g*base).sum(1,keepdims=True))
+    if not np.isfinite(loss) or not np.isfinite(gradient).all():raise ValueError('Nonfinite fusion objective')
+    return loss,gradient,p
+
+
+def fit_epoch(model,x,y,experts,*,training_seed,teacher=None,anchor=0.,class_weights=None):
+    if anchor<0 or not math.isfinite(anchor):raise ValueError('Invalid anchor')
+    if teacher is not None and (teacher.shape!=(len(x),6) or not np.isfinite(teacher).all()):raise ValueError('Invalid source teacher')
+    z=model.normalized(x);epoch=model.meta['epochs']
+    rng=np.random.default_rng(np.random.SeedSequence([training_seed,epoch]));order=rng.permutation(len(x))
+    evidence=np.concatenate([gas_pair.scores(gas_pair.shape(x[i:i+64]),model,exclude_matches=True) for i in range(0,len(x),64)])
+    total=0.;ce_total=0.;anchor_total=0.
+    for start in range(0,len(x),model.meta['batch_size']):
+        ids=order[start:start+model.meta['batch_size']];h,logits=model.forward(z[ids])
+        loss,delta,_=fused_loss(logits,y[ids],model.meta,evidence[ids],{k:v[ids] for k,v in experts.items()},class_weights)
+        ce_total+=loss*len(ids)
+        if anchor:
+            if teacher is None:raise ValueError('Source teacher required')
+            p=gas_pair.softmax(logits);q=teacher[ids]
+            kl=anchor*float(np.sum(q*(np.log(np.maximum(q,1e-300))-np.log(np.maximum(p,1e-300)))))/len(ids)
+            loss+=kl;delta+=anchor*(p-q)/len(ids);anchor_total+=kl*len(ids)
+        hd=(delta@model.params['w2'].T)*(1-h*h)
+        gradients=dict(w1=z[ids].T@hd,b1=hd.sum(0),w2=h.T@delta,b2=delta.sum(0))
+        norm=math.sqrt(sum(float(np.square(g).sum()) for g in gradients.values()))
+        if not math.isfinite(norm):raise ValueError('Nonfinite gradients')
+        model.meta['steps']+=1;t=model.meta['steps']
+        for k,g in gradients.items():
+            g=g*min(1.,5/max(norm,1e-12));model.first[k]=.9*model.first[k]+.1*g;model.second[k]=.999*model.second[k]+.001*g*g
+            model.params[k]-=model.meta['learning_rate']*(model.first[k]/(1-.9**t))/(np.sqrt(model.second[k]/(1-.999**t))+1e-8)
+        total+=loss*len(ids)
+    pair=gas_pair.fit_epoch(model,x,y);expert=gas_experts.fit_epoch(model,x,y)
+    model.meta['epochs']+=1;model.validate()
+    return total/len(x)+pair+expert,dict(fused_ce=ce_total/len(x),anchor_kl=anchor_total/len(x),pair_loss=pair,expert_loss=expert)

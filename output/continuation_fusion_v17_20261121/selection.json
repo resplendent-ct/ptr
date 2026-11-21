@@ -1,0 +1,48 @@
+{
+  "A": {
+    "stage": "stage1",
+    "arm": "fusion-anchor-lr2e-05",
+    "mean": {
+      "macro_f1": 0.9723734213231513,
+      "accuracy": 0.9879421221864951
+    },
+    "entry": {
+      "seed": 42,
+      "metrics": {
+        "macro_f1": 0.9723734213231513,
+        "accuracy": 0.9879421221864951
+      },
+      "checkpoint": {
+        "path": "output/continuation_fusion_v17_20261121/jobs/A-fusion-anchor-lr2e-05-seed42/last.npz",
+        "sha256": "57f08552978f18cab53f004c7b990299d2151242dc006516283f23a581dcf950"
+      },
+      "passed": true
+    },
+    "backbone_distance": 0.07749086162352778,
+    "decision": "local_research_candidate",
+    "parent": {
+      "macro_f1": 0.971671744074722,
+      "accuracy": 0.9871382636655949
+    },
+    "tie_rule": "post_results_equal_development_scores_choose_smallest_backbone_distance"
+  },
+  "C": {
+    "decision": "retain_parent",
+    "checkpoint": {
+      "path": "output/continuation_abc_v13_20261120/C-source-replay/checkpoint.npz",
+      "sha256": "c2e541c3692c3b142d48561ef70836fc423de74f74b4f591bba1a271b6e0c56e"
+    },
+    "metrics": {
+      "rmse": 45.99590252002409,
+      "mae": 32.04008513701806
+    }
+  },
+  "B": {
+    "decision": "unchanged",
+    "checkpoint": "output/continuation_averaging_v15_20261120/jobs/B-refine-anchor10.0-seed42/last.npz"
+  },
+  "platform_submitted": false,
+  "production_promoted": false,
+  "external_scored": false,
+  "audit_scored": false
+}

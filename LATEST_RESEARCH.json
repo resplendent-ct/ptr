@@ -1,97 +1,62 @@
 {
-  "version": "continuation-v15-v16",
+  "version": "continuation-v17",
   "source_paths": [
-    "artifacts/contest-abc-averaging-v15",
-    "artifacts/contest-abc-trust-v16"
+    "artifacts/contest-abc-fusion-v17"
   ],
-  "report_path": "continuation-20261120-v15-v16",
-  "prior_research": "stability-20261120-v14",
-  "jobs": 30,
-  "epochs": 1440,
-  "B": {
-    "parent": {
-      "rmse": 177.96691184684482,
-      "mae": 138.57162853954028
-    },
-    "aggregate_best": {
-      "seed": 42,
-      "metrics": {
-        "rmse": 172.5828080526337,
-        "mae": 136.70630666262645
+  "report_path": "continuation-20261121-v17",
+  "prior_research": "continuation-20261120-v15-v16",
+  "jobs": 33,
+  "epochs": 3648,
+  "selection": {
+    "A": {
+      "stage": "stage1",
+      "arm": "fusion-anchor-lr2e-05",
+      "mean": {
+        "macro_f1": 0.9723734213231513,
+        "accuracy": 0.9879421221864951
       },
-      "checkpoint": {
-        "path": "output/continuation_averaging_v15_20261120/jobs/B-refine-anchor10.0-seed42/last.npz",
-        "sha256": "76f481612340044a87d55d4b2683576e0561a426f2f0ac3b9d5321d168a0f856"
-      },
-      "passed": true
-    },
-    "more_balanced": {
-      "seed": 42,
-      "metrics": {
-        "rmse": 175.86975377645422,
-        "mae": 138.15623532685538
-      },
-      "devices": {
-        "Bearing1_4": {
-          "rmse": 234.09588261114493,
-          "mae": 216.66052131204432
+      "entry": {
+        "seed": 42,
+        "metrics": {
+          "macro_f1": 0.9723734213231513,
+          "accuracy": 0.9879421221864951
         },
-        "Bearing2_4": {
-          "rmse": 112.19430700087462,
-          "mae": 70.90228916138388
+        "checkpoint": {
+          "path": "output/continuation_fusion_v17_20261121/jobs/A-fusion-anchor-lr2e-05-seed42/last.npz",
+          "sha256": "57f08552978f18cab53f004c7b990299d2151242dc006516283f23a581dcf950"
         },
-        "Bearing3_4": {
-          "rmse": 171.80342335991085,
-          "mae": 133.69890387388955
-        }
+        "passed": true
       },
+      "backbone_distance": 0.07749086162352778,
+      "decision": "local_research_candidate",
+      "parent": {
+        "macro_f1": 0.971671744074722,
+        "accuracy": 0.9871382636655949
+      },
+      "tie_rule": "post_results_equal_development_scores_choose_smallest_backbone_distance"
+    },
+    "C": {
+      "decision": "retain_parent",
       "checkpoint": {
-        "path": "output/continuation_trust_v16_20261120/jobs/B-residual-alpha1000.0-seed42/last.npz",
-        "sha256": "47d46f83bc65e9997d280e29f3b7068afd60bdaef9afcc23e0685bab340a6660"
+        "path": "output/continuation_abc_v13_20261120/C-source-replay/checkpoint.npz",
+        "sha256": "c2e541c3692c3b142d48561ef70836fc423de74f74b4f591bba1a271b6e0c56e"
       },
-      "source_dispersion": 39.31033865356069,
-      "passed": true
+      "metrics": {
+        "rmse": 45.99590252002409,
+        "mae": 32.04008513701806
+      }
     },
-    "balanced_arm": "1000.0",
-    "aggregate_mean": {
-      "rmse": 172.57760367489846,
-      "mae": 136.70234513368146
+    "B": {
+      "decision": "unchanged",
+      "checkpoint": "output/continuation_averaging_v15_20261120/jobs/B-refine-anchor10.0-seed42/last.npz"
     },
-    "balanced_mean": {
-      "rmse": 175.88475949881868,
-      "mae": 138.1669735311515
-    }
-  },
-  "C": {
-    "parent": {
-      "rmse": 45.99590252002409,
-      "mae": 32.04008513701806
-    },
-    "selected_arm": "retain_parent",
-    "selected": null
+    "platform_submitted": false,
+    "production_promoted": false,
+    "external_scored": false,
+    "audit_scored": false
   },
   "promoted_to_production": false,
   "platform_submitted": false,
-  "external_scored": true,
-  "audit_scored": false,
-  "external_scored_during_training": false,
-  "external_followup": {
-    "report": "output/external_validation_20261120/v15-v16-followup/REPORT.md",
-    "models_frozen_before_evaluation": true,
-    "selection_changed": false,
-    "audit_scored": false,
-    "B_direct": {
-      "rmse": 449.8318524786125,
-      "mae": 333.1545703697433
-    },
-    "B_residual": {
-      "rmse": 589.9817116705207,
-      "mae": 449.15489834076016
-    },
-    "C": {
-      "rmse": 110.10906989392099,
-      "mae": 85.23231523844413,
-      "checkpoint_changed": false
-    }
-  }
+  "external_scored": false,
+  "audit_scored": false
 }

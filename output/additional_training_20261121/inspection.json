@@ -1,0 +1,169 @@
+{
+  "uci1081": {
+    "rows": 90,
+    "features": 9000,
+    "finite": true,
+    "unique_input_rows": 90,
+    "source": "https://archive.ics.uci.edu/dataset/1081/gas+sensor+array+low-concentration",
+    "labels": {
+      "ethanol": 15,
+      "acetone": 15,
+      "toluene": 15,
+      "ethyl acetate": 15,
+      "isopropanol": 15,
+      "hexane": 15
+    },
+    "concentrations": {
+      "100ppb": 30,
+      "200ppb": 30,
+      "50ppb": 30
+    },
+    "A_overlap": [
+      "Ethanol",
+      "Acetone",
+      "Toluene"
+    ],
+    "sensor_count": 10,
+    "timepoints_per_sensor": 900,
+    "compatible_with_A128": false,
+    "license": "CC BY 4.0 per UCI source page",
+    "status": "native auxiliary training candidate; 45 A-overlap observations; no fabricated sensor mapping"
+  },
+  "uci308": {
+    "rows": 58,
+    "features": 432,
+    "finite": true,
+    "unique_input_rows": 58,
+    "source": "https://archive.ics.uci.edu/dataset/308/gas+sensor+array+under+flow+modulation",
+    "labels": {
+      "air": 8,
+      "ethanol": 15,
+      "acetone": 15,
+      "mixture": 20
+    },
+    "batches": {
+      "day-1-morning": 19,
+      "day-2-morning": 10,
+      "day-2-afternoon": 10,
+      "day-3-morning": 11,
+      "day-4-afternoon": 8
+    },
+    "A_overlap": [
+      "Ethanol",
+      "Acetone"
+    ],
+    "sensor_count": 16,
+    "features_per_sensor": 27,
+    "compatible_with_A128": false,
+    "license": "CC BY 4.0 per UCI source page",
+    "status": "30 pure-gas A-overlap samples; mixtures and air not relabeled as pure gases"
+  },
+  "zenodo13854443": {
+    "source": "https://zenodo.org/records/13854443",
+    "files": {
+      "board drift/data_lab_after.mat": {
+        "rows": 210,
+        "features": 37,
+        "finite": true,
+        "unique_input_rows": 209,
+        "labels": {
+          "1": 15,
+          "2": 15,
+          "3": 15,
+          "4": 15,
+          "5": 15,
+          "6": 15,
+          "7": 15,
+          "8": 15,
+          "9": 15,
+          "10": 15,
+          "11": 15,
+          "12": 15,
+          "13": 15,
+          "14": 15
+        },
+        "sha256": "3654db547c99d54a3de61ab718d0852b8066497075c18a2c8c39f00136735637"
+      },
+      "board drift/data_lab_before.mat": {
+        "rows": 211,
+        "features": 37,
+        "finite": true,
+        "unique_input_rows": 210,
+        "labels": {
+          "1": 15,
+          "2": 17,
+          "3": 15,
+          "4": 15,
+          "5": 15,
+          "6": 15,
+          "7": 15,
+          "8": 15,
+          "9": 15,
+          "10": 15,
+          "11": 15,
+          "12": 14,
+          "13": 15,
+          "14": 15
+        },
+        "sha256": "262e3c3f2632c7bf62008cf6d9db1688b283a4c7d45110c7398ce875f60db098"
+      },
+      "tima drift/data_lab_after.mat": {
+        "rows": 209,
+        "features": 37,
+        "finite": true,
+        "unique_input_rows": 209,
+        "labels": {
+          "1": 15,
+          "2": 15,
+          "3": 15,
+          "4": 15,
+          "5": 15,
+          "6": 15,
+          "7": 15,
+          "8": 15,
+          "9": 15,
+          "10": 14,
+          "11": 15,
+          "12": 15,
+          "13": 15,
+          "14": 15
+        },
+        "sha256": "b94df8c43313007b85a6c9acd2a3790e79b65054d4193ba78d5dbfa1c19de366"
+      },
+      "tima drift/data_lab_before.mat": {
+        "rows": 206,
+        "features": 37,
+        "finite": true,
+        "unique_input_rows": 204,
+        "labels": {
+          "1": 15,
+          "2": 15,
+          "3": 14,
+          "4": 14,
+          "5": 15,
+          "6": 14,
+          "7": 15,
+          "8": 15,
+          "9": 15,
+          "10": 15,
+          "11": 15,
+          "12": 15,
+          "13": 15,
+          "14": 14
+        },
+        "sha256": "194ef6f3c3a3edfdd5bf4a9958281d67a237a63c58a9e37aafebf3daf4da60f8"
+      }
+    },
+    "compatible_with_A128": false,
+    "license": "Unconfirmed: record rights text does not identify a license",
+    "status": "Not admitted: gas names/37 feature semantics and reuse license unverified; do not assume all 836 rows independent"
+  },
+  "protocol": {
+    "role": "candidate-training-only",
+    "added_to_official_training": 0,
+    "existing_external_validation_used": false,
+    "audit_read": false,
+    "original_uci224_and_uci270": "same original observations; never count as new independent data",
+    "cross_source_overlaps": "No compatible 128-feature schema; raw physical sample independence cannot be established from dimension checks alone."
+  }
+}
