@@ -40,8 +40,16 @@ def main(argv=None):
     contest = sub.add_parser("contest-view", help="render an exported contest saved-state history")
     contest.add_argument("history", type=Path)
     contest.add_argument("--output", type=Path)
+    replay = sub.add_parser("replay", help="reconstruct pre-decision evidence from public stage records")
+    replay.add_argument("trace", type=Path)
     args = p.parse_args(argv)
     try:
+        if args.command == "replay":
+            from .stages import replay_stages
+
+            trace = json.loads(args.trace.read_bytes())
+            print(json.dumps(replay_stages(trace["rounds"]), ensure_ascii=False, indent=2))
+            return 0
         if args.command == "contest-view":
             from .contest_view import contest_report
 
