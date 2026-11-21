@@ -56,6 +56,13 @@ def validation_metrics(task, model, data, metadata):
                 "off_devices": {key: errors(off_err[indices]) for key, indices in groups.items()},
             }
     if task == "C":
+        if groups:
+            fleets = {}
+            for i, row in enumerate(metadata):
+                fleets.setdefault(row["source_subset"], []).append(i)
+            result["subsets"] = {
+                name: {"rows": len(indices), **errors(err[indices])} for name, indices in fleets.items()
+            }
         result.update(
             nasa=float(np.expm1(np.where(err < 0, -err / 13, err / 10)).sum()),
             overestimate_p95=float(np.quantile(np.maximum(err, 0), 0.95)),
@@ -91,6 +98,11 @@ def paired_diagnostics(base, branch):
             for k in base[0]["devices"]
         }
         changes["largest_device_rmse_deltas"] = dict(sorted(devices.items(), key=lambda p: -p[1])[:3])
+    if base[0].get("subsets") and all("subsets" in m for m in branch):
+        changes["subset_rmse_delta"] = {
+            k: mean(m["subsets"][k]["rmse"] - b["subsets"][k]["rmse"] for m, b in pairs)
+            for k in base[0]["subsets"]
+        }
     if "labels" in base[0]:
         deltas = {}
         for i, label in enumerate(base[0]["labels"]):

@@ -43,6 +43,19 @@ def messages(c, node, error=None):
         ("本轮预算", c["budget"]),
         ("输出格式（JSON）", SCHEMA),
     ]
+    descriptions = {
+        "gas_absolute": "六类，绝对传感器响应",
+        "gas_relative": "六类，每次测量去除传感器共同幅度",
+        "gas_dynamics": "六类，按瞬态响应匹配训练样本",
+        "gas_kinetics": "六类，按同传感器瞬态与稳态的比值匹配",
+        "gas_pair_kinetics": "同一响应比值预测头，仅在骨干首选乙醇或乙醛时重分配两类概率",
+        "engine_global": "所有工况共享传感器均值和尺度，拟合完整剩余寿命",
+        "engine_regime": "按源训练工况中心标准化传感器，拟合完整剩余寿命",
+        "engine_residual": "按源训练工况标准化，拟合续训后骨干的剩余误差",
+    }
+    routes = {r: descriptions[r] for r in c["mutable_space"].get("route", []) if r in descriptions}
+    if routes:
+        sections.insert(-2, ("候选训练方法", routes))
     if error:
         sections.append(("上次校验错误，请修正", error))
     body = "\n\n".join(

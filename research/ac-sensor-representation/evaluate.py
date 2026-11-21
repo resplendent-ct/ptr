@@ -91,7 +91,7 @@ def sdk_check(app, task, state, inputs, model):
         return len(descriptor["code_paths"])
 
 
-def verify(root, task, temporal, stage):
+def verify(root, task, temporal, stage, replication):
     events = Journal(root).events
 
     def event(kind, label=None):
@@ -102,7 +102,8 @@ def verify(root, task, temporal, stage):
     require(event("experiment_ended")["reason"] == "max_rounds", "Incomplete experiment")
     protocol = read(Path(__file__).with_name("protocol.json"))
     node = read(root / "nodes/N1/node.json")
-    require(node["seeds"] == protocol["seeds"], "Unexpected seeds")
+    seeds = read(Path(__file__).with_name("replication.json"))["seeds"] if replication else protocol["seeds"]
+    require(node["seeds"] == seeds, "Unexpected seeds")
     routes = protocol["controls"][task]
     parent_hash = read(ROOT / f"research/rsi-stage-search/official-{task.lower()}.json")["checkpoint_sha256"]
     if stage == "followup":
@@ -120,7 +121,7 @@ def verify(root, task, temporal, stage):
     sys.path[:0] = [str(runtime), str(runtime / "official-sdk")]
     import contest_submission as app
 
-    parent = app.backend(task).load(root / "nodes/N1/state/42.npz")
+    parent = app.backend(task).load(root / f"nodes/N1/state/{seeds[0]}.npz")
     data = {"official": projection(root / "inputs/validation.jsonl", parent, app)}
     hashes = {k: node["data"][k] for k in ("train.jsonl", "validation.jsonl")}
     if task == "A":
@@ -132,7 +133,7 @@ def verify(root, task, temporal, stage):
     result = {
         "task": task,
         "inputs": hashes,
-        "parent_sha256": node["files"]["42.npz"],
+        "parent_sha256": parent_hash,
         "code": node["environment"],
         "seeds": node["seeds"],
         "parent": previous,
@@ -141,6 +142,7 @@ def verify(root, task, temporal, stage):
     reveal = event("score_revealed")
     device_errors = {}
     shared = {}
+    heads = {}
     for label, route in zip(("B", "A"), routes, strict=True):
         start = event("train_started", label)
         finished = event("train_finished", label)
@@ -183,6 +185,11 @@ def verify(root, task, temporal, stage):
             if label == "B":
                 shared[seed] = signature
             require(shared[seed] == signature, "Matched backbone or optimizer differs")
+            if stage == "pair":
+                head = {k: v for k, v in model.meta["sensor_readout"].items() if k != "route"}
+                if label == "B":
+                    heads[seed] = digest(encoded(head))
+                require(heads[seed] == digest(encoded(head)), "Selective fusion changed the trained readout")
             item = {
                 "seed": seed,
                 "steps": steps,
@@ -219,12 +226,17 @@ if __name__ == "__main__":
     parser.add_argument("run", type=Path)
     parser.add_argument("--stage", choices=("primary", "followup", "pair"), default="primary")
     parser.add_argument("--temporal", type=Path)
+    parser.add_argument("--replication", action="store_true")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     atomic(
         args.output,
         (
-            json.dumps(verify(args.run, args.task, args.temporal, args.stage), indent=2, allow_nan=False)
+            json.dumps(
+                verify(args.run, args.task, args.temporal, args.stage, args.replication),
+                indent=2,
+                allow_nan=False,
+            )
             + "\n"
         ).encode(),
     )
