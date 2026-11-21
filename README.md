@@ -1,3 +1,7 @@
+# 2026-11-21 v21 / A local 90% target and real Qwen evidence
+
+A Batch3-6 pooled development accuracy: v20 local best 90.95%, v21 official-parent replay and one-real-Qwen selected model 90.57%. These are reused development data, not platform hidden scores. Per-batch weaknesses and old Batch2 regression are disclosed. [Full v21 report and evidence](output/platform_margin_v21_20261121/README.md).
+
 ## A 时间泛化修复（2026-11-21，v19）
 
 Batch3–6 开发集准确率 **60.49% → 73.04%**，Macro-F1 **0.5311 → 0.7351**；旧 Batch2 准确率 **98.79% → 98.39%**。另保留旧指标不退步版（新 Macro-F1 0.5791 / 准确率 62.70%）。两份模型已通过真实续训、恢复与独立 SDK 测试，SwanLab 全量回读通过；未提交平台。用户追加目标为新开发集准确率 90%，**尚未达到**，继续另轮优化。Batch3–6 已用于选模，Batch7–10 封存。[完整记录](output/A_generalization_v19_20261121/README.md)。

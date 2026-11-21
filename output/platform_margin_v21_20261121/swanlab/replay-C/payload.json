@@ -1,0 +1,382 @@
+{
+  "name": "v21-replay-C-20261121",
+  "description": "A/B/C 各10轮真实CPU续训重放；宿主与模型回执均模拟。A由官方父检查点取得Batch3-6合并准确率90.57%。B/C保留原路线，未宣称达到历史本地最佳。",
+  "config": {
+    "profile": "C-Harness",
+    "record_kind": "offline_real_SDK_training_simulated_host_and_model",
+    "reports": {
+      "C": {
+        "scope": "OFFLINE simulated host and model receipts; real SDK frames, source-only training and public validation. Not platform run.",
+        "dataset": "C",
+        "initial_sha256": "98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+        "rounds": [
+          {
+            "round": 1,
+            "route": "condition_capacity",
+            "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+            "checkpoint_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+            "metrics": {
+              "rmse": 46.3568005926636,
+              "mae": 32.494655969551786
+            },
+            "training": {
+              "parent": {
+                "rmse": 52.86857256611151,
+                "mae": 38.89982982666355
+              },
+              "selected": {
+                "rmse": 46.3568005926636,
+                "mae": 32.494655969551786
+              },
+              "best_epoch": 45,
+              "epochs": 61,
+              "migration_max_delta": 0.0,
+              "optimizer_preserved": true,
+              "search_complete": true,
+              "seconds": 425.00197279197164,
+              "group_source": "meta.source_subset+meta.unit",
+              "grouped_augmentation_enabled": false
+            },
+            "model_calls": 1,
+            "history_ids": []
+          },
+          {
+            "round": 2,
+            "route": "clean_polish",
+            "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+            "checkpoint_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+            "metrics": {
+              "rmse": 46.3568005926636,
+              "mae": 32.494655969551786
+            },
+            "training": {
+              "parent": {
+                "rmse": 46.3568005926636,
+                "mae": 32.494655969551786
+              },
+              "selected": {
+                "rmse": 46.3568005926636,
+                "mae": 32.494655969551786
+              },
+              "best_epoch": 0,
+              "epochs": 16,
+              "migration_max_delta": 0.0,
+              "optimizer_preserved": true,
+              "search_complete": true,
+              "seconds": 5.564870374975726,
+              "group_source": "meta.source_subset+meta.unit",
+              "grouped_augmentation_enabled": false
+            },
+            "model_calls": 1,
+            "history_ids": [
+              "offline-history-1"
+            ]
+          },
+          {
+            "round": 3,
+            "route": "late_penalty",
+            "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+            "checkpoint_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+            "metrics": {
+              "rmse": 46.3568005926636,
+              "mae": 32.494655969551786
+            },
+            "training": {
+              "parent": {
+                "rmse": 46.3568005926636,
+                "mae": 32.494655969551786
+              },
+              "selected": {
+                "rmse": 46.3568005926636,
+                "mae": 32.494655969551786
+              },
+              "best_epoch": 0,
+              "epochs": 16,
+              "migration_max_delta": 0.0,
+              "optimizer_preserved": true,
+              "search_complete": true,
+              "seconds": 6.368133208015934,
+              "group_source": "meta.source_subset+meta.unit",
+              "grouped_augmentation_enabled": false
+            },
+            "model_calls": 1,
+            "history_ids": [
+              "offline-history-1",
+              "offline-history-2"
+            ]
+          },
+          {
+            "round": 4,
+            "route": "condition_capacity",
+            "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+            "checkpoint_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+            "metrics": {
+              "rmse": 46.3568005926636,
+              "mae": 32.494655969551786
+            },
+            "training": {
+              "parent": {
+                "rmse": 46.3568005926636,
+                "mae": 32.494655969551786
+              },
+              "selected": {
+                "rmse": 46.3568005926636,
+                "mae": 32.494655969551786
+              },
+              "best_epoch": 0,
+              "epochs": 16,
+              "migration_max_delta": 0.0,
+              "optimizer_preserved": true,
+              "search_complete": true,
+              "seconds": 6.335315500036813,
+              "group_source": "meta.source_subset+meta.unit",
+              "grouped_augmentation_enabled": false
+            },
+            "model_calls": 1,
+            "history_ids": [
+              "offline-history-1",
+              "offline-history-2",
+              "offline-history-3"
+            ]
+          },
+          {
+            "round": 5,
+            "route": "retain_parent",
+            "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+            "checkpoint_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+            "metrics": {
+              "rmse": 46.3568005926636,
+              "mae": 32.494655969551786
+            },
+            "training": null,
+            "model_calls": 1,
+            "history_ids": [
+              "offline-history-1",
+              "offline-history-2",
+              "offline-history-3",
+              "offline-history-4"
+            ]
+          },
+          {
+            "round": 6,
+            "route": "retain_parent",
+            "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+            "checkpoint_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+            "metrics": {
+              "rmse": 46.3568005926636,
+              "mae": 32.494655969551786
+            },
+            "training": null,
+            "model_calls": 1,
+            "history_ids": [
+              "offline-history-1",
+              "offline-history-2",
+              "offline-history-3",
+              "offline-history-4",
+              "offline-history-5"
+            ]
+          },
+          {
+            "round": 7,
+            "route": "retain_parent",
+            "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+            "checkpoint_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+            "metrics": {
+              "rmse": 46.3568005926636,
+              "mae": 32.494655969551786
+            },
+            "training": null,
+            "model_calls": 1,
+            "history_ids": [
+              "offline-history-1",
+              "offline-history-2",
+              "offline-history-3",
+              "offline-history-4",
+              "offline-history-5",
+              "offline-history-6"
+            ]
+          },
+          {
+            "round": 8,
+            "route": "retain_parent",
+            "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+            "checkpoint_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+            "metrics": {
+              "rmse": 46.3568005926636,
+              "mae": 32.494655969551786
+            },
+            "training": null,
+            "model_calls": 1,
+            "history_ids": [
+              "offline-history-1",
+              "offline-history-2",
+              "offline-history-3",
+              "offline-history-4",
+              "offline-history-5",
+              "offline-history-6",
+              "offline-history-7"
+            ]
+          },
+          {
+            "round": 9,
+            "route": "retain_parent",
+            "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+            "checkpoint_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+            "metrics": {
+              "rmse": 46.3568005926636,
+              "mae": 32.494655969551786
+            },
+            "training": null,
+            "model_calls": 1,
+            "history_ids": [
+              "offline-history-1",
+              "offline-history-2",
+              "offline-history-3",
+              "offline-history-4",
+              "offline-history-5",
+              "offline-history-6",
+              "offline-history-7",
+              "offline-history-8"
+            ]
+          },
+          {
+            "round": 10,
+            "route": "retain_parent",
+            "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+            "checkpoint_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+            "metrics": {
+              "rmse": 46.3568005926636,
+              "mae": 32.494655969551786
+            },
+            "training": null,
+            "model_calls": 1,
+            "history_ids": [
+              "offline-history-1",
+              "offline-history-2",
+              "offline-history-3",
+              "offline-history-4",
+              "offline-history-5",
+              "offline-history-6",
+              "offline-history-7",
+              "offline-history-8",
+              "offline-history-9"
+            ]
+          }
+        ],
+        "selected_checkpoint": "output/platform_margin_v21_20261121/replay/C/round-1/candidate/checkpoint.npz",
+        "selected_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+        "source_rows": 113089,
+        "seconds": 776.5155160420109,
+        "paid_calls": 0,
+        "platform_submissions": 0
+      }
+    },
+    "paid_calls": 0,
+    "official_platform_run": false,
+    "source_fitting": "Batch1 only",
+    "development": "Batch2 and Batch3-6 reused for model selection",
+    "sealed_test_scored": false
+  },
+  "points": [
+    {
+      "step": 1,
+      "values": {
+        "C/public_development/rmse": 46.3568005926636,
+        "C/public_development/mae": 32.494655969551786,
+        "C/round": 1,
+        "C/epochs": 61,
+        "C/simulated_model_calls": 1
+      }
+    },
+    {
+      "step": 2,
+      "values": {
+        "C/public_development/rmse": 46.3568005926636,
+        "C/public_development/mae": 32.494655969551786,
+        "C/round": 2,
+        "C/epochs": 16,
+        "C/simulated_model_calls": 1
+      }
+    },
+    {
+      "step": 3,
+      "values": {
+        "C/public_development/rmse": 46.3568005926636,
+        "C/public_development/mae": 32.494655969551786,
+        "C/round": 3,
+        "C/epochs": 16,
+        "C/simulated_model_calls": 1
+      }
+    },
+    {
+      "step": 4,
+      "values": {
+        "C/public_development/rmse": 46.3568005926636,
+        "C/public_development/mae": 32.494655969551786,
+        "C/round": 4,
+        "C/epochs": 16,
+        "C/simulated_model_calls": 1
+      }
+    },
+    {
+      "step": 5,
+      "values": {
+        "C/public_development/rmse": 46.3568005926636,
+        "C/public_development/mae": 32.494655969551786,
+        "C/round": 5,
+        "C/epochs": 0,
+        "C/simulated_model_calls": 1
+      }
+    },
+    {
+      "step": 6,
+      "values": {
+        "C/public_development/rmse": 46.3568005926636,
+        "C/public_development/mae": 32.494655969551786,
+        "C/round": 6,
+        "C/epochs": 0,
+        "C/simulated_model_calls": 1
+      }
+    },
+    {
+      "step": 7,
+      "values": {
+        "C/public_development/rmse": 46.3568005926636,
+        "C/public_development/mae": 32.494655969551786,
+        "C/round": 7,
+        "C/epochs": 0,
+        "C/simulated_model_calls": 1
+      }
+    },
+    {
+      "step": 8,
+      "values": {
+        "C/public_development/rmse": 46.3568005926636,
+        "C/public_development/mae": 32.494655969551786,
+        "C/round": 8,
+        "C/epochs": 0,
+        "C/simulated_model_calls": 1
+      }
+    },
+    {
+      "step": 9,
+      "values": {
+        "C/public_development/rmse": 46.3568005926636,
+        "C/public_development/mae": 32.494655969551786,
+        "C/round": 9,
+        "C/epochs": 0,
+        "C/simulated_model_calls": 1
+      }
+    },
+    {
+      "step": 10,
+      "values": {
+        "C/public_development/rmse": 46.3568005926636,
+        "C/public_development/mae": 32.494655969551786,
+        "C/round": 10,
+        "C/epochs": 0,
+        "C/simulated_model_calls": 1
+      }
+    }
+  ]
+}

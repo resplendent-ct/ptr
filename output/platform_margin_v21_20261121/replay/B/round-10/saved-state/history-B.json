@@ -1,0 +1,1192 @@
+[
+  {
+    "round": 1,
+    "profile": "B-Tuning",
+    "family": "physical_residual",
+    "proposed_family": "physical_residual",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+      "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+      "train_rows": 7032,
+      "validation_rows": 1679,
+      "physical_groups_available": true,
+      "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+    },
+    "parent_validation": {
+      "rmse": 681.1598326043113,
+      "mae": 563.1058414514887
+    },
+    "plan_sha256": "b4f909d070369e7a49bb3f8e53241294796d8262fb5f4cfccd12900090f8104a",
+    "parent_sha256": "c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-1-1",
+    "model_reply": "{\"family\": \"physical_residual\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-1-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 108,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-1",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "selected": {
+        "rmse": 481.8474515713257,
+        "mae": 399.889977933684
+      },
+      "best_epoch": 17,
+      "epochs": 33,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 73.84341124992352,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": false,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 335.9182481746757,
+            "mae": 246.38728106139837,
+            "bias": 241.5592900322103
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 360.1662405647303,
+            "mae": 292.56142031697846,
+            "bias": 282.8137589187189
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 755.9567188413696,
+            "mae": 652.4815757609435,
+            "bias": -568.4321486632966
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 352.30698713944076,
+            "mae": 237.14367358198015,
+            "bias": 230.17593164649628
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 403.298300561414,
+            "mae": 322.32860357098235,
+            "bias": 311.94492565002594
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 507.0424734805908,
+            "mae": 430.7648249555611,
+            "bias": -368.612146293349
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 31,
+        "enforced": false,
+        "scope": "Diagnostic only; strict range guards regressed overall RMSE in offline controls"
+      }
+    }
+  },
+  {
+    "round": 2,
+    "profile": "B-Tuning",
+    "family": "log_physics",
+    "proposed_family": "log_physics",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+      "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+      "train_rows": 7032,
+      "validation_rows": 1679,
+      "physical_groups_available": true,
+      "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+    },
+    "parent_validation": {
+      "rmse": 481.8474515713257,
+      "mae": 399.889977933684
+    },
+    "plan_sha256": "6deb06e2d5fc9cfcc2bc5c81d98e3974026cc5f96bcc2800f3968bfebeb87156",
+    "parent_sha256": "5b018ce17a65d31c5a2881f0ea3e500d3d11ac0a485f81d1ebe468c9381524bb",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-2-1",
+    "model_reply": "{\"family\": \"log_physics\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-2-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 102,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-2",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 481.8474515713257,
+        "mae": 399.889977933684
+      },
+      "selected": {
+        "rmse": 232.65166395392174,
+        "mae": 187.69062768407474
+      },
+      "best_epoch": 63,
+      "epochs": 64,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 61.00219675002154,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": false,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 352.30698713944076,
+            "mae": 237.14367358198015,
+            "bias": 230.17593164649628
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 403.298300561414,
+            "mae": 322.32860357098235,
+            "bias": 311.94492565002594
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 507.0424734805908,
+            "mae": 430.7648249555611,
+            "bias": -368.612146293349
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 258.68344056689114,
+            "mae": 155.05971887273034,
+            "bias": 135.81240704477335
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 226.8700397658525,
+            "mae": 172.8906133572683,
+            "bias": 139.44907611495393
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 232.04258980798562,
+            "mae": 193.69712610591043,
+            "bias": -123.5899465021854
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 24,
+        "enforced": false,
+        "scope": "Diagnostic only; strict range guards regressed overall RMSE in offline controls"
+      }
+    }
+  },
+  {
+    "round": 3,
+    "profile": "B-Tuning",
+    "family": "clean_polish",
+    "proposed_family": "clean_polish",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+      "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+      "train_rows": 7032,
+      "validation_rows": 1679,
+      "physical_groups_available": true,
+      "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+    },
+    "parent_validation": {
+      "rmse": 232.65166395392174,
+      "mae": 187.69062768407474
+    },
+    "plan_sha256": "25de388cefd464fe3aa819c7084fdb8be61358af510099d335e91cabc9c7e808",
+    "parent_sha256": "6eda3ec366a49a629b94a7484d052363f2cc3c097703e42470120ad38f190d6f",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-3-1",
+    "model_reply": "{\"family\": \"clean_polish\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-3-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 103,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-3",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 232.65166395392174,
+        "mae": 187.69062768407474
+      },
+      "selected": {
+        "rmse": 227.51704943627286,
+        "mae": 176.07730767244922
+      },
+      "best_epoch": 1,
+      "epochs": 17,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 17.74947116698604,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": false,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 258.68344056689114,
+            "mae": 155.05971887273034,
+            "bias": 135.81240704477335
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 226.8700397658525,
+            "mae": 172.8906133572683,
+            "bias": 139.44907611495393
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 232.04258980798562,
+            "mae": 193.69712610591043,
+            "bias": -123.5899465021854
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 339.11874059189523,
+            "mae": 179.47924816687964,
+            "bias": 159.65129117763234
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 291.6930217662347,
+            "mae": 234.31160540054051,
+            "bias": 217.2914100817332
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 197.45270319279172,
+            "mae": 161.56751068881775,
+            "bias": -37.451825644615674
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 2,
+        "enforced": false,
+        "scope": "Diagnostic only; strict range guards regressed overall RMSE in offline controls"
+      }
+    }
+  },
+  {
+    "round": 4,
+    "profile": "B-Tuning",
+    "family": "late_penalty",
+    "proposed_family": "late_penalty",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+      "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+      "train_rows": 7032,
+      "validation_rows": 1679,
+      "physical_groups_available": true,
+      "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+    },
+    "parent_validation": {
+      "rmse": 227.51704943627286,
+      "mae": 176.07730767244922
+    },
+    "plan_sha256": "53741ce738443743e5cabc5431305aae63da4762c854f9311368f7b90e985a96",
+    "parent_sha256": "2792fac1f1ee57b69f40a6e25424e7ff1edeff31a5901f46cd6b527a6aa06272",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-4-1",
+    "model_reply": "{\"family\": \"late_penalty\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-4-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 103,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Local validation gate failed; retain parent",
+    "selected_artifact_id": "offline-parent-4",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 227.51704943627286,
+        "mae": 176.07730767244922
+      },
+      "selected": {
+        "rmse": 227.51704943627286,
+        "mae": 176.07730767244922
+      },
+      "best_epoch": 0,
+      "epochs": 16,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 40.282686625025235,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": false,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 339.11874059189523,
+            "mae": 179.47924816687964,
+            "bias": 159.65129117763234
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 291.6930217662347,
+            "mae": 234.31160540054051,
+            "bias": 217.2914100817332
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 197.45270319279172,
+            "mae": 161.56751068881775,
+            "bias": -37.451825644615674
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 339.11874059189523,
+            "mae": 179.47924816687964,
+            "bias": 159.65129117763234
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 291.6930217662347,
+            "mae": 234.31160540054051,
+            "bias": 217.2914100817332
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 197.45270319279172,
+            "mae": 161.56751068881775,
+            "bias": -37.451825644615674
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 0,
+        "enforced": false,
+        "scope": "Diagnostic only; strict range guards regressed overall RMSE in offline controls"
+      }
+    }
+  },
+  {
+    "round": 5,
+    "profile": "B-Tuning",
+    "family": "bearing_pairs",
+    "proposed_family": "bearing_pairs",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+      "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+      "train_rows": 7032,
+      "validation_rows": 1679,
+      "physical_groups_available": true,
+      "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+    },
+    "parent_validation": {
+      "rmse": 227.51704943627286,
+      "mae": 176.07730767244922
+    },
+    "plan_sha256": "99efb6e2b210a3c059fdca1fc8f51e2fcaaf0a8722ff271c357ed346a8efb128",
+    "parent_sha256": "2792fac1f1ee57b69f40a6e25424e7ff1edeff31a5901f46cd6b527a6aa06272",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-5-1",
+    "model_reply": "{\"family\": \"bearing_pairs\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-5-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 104,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-5",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 227.51704943627286,
+        "mae": 176.07730767244922
+      },
+      "selected": {
+        "rmse": 196.89765230745778,
+        "mae": 156.45632870272962
+      },
+      "best_epoch": 51,
+      "epochs": 64,
+      "migration_max_delta": 9.094947017729282e-13,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 167.87900387495756,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": true,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 339.11874059189523,
+            "mae": 179.47924816687964,
+            "bias": 159.65129117763234
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 291.6930217662347,
+            "mae": 234.31160540054051,
+            "bias": 217.2914100817332
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 197.45270319279172,
+            "mae": 161.56751068881775,
+            "bias": -37.451825644615674
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 263.66527171736425,
+            "mae": 167.10448506097435,
+            "bias": 150.02921624377007
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 211.05138031129766,
+            "mae": 166.3698974454237,
+            "bias": 140.11955512508283
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 187.37633963938018,
+            "mae": 153.25121725136594,
+            "bias": -25.946046188946124
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 28,
+        "enforced": false,
+        "scope": "Diagnostic only; strict range guards regressed overall RMSE in offline controls"
+      }
+    }
+  },
+  {
+    "round": 6,
+    "profile": "B-Tuning",
+    "family": "physical_residual",
+    "proposed_family": "physical_residual",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+      "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+      "train_rows": 7032,
+      "validation_rows": 1679,
+      "physical_groups_available": true,
+      "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+    },
+    "parent_validation": {
+      "rmse": 196.89765230745778,
+      "mae": 156.45632870272962
+    },
+    "plan_sha256": "4277ceb557d47f20891b656e250183dc4ef4074b28e516a87fdb45356cea56b2",
+    "parent_sha256": "3fd144839193c06e98802ae3a1c0708bbba76fd7fd2dd6ae8b9addbc9d0c0d90",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-6-1",
+    "model_reply": "{\"family\": \"physical_residual\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-6-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 108,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Local validation gate failed; retain parent",
+    "selected_artifact_id": "offline-parent-6",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 196.89765230745778,
+        "mae": 156.45632870272962
+      },
+      "selected": {
+        "rmse": 196.89765230745778,
+        "mae": 156.45632870272962
+      },
+      "best_epoch": 0,
+      "epochs": 16,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 1.4707649999763817,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": false,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 263.66527171736425,
+            "mae": 167.10448506097435,
+            "bias": 150.02921624377007
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 211.05138031129766,
+            "mae": 166.3698974454237,
+            "bias": 140.11955512508283
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 187.37633963938018,
+            "mae": 153.25121725136594,
+            "bias": -25.946046188946124
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 263.66527171736425,
+            "mae": 167.10448506097435,
+            "bias": 150.02921624377007
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 211.05138031129766,
+            "mae": 166.3698974454237,
+            "bias": 140.11955512508283
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 187.37633963938018,
+            "mae": 153.25121725136594,
+            "bias": -25.946046188946124
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 0,
+        "enforced": false,
+        "scope": "Diagnostic only; strict range guards regressed overall RMSE in offline controls"
+      }
+    }
+  },
+  {
+    "round": 7,
+    "profile": "B-Tuning",
+    "family": "log_physics",
+    "proposed_family": "log_physics",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+      "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+      "train_rows": 7032,
+      "validation_rows": 1679,
+      "physical_groups_available": true,
+      "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+    },
+    "parent_validation": {
+      "rmse": 196.89765230745778,
+      "mae": 156.45632870272962
+    },
+    "plan_sha256": "7a9c877f4c508bcfb7e76795d9b3373058508489724e2ece1654efc8185c6f47",
+    "parent_sha256": "3fd144839193c06e98802ae3a1c0708bbba76fd7fd2dd6ae8b9addbc9d0c0d90",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-7-1",
+    "model_reply": "{\"family\": \"log_physics\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-7-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 102,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-7",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 196.89765230745778,
+        "mae": 156.45632870272962
+      },
+      "selected": {
+        "rmse": 193.63362656431647,
+        "mae": 149.21372024746066
+      },
+      "best_epoch": 15,
+      "epochs": 31,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 41.45043829199858,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": false,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 263.66527171736425,
+            "mae": 167.10448506097435,
+            "bias": 150.02921624377007
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 211.05138031129766,
+            "mae": 166.3698974454237,
+            "bias": 140.11955512508283
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 187.37633963938018,
+            "mae": 153.25121725136594,
+            "bias": -25.946046188946124
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 281.065995883148,
+            "mae": 141.87379348990962,
+            "bias": 123.52970746840423
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 181.6551427302253,
+            "mae": 141.94567649316184,
+            "bias": 106.08104330642459
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 188.58726948812796,
+            "mae": 151.52945246079932,
+            "bias": -33.3176889384087
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 3,
+        "enforced": false,
+        "scope": "Diagnostic only; strict range guards regressed overall RMSE in offline controls"
+      }
+    }
+  },
+  {
+    "round": 8,
+    "profile": "B-Tuning",
+    "family": "clean_polish",
+    "proposed_family": "clean_polish",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+      "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+      "train_rows": 7032,
+      "validation_rows": 1679,
+      "physical_groups_available": true,
+      "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+    },
+    "parent_validation": {
+      "rmse": 193.63362656431647,
+      "mae": 149.21372024746066
+    },
+    "plan_sha256": "352ec5e2171d3114884f450f437ec5dfc4cbf11d5e9479ecb2ade2eb6205da5c",
+    "parent_sha256": "35c6e9ae4b372b8ce213dada6cf2180da3f20f68d7be8a4988437541661cf0f4",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-8-1",
+    "model_reply": "{\"family\": \"clean_polish\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-8-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 103,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Local validation gate failed; retain parent",
+    "selected_artifact_id": "offline-parent-8",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 193.63362656431647,
+        "mae": 149.21372024746066
+      },
+      "selected": {
+        "rmse": 193.63362656431647,
+        "mae": 149.21372024746066
+      },
+      "best_epoch": 0,
+      "epochs": 16,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 21.026863334001973,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": false,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 281.065995883148,
+            "mae": 141.87379348990962,
+            "bias": 123.52970746840423
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 181.6551427302253,
+            "mae": 141.94567649316184,
+            "bias": 106.08104330642459
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 188.58726948812796,
+            "mae": 151.52945246079932,
+            "bias": -33.3176889384087
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 281.065995883148,
+            "mae": 141.87379348990962,
+            "bias": 123.52970746840423
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 181.6551427302253,
+            "mae": 141.94567649316184,
+            "bias": 106.08104330642459
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 188.58726948812796,
+            "mae": 151.52945246079932,
+            "bias": -33.3176889384087
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 0,
+        "enforced": false,
+        "scope": "Diagnostic only; strict range guards regressed overall RMSE in offline controls"
+      }
+    }
+  },
+  {
+    "round": 9,
+    "profile": "B-Tuning",
+    "family": "late_penalty",
+    "proposed_family": "late_penalty",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+      "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+      "train_rows": 7032,
+      "validation_rows": 1679,
+      "physical_groups_available": true,
+      "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+    },
+    "parent_validation": {
+      "rmse": 193.63362656431647,
+      "mae": 149.21372024746066
+    },
+    "plan_sha256": "37aa4b6f47e15659a6fc0edd66db2b92cc8a7c569b1029ace5254d2970a77453",
+    "parent_sha256": "35c6e9ae4b372b8ce213dada6cf2180da3f20f68d7be8a4988437541661cf0f4",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-9-1",
+    "model_reply": "{\"family\": \"late_penalty\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-9-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 103,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Local validation gate failed; retain parent",
+    "selected_artifact_id": "offline-parent-9",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 193.63362656431647,
+        "mae": 149.21372024746066
+      },
+      "selected": {
+        "rmse": 193.63362656431647,
+        "mae": 149.21372024746066
+      },
+      "best_epoch": 0,
+      "epochs": 16,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 21.1345527919475,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": false,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 281.065995883148,
+            "mae": 141.87379348990962,
+            "bias": 123.52970746840423
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 181.6551427302253,
+            "mae": 141.94567649316184,
+            "bias": 106.08104330642459
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 188.58726948812796,
+            "mae": 151.52945246079932,
+            "bias": -33.3176889384087
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 281.065995883148,
+            "mae": 141.87379348990962,
+            "bias": 123.52970746840423
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 181.6551427302253,
+            "mae": 141.94567649316184,
+            "bias": 106.08104330642459
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 188.58726948812796,
+            "mae": 151.52945246079932,
+            "bias": -33.3176889384087
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 0,
+        "enforced": false,
+        "scope": "Diagnostic only; strict range guards regressed overall RMSE in offline controls"
+      }
+    }
+  },
+  {
+    "round": 10,
+    "profile": "B-Tuning",
+    "family": "bearing_pairs",
+    "proposed_family": "bearing_pairs",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+      "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+      "train_rows": 7032,
+      "validation_rows": 1679,
+      "physical_groups_available": true,
+      "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+    },
+    "parent_validation": {
+      "rmse": 193.63362656431647,
+      "mae": 149.21372024746066
+    },
+    "plan_sha256": "99efb6e2b210a3c059fdca1fc8f51e2fcaaf0a8722ff271c357ed346a8efb128",
+    "parent_sha256": "35c6e9ae4b372b8ce213dada6cf2180da3f20f68d7be8a4988437541661cf0f4",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-10-1",
+    "model_reply": "{\"family\": \"bearing_pairs\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-10-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 104,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-10",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 193.63362656431647,
+        "mae": 149.21372024746066
+      },
+      "selected": {
+        "rmse": 190.89128773324163,
+        "mae": 148.95337902540948
+      },
+      "best_epoch": 36,
+      "epochs": 60,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 23.634175417013466,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": true,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 281.065995883148,
+            "mae": 141.87379348990962,
+            "bias": 123.52970746840423
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 181.6551427302253,
+            "mae": 141.94567649316184,
+            "bias": 106.08104330642459
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 188.58726948812796,
+            "mae": 151.52945246079932,
+            "bias": -33.3176889384087
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 248.96915365246858,
+            "mae": 149.66707658423556,
+            "bias": 130.6993346487517
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 192.07429145254733,
+            "mae": 152.57387291200294,
+            "bias": 117.03976845182991
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 185.64402365653248,
+            "mae": 148.01462865995583,
+            "bias": -28.032269498301034
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 1,
+        "enforced": false,
+        "scope": "Diagnostic only; strict range guards regressed overall RMSE in offline controls"
+      }
+    }
+  }
+]
