@@ -1,0 +1,336 @@
+{
+  "task": "B",
+  "driver": "mock",
+  "control": "prespecified matched clean_polish",
+  "commit": "922b30cddc36438a910d9c96abc1308508706f58",
+  "code_sha256": "7e792502be180dd0b66b90078768626625833e02573ed2a20f4e170831bb2f4d",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "parent_files": {
+    "42.npz": "c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+    "43.npz": "c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+    "44.npz": "c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+    "parameters.json": "66b2ab665cb4ed1a355b0208f0f41fecc34410d355dc81e20a6f91171a70f62d"
+  },
+  "base": [
+    {
+      "devices": {
+        "Bearing1_4": {
+          "mae": 175.58693393738474,
+          "rmse": 241.9807988305028
+        },
+        "Bearing2_4": {
+          "mae": 328.14713559610186,
+          "rmse": 390.81504161336534
+        },
+        "Bearing3_4": {
+          "mae": 600.82569119581,
+          "rmse": 710.8130722393482
+        }
+      },
+      "mae": 563.1058414514887,
+      "rmse": 681.1598326043113
+    },
+    {
+      "devices": {
+        "Bearing1_4": {
+          "mae": 175.58693393738474,
+          "rmse": 241.9807988305028
+        },
+        "Bearing2_4": {
+          "mae": 328.14713559610186,
+          "rmse": 390.81504161336534
+        },
+        "Bearing3_4": {
+          "mae": 600.82569119581,
+          "rmse": 710.8130722393482
+        }
+      },
+      "mae": 563.1058414514887,
+      "rmse": 681.1598326043113
+    },
+    {
+      "devices": {
+        "Bearing1_4": {
+          "mae": 175.58693393738474,
+          "rmse": 241.9807988305028
+        },
+        "Bearing2_4": {
+          "mae": 328.14713559610186,
+          "rmse": 390.81504161336534
+        },
+        "Bearing3_4": {
+          "mae": 600.82569119581,
+          "rmse": 710.8130722393482
+        }
+      },
+      "mae": 563.1058414514887,
+      "rmse": 681.1598326043113
+    }
+  ],
+  "input_sha256": {
+    "train.jsonl": "71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+    "v15-plan.json": "67459eeee4e45056d385b5763aabe28753f44faf1c1732f0e2360a29f03a94e7",
+    "validation.jsonl": "23673a66bc22a166bf2f47b18f9c9d594f7e66a9aad88ddbccbcaea2310d9eb3"
+  },
+  "comparison": {
+    "A": {
+      "high": 617.1973107324375,
+      "low": 616.8307716409154,
+      "mean": 616.9672139247843,
+      "n": 3
+    },
+    "A_B": {
+      "high": -38.87112991732954,
+      "low": -39.43580557629605,
+      "mean": -39.20344628338754,
+      "n": 3
+    },
+    "A_baseline": {
+      "high": -63.96252187187383,
+      "low": -64.32906096339593,
+      "mean": -64.192618679527,
+      "n": 3
+    },
+    "B": {
+      "high": 656.3093649772961,
+      "low": 656.068440649767,
+      "mean": 656.1706602081719,
+      "n": 3
+    },
+    "B_baseline": {
+      "high": -24.850467627015178,
+      "low": -25.091391954544292,
+      "mean": -24.989172396139452,
+      "n": 3
+    },
+    "baseline": {
+      "high": 681.1598326043113,
+      "low": 681.1598326043113,
+      "mean": 681.1598326043113,
+      "n": 3
+    },
+    "diagnostics": {
+      "A": {
+        "largest_device_rmse_deltas": {
+          "Bearing1_4": 13.067618729596708,
+          "Bearing2_4": -11.189126124771255,
+          "Bearing3_4": -68.45771987527883
+        },
+        "mae": -56.326536274720674
+      },
+      "B": {
+        "largest_device_rmse_deltas": {
+          "Bearing1_4": 24.25948483606741,
+          "Bearing2_4": -28.029362942376736,
+          "Bearing3_4": -26.845552890576453
+        },
+        "mae": -18.904280015943375
+      }
+    }
+  },
+  "promotion": {
+    "checks": {
+      "A": {
+        "eligible": true,
+        "paired_pass": [
+          true,
+          true,
+          true
+        ],
+        "primary_gain": 64.192618679527,
+        "secondary_gain": 56.326536274720674
+      },
+      "B": {
+        "eligible": true,
+        "paired_pass": [
+          true,
+          true,
+          true
+        ],
+        "primary_gain": 24.989172396139452,
+        "secondary_gain": 18.904280015943375
+      }
+    },
+    "policy": "best_guarded",
+    "selected": "A"
+  },
+  "branches": {
+    "A": {
+      "parameters": {
+        "learning_rate": 1e-05,
+        "route": "v15_anchor"
+      },
+      "budget": {
+        "epochs": 32,
+        "output_tokens": 512,
+        "round_seconds": 4200,
+        "round_steps": 21120,
+        "seconds": 600,
+        "steps": 1760,
+        "total_steps": 10560
+      },
+      "parent": "1dc991f294afb0a89b2c6bb90dd69fb3c295e0ea26e7101cb79b87da1f6a465d",
+      "steps": [
+        1760,
+        1760,
+        1760
+      ],
+      "checkpoint_files": {
+        "42.npz": "22e76d6928dc1e0a53d34239f1c0e7ec3a49eee669eb132c1ecd0d8846025f38",
+        "43.npz": "571af1f11a31d209fa17fe9d8d1ddc72157b4ae74c5dddba742d1f72e1583486",
+        "44.npz": "1cbfb48373dd3831941355487bcf2cac5a298725318d7720dd6d34a4615436c1",
+        "parameters.json": "944f7d0e87e3094cd18d46785575b2eed2761163ec3dd907735b525c9b2c4eac"
+      },
+      "seconds": 15.713374561000819,
+      "metrics": [
+        {
+          "devices": {
+            "Bearing1_4": {
+              "mae": 208.75125821135313,
+              "rmse": 255.2776425661868
+            },
+            "Bearing2_4": {
+              "mae": 323.99218386793257,
+              "rmse": 377.8498263383971
+            },
+            "Bearing3_4": {
+              "mae": 535.6526302416777,
+              "rmse": 642.2774003459623
+            }
+          },
+          "mae": 506.60456226347816,
+          "rmse": 616.8735594010001
+        },
+        {
+          "devices": {
+            "Bearing1_4": {
+              "mae": 208.17212504864818,
+              "rmse": 254.97070144563997
+            },
+            "Bearing2_4": {
+              "mae": 326.07365864411486,
+              "rmse": 380.0185844783913
+            },
+            "Bearing3_4": {
+              "mae": 535.7604067761788,
+              "rmse": 642.2061999015585
+            }
+          },
+          "mae": 506.71179820422793,
+          "rmse": 616.8307716409154
+        },
+        {
+          "devices": {
+            "Bearing1_4": {
+              "mae": 208.0641543548902,
+              "rmse": 254.89690866847175
+            },
+            "Bearing2_4": {
+              "mae": 326.81931044795317,
+              "rmse": 381.00933564899384
+            },
+            "Bearing3_4": {
+              "mae": 536.0917182046147,
+              "rmse": 642.5824568446874
+            }
+          },
+          "mae": 507.02155506259794,
+          "rmse": 617.1973107324375
+        }
+      ],
+      "commitment": "f15cb4bcf5845a26c5c887896c1aa5a98dec5ef5746fe6f6d26287a8800b437a",
+      "nonce": "eac44885c75642d42ec95740dfc60f649ad234daa96b65c71764dc4a33196335"
+    },
+    "B": {
+      "parameters": {
+        "learning_rate": 1e-05,
+        "route": "clean_polish"
+      },
+      "budget": {
+        "epochs": 32,
+        "output_tokens": 512,
+        "round_seconds": 4200,
+        "round_steps": 21120,
+        "seconds": 600,
+        "steps": 1760,
+        "total_steps": 10560
+      },
+      "parent": "1dc991f294afb0a89b2c6bb90dd69fb3c295e0ea26e7101cb79b87da1f6a465d",
+      "steps": [
+        1760,
+        1760,
+        1760
+      ],
+      "checkpoint_files": {
+        "42.npz": "c30d1f99a14e006de5ec167971a8f579091dd27d118be23c2d978525015728e9",
+        "43.npz": "c591f2a94624d5c7aa9acd4e1146fc113c8358faf9e1f2c47eb05bcfc2ad2a4d",
+        "44.npz": "a0e08b595ef2234a20fe6a5a43ecbcc0148f500af1dc8b7762a4e40d6305a3eb",
+        "parameters.json": "66b2ab665cb4ed1a355b0208f0f41fecc34410d355dc81e20a6f91171a70f62d"
+      },
+      "seconds": 7.21309582899994,
+      "metrics": [
+        {
+          "devices": {
+            "Bearing1_4": {
+              "mae": 214.8293307636508,
+              "rmse": 266.037730122576
+            },
+            "Bearing2_4": {
+              "mae": 296.47166237023237,
+              "rmse": 362.6216947158938
+            },
+            "Bearing3_4": {
+              "mae": 577.6928414821108,
+              "rmse": 684.123750688207
+            }
+          },
+          "mae": 544.2916277654037,
+          "rmse": 656.3093649772961
+        },
+        {
+          "devices": {
+            "Bearing1_4": {
+              "mae": 215.16632054043927,
+              "rmse": 266.27208131970013
+            },
+            "Bearing2_4": {
+              "mae": 296.39474449168966,
+              "rmse": 362.66674559724015
+            },
+            "Bearing3_4": {
+              "mae": 577.5226670321005,
+              "rmse": 683.9294832134624
+            }
+          },
+          "mae": 544.1606378369368,
+          "rmse": 656.1341749974524
+        },
+        {
+          "devices": {
+            "Bearing1_4": {
+              "mae": 215.26093050017826,
+              "rmse": 266.4110395574345
+            },
+            "Bearing2_4": {
+              "mae": 296.8680201145911,
+              "rmse": 363.06859569983186
+            },
+            "Bearing3_4": {
+              "mae": 577.4928189034175,
+              "rmse": 683.849324144646
+            }
+          },
+          "mae": 544.1524187042954,
+          "rmse": 656.068440649767
+        }
+      ],
+      "commitment": "f8af6ef7a85c8082f5a7c5107df4efe07a903da1f6e3f42ec5e64322c07c4fe5",
+      "nonce": "3ad45d5722ca576d24c8bd2d2b95133156d5a6be72b9ec7ebb8d6acd412676ea"
+    }
+  },
+  "repeat": "Earlier independent execution from the same parent matched every per-seed and per-device metric exactly."
+}
