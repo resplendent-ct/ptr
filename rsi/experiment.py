@@ -129,8 +129,13 @@ def _build(root, c):
             for name in ("train", "validation"):
                 dst = inputs / (name + ".jsonl")
                 shutil.copyfile(data / "public" / dst.name, dst)
+            initial = c.get("initial_checkpoint")
+            parent_path = Path(initial["path"]) if initial else data / "checkpoint.npz"
             for seed in c["seeds"]:
-                shutil.copyfile(data / "checkpoint.npz", state / f"{seed}.npz")
+                checkpoint = state / f"{seed}.npz"
+                shutil.copyfile(parent_path, checkpoint)
+                if initial and file_hash(checkpoint) != initial["sha256"]:
+                    raise ValueError("Initial checkpoint differs from the declared SHA-256")
         else:
             for seed in c["seeds"]:
                 atomic(state / f"{seed}.npz", encoded({"updates": 0, "w": 0.1}))

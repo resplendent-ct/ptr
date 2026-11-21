@@ -28,6 +28,7 @@ DEFAULT = {
     "driver": "http",
     "task": "A",
     "dataset": None,
+    "initial_checkpoint": None,
     "endpoint": None,
     "model": None,
     "rounds": 3,
@@ -75,6 +76,21 @@ def configuration(path, dry):
         if not c["dataset"]:
             raise ValueError("PTR backend needs an official dataset directory")
         c["dataset"] = str(((path.parent if path else Path.cwd()) / c["dataset"]).resolve())
+        initial = c["initial_checkpoint"]
+        if initial is not None:
+            if (
+                not isinstance(initial, dict)
+                or set(initial) != {"path", "sha256"}
+                or not isinstance(initial["path"], str)
+                or not initial["path"]
+                or not isinstance(initial["sha256"], str)
+                or len(initial["sha256"]) != 64
+                or any(ch not in "0123456789abcdef" for ch in initial["sha256"])
+            ):
+                raise ValueError("Expected an initial checkpoint path and lowercase SHA-256")
+            c["initial_checkpoint"] = initial | {
+                "path": str(((path.parent if path else Path.cwd()) / initial["path"]).resolve())
+            }
     if (
         c["next_node_policy"] not in ("llm", "human", "best", "best_guarded", "ask")
         or c["task"] not in "ABC"
@@ -126,7 +142,9 @@ def configuration(path, dry):
                 or bounds[0] == bounds[1]
                 or c["parameters"][name] not in bounds
             ):
-                raise ValueError("Expected two distinct routes registered for the task, including the initial route")
+                raise ValueError(
+                    "Expected two distinct routes registered for the task, including the initial route"
+                )
             continue
         if not isinstance(bounds, list) or len(bounds) != 2 or not all(number(v) for v in bounds):
             raise ValueError("Invalid range for " + name)

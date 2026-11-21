@@ -2,8 +2,9 @@
 
 import numpy as np
 
-GAS_ROUTES = ("gas_absolute", "gas_relative")
-ENGINE_ROUTES = ("engine_global", "engine_regime")
+KINETIC_ROUTES = ("gas_dynamics", "gas_kinetics")
+GAS_ROUTES = ("gas_absolute", "gas_relative", *KINETIC_ROUTES)
+ENGINE_ROUTES = ("engine_global", "engine_regime", "engine_residual")
 SENSOR_FORMAT = "ptr.sensor-readout.v1"
 
 
@@ -21,7 +22,10 @@ def gas_signal(x, route):
     measured = np.log(np.maximum(np.abs(x), 1e-6)).reshape(len(x), 16, 8)
     if route == "gas_relative":
         measured = measured - measured.mean(axis=1, keepdims=True)
-    return measured.reshape(len(x), 128)
+    if route in KINETIC_ROUTES:
+        dynamics = measured[:, :, 2:]
+        measured = dynamics - measured[:, :, :1] if route == "gas_kinetics" else dynamics
+    return measured.reshape(len(x), -1)
 
 
 def _coordinates(x, h):
@@ -30,7 +34,7 @@ def _coordinates(x, h):
         return np.clip((gas_signal(x, route) - h["mean"]) / h["scale"], -10, 10)
     settings = (x[:, h["settings"]] - h["setting_mean"]) / h["setting_scale"]
     group = _distance(settings, h["regimes"]).argmin(1)
-    local = group if route == "engine_regime" else np.zeros_like(group)
+    local = np.zeros_like(group) if route == "engine_global" else group
     z = (x[:, h["sensors"]] - h["mean"][local]) / h["scale"][local]
     return np.column_stack((np.clip(z, -10, 10), np.eye(6)[group]))
 
@@ -59,7 +63,7 @@ def fit_sensor_readout(model, x, y, route, seed):
             setting_mean=np.array(s["setting_mean"]),
             setting_scale=np.array(s["setting_scale"]),
         )
-        if route == "engine_regime":
+        if route != "engine_global":
             h["mean"], h["scale"] = np.array(s["sensor_mean"]), np.array(s["sensor_scale"])
         else:
             mean, std = _scale(x[:, h["sensors"]])
@@ -78,7 +82,18 @@ def fit_sensor_readout(model, x, y, route, seed):
         if gas
         else ((y - model.meta["target_mean"]) / model.meta["target_scale"])[:, None]
     )
-    if gas and len(indices) == len(x):
+    if route == "engine_residual":
+        target = ((y - model.predict_backbone(x)) / model.meta["target_scale"])[:, None]
+    if route in KINETIC_ROUTES:
+        labels = y[indices]
+        distances = _distance(h["centers"], h["centers"])
+        distances[labels[:, None] != labels[None, :]] = np.inf
+        np.fill_diagonal(distances, np.inf)
+        if np.any(np.bincount(labels, minlength=target.shape[1]) < 4):
+            raise ValueError("The gas neighbour head needs four source references per class")
+        h["temperature"] = max(float(np.median(np.partition(distances, 2, axis=1)[:, 2])), 1e-8)
+        h["labels"] = labels
+    elif gas and len(indices) == len(x):
         kernel = _design(z, h)
         h["coefficients"] = np.linalg.solve(kernel + 0.1 * np.eye(len(z)), target)
     else:
@@ -109,14 +124,27 @@ class SensorReadoutMixin:
         if not 1 <= n <= (512 if gas else 192):
             raise ValueError("Invalid source landmark count")
         if gas:
+            dim = 96 if route in KINETIC_ROUTES else 128
             shapes = {
-                "mean": (128,),
-                "scale": (128,),
-                "centers": (n, 128),
-                "coefficients": (n, len(self.meta["classes"])),
+                "mean": (dim,),
+                "scale": (dim,),
+                "centers": (n, dim),
             }
+            if route in KINETIC_ROUTES:
+                labels = h["labels"]
+                if (
+                    not np.isfinite(h["temperature"])
+                    or h["temperature"] <= 0
+                    or len(labels) != n
+                    or any(type(k) is not int or not 0 <= k < len(self.meta["classes"]) for k in labels)
+                    or any(labels.count(k) < 4 for k in range(len(self.meta["classes"])))
+                ):
+                    raise ValueError("Invalid gas source references")
+                shapes["labels"] = (n,)
+            else:
+                shapes["coefficients"] = (n, len(self.meta["classes"]))
         else:
-            scales = (6 if route == "engine_regime" else 1, 21)
+            scales = (1 if route == "engine_global" else 6, 21)
             shapes = {
                 "mean": scales,
                 "scale": scales,
@@ -182,14 +210,27 @@ class SensorReadoutMixin:
         if "sensor_readout" not in self.meta:
             return base
         h = self._readout()
-        outputs = [
-            _design(_coordinates(x[i : i + 2048], h), h) @ h["coefficients"] for i in range(0, len(x), 2048)
-        ]
+        outputs = []
+        for i in range(0, len(x), 2048):
+            z = _coordinates(x[i : i + 2048], h)
+            if h["route"] in KINETIC_ROUTES:
+                dist = _distance(z, h["centers"])
+                nearest = np.column_stack(
+                    [
+                        np.partition(dist[:, h["labels"] == k], 2, axis=1)[:, :3].mean(1)
+                        for k in range(len(self.meta["classes"]))
+                    ]
+                )
+                outputs.append(np.exp(-(nearest - nearest.min(1, keepdims=True)) / h["temperature"]))
+            else:
+                outputs.append(_design(z, h) @ h["coefficients"])
         out = np.concatenate(outputs)
         if h["route"] in GAS_ROUTES:
             p = np.maximum(out, 1e-6)
             p /= p.sum(1, keepdims=True)
             return 0.2 * base + 0.8 * p
+        if h["route"] == "engine_residual":
+            return np.maximum(0, base + 0.8 * out[:, 0] * self.meta["target_scale"])
         return np.maximum(
             0, 0.2 * base + 0.8 * (out[:, 0] * self.meta["target_scale"] + self.meta["target_mean"])
         )
