@@ -1,0 +1,250 @@
+{
+  "configs": [
+    {
+      "id": "lr1e-08",
+      "plan": {
+        "learning_rate": 1e-08,
+        "hidden": 64,
+        "input_dropout": 0.0,
+        "class_weights": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_epochs": 8,
+        "patience": 8,
+        "pair_preserve_strength": true,
+        "fusion_anchor": 5.0,
+        "fixed_endpoint": true,
+        "margin_fit_maximum": 2048,
+        "margin_kernel_geometry": "rkhs",
+        "margin_dictionary_maximum": 1024,
+        "margin_dictionary_new": 128,
+        "margin_global_strength": 0.9,
+        "margin_step_size": 0.001,
+        "extend_margin_dictionary": false,
+        "gas_conditional_drift": {
+          "strength": 0.7,
+          "minimum_log_odds": 1.0986122886681098
+        },
+        "gas_ethylene_drift": {
+          "strength": 0.7
+        },
+        "source_gas_pairs": {
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": "lr2e-06",
+      "plan": {
+        "learning_rate": 2e-06,
+        "hidden": 64,
+        "input_dropout": 0.0,
+        "class_weights": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_epochs": 8,
+        "patience": 8,
+        "pair_preserve_strength": true,
+        "fusion_anchor": 5.0,
+        "fixed_endpoint": true,
+        "margin_fit_maximum": 2048,
+        "margin_kernel_geometry": "rkhs",
+        "margin_dictionary_maximum": 1024,
+        "margin_dictionary_new": 128,
+        "margin_global_strength": 0.9,
+        "margin_step_size": 0.001,
+        "extend_margin_dictionary": false,
+        "gas_conditional_drift": {
+          "strength": 0.7,
+          "minimum_log_odds": 1.0986122886681098
+        },
+        "gas_ethylene_drift": {
+          "strength": 0.7
+        },
+        "source_gas_pairs": {
+          "enabled": true
+        }
+      }
+    }
+  ],
+  "parent_sha256": "288decbbf4423d0b002faa5d9e124798290f3cd12aec1fa17dea05a744db29f4",
+  "baseline": {
+    "validation": {
+      "accuracy": 0.9696176008381352,
+      "macro_f1": 0.955741022416745,
+      "acetaldehyde_recall": 0.9792746113989638,
+      "confusion": [
+        [
+          258,
+          11,
+          4,
+          2,
+          0,
+          25
+        ],
+        [
+          4,
+          465,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          158,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          189,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          674,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          107
+        ]
+      ]
+    },
+    "diagnostic": {
+      "accuracy": 0.9893801892257192,
+      "macro_f1": 0.9887137405304913,
+      "acetaldehyde_recall": 0.9916434540389972,
+      "confusion": [
+        [
+          996,
+          4,
+          1,
+          4,
+          2,
+          2
+        ],
+        [
+          0,
+          1138,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          506,
+          0,
+          17,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          712,
+          0,
+          0
+        ],
+        [
+          2,
+          5,
+          5,
+          5,
+          1077,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          695
+        ]
+      ]
+    },
+    "batch10": {
+      "accuracy": 0.8530555555555556,
+      "macro_f1": 0.8524415368490011,
+      "acetaldehyde_recall": 0.6466666666666666,
+      "confusion": [
+        [
+          477,
+          1,
+          0,
+          97,
+          0,
+          25
+        ],
+        [
+          0,
+          569,
+          2,
+          1,
+          28,
+          0
+        ],
+        [
+          0,
+          14,
+          559,
+          9,
+          18,
+          0
+        ],
+        [
+          111,
+          26,
+          0,
+          388,
+          1,
+          74
+        ],
+        [
+          1,
+          19,
+          0,
+          44,
+          536,
+          0
+        ],
+        [
+          36,
+          1,
+          0,
+          16,
+          5,
+          542
+        ]
+      ]
+    }
+  },
+  "fit": "Current numerical source projection only; PCA domain folds, five fixed pair recipes. Original network and optimizer inherited and updated. Bank independently source-fitted then ramped over8 epochs.",
+  "selection": "Fixed8 endpoint, original validation accuracy/F1 guard. Seeds42/43/44. Batch10 is repeatedly used development; hidden target unverified."
+}

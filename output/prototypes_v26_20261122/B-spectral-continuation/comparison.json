@@ -1,0 +1,3033 @@
+{
+  "baseline": {
+    "overall": {
+      "rows": 1679,
+      "rmse": 188.07311506994276,
+      "mae": 147.47547938475603,
+      "bias": -32.279599388792974,
+      "p95_abs": 358.69229050161084,
+      "max_over": 811.5651678877413
+    },
+    "life_ranges": [
+      {
+        "lower": 0,
+        "upper": 30,
+        "samples": 93,
+        "rmse": 215.8342664264115,
+        "mae": 139.43943066546493,
+        "bias": 127.08979311668492
+      },
+      {
+        "lower": 30,
+        "upper": 240,
+        "samples": 312,
+        "rmse": 202.87581318807162,
+        "mae": 159.4988281304625,
+        "bias": 145.2390959589204
+      },
+      {
+        "lower": 240,
+        "upper": null,
+        "samples": 1274,
+        "rmse": 182.03219855380524,
+        "mae": 145.11760475542613,
+        "bias": -87.38728106186676
+      }
+    ],
+    "by_group": {
+      "Bearing1_4": {
+        "rows": 122,
+        "rmse": 284.9134023447863,
+        "mae": 272.839015217962,
+        "bias": 272.839015217962,
+        "p95_abs": 384.014874281506,
+        "max_over": 811.5651678877413
+      },
+      "Bearing2_4": {
+        "rows": 42,
+        "rmse": 30.270405681487308,
+        "mae": 23.75840195584659,
+        "bias": -6.908264710820076,
+        "p95_abs": 55.29567322393566,
+        "max_over": 105.4426142203389
+      },
+      "Bearing3_4": {
+        "rows": 1515,
+        "rmse": 180.6603753568126,
+        "mae": 140.80997831568877,
+        "bias": -57.553571031366545,
+        "p95_abs": 356.93767020484535,
+        "max_over": 662.0204310555179
+      }
+    },
+    "macro_group_rmse": 165.28139446102873,
+    "macro_group_mae": 145.8024651631658
+  },
+  "screen": [
+    {
+      "id": "lr1e-08",
+      "seed": 42,
+      "training": {
+        "parent": {
+          "rmse": 188.07311506994276,
+          "mae": 147.47547938475603
+        },
+        "selected": {
+          "rmse": 172.7351706294436,
+          "mae": 123.95587515361578
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "trace": [
+          {
+            "epoch": 1,
+            "metrics": {
+              "rmse": 183.3780935531842,
+              "mae": 142.23235653932036
+            },
+            "loss": 0.0326525148753694,
+            "steps": 6490,
+            "update": {
+              "steps_before": 6435,
+              "steps_after": 6490,
+              "epochs_before": 117,
+              "epochs_after": 118,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 208.9215390299912,
+                "mae": 127.29230626455897,
+                "bias": 116.40663230667795
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 199.07941893895162,
+                "mae": 155.93592127717508,
+                "bias": 142.61067996950732
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 177.272097988382,
+                "mae": 139.96698171776785,
+                "bias": -78.96824339820948
+              }
+            ]
+          },
+          {
+            "epoch": 2,
+            "metrics": {
+              "rmse": 179.62327505243135,
+              "mae": 137.85466918732777
+            },
+            "loss": 0.03759758556970954,
+            "steps": 6545,
+            "update": {
+              "steps_before": 6490,
+              "steps_after": 6545,
+              "epochs_before": 118,
+              "epochs_after": 119,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 204.32700037172123,
+                "mae": 122.30804410550752,
+                "bias": 109.7848288579433
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 196.9207998169548,
+                "mae": 153.76560107055587,
+                "bias": 139.98425956520504
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 173.13879282872352,
+                "mae": 135.0929936653828,
+                "bias": -70.54593345379085
+              }
+            ]
+          },
+          {
+            "epoch": 3,
+            "metrics": {
+              "rmse": 176.6987675348126,
+              "mae": 134.14518822012005
+            },
+            "loss": 0.04421079786909547,
+            "steps": 6600,
+            "update": {
+              "steps_before": 6545,
+              "steps_after": 6600,
+              "epochs_before": 119,
+              "epochs_after": 120,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 200.62678081943133,
+                "mae": 121.52130811206877,
+                "bias": 107.61117332199792
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 196.11272414185,
+                "mae": 152.76779641541404,
+                "bias": 138.2432479686311
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 169.67871953813298,
+                "mae": 130.50607290859494,
+                "bias": -62.1206928973794
+              }
+            ]
+          },
+          {
+            "epoch": 4,
+            "metrics": {
+              "rmse": 174.52548539154463,
+              "mae": 130.69949555968117
+            },
+            "loss": 0.05251080626710289,
+            "steps": 6655,
+            "update": {
+              "steps_before": 6600,
+              "steps_after": 6655,
+              "epochs_before": 120,
+              "epochs_after": 121,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 197.200002700206,
+                "mae": 119.60698231336099,
+                "bias": 107.16369087170386
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 196.2926321195663,
+                "mae": 152.10923293567515,
+                "bias": 137.42498584485745
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 166.93451494689043,
+                "mae": 126.26603062294463,
+                "bias": -53.69318936173909
+              }
+            ]
+          },
+          {
+            "epoch": 5,
+            "metrics": {
+              "rmse": 173.09357732004256,
+              "mae": 128.00517357783497
+            },
+            "loss": 0.06254326207826506,
+            "steps": 6710,
+            "update": {
+              "steps_before": 6655,
+              "steps_after": 6710,
+              "epochs_before": 121,
+              "epochs_after": 122,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 194.1593469744574,
+                "mae": 117.87464224217034,
+                "bias": 106.79560391744775
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 197.246979003127,
+                "mae": 153.0319011916402,
+                "bias": 137.29421099972095
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 164.9424999597953,
+                "mae": 122.61569194416903,
+                "bias": -45.26418333416902
+              }
+            ]
+          },
+          {
+            "epoch": 6,
+            "metrics": {
+              "rmse": 172.3244820942612,
+              "mae": 125.92443492078986
+            },
+            "loss": 0.0743126898517332,
+            "steps": 6765,
+            "update": {
+              "steps_before": 6710,
+              "steps_after": 6765,
+              "epochs_before": 122,
+              "epochs_after": 123,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 191.5234620595721,
+                "mae": 116.43065528375233,
+                "bias": 106.44413556309166
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 198.50995616691426,
+                "mae": 153.9984565508925,
+                "bias": 138.3279644784301
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.73063323777654,
+                "mae": 119.7421953271105,
+                "bias": -36.83447466878491
+              }
+            ]
+          },
+          {
+            "epoch": 7,
+            "metrics": {
+              "rmse": 172.2192638183296,
+              "mae": 124.70874153202767
+            },
+            "loss": 0.08783648528522266,
+            "steps": 6820,
+            "update": {
+              "steps_before": 6765,
+              "steps_after": 6820,
+              "epochs_before": 123,
+              "epochs_after": 124,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 189.31003060183562,
+                "mae": 115.24664022835003,
+                "bias": 106.09279040913005
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 200.03857879018463,
+                "mae": 155.98748822544863,
+                "bias": 139.73514621687988
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.31649692914576,
+                "mae": 117.7393588419921,
+                "bias": -28.40391357280146
+              }
+            ]
+          },
+          {
+            "epoch": 8,
+            "metrics": {
+              "rmse": 172.7351706294436,
+              "mae": 123.95587515361578
+            },
+            "loss": 0.10311489367951923,
+            "steps": 6875,
+            "update": {
+              "steps_before": 6820,
+              "steps_after": 6875,
+              "epochs_before": 124,
+              "epochs_after": 125,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 187.5341430722325,
+                "mae": 114.39967292166713,
+                "bias": 105.74157458504992
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 201.62309387612183,
+                "mae": 157.89583427206978,
+                "bias": 141.812593388271
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.70646619730772,
+                "mae": 116.34163619177401,
+                "bias": -19.974437190282078
+              }
+            ]
+          }
+        ],
+        "search_complete": true,
+        "seconds": 4.151483541936614,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 215.8342664264115,
+              "mae": 139.43943066546493,
+              "bias": 127.08979311668492
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 202.87581318807162,
+              "mae": 159.4988281304625,
+              "bias": 145.2390959589204
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 182.03219855380524,
+              "mae": 145.11760475542613,
+              "bias": -87.38728106186676
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 187.5341430722325,
+              "mae": 114.39967292166713,
+              "bias": 105.74157458504992
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 201.62309387612183,
+              "mae": 157.89583427206978,
+              "bias": 141.812593388271
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 163.70646619730772,
+              "mae": 116.34163619177401,
+              "bias": -19.974437190282078
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "plan": {
+          "learning_rate": 1e-08,
+          "noise": 0.0,
+          "dropout": 0.0,
+          "l2": 0.003,
+          "features": "raw_log_physics",
+          "hidden": 24,
+          "pair_weight": 0.0,
+          "late_over_weight": 0.0,
+          "late_threshold": 30.0,
+          "max_epochs": 8,
+          "min_epochs": 12,
+          "patience": 8,
+          "min_delta": 0.001,
+          "balance_power": 0.0,
+          "saturation_weight": 0.0,
+          "migration_seed": 0,
+          "aux_weight": 0.0,
+          "consistency_weight": 0.0,
+          "mixup_alpha": 0.0,
+          "mixup_probability": 0.0,
+          "pair_local_fraction": 0.0,
+          "mixup_local_fraction": 0.0,
+          "pair_wide_fraction": 0.0,
+          "pair_wide_probability": 0.0,
+          "tail_mixup_scale": 1.0,
+          "mixup_decay_epochs": 0,
+          "mixup_end_probability": 0.0,
+          "tail_anchor_weight": 0.0,
+          "phase_isolated": 0,
+          "pair_local_minutes": 0.0,
+          "pair_wide_minutes": 0.0,
+          "freeze_encoder": 0,
+          "distill_weight": 0.0,
+          "projected_tail_weight": 0.0,
+          "group_mean_weight": 0.0,
+          "huber_delta": 0.0,
+          "rbf_centers": 0,
+          "freeze_backbone": 0,
+          "rbf_learning_rate": 0.003,
+          "rbf_l2": 0.001,
+          "strategy": "clean_polish",
+          "residual_learning_rate": 1e-08,
+          "residual_l2": 0.003,
+          "short_life_tolerance": 0.03,
+          "short_life_mae_tolerance": 0.03,
+          "fixed_endpoint": true,
+          "source_spectral_mix": {
+            "seed": 42
+          },
+          "training_seed": 42
+        },
+        "parent_sha256": "69f6515833d305a0e50e601a14156151ffd0801f9a75cf37936f01ba36c3b5da",
+        "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr1e-08-seed42/checkpoint.npz",
+        "selected_sha256": "65cd76d4d0cd2c517b01e826e3478440f61f5450923b0d412107d296f0046928"
+      },
+      "metrics": {
+        "overall": {
+          "rows": 1679,
+          "rmse": 172.7351706294436,
+          "mae": 123.95587515361578,
+          "bias": 17.053045022710435,
+          "p95_abs": 353.52926771298604,
+          "max_over": 763.7118102179156
+        },
+        "life_ranges": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 187.5341430722325,
+            "mae": 114.39967292166713,
+            "bias": 105.74157458504992
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 201.62309387612183,
+            "mae": 157.89583427206978,
+            "bias": 141.812593388271
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 163.70646619730772,
+            "mae": 116.34163619177401,
+            "bias": -19.974437190282078
+          }
+        ],
+        "by_group": {
+          "Bearing1_4": {
+            "rows": 122,
+            "rmse": 277.2752156417567,
+            "mae": 270.3959196746995,
+            "bias": 270.3959196746995,
+            "p95_abs": 356.68246475167854,
+            "max_over": 417.79759338098785
+          },
+          "Bearing2_4": {
+            "rows": 42,
+            "rmse": 33.002140532716005,
+            "mae": 18.927319203989413,
+            "bias": 15.672814905892064,
+            "p95_abs": 85.09713879769855,
+            "max_over": 135.54519147022603
+          },
+          "Bearing3_4": {
+            "rows": 1515,
+            "rmse": 163.84764701731297,
+            "mae": 115.07502625481189,
+            "bias": -3.3098995598877754,
+            "p95_abs": 350.891785968049,
+            "max_over": 763.7118102179156
+          }
+        },
+        "macro_group_rmse": 158.0416677305952,
+        "macro_group_mae": 134.79942171116693
+      },
+      "passed": true,
+      "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr1e-08-seed42/checkpoint.npz",
+      "parameter_count": 60253,
+      "sha256": "65cd76d4d0cd2c517b01e826e3478440f61f5450923b0d412107d296f0046928"
+    },
+    {
+      "id": "lr2e-06",
+      "seed": 42,
+      "training": {
+        "parent": {
+          "rmse": 188.07311506994276,
+          "mae": 147.47547938475603
+        },
+        "selected": {
+          "rmse": 174.10930346557015,
+          "mae": 124.5302605180608
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "trace": [
+          {
+            "epoch": 1,
+            "metrics": {
+              "rmse": 183.38832419268127,
+              "mae": 142.22763264157913
+            },
+            "loss": 0.0326324248013043,
+            "steps": 6490,
+            "update": {
+              "steps_before": 6435,
+              "steps_after": 6490,
+              "epochs_before": 117,
+              "epochs_after": 118,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 209.27366467952294,
+                "mae": 127.59847040891074,
+                "bias": 116.78070757742255
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 199.25691845209568,
+                "mae": 156.09481299745312,
+                "bias": 142.75267434536596
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 177.20687591248605,
+                "mae": 139.89949435006065,
+                "bias": -78.82170906713212
+              }
+            ]
+          },
+          {
+            "epoch": 2,
+            "metrics": {
+              "rmse": 179.53010186539905,
+              "mae": 137.67877626014607
+            },
+            "loss": 0.03750099918957803,
+            "steps": 6545,
+            "update": {
+              "steps_before": 6490,
+              "steps_after": 6545,
+              "epochs_before": 118,
+              "epochs_after": 119,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 205.08803847924315,
+                "mae": 122.65207696200763,
+                "bias": 110.2750403152094
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 197.52850354283845,
+                "mae": 154.35613078345398,
+                "bias": 140.64964561489685
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 172.77584102852907,
+                "mae": 134.69145163177467,
+                "bias": -69.61747297391337
+              }
+            ]
+          },
+          {
+            "epoch": 3,
+            "metrics": {
+              "rmse": 176.49192869394952,
+              "mae": 133.77536549976523
+            },
+            "loss": 0.04395921529349762,
+            "steps": 6600,
+            "update": {
+              "steps_before": 6545,
+              "steps_after": 6600,
+              "epochs_before": 119,
+              "epochs_after": 120,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 201.8754489672664,
+                "mae": 122.19716406167426,
+                "bias": 108.36397900837119
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 197.39619119369397,
+                "mae": 154.09048802101464,
+                "bias": 139.7856763902267
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 168.92073681388703,
+                "mae": 129.64542398258519,
+                "bias": -59.907098223869035
+              }
+            ]
+          },
+          {
+            "epoch": 4,
+            "metrics": {
+              "rmse": 174.2944418814145,
+              "mae": 130.2013542275575
+            },
+            "loss": 0.05201712921686292,
+            "steps": 6655,
+            "update": {
+              "steps_before": 6600,
+              "steps_after": 6655,
+              "epochs_before": 120,
+              "epochs_after": 121,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 198.94301928830782,
+                "mae": 120.65274090503382,
+                "bias": 108.27667593420342
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 198.41476087837322,
+                "mae": 154.33792808712528,
+                "bias": 140.05204049837383
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 165.8474719903604,
+                "mae": 124.98739033023375,
+                "bias": -49.888759106273966
+              }
+            ]
+          },
+          {
+            "epoch": 5,
+            "metrics": {
+              "rmse": 172.98478326646497,
+              "mae": 127.56664753422098
+            },
+            "loss": 0.06173994793150948,
+            "steps": 6710,
+            "update": {
+              "steps_before": 6655,
+              "steps_after": 6710,
+              "epochs_before": 121,
+              "epochs_after": 122,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 196.39932869613887,
+                "mae": 119.24720352831667,
+                "bias": 108.23765618393783
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 200.28313938897034,
+                "mae": 156.2937954409003,
+                "bias": 141.1108204469908
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.69777716690035,
+                "mae": 121.13873399078705,
+                "bias": -39.713300263386586
+              }
+            ]
+          },
+          {
+            "epoch": 6,
+            "metrics": {
+              "rmse": 172.51742951376195,
+              "mae": 125.76159533491993
+            },
+            "loss": 0.07316649791585565,
+            "steps": 6765,
+            "update": {
+              "steps_before": 6710,
+              "steps_after": 6765,
+              "epochs_before": 122,
+              "epochs_after": 123,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 194.2394809714901,
+                "mae": 118.09380222311523,
+                "bias": 108.2188387733946
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 202.44014986484243,
+                "mae": 158.29110148519533,
+                "bias": 143.3085868652676
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 162.58232348607297,
+                "mae": 118.35492252527467,
+                "bias": -29.550917118605547
+              }
+            ]
+          },
+          {
+            "epoch": 7,
+            "metrics": {
+              "rmse": 172.91456746073493,
+              "mae": 124.82244986087532
+            },
+            "loss": 0.08635731070630968,
+            "steps": 6820,
+            "update": {
+              "steps_before": 6765,
+              "steps_after": 6820,
+              "epochs_before": 123,
+              "epochs_after": 124,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 192.47078321548545,
+                "mae": 117.18620211950781,
+                "bias": 108.17358030963295
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 204.91072446297176,
+                "mae": 161.2991504571635,
+                "bias": 145.92189981107245
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 162.53391146069634,
+                "mae": 116.44681442438024,
+                "bias": -19.346223200581534
+              }
+            ]
+          },
+          {
+            "epoch": 8,
+            "metrics": {
+              "rmse": 174.10930346557015,
+              "mae": 124.5302605180608
+            },
+            "loss": 0.10135539535430295,
+            "steps": 6875,
+            "update": {
+              "steps_before": 6820,
+              "steps_after": 6875,
+              "epochs_before": 124,
+              "epochs_after": 125,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 191.14404204585884,
+                "mae": 116.62270276991923,
+                "bias": 108.13534851457165
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 207.3458525515984,
+                "mae": 164.2007532745405,
+                "bias": 149.00934280689273
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.56948180301555,
+                "mae": 115.3922771040541,
+                "bias": -9.41754146703573
+              }
+            ]
+          }
+        ],
+        "search_complete": true,
+        "seconds": 3.861965832998976,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 215.8342664264115,
+              "mae": 139.43943066546493,
+              "bias": 127.08979311668492
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 202.87581318807162,
+              "mae": 159.4988281304625,
+              "bias": 145.2390959589204
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 182.03219855380524,
+              "mae": 145.11760475542613,
+              "bias": -87.38728106186676
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 191.14404204585884,
+              "mae": 116.62270276991923,
+              "bias": 108.13534851457165
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 207.3458525515984,
+              "mae": 164.2007532745405,
+              "bias": 149.00934280689273
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 163.56948180301555,
+              "mae": 115.3922771040541,
+              "bias": -9.41754146703573
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 2,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "plan": {
+          "learning_rate": 2e-06,
+          "noise": 0.0,
+          "dropout": 0.0,
+          "l2": 0.003,
+          "features": "raw_log_physics",
+          "hidden": 24,
+          "pair_weight": 0.0,
+          "late_over_weight": 0.0,
+          "late_threshold": 30.0,
+          "max_epochs": 8,
+          "min_epochs": 12,
+          "patience": 8,
+          "min_delta": 0.001,
+          "balance_power": 0.0,
+          "saturation_weight": 0.0,
+          "migration_seed": 0,
+          "aux_weight": 0.0,
+          "consistency_weight": 0.0,
+          "mixup_alpha": 0.0,
+          "mixup_probability": 0.0,
+          "pair_local_fraction": 0.0,
+          "mixup_local_fraction": 0.0,
+          "pair_wide_fraction": 0.0,
+          "pair_wide_probability": 0.0,
+          "tail_mixup_scale": 1.0,
+          "mixup_decay_epochs": 0,
+          "mixup_end_probability": 0.0,
+          "tail_anchor_weight": 0.0,
+          "phase_isolated": 0,
+          "pair_local_minutes": 0.0,
+          "pair_wide_minutes": 0.0,
+          "freeze_encoder": 0,
+          "distill_weight": 0.0,
+          "projected_tail_weight": 0.0,
+          "group_mean_weight": 0.0,
+          "huber_delta": 0.0,
+          "rbf_centers": 0,
+          "freeze_backbone": 0,
+          "rbf_learning_rate": 0.003,
+          "rbf_l2": 0.001,
+          "strategy": "clean_polish",
+          "residual_learning_rate": 2e-06,
+          "residual_l2": 0.003,
+          "short_life_tolerance": 0.03,
+          "short_life_mae_tolerance": 0.03,
+          "fixed_endpoint": true,
+          "source_spectral_mix": {
+            "seed": 42
+          },
+          "training_seed": 42
+        },
+        "parent_sha256": "69f6515833d305a0e50e601a14156151ffd0801f9a75cf37936f01ba36c3b5da",
+        "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr2e-06-seed42/checkpoint.npz",
+        "selected_sha256": "7472c12c330f87790d680d73b18895884ebdc73ad411afc05b2143e0ffbd7378"
+      },
+      "metrics": {
+        "overall": {
+          "rows": 1679,
+          "rmse": 174.10930346557015,
+          "mae": 124.5302605180608,
+          "bias": 26.533385669209157,
+          "p95_abs": 357.108732452369,
+          "max_over": 765.8353910084984
+        },
+        "life_ranges": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 191.14404204585884,
+            "mae": 116.62270276991923,
+            "bias": 108.13534851457165
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 207.3458525515984,
+            "mae": 164.2007532745405,
+            "bias": 149.00934280689273
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 163.56948180301555,
+            "mae": 115.3922771040541,
+            "bias": -9.41754146703573
+          }
+        ],
+        "by_group": {
+          "Bearing1_4": {
+            "rows": 122,
+            "rmse": 282.9198356245724,
+            "mae": 276.12794828510005,
+            "bias": 276.12794828510005,
+            "p95_abs": 366.15176720044605,
+            "max_over": 421.3647732349902
+          },
+          "Bearing2_4": {
+            "rows": 42,
+            "rmse": 40.22586446423276,
+            "mae": 22.37282540103787,
+            "bias": 19.78502673849669,
+            "p95_abs": 107.15919582112227,
+            "max_over": 161.03959710605645
+          },
+          "Bearing3_4": {
+            "rows": 1515,
+            "rmse": 164.63582148370173,
+            "mae": 115.15448122257311,
+            "bias": 6.621104768846939,
+            "p95_abs": 346.20854137484275,
+            "max_over": 765.8353910084984
+          }
+        },
+        "macro_group_rmse": 162.59384052416897,
+        "macro_group_mae": 137.88508496957033
+      },
+      "passed": true,
+      "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr2e-06-seed42/checkpoint.npz",
+      "parameter_count": 60253,
+      "sha256": "7472c12c330f87790d680d73b18895884ebdc73ad411afc05b2143e0ffbd7378"
+    }
+  ],
+  "confirmation": [
+    {
+      "id": "lr1e-08",
+      "seed": 42,
+      "training": {
+        "parent": {
+          "rmse": 188.07311506994276,
+          "mae": 147.47547938475603
+        },
+        "selected": {
+          "rmse": 172.7351706294436,
+          "mae": 123.95587515361578
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "trace": [
+          {
+            "epoch": 1,
+            "metrics": {
+              "rmse": 183.3780935531842,
+              "mae": 142.23235653932036
+            },
+            "loss": 0.0326525148753694,
+            "steps": 6490,
+            "update": {
+              "steps_before": 6435,
+              "steps_after": 6490,
+              "epochs_before": 117,
+              "epochs_after": 118,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 208.9215390299912,
+                "mae": 127.29230626455897,
+                "bias": 116.40663230667795
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 199.07941893895162,
+                "mae": 155.93592127717508,
+                "bias": 142.61067996950732
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 177.272097988382,
+                "mae": 139.96698171776785,
+                "bias": -78.96824339820948
+              }
+            ]
+          },
+          {
+            "epoch": 2,
+            "metrics": {
+              "rmse": 179.62327505243135,
+              "mae": 137.85466918732777
+            },
+            "loss": 0.03759758556970954,
+            "steps": 6545,
+            "update": {
+              "steps_before": 6490,
+              "steps_after": 6545,
+              "epochs_before": 118,
+              "epochs_after": 119,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 204.32700037172123,
+                "mae": 122.30804410550752,
+                "bias": 109.7848288579433
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 196.9207998169548,
+                "mae": 153.76560107055587,
+                "bias": 139.98425956520504
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 173.13879282872352,
+                "mae": 135.0929936653828,
+                "bias": -70.54593345379085
+              }
+            ]
+          },
+          {
+            "epoch": 3,
+            "metrics": {
+              "rmse": 176.6987675348126,
+              "mae": 134.14518822012005
+            },
+            "loss": 0.04421079786909547,
+            "steps": 6600,
+            "update": {
+              "steps_before": 6545,
+              "steps_after": 6600,
+              "epochs_before": 119,
+              "epochs_after": 120,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 200.62678081943133,
+                "mae": 121.52130811206877,
+                "bias": 107.61117332199792
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 196.11272414185,
+                "mae": 152.76779641541404,
+                "bias": 138.2432479686311
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 169.67871953813298,
+                "mae": 130.50607290859494,
+                "bias": -62.1206928973794
+              }
+            ]
+          },
+          {
+            "epoch": 4,
+            "metrics": {
+              "rmse": 174.52548539154463,
+              "mae": 130.69949555968117
+            },
+            "loss": 0.05251080626710289,
+            "steps": 6655,
+            "update": {
+              "steps_before": 6600,
+              "steps_after": 6655,
+              "epochs_before": 120,
+              "epochs_after": 121,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 197.200002700206,
+                "mae": 119.60698231336099,
+                "bias": 107.16369087170386
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 196.2926321195663,
+                "mae": 152.10923293567515,
+                "bias": 137.42498584485745
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 166.93451494689043,
+                "mae": 126.26603062294463,
+                "bias": -53.69318936173909
+              }
+            ]
+          },
+          {
+            "epoch": 5,
+            "metrics": {
+              "rmse": 173.09357732004256,
+              "mae": 128.00517357783497
+            },
+            "loss": 0.06254326207826506,
+            "steps": 6710,
+            "update": {
+              "steps_before": 6655,
+              "steps_after": 6710,
+              "epochs_before": 121,
+              "epochs_after": 122,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 194.1593469744574,
+                "mae": 117.87464224217034,
+                "bias": 106.79560391744775
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 197.246979003127,
+                "mae": 153.0319011916402,
+                "bias": 137.29421099972095
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 164.9424999597953,
+                "mae": 122.61569194416903,
+                "bias": -45.26418333416902
+              }
+            ]
+          },
+          {
+            "epoch": 6,
+            "metrics": {
+              "rmse": 172.3244820942612,
+              "mae": 125.92443492078986
+            },
+            "loss": 0.0743126898517332,
+            "steps": 6765,
+            "update": {
+              "steps_before": 6710,
+              "steps_after": 6765,
+              "epochs_before": 122,
+              "epochs_after": 123,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 191.5234620595721,
+                "mae": 116.43065528375233,
+                "bias": 106.44413556309166
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 198.50995616691426,
+                "mae": 153.9984565508925,
+                "bias": 138.3279644784301
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.73063323777654,
+                "mae": 119.7421953271105,
+                "bias": -36.83447466878491
+              }
+            ]
+          },
+          {
+            "epoch": 7,
+            "metrics": {
+              "rmse": 172.2192638183296,
+              "mae": 124.70874153202767
+            },
+            "loss": 0.08783648528522266,
+            "steps": 6820,
+            "update": {
+              "steps_before": 6765,
+              "steps_after": 6820,
+              "epochs_before": 123,
+              "epochs_after": 124,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 189.31003060183562,
+                "mae": 115.24664022835003,
+                "bias": 106.09279040913005
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 200.03857879018463,
+                "mae": 155.98748822544863,
+                "bias": 139.73514621687988
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.31649692914576,
+                "mae": 117.7393588419921,
+                "bias": -28.40391357280146
+              }
+            ]
+          },
+          {
+            "epoch": 8,
+            "metrics": {
+              "rmse": 172.7351706294436,
+              "mae": 123.95587515361578
+            },
+            "loss": 0.10311489367951923,
+            "steps": 6875,
+            "update": {
+              "steps_before": 6820,
+              "steps_after": 6875,
+              "epochs_before": 124,
+              "epochs_after": 125,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 187.5341430722325,
+                "mae": 114.39967292166713,
+                "bias": 105.74157458504992
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 201.62309387612183,
+                "mae": 157.89583427206978,
+                "bias": 141.812593388271
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.70646619730772,
+                "mae": 116.34163619177401,
+                "bias": -19.974437190282078
+              }
+            ]
+          }
+        ],
+        "search_complete": true,
+        "seconds": 4.151483541936614,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 215.8342664264115,
+              "mae": 139.43943066546493,
+              "bias": 127.08979311668492
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 202.87581318807162,
+              "mae": 159.4988281304625,
+              "bias": 145.2390959589204
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 182.03219855380524,
+              "mae": 145.11760475542613,
+              "bias": -87.38728106186676
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 187.5341430722325,
+              "mae": 114.39967292166713,
+              "bias": 105.74157458504992
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 201.62309387612183,
+              "mae": 157.89583427206978,
+              "bias": 141.812593388271
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 163.70646619730772,
+              "mae": 116.34163619177401,
+              "bias": -19.974437190282078
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "plan": {
+          "learning_rate": 1e-08,
+          "noise": 0.0,
+          "dropout": 0.0,
+          "l2": 0.003,
+          "features": "raw_log_physics",
+          "hidden": 24,
+          "pair_weight": 0.0,
+          "late_over_weight": 0.0,
+          "late_threshold": 30.0,
+          "max_epochs": 8,
+          "min_epochs": 12,
+          "patience": 8,
+          "min_delta": 0.001,
+          "balance_power": 0.0,
+          "saturation_weight": 0.0,
+          "migration_seed": 0,
+          "aux_weight": 0.0,
+          "consistency_weight": 0.0,
+          "mixup_alpha": 0.0,
+          "mixup_probability": 0.0,
+          "pair_local_fraction": 0.0,
+          "mixup_local_fraction": 0.0,
+          "pair_wide_fraction": 0.0,
+          "pair_wide_probability": 0.0,
+          "tail_mixup_scale": 1.0,
+          "mixup_decay_epochs": 0,
+          "mixup_end_probability": 0.0,
+          "tail_anchor_weight": 0.0,
+          "phase_isolated": 0,
+          "pair_local_minutes": 0.0,
+          "pair_wide_minutes": 0.0,
+          "freeze_encoder": 0,
+          "distill_weight": 0.0,
+          "projected_tail_weight": 0.0,
+          "group_mean_weight": 0.0,
+          "huber_delta": 0.0,
+          "rbf_centers": 0,
+          "freeze_backbone": 0,
+          "rbf_learning_rate": 0.003,
+          "rbf_l2": 0.001,
+          "strategy": "clean_polish",
+          "residual_learning_rate": 1e-08,
+          "residual_l2": 0.003,
+          "short_life_tolerance": 0.03,
+          "short_life_mae_tolerance": 0.03,
+          "fixed_endpoint": true,
+          "source_spectral_mix": {
+            "seed": 42
+          },
+          "training_seed": 42
+        },
+        "parent_sha256": "69f6515833d305a0e50e601a14156151ffd0801f9a75cf37936f01ba36c3b5da",
+        "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr1e-08-seed42/checkpoint.npz",
+        "selected_sha256": "65cd76d4d0cd2c517b01e826e3478440f61f5450923b0d412107d296f0046928"
+      },
+      "metrics": {
+        "overall": {
+          "rows": 1679,
+          "rmse": 172.7351706294436,
+          "mae": 123.95587515361578,
+          "bias": 17.053045022710435,
+          "p95_abs": 353.52926771298604,
+          "max_over": 763.7118102179156
+        },
+        "life_ranges": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 187.5341430722325,
+            "mae": 114.39967292166713,
+            "bias": 105.74157458504992
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 201.62309387612183,
+            "mae": 157.89583427206978,
+            "bias": 141.812593388271
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 163.70646619730772,
+            "mae": 116.34163619177401,
+            "bias": -19.974437190282078
+          }
+        ],
+        "by_group": {
+          "Bearing1_4": {
+            "rows": 122,
+            "rmse": 277.2752156417567,
+            "mae": 270.3959196746995,
+            "bias": 270.3959196746995,
+            "p95_abs": 356.68246475167854,
+            "max_over": 417.79759338098785
+          },
+          "Bearing2_4": {
+            "rows": 42,
+            "rmse": 33.002140532716005,
+            "mae": 18.927319203989413,
+            "bias": 15.672814905892064,
+            "p95_abs": 85.09713879769855,
+            "max_over": 135.54519147022603
+          },
+          "Bearing3_4": {
+            "rows": 1515,
+            "rmse": 163.84764701731297,
+            "mae": 115.07502625481189,
+            "bias": -3.3098995598877754,
+            "p95_abs": 350.891785968049,
+            "max_over": 763.7118102179156
+          }
+        },
+        "macro_group_rmse": 158.0416677305952,
+        "macro_group_mae": 134.79942171116693
+      },
+      "passed": true,
+      "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr1e-08-seed42/checkpoint.npz",
+      "parameter_count": 60253,
+      "sha256": "65cd76d4d0cd2c517b01e826e3478440f61f5450923b0d412107d296f0046928"
+    },
+    {
+      "id": "lr1e-08",
+      "seed": 43,
+      "training": {
+        "parent": {
+          "rmse": 188.07311506994276,
+          "mae": 147.47547938475603
+        },
+        "selected": {
+          "rmse": 172.6849471544953,
+          "mae": 123.98870696731207
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "trace": [
+          {
+            "epoch": 1,
+            "metrics": {
+              "rmse": 183.38304389278227,
+              "mae": 142.2450220275247
+            },
+            "loss": 0.032652201830476214,
+            "steps": 6490,
+            "update": {
+              "steps_before": 6435,
+              "steps_after": 6490,
+              "epochs_before": 117,
+              "epochs_after": 118,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 208.87047567608246,
+                "mae": 127.26992707342949,
+                "bias": 116.34679908848803
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 199.03583888746277,
+                "mae": 155.9053349813129,
+                "bias": 142.55839077909397
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 177.29522209305978,
+                "mae": 139.99279768619738,
+                "bias": -79.00069127507678
+              }
+            ]
+          },
+          {
+            "epoch": 2,
+            "metrics": {
+              "rmse": 179.63139966553513,
+              "mae": 137.88016131464835
+            },
+            "loss": 0.03759587077691213,
+            "steps": 6545,
+            "update": {
+              "steps_before": 6490,
+              "steps_after": 6545,
+              "epochs_before": 118,
+              "epochs_after": 119,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 204.22400481648154,
+                "mae": 122.27417138509064,
+                "bias": 109.68191595822636
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 196.84176856244514,
+                "mae": 153.7176270600078,
+                "bias": 139.8800301052132
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 173.18077571048883,
+                "mae": 135.14081104062691,
+                "bias": -70.61015454606151
+              }
+            ]
+          },
+          {
+            "epoch": 3,
+            "metrics": {
+              "rmse": 176.70646468026035,
+              "mae": 134.17983703084673
+            },
+            "loss": 0.04420581820436928,
+            "steps": 6600,
+            "update": {
+              "steps_before": 6545,
+              "steps_after": 6600,
+              "epochs_before": 119,
+              "epochs_after": 120,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 200.4682489023269,
+                "mae": 121.48333421423543,
+                "bias": 107.4771493857094
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 195.99891299871143,
+                "mae": 152.67655180797846,
+                "bias": 138.1104812389339
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 169.73515695646546,
+                "mae": 130.57685410422175,
+                "bias": -62.21663706294028
+              }
+            ]
+          },
+          {
+            "epoch": 4,
+            "metrics": {
+              "rmse": 174.53023546751047,
+              "mae": 130.74705219584888
+            },
+            "loss": 0.05250161959854467,
+            "steps": 6655,
+            "update": {
+              "steps_before": 6600,
+              "steps_after": 6655,
+              "epochs_before": 120,
+              "epochs_after": 121,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 196.98574150238525,
+                "mae": 119.56281300887693,
+                "bias": 106.98742747976863
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 196.15084244295724,
+                "mae": 152.0083139086503,
+                "bias": 137.2544930902679
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 167.00032924649904,
+                "mae": 126.35664449568748,
+                "bias": -53.82046820065648
+              }
+            ]
+          },
+          {
+            "epoch": 5,
+            "metrics": {
+              "rmse": 173.09076218865272,
+              "mae": 128.05727398005408
+            },
+            "loss": 0.06252835779995715,
+            "steps": 6710,
+            "update": {
+              "steps_before": 6655,
+              "steps_after": 6710,
+              "epochs_before": 121,
+              "epochs_after": 122,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 193.88622429867476,
+                "mae": 117.79808095158664,
+                "bias": 106.59583073768881
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 197.0739639347454,
+                "mae": 152.9056440411143,
+                "bias": 137.10335031433794
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 165.01269159513768,
+                "mae": 122.72086384865429,
+                "bias": -45.42362551045532
+              }
+            ]
+          },
+          {
+            "epoch": 6,
+            "metrics": {
+              "rmse": 172.31029110636823,
+              "mae": 125.9763540700209
+            },
+            "loss": 0.07429104946401048,
+            "steps": 6765,
+            "update": {
+              "steps_before": 6710,
+              "steps_after": 6765,
+              "epochs_before": 122,
+              "epochs_after": 123,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 191.19134297770592,
+                "mae": 116.29642451153677,
+                "bias": 106.20451277866431
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 198.30699750760007,
+                "mae": 153.87855560789734,
+                "bias": 138.10550740265919
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.79950204903446,
+                "mae": 119.84978151831098,
+                "bias": -37.025585587316584
+              }
+            ]
+          },
+          {
+            "epoch": 7,
+            "metrics": {
+              "rmse": 172.1893185737287,
+              "mae": 124.75311628805484
+            },
+            "loss": 0.08780669083632044,
+            "steps": 6820,
+            "update": {
+              "steps_before": 6765,
+              "steps_after": 6820,
+              "epochs_before": 123,
+              "epochs_after": 124,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 188.91786850336408,
+                "mae": 115.04956217895487,
+                "bias": 105.81314851067769
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 199.80351996982188,
+                "mae": 155.83529219683564,
+                "bias": 139.49028072499078
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.37848961978236,
+                "mae": 117.84949905776183,
+                "bias": -28.627774565626112
+              }
+            ]
+          },
+          {
+            "epoch": 8,
+            "metrics": {
+              "rmse": 172.6849471544953,
+              "mae": 123.98870696731207
+            },
+            "loss": 0.10307571235193709,
+            "steps": 6875,
+            "update": {
+              "steps_before": 6820,
+              "steps_after": 6875,
+              "epochs_before": 124,
+              "epochs_after": 125,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 187.08159529297313,
+                "mae": 114.1618973937174,
+                "bias": 105.42198911213583
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 201.35323204500665,
+                "mae": 157.70660441132424,
+                "bias": 141.54906586741376
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.7557682258991,
+                "mae": 116.44860436747885,
+                "bias": -20.22950079510764
+              }
+            ]
+          }
+        ],
+        "search_complete": true,
+        "seconds": 3.8383457919117063,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 215.8342664264115,
+              "mae": 139.43943066546493,
+              "bias": 127.08979311668492
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 202.87581318807162,
+              "mae": 159.4988281304625,
+              "bias": 145.2390959589204
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 182.03219855380524,
+              "mae": 145.11760475542613,
+              "bias": -87.38728106186676
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 187.08159529297313,
+              "mae": 114.1618973937174,
+              "bias": 105.42198911213583
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 201.35323204500665,
+              "mae": 157.70660441132424,
+              "bias": 141.54906586741376
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 163.7557682258991,
+              "mae": 116.44860436747885,
+              "bias": -20.22950079510764
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "plan": {
+          "learning_rate": 1e-08,
+          "noise": 0.0,
+          "dropout": 0.0,
+          "l2": 0.003,
+          "features": "raw_log_physics",
+          "hidden": 24,
+          "pair_weight": 0.0,
+          "late_over_weight": 0.0,
+          "late_threshold": 30.0,
+          "max_epochs": 8,
+          "min_epochs": 12,
+          "patience": 8,
+          "min_delta": 0.001,
+          "balance_power": 0.0,
+          "saturation_weight": 0.0,
+          "migration_seed": 0,
+          "aux_weight": 0.0,
+          "consistency_weight": 0.0,
+          "mixup_alpha": 0.0,
+          "mixup_probability": 0.0,
+          "pair_local_fraction": 0.0,
+          "mixup_local_fraction": 0.0,
+          "pair_wide_fraction": 0.0,
+          "pair_wide_probability": 0.0,
+          "tail_mixup_scale": 1.0,
+          "mixup_decay_epochs": 0,
+          "mixup_end_probability": 0.0,
+          "tail_anchor_weight": 0.0,
+          "phase_isolated": 0,
+          "pair_local_minutes": 0.0,
+          "pair_wide_minutes": 0.0,
+          "freeze_encoder": 0,
+          "distill_weight": 0.0,
+          "projected_tail_weight": 0.0,
+          "group_mean_weight": 0.0,
+          "huber_delta": 0.0,
+          "rbf_centers": 0,
+          "freeze_backbone": 0,
+          "rbf_learning_rate": 0.003,
+          "rbf_l2": 0.001,
+          "strategy": "clean_polish",
+          "residual_learning_rate": 1e-08,
+          "residual_l2": 0.003,
+          "short_life_tolerance": 0.03,
+          "short_life_mae_tolerance": 0.03,
+          "fixed_endpoint": true,
+          "source_spectral_mix": {
+            "seed": 43
+          },
+          "training_seed": 43
+        },
+        "parent_sha256": "69f6515833d305a0e50e601a14156151ffd0801f9a75cf37936f01ba36c3b5da",
+        "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr1e-08-seed43/checkpoint.npz",
+        "selected_sha256": "67e10cf1fb7f2779c75b69d09a42b09a33a26bb2fe36e52010a18ceae3ae31ac"
+      },
+      "metrics": {
+        "overall": {
+          "rows": 1679,
+          "rmse": 172.6849471544953,
+          "mae": 123.98870696731207,
+          "bias": 16.792834737995598,
+          "p95_abs": 353.4669060432764,
+          "max_over": 763.7133542298438
+        },
+        "life_ranges": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 187.08159529297313,
+            "mae": 114.1618973937174,
+            "bias": 105.42198911213583
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 201.35323204500665,
+            "mae": 157.70660441132424,
+            "bias": 141.54906586741376
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 163.7557682258991,
+            "mae": 116.44860436747885,
+            "bias": -20.22950079510764
+          }
+        ],
+        "by_group": {
+          "Bearing1_4": {
+            "rows": 122,
+            "rmse": 276.54771848569004,
+            "mae": 269.6479107735339,
+            "bias": 269.6479107735339,
+            "p95_abs": 356.587994893492,
+            "max_over": 416.1747671121652
+          },
+          "Bearing2_4": {
+            "rows": 42,
+            "rmse": 32.998115513725594,
+            "mae": 18.884752043305827,
+            "bias": 15.605925727036318,
+            "p95_abs": 85.06045289900509,
+            "max_over": 135.53743165631766
+          },
+          "Bearing3_4": {
+            "rows": 1515,
+            "rmse": 163.8880037280114,
+            "mae": 115.17282791942375,
+            "bias": -3.536187768852841,
+            "p95_abs": 350.85460857773086,
+            "max_over": 763.7133542298438
+          }
+        },
+        "macro_group_rmse": 157.8112792424757,
+        "macro_group_mae": 134.56849691208782
+      },
+      "passed": true,
+      "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr1e-08-seed43/checkpoint.npz",
+      "parameter_count": 60253,
+      "sha256": "67e10cf1fb7f2779c75b69d09a42b09a33a26bb2fe36e52010a18ceae3ae31ac"
+    },
+    {
+      "id": "lr1e-08",
+      "seed": 44,
+      "training": {
+        "parent": {
+          "rmse": 188.07311506994276,
+          "mae": 147.47547938475603
+        },
+        "selected": {
+          "rmse": 172.66883076471711,
+          "mae": 123.99730585979857
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "trace": [
+          {
+            "epoch": 1,
+            "metrics": {
+              "rmse": 183.38477912831084,
+              "mae": 142.24907299521783
+            },
+            "loss": 0.03265206847134013,
+            "steps": 6490,
+            "update": {
+              "steps_before": 6435,
+              "steps_after": 6490,
+              "epochs_before": 117,
+              "epochs_after": 118,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 208.85379549027144,
+                "mae": 127.26320197108599,
+                "bias": 116.323178211057
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 199.01988430936248,
+                "mae": 155.89286386434955,
+                "bias": 142.54071987895384
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 177.30340791174257,
+                "mae": 140.00168151490007,
+                "bias": -79.01147511223928
+              }
+            ]
+          },
+          {
+            "epoch": 2,
+            "metrics": {
+              "rmse": 179.63444425819588,
+              "mae": 137.88853142718548
+            },
+            "loss": 0.037595243226330226,
+            "steps": 6545,
+            "update": {
+              "steps_before": 6490,
+              "steps_after": 6545,
+              "epochs_before": 118,
+              "epochs_after": 119,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 204.19093555293807,
+                "mae": 122.26604452853996,
+                "bias": 109.64418369447958
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 196.81359025519365,
+                "mae": 153.69809290478204,
+                "bias": 139.84517675361352
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 173.19562659294922,
+                "mae": 135.1572191042372,
+                "bias": -70.63133266381291
+              }
+            ]
+          },
+          {
+            "epoch": 3,
+            "metrics": {
+              "rmse": 176.70965700883832,
+              "mae": 134.1913171347243
+            },
+            "loss": 0.0442039543801065,
+            "steps": 6600,
+            "update": {
+              "steps_before": 6545,
+              "steps_after": 6600,
+              "epochs_before": 119,
+              "epochs_after": 120,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 200.41740194997445,
+                "mae": 121.47590741024365,
+                "bias": 107.42731394860235
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 195.95883893596093,
+                "mae": 152.64068025276896,
+                "bias": 138.06618483687095
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 169.75525048256776,
+                "mae": 130.60131070736693,
+                "bias": -62.248746701061826
+              }
+            ]
+          },
+          {
+            "epoch": 4,
+            "metrics": {
+              "rmse": 174.5326808144206,
+              "mae": 130.7622257515438
+            },
+            "loss": 0.05249819482304015,
+            "steps": 6655,
+            "update": {
+              "steps_before": 6600,
+              "steps_after": 6655,
+              "epochs_before": 120,
+              "epochs_after": 121,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 196.91662109227937,
+                "mae": 119.54382044369063,
+                "bias": 106.9286706275698
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 196.10124532109612,
+                "mae": 151.96749695963052,
+                "bias": 137.1975009319009
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 167.0239108325206,
+                "mae": 126.38802408490905,
+                "bias": -53.86334151539308
+              }
+            ]
+          },
+          {
+            "epoch": 5,
+            "metrics": {
+              "rmse": 173.09081479740132,
+              "mae": 128.0746535339527
+            },
+            "loss": 0.06252281548262856,
+            "steps": 6710,
+            "update": {
+              "steps_before": 6655,
+              "steps_after": 6710,
+              "epochs_before": 121,
+              "epochs_after": 122,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 193.7982502631938,
+                "mae": 117.77401392643196,
+                "bias": 106.52231823220671
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 197.01404793049608,
+                "mae": 152.85685190421185,
+                "bias": 137.04063463931845
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 165.03782796797472,
+                "mae": 122.75747424979147,
+                "bias": -45.47721104097391
+              }
+            ]
+          },
+          {
+            "epoch": 6,
+            "metrics": {
+              "rmse": 172.30653561757637,
+              "mae": 125.99522593132927
+            },
+            "loss": 0.0742829909349983,
+            "steps": 6765,
+            "update": {
+              "steps_before": 6710,
+              "steps_after": 6765,
+              "epochs_before": 122,
+              "epochs_after": 123,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 191.08423975655398,
+                "mae": 116.26411510021781,
+                "bias": 106.11634581834167
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 198.2368558943826,
+                "mae": 153.8324529108398,
+                "bias": 138.03377434890373
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.82420963273142,
+                "mae": 119.88830166891645,
+                "bias": -37.08964024405096
+              }
+            ]
+          },
+          {
+            "epoch": 7,
+            "metrics": {
+              "rmse": 172.18023321113998,
+              "mae": 124.76667935646023
+            },
+            "loss": 0.08779561929693487,
+            "steps": 6820,
+            "update": {
+              "steps_before": 6765,
+              "steps_after": 6820,
+              "epochs_before": 123,
+              "epochs_after": 124,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 188.79159860166317,
+                "mae": 114.98907075384616,
+                "bias": 105.71048324003827
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 199.72248278675943,
+                "mae": 155.77616098088689,
+                "bias": 139.41374675181157
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.40078949280132,
+                "mae": 117.88627066982133,
+                "bias": -28.702366549352384
+              }
+            ]
+          },
+          {
+            "epoch": 8,
+            "metrics": {
+              "rmse": 172.66883076471711,
+              "mae": 123.99730585979857
+            },
+            "loss": 0.10306120073862894,
+            "steps": 6875,
+            "update": {
+              "steps_before": 6820,
+              "steps_after": 6875,
+              "epochs_before": 124,
+              "epochs_after": 125,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": [
+              {
+                "lower": 0,
+                "upper": 30,
+                "samples": 93,
+                "rmse": 186.93559205447514,
+                "mae": 114.07690630408946,
+                "bias": 105.30455787912662
+              },
+              {
+                "lower": 30,
+                "upper": 240,
+                "samples": 312,
+                "rmse": 201.25960498824278,
+                "mae": 157.63261153558796,
+                "bias": 141.46694732910603
+              },
+              {
+                "lower": 240,
+                "upper": null,
+                "samples": 1274,
+                "rmse": 163.77372873408723,
+                "mae": 116.48426173721982,
+                "bias": -20.31564475772471
+              }
+            ]
+          }
+        ],
+        "search_complete": true,
+        "seconds": 3.994749292032793,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 215.8342664264115,
+              "mae": 139.43943066546493,
+              "bias": 127.08979311668492
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 202.87581318807162,
+              "mae": 159.4988281304625,
+              "bias": 145.2390959589204
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 182.03219855380524,
+              "mae": 145.11760475542613,
+              "bias": -87.38728106186676
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 186.93559205447514,
+              "mae": 114.07690630408946,
+              "bias": 105.30455787912662
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 201.25960498824278,
+              "mae": 157.63261153558796,
+              "bias": 141.46694732910603
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 163.77372873408723,
+              "mae": 116.48426173721982,
+              "bias": -20.31564475772471
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "plan": {
+          "learning_rate": 1e-08,
+          "noise": 0.0,
+          "dropout": 0.0,
+          "l2": 0.003,
+          "features": "raw_log_physics",
+          "hidden": 24,
+          "pair_weight": 0.0,
+          "late_over_weight": 0.0,
+          "late_threshold": 30.0,
+          "max_epochs": 8,
+          "min_epochs": 12,
+          "patience": 8,
+          "min_delta": 0.001,
+          "balance_power": 0.0,
+          "saturation_weight": 0.0,
+          "migration_seed": 0,
+          "aux_weight": 0.0,
+          "consistency_weight": 0.0,
+          "mixup_alpha": 0.0,
+          "mixup_probability": 0.0,
+          "pair_local_fraction": 0.0,
+          "mixup_local_fraction": 0.0,
+          "pair_wide_fraction": 0.0,
+          "pair_wide_probability": 0.0,
+          "tail_mixup_scale": 1.0,
+          "mixup_decay_epochs": 0,
+          "mixup_end_probability": 0.0,
+          "tail_anchor_weight": 0.0,
+          "phase_isolated": 0,
+          "pair_local_minutes": 0.0,
+          "pair_wide_minutes": 0.0,
+          "freeze_encoder": 0,
+          "distill_weight": 0.0,
+          "projected_tail_weight": 0.0,
+          "group_mean_weight": 0.0,
+          "huber_delta": 0.0,
+          "rbf_centers": 0,
+          "freeze_backbone": 0,
+          "rbf_learning_rate": 0.003,
+          "rbf_l2": 0.001,
+          "strategy": "clean_polish",
+          "residual_learning_rate": 1e-08,
+          "residual_l2": 0.003,
+          "short_life_tolerance": 0.03,
+          "short_life_mae_tolerance": 0.03,
+          "fixed_endpoint": true,
+          "source_spectral_mix": {
+            "seed": 44
+          },
+          "training_seed": 44
+        },
+        "parent_sha256": "69f6515833d305a0e50e601a14156151ffd0801f9a75cf37936f01ba36c3b5da",
+        "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr1e-08-seed44/checkpoint.npz",
+        "selected_sha256": "5e134b145d97b4a052d5900285e489d925920ad607192933bbe7cc0f0aca422c"
+      },
+      "metrics": {
+        "overall": {
+          "rows": 1679,
+          "rmse": 172.66883076471711,
+          "mae": 123.99730585979857,
+          "bias": 16.705705793983665,
+          "p95_abs": 353.42599648699354,
+          "max_over": 763.7140556178174
+        },
+        "life_ranges": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 186.93559205447514,
+            "mae": 114.07690630408946,
+            "bias": 105.30455787912662
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 201.25960498824278,
+            "mae": 157.63261153558796,
+            "bias": 141.46694732910603
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 163.77372873408723,
+            "mae": 116.48426173721982,
+            "bias": -20.31564475772471
+          }
+        ],
+        "by_group": {
+          "Bearing1_4": {
+            "rows": 122,
+            "rmse": 276.30442880728344,
+            "mae": 269.3953215174058,
+            "bias": 269.3953215174058,
+            "p95_abs": 356.5532724563409,
+            "max_over": 415.6921264442928
+          },
+          "Bearing2_4": {
+            "rows": 42,
+            "rmse": 32.996812677177374,
+            "mae": 18.860062412706093,
+            "bias": 15.569493603673607,
+            "p95_abs": 85.04520851246708,
+            "max_over": 135.53438948175554
+          },
+          "Bearing3_4": {
+            "rows": 1515,
+            "rmse": 163.90223631011048,
+            "mae": 115.20338263507894,
+            "bias": -3.611397972527555,
+            "p95_abs": 350.8421896171952,
+            "max_over": 763.7140556178174
+          }
+        },
+        "macro_group_rmse": 157.73449259819043,
+        "macro_group_mae": 134.48625552173027
+      },
+      "passed": true,
+      "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr1e-08-seed44/checkpoint.npz",
+      "parameter_count": 60253,
+      "sha256": "5e134b145d97b4a052d5900285e489d925920ad607192933bbe7cc0f0aca422c"
+    }
+  ],
+  "accepted": true,
+  "selected_checkpoint": "output/prototypes_v26_20261122/B-spectral-continuation/lr1e-08-seed42/checkpoint.npz",
+  "hidden_verified": false
+}

@@ -1,0 +1,179 @@
+{
+  "configs": [
+    {
+      "id": "lr1e-08",
+      "plan": {
+        "learning_rate": 1e-08,
+        "noise": 0.0,
+        "dropout": 0.0,
+        "l2": 0.003,
+        "features": "raw_log_physics",
+        "hidden": 24,
+        "pair_weight": 0.0,
+        "late_over_weight": 0.0,
+        "late_threshold": 30.0,
+        "max_epochs": 8,
+        "min_epochs": 12,
+        "patience": 8,
+        "min_delta": 0.001,
+        "balance_power": 0.0,
+        "saturation_weight": 0.0,
+        "migration_seed": 0,
+        "aux_weight": 0.0,
+        "consistency_weight": 0.0,
+        "mixup_alpha": 0.0,
+        "mixup_probability": 0.0,
+        "pair_local_fraction": 0.0,
+        "mixup_local_fraction": 0.0,
+        "pair_wide_fraction": 0.0,
+        "pair_wide_probability": 0.0,
+        "tail_mixup_scale": 1.0,
+        "mixup_decay_epochs": 0,
+        "mixup_end_probability": 0.0,
+        "tail_anchor_weight": 0.0,
+        "phase_isolated": 0,
+        "pair_local_minutes": 0.0,
+        "pair_wide_minutes": 0.0,
+        "freeze_encoder": 0,
+        "distill_weight": 0.0,
+        "projected_tail_weight": 0.0,
+        "group_mean_weight": 0.0,
+        "huber_delta": 0.0,
+        "rbf_centers": 0,
+        "freeze_backbone": 0,
+        "rbf_learning_rate": 0.003,
+        "rbf_l2": 0.001,
+        "strategy": "clean_polish",
+        "residual_learning_rate": 1e-08,
+        "residual_l2": 0.003,
+        "short_life_tolerance": 0.03,
+        "short_life_mae_tolerance": 0.03,
+        "fixed_endpoint": true,
+        "source_spectral_mix": {
+          "seed": 42
+        }
+      }
+    },
+    {
+      "id": "lr2e-06",
+      "plan": {
+        "learning_rate": 2e-06,
+        "noise": 0.0,
+        "dropout": 0.0,
+        "l2": 0.003,
+        "features": "raw_log_physics",
+        "hidden": 24,
+        "pair_weight": 0.0,
+        "late_over_weight": 0.0,
+        "late_threshold": 30.0,
+        "max_epochs": 8,
+        "min_epochs": 12,
+        "patience": 8,
+        "min_delta": 0.001,
+        "balance_power": 0.0,
+        "saturation_weight": 0.0,
+        "migration_seed": 0,
+        "aux_weight": 0.0,
+        "consistency_weight": 0.0,
+        "mixup_alpha": 0.0,
+        "mixup_probability": 0.0,
+        "pair_local_fraction": 0.0,
+        "mixup_local_fraction": 0.0,
+        "pair_wide_fraction": 0.0,
+        "pair_wide_probability": 0.0,
+        "tail_mixup_scale": 1.0,
+        "mixup_decay_epochs": 0,
+        "mixup_end_probability": 0.0,
+        "tail_anchor_weight": 0.0,
+        "phase_isolated": 0,
+        "pair_local_minutes": 0.0,
+        "pair_wide_minutes": 0.0,
+        "freeze_encoder": 0,
+        "distill_weight": 0.0,
+        "projected_tail_weight": 0.0,
+        "group_mean_weight": 0.0,
+        "huber_delta": 0.0,
+        "rbf_centers": 0,
+        "freeze_backbone": 0,
+        "rbf_learning_rate": 0.003,
+        "rbf_l2": 0.001,
+        "strategy": "clean_polish",
+        "residual_learning_rate": 2e-06,
+        "residual_l2": 0.003,
+        "short_life_tolerance": 0.03,
+        "short_life_mae_tolerance": 0.03,
+        "fixed_endpoint": true,
+        "source_spectral_mix": {
+          "seed": 42
+        }
+      }
+    }
+  ],
+  "parent_sha256": "69f6515833d305a0e50e601a14156151ffd0801f9a75cf37936f01ba36c3b5da",
+  "baseline": {
+    "overall": {
+      "rows": 1679,
+      "rmse": 188.07311506994276,
+      "mae": 147.47547938475603,
+      "bias": -32.279599388792974,
+      "p95_abs": 358.69229050161084,
+      "max_over": 811.5651678877413
+    },
+    "life_ranges": [
+      {
+        "lower": 0,
+        "upper": 30,
+        "samples": 93,
+        "rmse": 215.8342664264115,
+        "mae": 139.43943066546493,
+        "bias": 127.08979311668492
+      },
+      {
+        "lower": 30,
+        "upper": 240,
+        "samples": 312,
+        "rmse": 202.87581318807162,
+        "mae": 159.4988281304625,
+        "bias": 145.2390959589204
+      },
+      {
+        "lower": 240,
+        "upper": null,
+        "samples": 1274,
+        "rmse": 182.03219855380524,
+        "mae": 145.11760475542613,
+        "bias": -87.38728106186676
+      }
+    ],
+    "by_group": {
+      "Bearing1_4": {
+        "rows": 122,
+        "rmse": 284.9134023447863,
+        "mae": 272.839015217962,
+        "bias": 272.839015217962,
+        "p95_abs": 384.014874281506,
+        "max_over": 811.5651678877413
+      },
+      "Bearing2_4": {
+        "rows": 42,
+        "rmse": 30.270405681487308,
+        "mae": 23.75840195584659,
+        "bias": -6.908264710820076,
+        "p95_abs": 55.29567322393566,
+        "max_over": 105.4426142203389
+      },
+      "Bearing3_4": {
+        "rows": 1515,
+        "rmse": 180.6603753568126,
+        "mae": 140.80997831568877,
+        "bias": -57.553571031366545,
+        "p95_abs": 356.93767020484535,
+        "max_over": 662.0204310555179
+      }
+    },
+    "macro_group_rmse": 165.28139446102873,
+    "macro_group_mae": 145.8024651631658
+  },
+  "fit": "Source numeric inputs only. Old quantile mixture fixed at its inherited strength; inherited network and Adam continue through the new differentiable mixture. Zero-effect migration.",
+  "selection": "Fixed8 endpoint; original pooled and short-life guards; independent kernel and optimization seeds42/43/44."
+}

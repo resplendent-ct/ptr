@@ -1,0 +1,55 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 600B done
+#1 WARN: FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 2.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 319B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535
+#4 resolve docker.io/library/python:3.11-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 480.15kB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/7] WORKDIR /app
+#6 CACHED
+
+#7 [3/7] COPY official-sdk /app/official-sdk
+#7 CACHED
+
+#8 [4/7] RUN pip install --no-cache-dir numpy==2.3.5 scipy==1.17.1 scikit-learn==1.9.1 /app/official-sdk
+#8 CACHED
+
+#9 [5/7] RUN cd /app/official-sdk && python -m unittest tests.test_sdk tests.test_contract_regressions tests.test_transport_regressions -v
+#9 CACHED
+
+#10 [6/7] COPY . /app
+#10 DONE 0.0s
+
+#11 [7/7] RUN python /app/harness.py describe
+#11 0.612 {"protocol":"contest.harness.workspace.v2","model_access":"host_gateway_rpc","sdk":"contest_harness","sdk_version":"1.0.4","tasks":["classification","regression"]}
+#11 DONE 0.6s
+
+#12 exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:0e77f3d015024c1ee59886d550752faa021f17334564d39e5b331f7e70d8fd65 done
+#12 exporting config sha256:d57971a7394a4b43a0036099d97a95b73c4c002de0a6091579e667b6e5779f7a done
+#12 exporting attestation manifest sha256:768ec440e71fb374c15d562f0190db557790c74f00c5193b10c10993bf1f953e done
+#12 exporting manifest list sha256:f6c8402fda4fb5f0075dc48e4ca0aaad190c3c930c176132a0bad53c0eca499d
+#12 exporting manifest list sha256:f6c8402fda4fb5f0075dc48e4ca0aaad190c3c930c176132a0bad53c0eca499d done
+#12 naming to docker.io/library/ptr-harness:prototypes-v26-sdk104 done
+#12 DONE 0.1s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromPlatformFlagConstDisallowed: FROM --platform flag should not use constant value "linux/amd64" (line 1)
+{"protocol":"contest.harness.workspace.v2","model_access":"host_gateway_rpc","sdk":"contest_harness","sdk_version":"1.0.4","tasks":["classification","regression"]}
+linux/amd64

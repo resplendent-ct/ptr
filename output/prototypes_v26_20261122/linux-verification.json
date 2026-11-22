@@ -1,0 +1,139 @@
+{
+  "image": "ptr-harness:prototypes-v26-sdk104",
+  "image_id": "sha256:f6c8402fda4fb5f0075dc48e4ca0aaad190c3c930c176132a0bad53c0eca499d",
+  "paid_calls": 0,
+  "platform_trials": 0,
+  "predictions": {
+    "A": {
+      "nested": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 2.020605904817785e-14
+      },
+      "outside": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 2.020605904817785e-14
+      },
+      "unset": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 2.020605904817785e-14
+      },
+      "missing": {
+        "passed": true,
+        "returncode": 1,
+        "no_prediction_emitted": true
+      }
+    },
+    "B": {
+      "nested": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 5.7980287238024175e-11
+      },
+      "outside": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 5.7980287238024175e-11
+      },
+      "unset": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 5.7980287238024175e-11
+      },
+      "missing": {
+        "passed": true,
+        "returncode": 1,
+        "no_prediction_emitted": true
+      }
+    },
+    "C": {
+      "nested": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 8.526512829121202e-14
+      },
+      "outside": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 8.526512829121202e-14
+      },
+      "unset": {
+        "passed": true,
+        "rows": 24,
+        "flushed_before_next_request": true,
+        "max_delta": 8.526512829121202e-14
+      },
+      "missing": {
+        "passed": true,
+        "returncode": 1,
+        "no_prediction_emitted": true
+      }
+    }
+  },
+  "training": {
+    "A": {
+      "route": "source_gas_pairs",
+      "epochs": 8,
+      "best_epoch": 8,
+      "metrics": {
+        "macro_f1": 0.9783224771194029,
+        "accuracy": 0.9821896280775275
+      },
+      "reference": {
+        "macro_f1": 0.9783224771194029,
+        "accuracy": 0.9821896280775275
+      },
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "projection": "Local historical training split only; simulated host, not official platform projection.",
+      "paid_model_calls": 0
+    },
+    "B": {
+      "route": "source_spectral_mix",
+      "epochs": 8,
+      "best_epoch": 8,
+      "metrics": {
+        "rmse": 172.73517077392708,
+        "mae": 123.95587514865268
+      },
+      "reference": {
+        "rmse": 172.7351706294436,
+        "mae": 123.95587515361578
+      },
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "projection": "Original public projection.",
+      "paid_model_calls": 0
+    },
+    "C": {
+      "route": "source_compensation",
+      "epochs": 8,
+      "best_epoch": 8,
+      "metrics": {
+        "rmse": 46.35028713559857,
+        "mae": 32.32658474582093,
+        "nasa_score": 6733715651.592194
+      },
+      "reference": {
+        "rmse": 46.35028713559857,
+        "mae": 32.32658474582094,
+        "nasa_score": 6733715651.592192
+      },
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "projection": "Original public projection.",
+      "paid_model_calls": 0
+    }
+  },
+  "passed": true
+}

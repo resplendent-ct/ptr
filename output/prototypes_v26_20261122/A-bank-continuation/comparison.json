@@ -1,0 +1,2281 @@
+{
+  "baseline": {
+    "validation": {
+      "accuracy": 0.9696176008381352,
+      "macro_f1": 0.955741022416745,
+      "acetaldehyde_recall": 0.9792746113989638,
+      "confusion": [
+        [
+          258,
+          11,
+          4,
+          2,
+          0,
+          25
+        ],
+        [
+          4,
+          465,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          158,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          189,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          674,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          107
+        ]
+      ]
+    },
+    "diagnostic": {
+      "accuracy": 0.9893801892257192,
+      "macro_f1": 0.9887137405304913,
+      "acetaldehyde_recall": 0.9916434540389972,
+      "confusion": [
+        [
+          996,
+          4,
+          1,
+          4,
+          2,
+          2
+        ],
+        [
+          0,
+          1138,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          506,
+          0,
+          17,
+          0
+        ],
+        [
+          5,
+          0,
+          1,
+          712,
+          0,
+          0
+        ],
+        [
+          2,
+          5,
+          5,
+          5,
+          1077,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          1,
+          695
+        ]
+      ]
+    },
+    "batch10": {
+      "accuracy": 0.8530555555555556,
+      "macro_f1": 0.8524415368490011,
+      "acetaldehyde_recall": 0.6466666666666666,
+      "confusion": [
+        [
+          477,
+          1,
+          0,
+          97,
+          0,
+          25
+        ],
+        [
+          0,
+          569,
+          2,
+          1,
+          28,
+          0
+        ],
+        [
+          0,
+          14,
+          559,
+          9,
+          18,
+          0
+        ],
+        [
+          111,
+          26,
+          0,
+          388,
+          1,
+          74
+        ],
+        [
+          1,
+          19,
+          0,
+          44,
+          536,
+          0
+        ],
+        [
+          36,
+          1,
+          0,
+          16,
+          5,
+          542
+        ]
+      ]
+    }
+  },
+  "screen": [
+    {
+      "id": "lr1e-08",
+      "seed": 42,
+      "training": {
+        "parent": {
+          "macro_f1": 0.955741022416745,
+          "accuracy": 0.9696176008381352
+        },
+        "selected": {
+          "macro_f1": 0.9783224771194029,
+          "accuracy": 0.9821896280775275
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "trace": [
+          {
+            "epoch": 1,
+            "metrics": {
+              "macro_f1": 0.9663409656337848,
+              "accuracy": 0.9753797799895233
+            },
+            "loss": 13.174533113455734,
+            "steps": 2110,
+            "update": {
+              "steps_before": 2084,
+              "steps_after": 2110,
+              "epochs_before": 141,
+              "epochs_after": 142,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 2,
+            "metrics": {
+              "macro_f1": 0.9775309145629104,
+              "accuracy": 0.9811419591409115
+            },
+            "loss": 12.91067897082306,
+            "steps": 2136,
+            "update": {
+              "steps_before": 2110,
+              "steps_after": 2136,
+              "epochs_before": 142,
+              "epochs_after": 143,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 3,
+            "metrics": {
+              "macro_f1": 0.9768054783281421,
+              "accuracy": 0.9806181246726035
+            },
+            "loss": 12.660273766881282,
+            "steps": 2162,
+            "update": {
+              "steps_before": 2136,
+              "steps_after": 2162,
+              "epochs_before": 143,
+              "epochs_after": 144,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 4,
+            "metrics": {
+              "macro_f1": 0.977862885241834,
+              "accuracy": 0.9811419591409115
+            },
+            "loss": 12.440928886588027,
+            "steps": 2188,
+            "update": {
+              "steps_before": 2162,
+              "steps_after": 2188,
+              "epochs_before": 144,
+              "epochs_after": 145,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 5,
+            "metrics": {
+              "macro_f1": 0.9788249017674877,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 12.237204456849259,
+            "steps": 2214,
+            "update": {
+              "steps_before": 2188,
+              "steps_after": 2214,
+              "epochs_before": 145,
+              "epochs_after": 146,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 6,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 12.041115813607016,
+            "steps": 2240,
+            "update": {
+              "steps_before": 2214,
+              "steps_after": 2240,
+              "epochs_before": 146,
+              "epochs_after": 147,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 7,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 11.857747230611766,
+            "steps": 2266,
+            "update": {
+              "steps_before": 2240,
+              "steps_after": 2266,
+              "epochs_before": 147,
+              "epochs_after": 148,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 8,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 11.697878076639512,
+            "steps": 2292,
+            "update": {
+              "steps_before": 2266,
+              "steps_after": 2292,
+              "epochs_before": 148,
+              "epochs_after": 149,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          }
+        ],
+        "search_complete": true,
+        "seconds": 6.952571790898219,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "plan": {
+          "learning_rate": 1e-08,
+          "hidden": 64,
+          "input_dropout": 0.0,
+          "class_weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_epochs": 8,
+          "patience": 8,
+          "pair_preserve_strength": true,
+          "fusion_anchor": 5.0,
+          "fixed_endpoint": true,
+          "margin_fit_maximum": 2048,
+          "margin_kernel_geometry": "rkhs",
+          "margin_dictionary_maximum": 1024,
+          "margin_dictionary_new": 128,
+          "margin_global_strength": 0.9,
+          "margin_step_size": 0.001,
+          "extend_margin_dictionary": false,
+          "gas_conditional_drift": {
+            "strength": 0.7,
+            "minimum_log_odds": 1.0986122886681098
+          },
+          "gas_ethylene_drift": {
+            "strength": 0.7
+          },
+          "source_gas_pairs": {
+            "enabled": true
+          },
+          "training_seed": 42
+        },
+        "parent_sha256": "288decbbf4423d0b002faa5d9e124798290f3cd12aec1fa17dea05a744db29f4",
+        "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr1e-08-seed42/checkpoint.npz",
+        "selected_sha256": "54a7db3f833ff77fc580dffe8ef8eedc381bacc253fc6b95b78c62e5be065aca"
+      },
+      "scores": {
+        "validation": {
+          "accuracy": 0.9821896280775275,
+          "macro_f1": 0.9783224771194029,
+          "acetaldehyde_recall": 1.0,
+          "confusion": [
+            [
+              279,
+              11,
+              4,
+              5,
+              0,
+              1
+            ],
+            [
+              4,
+              465,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              193,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              674,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              106
+            ]
+          ]
+        },
+        "diagnostic": {
+          "accuracy": 0.990538714037459,
+          "macro_f1": 0.9897007075895455,
+          "acetaldehyde_recall": 0.9888579387186629,
+          "confusion": [
+            [
+              1004,
+              4,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1138,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              506,
+              0,
+              17,
+              0
+            ],
+            [
+              5,
+              0,
+              1,
+              710,
+              2,
+              0
+            ],
+            [
+              0,
+              5,
+              5,
+              2,
+              1080,
+              2
+            ],
+            [
+              4,
+              0,
+              0,
+              1,
+              0,
+              692
+            ]
+          ]
+        },
+        "batch10": {
+          "accuracy": 0.9158333333333334,
+          "macro_f1": 0.9141935131577753,
+          "acetaldehyde_recall": 0.705,
+          "confusion": [
+            [
+              580,
+              0,
+              0,
+              19,
+              1,
+              0
+            ],
+            [
+              0,
+              572,
+              2,
+              17,
+              9,
+              0
+            ],
+            [
+              0,
+              13,
+              578,
+              8,
+              1,
+              0
+            ],
+            [
+              98,
+              0,
+              0,
+              423,
+              23,
+              56
+            ],
+            [
+              8,
+              1,
+              0,
+              0,
+              586,
+              5
+            ],
+            [
+              2,
+              0,
+              0,
+              39,
+              1,
+              558
+            ]
+          ]
+        }
+      },
+      "passed": true,
+      "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr1e-08-seed42/checkpoint.npz",
+      "parameter_count": 66402,
+      "sha256": "54a7db3f833ff77fc580dffe8ef8eedc381bacc253fc6b95b78c62e5be065aca"
+    },
+    {
+      "id": "lr2e-06",
+      "seed": 42,
+      "training": {
+        "parent": {
+          "macro_f1": 0.955741022416745,
+          "accuracy": 0.9696176008381352
+        },
+        "selected": {
+          "macro_f1": 0.9783224771194029,
+          "accuracy": 0.9821896280775275
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "trace": [
+          {
+            "epoch": 1,
+            "metrics": {
+              "macro_f1": 0.9663409656337848,
+              "accuracy": 0.9753797799895233
+            },
+            "loss": 13.174083934247342,
+            "steps": 2110,
+            "update": {
+              "steps_before": 2084,
+              "steps_after": 2110,
+              "epochs_before": 141,
+              "epochs_after": 142,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 2,
+            "metrics": {
+              "macro_f1": 0.9775309145629104,
+              "accuracy": 0.9811419591409115
+            },
+            "loss": 12.909830199836803,
+            "steps": 2136,
+            "update": {
+              "steps_before": 2110,
+              "steps_after": 2136,
+              "epochs_before": 142,
+              "epochs_after": 143,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 3,
+            "metrics": {
+              "macro_f1": 0.9768054783281421,
+              "accuracy": 0.9806181246726035
+            },
+            "loss": 12.65908846408282,
+            "steps": 2162,
+            "update": {
+              "steps_before": 2136,
+              "steps_after": 2162,
+              "epochs_before": 143,
+              "epochs_after": 144,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 4,
+            "metrics": {
+              "macro_f1": 0.977862885241834,
+              "accuracy": 0.9811419591409115
+            },
+            "loss": 12.439446503422584,
+            "steps": 2188,
+            "update": {
+              "steps_before": 2162,
+              "steps_after": 2188,
+              "epochs_before": 144,
+              "epochs_after": 145,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 5,
+            "metrics": {
+              "macro_f1": 0.9788249017674877,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 12.235429481714998,
+            "steps": 2214,
+            "update": {
+              "steps_before": 2188,
+              "steps_after": 2214,
+              "epochs_before": 145,
+              "epochs_after": 146,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 6,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 12.039115581613435,
+            "steps": 2240,
+            "update": {
+              "steps_before": 2214,
+              "steps_after": 2240,
+              "epochs_before": 146,
+              "epochs_after": 147,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 7,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 11.855491761858799,
+            "steps": 2266,
+            "update": {
+              "steps_before": 2240,
+              "steps_after": 2266,
+              "epochs_before": 147,
+              "epochs_after": 148,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 8,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 11.695396816469993,
+            "steps": 2292,
+            "update": {
+              "steps_before": 2266,
+              "steps_after": 2292,
+              "epochs_before": 148,
+              "epochs_after": 149,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          }
+        ],
+        "search_complete": true,
+        "seconds": 6.944111416931264,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "plan": {
+          "learning_rate": 2e-06,
+          "hidden": 64,
+          "input_dropout": 0.0,
+          "class_weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_epochs": 8,
+          "patience": 8,
+          "pair_preserve_strength": true,
+          "fusion_anchor": 5.0,
+          "fixed_endpoint": true,
+          "margin_fit_maximum": 2048,
+          "margin_kernel_geometry": "rkhs",
+          "margin_dictionary_maximum": 1024,
+          "margin_dictionary_new": 128,
+          "margin_global_strength": 0.9,
+          "margin_step_size": 0.001,
+          "extend_margin_dictionary": false,
+          "gas_conditional_drift": {
+            "strength": 0.7,
+            "minimum_log_odds": 1.0986122886681098
+          },
+          "gas_ethylene_drift": {
+            "strength": 0.7
+          },
+          "source_gas_pairs": {
+            "enabled": true
+          },
+          "training_seed": 42
+        },
+        "parent_sha256": "288decbbf4423d0b002faa5d9e124798290f3cd12aec1fa17dea05a744db29f4",
+        "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr2e-06-seed42/checkpoint.npz",
+        "selected_sha256": "585f73b686f34ad34d15127dacb19d4173ab312845b3945323d054f40695cba8"
+      },
+      "scores": {
+        "validation": {
+          "accuracy": 0.9821896280775275,
+          "macro_f1": 0.9783224771194029,
+          "acetaldehyde_recall": 1.0,
+          "confusion": [
+            [
+              279,
+              11,
+              4,
+              5,
+              0,
+              1
+            ],
+            [
+              4,
+              465,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              193,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              674,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              106
+            ]
+          ]
+        },
+        "diagnostic": {
+          "accuracy": 0.990538714037459,
+          "macro_f1": 0.9897007075895455,
+          "acetaldehyde_recall": 0.9888579387186629,
+          "confusion": [
+            [
+              1004,
+              4,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1138,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              506,
+              0,
+              17,
+              0
+            ],
+            [
+              5,
+              0,
+              1,
+              710,
+              2,
+              0
+            ],
+            [
+              0,
+              5,
+              5,
+              2,
+              1080,
+              2
+            ],
+            [
+              4,
+              0,
+              0,
+              1,
+              0,
+              692
+            ]
+          ]
+        },
+        "batch10": {
+          "accuracy": 0.9158333333333334,
+          "macro_f1": 0.9141935131577753,
+          "acetaldehyde_recall": 0.705,
+          "confusion": [
+            [
+              580,
+              0,
+              0,
+              19,
+              1,
+              0
+            ],
+            [
+              0,
+              572,
+              2,
+              17,
+              9,
+              0
+            ],
+            [
+              0,
+              13,
+              578,
+              8,
+              1,
+              0
+            ],
+            [
+              98,
+              0,
+              0,
+              423,
+              23,
+              56
+            ],
+            [
+              8,
+              1,
+              0,
+              0,
+              586,
+              5
+            ],
+            [
+              2,
+              0,
+              0,
+              39,
+              1,
+              558
+            ]
+          ]
+        }
+      },
+      "passed": true,
+      "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr2e-06-seed42/checkpoint.npz",
+      "parameter_count": 66402,
+      "sha256": "585f73b686f34ad34d15127dacb19d4173ab312845b3945323d054f40695cba8"
+    }
+  ],
+  "confirmation": [
+    {
+      "id": "lr1e-08",
+      "seed": 42,
+      "training": {
+        "parent": {
+          "macro_f1": 0.955741022416745,
+          "accuracy": 0.9696176008381352
+        },
+        "selected": {
+          "macro_f1": 0.9783224771194029,
+          "accuracy": 0.9821896280775275
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "trace": [
+          {
+            "epoch": 1,
+            "metrics": {
+              "macro_f1": 0.9663409656337848,
+              "accuracy": 0.9753797799895233
+            },
+            "loss": 13.174533113455734,
+            "steps": 2110,
+            "update": {
+              "steps_before": 2084,
+              "steps_after": 2110,
+              "epochs_before": 141,
+              "epochs_after": 142,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 2,
+            "metrics": {
+              "macro_f1": 0.9775309145629104,
+              "accuracy": 0.9811419591409115
+            },
+            "loss": 12.91067897082306,
+            "steps": 2136,
+            "update": {
+              "steps_before": 2110,
+              "steps_after": 2136,
+              "epochs_before": 142,
+              "epochs_after": 143,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 3,
+            "metrics": {
+              "macro_f1": 0.9768054783281421,
+              "accuracy": 0.9806181246726035
+            },
+            "loss": 12.660273766881282,
+            "steps": 2162,
+            "update": {
+              "steps_before": 2136,
+              "steps_after": 2162,
+              "epochs_before": 143,
+              "epochs_after": 144,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 4,
+            "metrics": {
+              "macro_f1": 0.977862885241834,
+              "accuracy": 0.9811419591409115
+            },
+            "loss": 12.440928886588027,
+            "steps": 2188,
+            "update": {
+              "steps_before": 2162,
+              "steps_after": 2188,
+              "epochs_before": 144,
+              "epochs_after": 145,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 5,
+            "metrics": {
+              "macro_f1": 0.9788249017674877,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 12.237204456849259,
+            "steps": 2214,
+            "update": {
+              "steps_before": 2188,
+              "steps_after": 2214,
+              "epochs_before": 145,
+              "epochs_after": 146,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 6,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 12.041115813607016,
+            "steps": 2240,
+            "update": {
+              "steps_before": 2214,
+              "steps_after": 2240,
+              "epochs_before": 146,
+              "epochs_after": 147,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 7,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 11.857747230611766,
+            "steps": 2266,
+            "update": {
+              "steps_before": 2240,
+              "steps_after": 2266,
+              "epochs_before": 147,
+              "epochs_after": 148,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 8,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 11.697878076639512,
+            "steps": 2292,
+            "update": {
+              "steps_before": 2266,
+              "steps_after": 2292,
+              "epochs_before": 148,
+              "epochs_after": 149,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          }
+        ],
+        "search_complete": true,
+        "seconds": 6.952571790898219,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "plan": {
+          "learning_rate": 1e-08,
+          "hidden": 64,
+          "input_dropout": 0.0,
+          "class_weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_epochs": 8,
+          "patience": 8,
+          "pair_preserve_strength": true,
+          "fusion_anchor": 5.0,
+          "fixed_endpoint": true,
+          "margin_fit_maximum": 2048,
+          "margin_kernel_geometry": "rkhs",
+          "margin_dictionary_maximum": 1024,
+          "margin_dictionary_new": 128,
+          "margin_global_strength": 0.9,
+          "margin_step_size": 0.001,
+          "extend_margin_dictionary": false,
+          "gas_conditional_drift": {
+            "strength": 0.7,
+            "minimum_log_odds": 1.0986122886681098
+          },
+          "gas_ethylene_drift": {
+            "strength": 0.7
+          },
+          "source_gas_pairs": {
+            "enabled": true
+          },
+          "training_seed": 42
+        },
+        "parent_sha256": "288decbbf4423d0b002faa5d9e124798290f3cd12aec1fa17dea05a744db29f4",
+        "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr1e-08-seed42/checkpoint.npz",
+        "selected_sha256": "54a7db3f833ff77fc580dffe8ef8eedc381bacc253fc6b95b78c62e5be065aca"
+      },
+      "scores": {
+        "validation": {
+          "accuracy": 0.9821896280775275,
+          "macro_f1": 0.9783224771194029,
+          "acetaldehyde_recall": 1.0,
+          "confusion": [
+            [
+              279,
+              11,
+              4,
+              5,
+              0,
+              1
+            ],
+            [
+              4,
+              465,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              193,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              674,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              106
+            ]
+          ]
+        },
+        "diagnostic": {
+          "accuracy": 0.990538714037459,
+          "macro_f1": 0.9897007075895455,
+          "acetaldehyde_recall": 0.9888579387186629,
+          "confusion": [
+            [
+              1004,
+              4,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1138,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              506,
+              0,
+              17,
+              0
+            ],
+            [
+              5,
+              0,
+              1,
+              710,
+              2,
+              0
+            ],
+            [
+              0,
+              5,
+              5,
+              2,
+              1080,
+              2
+            ],
+            [
+              4,
+              0,
+              0,
+              1,
+              0,
+              692
+            ]
+          ]
+        },
+        "batch10": {
+          "accuracy": 0.9158333333333334,
+          "macro_f1": 0.9141935131577753,
+          "acetaldehyde_recall": 0.705,
+          "confusion": [
+            [
+              580,
+              0,
+              0,
+              19,
+              1,
+              0
+            ],
+            [
+              0,
+              572,
+              2,
+              17,
+              9,
+              0
+            ],
+            [
+              0,
+              13,
+              578,
+              8,
+              1,
+              0
+            ],
+            [
+              98,
+              0,
+              0,
+              423,
+              23,
+              56
+            ],
+            [
+              8,
+              1,
+              0,
+              0,
+              586,
+              5
+            ],
+            [
+              2,
+              0,
+              0,
+              39,
+              1,
+              558
+            ]
+          ]
+        }
+      },
+      "passed": true,
+      "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr1e-08-seed42/checkpoint.npz",
+      "parameter_count": 66402,
+      "sha256": "54a7db3f833ff77fc580dffe8ef8eedc381bacc253fc6b95b78c62e5be065aca"
+    },
+    {
+      "id": "lr1e-08",
+      "seed": 43,
+      "training": {
+        "parent": {
+          "macro_f1": 0.955741022416745,
+          "accuracy": 0.9696176008381352
+        },
+        "selected": {
+          "macro_f1": 0.9783224771194029,
+          "accuracy": 0.9821896280775275
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "trace": [
+          {
+            "epoch": 1,
+            "metrics": {
+              "macro_f1": 0.9663409656337848,
+              "accuracy": 0.9753797799895233
+            },
+            "loss": 13.17453315545464,
+            "steps": 2110,
+            "update": {
+              "steps_before": 2084,
+              "steps_after": 2110,
+              "epochs_before": 141,
+              "epochs_after": 142,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 2,
+            "metrics": {
+              "macro_f1": 0.9775309145629104,
+              "accuracy": 0.9811419591409115
+            },
+            "loss": 12.910678863670483,
+            "steps": 2136,
+            "update": {
+              "steps_before": 2110,
+              "steps_after": 2136,
+              "epochs_before": 142,
+              "epochs_after": 143,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 3,
+            "metrics": {
+              "macro_f1": 0.9768054783281421,
+              "accuracy": 0.9806181246726035
+            },
+            "loss": 12.660273637553619,
+            "steps": 2162,
+            "update": {
+              "steps_before": 2136,
+              "steps_after": 2162,
+              "epochs_before": 143,
+              "epochs_after": 144,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 4,
+            "metrics": {
+              "macro_f1": 0.977862885241834,
+              "accuracy": 0.9811419591409115
+            },
+            "loss": 12.440928732033164,
+            "steps": 2188,
+            "update": {
+              "steps_before": 2162,
+              "steps_after": 2188,
+              "epochs_before": 144,
+              "epochs_after": 145,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 5,
+            "metrics": {
+              "macro_f1": 0.9788249017674877,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 12.237204557093555,
+            "steps": 2214,
+            "update": {
+              "steps_before": 2188,
+              "steps_after": 2214,
+              "epochs_before": 145,
+              "epochs_after": 146,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 6,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 12.041115892229783,
+            "steps": 2240,
+            "update": {
+              "steps_before": 2214,
+              "steps_after": 2240,
+              "epochs_before": 146,
+              "epochs_after": 147,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 7,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 11.857747687271198,
+            "steps": 2266,
+            "update": {
+              "steps_before": 2240,
+              "steps_after": 2266,
+              "epochs_before": 147,
+              "epochs_after": 148,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 8,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 11.697878767685724,
+            "steps": 2292,
+            "update": {
+              "steps_before": 2266,
+              "steps_after": 2292,
+              "epochs_before": 148,
+              "epochs_after": 149,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          }
+        ],
+        "search_complete": true,
+        "seconds": 6.9585451249731705,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "plan": {
+          "learning_rate": 1e-08,
+          "hidden": 64,
+          "input_dropout": 0.0,
+          "class_weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_epochs": 8,
+          "patience": 8,
+          "pair_preserve_strength": true,
+          "fusion_anchor": 5.0,
+          "fixed_endpoint": true,
+          "margin_fit_maximum": 2048,
+          "margin_kernel_geometry": "rkhs",
+          "margin_dictionary_maximum": 1024,
+          "margin_dictionary_new": 128,
+          "margin_global_strength": 0.9,
+          "margin_step_size": 0.001,
+          "extend_margin_dictionary": false,
+          "gas_conditional_drift": {
+            "strength": 0.7,
+            "minimum_log_odds": 1.0986122886681098
+          },
+          "gas_ethylene_drift": {
+            "strength": 0.7
+          },
+          "source_gas_pairs": {
+            "enabled": true
+          },
+          "training_seed": 43
+        },
+        "parent_sha256": "288decbbf4423d0b002faa5d9e124798290f3cd12aec1fa17dea05a744db29f4",
+        "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr1e-08-seed43/checkpoint.npz",
+        "selected_sha256": "a9e9800deeb8b2c739b76c28ac424e6be3c99f7d26555a1738505945ce4d3bec"
+      },
+      "scores": {
+        "validation": {
+          "accuracy": 0.9821896280775275,
+          "macro_f1": 0.9783224771194029,
+          "acetaldehyde_recall": 1.0,
+          "confusion": [
+            [
+              279,
+              11,
+              4,
+              5,
+              0,
+              1
+            ],
+            [
+              4,
+              465,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              193,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              674,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              106
+            ]
+          ]
+        },
+        "diagnostic": {
+          "accuracy": 0.990538714037459,
+          "macro_f1": 0.9897007075895455,
+          "acetaldehyde_recall": 0.9888579387186629,
+          "confusion": [
+            [
+              1004,
+              4,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1138,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              506,
+              0,
+              17,
+              0
+            ],
+            [
+              5,
+              0,
+              1,
+              710,
+              2,
+              0
+            ],
+            [
+              0,
+              5,
+              5,
+              2,
+              1080,
+              2
+            ],
+            [
+              4,
+              0,
+              0,
+              1,
+              0,
+              692
+            ]
+          ]
+        },
+        "batch10": {
+          "accuracy": 0.9158333333333334,
+          "macro_f1": 0.9141935131577753,
+          "acetaldehyde_recall": 0.705,
+          "confusion": [
+            [
+              580,
+              0,
+              0,
+              19,
+              1,
+              0
+            ],
+            [
+              0,
+              572,
+              2,
+              17,
+              9,
+              0
+            ],
+            [
+              0,
+              13,
+              578,
+              8,
+              1,
+              0
+            ],
+            [
+              98,
+              0,
+              0,
+              423,
+              23,
+              56
+            ],
+            [
+              8,
+              1,
+              0,
+              0,
+              586,
+              5
+            ],
+            [
+              2,
+              0,
+              0,
+              39,
+              1,
+              558
+            ]
+          ]
+        }
+      },
+      "passed": true,
+      "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr1e-08-seed43/checkpoint.npz",
+      "parameter_count": 66402,
+      "sha256": "a9e9800deeb8b2c739b76c28ac424e6be3c99f7d26555a1738505945ce4d3bec"
+    },
+    {
+      "id": "lr1e-08",
+      "seed": 44,
+      "training": {
+        "parent": {
+          "macro_f1": 0.955741022416745,
+          "accuracy": 0.9696176008381352
+        },
+        "selected": {
+          "macro_f1": 0.9783224771194029,
+          "accuracy": 0.9821896280775275
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "trace": [
+          {
+            "epoch": 1,
+            "metrics": {
+              "macro_f1": 0.9663409656337848,
+              "accuracy": 0.9753797799895233
+            },
+            "loss": 13.174533132193847,
+            "steps": 2110,
+            "update": {
+              "steps_before": 2084,
+              "steps_after": 2110,
+              "epochs_before": 141,
+              "epochs_after": 142,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 2,
+            "metrics": {
+              "macro_f1": 0.9775309145629104,
+              "accuracy": 0.9811419591409115
+            },
+            "loss": 12.910679075744426,
+            "steps": 2136,
+            "update": {
+              "steps_before": 2110,
+              "steps_after": 2136,
+              "epochs_before": 142,
+              "epochs_after": 143,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 3,
+            "metrics": {
+              "macro_f1": 0.9768054783281421,
+              "accuracy": 0.9806181246726035
+            },
+            "loss": 12.660273850708421,
+            "steps": 2162,
+            "update": {
+              "steps_before": 2136,
+              "steps_after": 2162,
+              "epochs_before": 143,
+              "epochs_after": 144,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 4,
+            "metrics": {
+              "macro_f1": 0.977862885241834,
+              "accuracy": 0.9811419591409115
+            },
+            "loss": 12.44092898033772,
+            "steps": 2188,
+            "update": {
+              "steps_before": 2162,
+              "steps_after": 2188,
+              "epochs_before": 144,
+              "epochs_after": 145,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 5,
+            "metrics": {
+              "macro_f1": 0.9788249017674877,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 12.23720490565713,
+            "steps": 2214,
+            "update": {
+              "steps_before": 2188,
+              "steps_after": 2214,
+              "epochs_before": 145,
+              "epochs_after": 146,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 6,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 12.041116032608091,
+            "steps": 2240,
+            "update": {
+              "steps_before": 2214,
+              "steps_after": 2240,
+              "epochs_before": 146,
+              "epochs_after": 147,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 7,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 11.857747431466839,
+            "steps": 2266,
+            "update": {
+              "steps_before": 2240,
+              "steps_after": 2266,
+              "epochs_before": 147,
+              "epochs_after": 148,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          },
+          {
+            "epoch": 8,
+            "metrics": {
+              "macro_f1": 0.9783224771194029,
+              "accuracy": 0.9821896280775275
+            },
+            "loss": 11.697878668859047,
+            "steps": 2292,
+            "update": {
+              "steps_before": 2266,
+              "steps_after": 2292,
+              "epochs_before": 148,
+              "epochs_after": 149,
+              "inherited_parameter_tensors_changed": [
+                "w1",
+                "b1",
+                "w2",
+                "b2"
+              ]
+            },
+            "range_allowed": true,
+            "life_ranges": null
+          }
+        ],
+        "search_complete": true,
+        "seconds": 6.960809582960792,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "plan": {
+          "learning_rate": 1e-08,
+          "hidden": 64,
+          "input_dropout": 0.0,
+          "class_weights": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "max_epochs": 8,
+          "patience": 8,
+          "pair_preserve_strength": true,
+          "fusion_anchor": 5.0,
+          "fixed_endpoint": true,
+          "margin_fit_maximum": 2048,
+          "margin_kernel_geometry": "rkhs",
+          "margin_dictionary_maximum": 1024,
+          "margin_dictionary_new": 128,
+          "margin_global_strength": 0.9,
+          "margin_step_size": 0.001,
+          "extend_margin_dictionary": false,
+          "gas_conditional_drift": {
+            "strength": 0.7,
+            "minimum_log_odds": 1.0986122886681098
+          },
+          "gas_ethylene_drift": {
+            "strength": 0.7
+          },
+          "source_gas_pairs": {
+            "enabled": true
+          },
+          "training_seed": 44
+        },
+        "parent_sha256": "288decbbf4423d0b002faa5d9e124798290f3cd12aec1fa17dea05a744db29f4",
+        "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr1e-08-seed44/checkpoint.npz",
+        "selected_sha256": "13cd357e7c173569639395e6dc0e954ad0137677af7bea673b2b21000ad074e3"
+      },
+      "scores": {
+        "validation": {
+          "accuracy": 0.9821896280775275,
+          "macro_f1": 0.9783224771194029,
+          "acetaldehyde_recall": 1.0,
+          "confusion": [
+            [
+              279,
+              11,
+              4,
+              5,
+              0,
+              1
+            ],
+            [
+              4,
+              465,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              158,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              193,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              674,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0,
+              0,
+              106
+            ]
+          ]
+        },
+        "diagnostic": {
+          "accuracy": 0.990538714037459,
+          "macro_f1": 0.9897007075895455,
+          "acetaldehyde_recall": 0.9888579387186629,
+          "confusion": [
+            [
+              1004,
+              4,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1138,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              506,
+              0,
+              17,
+              0
+            ],
+            [
+              5,
+              0,
+              1,
+              710,
+              2,
+              0
+            ],
+            [
+              0,
+              5,
+              5,
+              2,
+              1080,
+              2
+            ],
+            [
+              4,
+              0,
+              0,
+              1,
+              0,
+              692
+            ]
+          ]
+        },
+        "batch10": {
+          "accuracy": 0.9158333333333334,
+          "macro_f1": 0.9141935131577753,
+          "acetaldehyde_recall": 0.705,
+          "confusion": [
+            [
+              580,
+              0,
+              0,
+              19,
+              1,
+              0
+            ],
+            [
+              0,
+              572,
+              2,
+              17,
+              9,
+              0
+            ],
+            [
+              0,
+              13,
+              578,
+              8,
+              1,
+              0
+            ],
+            [
+              98,
+              0,
+              0,
+              423,
+              23,
+              56
+            ],
+            [
+              8,
+              1,
+              0,
+              0,
+              586,
+              5
+            ],
+            [
+              2,
+              0,
+              0,
+              39,
+              1,
+              558
+            ]
+          ]
+        }
+      },
+      "passed": true,
+      "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr1e-08-seed44/checkpoint.npz",
+      "parameter_count": 66402,
+      "sha256": "13cd357e7c173569639395e6dc0e954ad0137677af7bea673b2b21000ad074e3"
+    }
+  ],
+  "accepted": true,
+  "selected_checkpoint": "output/prototypes_v26_20261122/A-bank-continuation/lr1e-08-seed42/checkpoint.npz",
+  "hidden_verified": false
+}
