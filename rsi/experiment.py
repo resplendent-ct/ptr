@@ -491,13 +491,17 @@ class Experiment:
         pair = [revealed[b]["scores"] for b in ("A", "B")]
 
         def compare():
-            from .metrics import paired_diagnostics
+            from .metrics import paired_bearing_effects, paired_diagnostics
 
             stats = comparison(pair, node["baseline"])
             if node.get("metrics"):
                 stats["diagnostics"] = {
                     b: paired_diagnostics(node["metrics"], revealed[b]["metrics"]) for b in ("A", "B")
                 }
+                if c["backend"] == "ptr" and c["task"] == "B":
+                    effects = paired_bearing_effects(revealed["A"]["metrics"], revealed["B"]["metrics"])
+                    if effects:
+                        stats["bearing_comparison"] = effects
             return stats
 
         comp = self.once("comparison", compare)

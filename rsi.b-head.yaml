@@ -1,0 +1,17 @@
+goal: 在相同的 B 续训权重上检验源数据多项式预测头的作用，并比较两个预设占比
+backend: ptr
+driver: mock
+task: B
+dataset: cpu-b-rul-20261110-v1
+rounds: 1
+seeds: [42, 43, 44]
+next_node_policy: best_guarded
+parameters: {learning_rate: 0.00001, route: v15_anchor}
+mutable_space:
+  route: [v15_anchor, v15_poly25]
+  learning_rate: [0.00001, 0.00001]
+budget:
+  epochs: 32
+  steps: 1760
+  seconds: 600
+  total_steps: 10560

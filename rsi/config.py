@@ -12,7 +12,8 @@ from .storage import digest, encoded, file_hash
 ROOT = Path(__file__).resolve().parents[1]
 V9 = ROOT / "artifacts/contest-abc-parentfix-v9"
 V15 = ROOT / "artifacts/contest-abc-averaging-v15"
-B_ROUTES = ["clean_polish", "v15_anchor"]
+POLYNOMIAL_STRENGTH = {"v15_anchor": 0.10, "v15_poly25": 0.25}
+B_ROUTES = {"clean_polish", *POLYNOMIAL_STRENGTH}
 
 
 def runtime_for(c):
@@ -116,8 +117,14 @@ def configuration(path, dry):
         raise ValueError("Only supported training parameters may be declared mutable")
     for name, bounds in space.items():
         if name == "route":
-            if bounds != B_ROUTES or c["parameters"][name] not in B_ROUTES:
-                raise ValueError("Expected B routes clean_polish and v15_anchor")
+            if (
+                not isinstance(bounds, list)
+                or len(bounds) != 2
+                or not all(isinstance(v, str) and v in B_ROUTES for v in bounds)
+                or bounds[0] == bounds[1]
+                or c["parameters"][name] not in bounds
+            ):
+                raise ValueError("Expected two distinct registered B routes including the initial route")
             continue
         if not isinstance(bounds, list) or len(bounds) != 2 or not all(number(v) for v in bounds):
             raise ValueError("Invalid range for " + name)

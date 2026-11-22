@@ -47,12 +47,22 @@ def ptr(seed, state, params, train, budget, c, inputs):
         training = data("train.jsonl")
         if set(training["ids"]) & set(valid["ids"]):
             raise ValueError("Training and validation IDs overlap")
+        if (
+            key == "B"
+            and training.get("group_membership_known")
+            and valid.get("group_membership_known")
+            and set(training["groups"]) & set(valid["groups"])
+        ):
+            raise ValueError("Training and validation bearings overlap")
         per_epoch = math.ceil(len(training["y"]) / model.meta["batch_size"])
         epochs = min(budget["epochs"], budget["steps"] // per_epoch)
         if epochs < 1:
             raise ValueError("Step budget cannot fit one complete epoch")
         model.meta["seed"] = seed
-        anchored = params.get("route") == "v15_anchor"
+        from .config import POLYNOMIAL_STRENGTH
+
+        strength = POLYNOMIAL_STRENGTH.get(params.get("route"))
+        anchored = strength is not None
         teacher = None
         if anchored:
             from source_polynomial import initialize
@@ -77,7 +87,7 @@ def ptr(seed, state, params, train, budget, c, inputs):
             if anchored:
                 teacher = model.forward(model.normalized(training["x"]))[1][:, 0].copy()
                 initialize(
-                    model, training["x"], training["y"], {"count": 20, "alpha": 1000.0, "strength": 0.1}
+                    model, training["x"], training["y"], {"count": 20, "alpha": 1000.0, "strength": strength}
                 )
                 np.testing.assert_allclose(
                     model.predict(training["x"]), parent_prediction, rtol=1e-10, atol=1e-9
@@ -99,6 +109,12 @@ def ptr(seed, state, params, train, budget, c, inputs):
                 )
                 plan["learning_rate"] = model.meta["learning_rate"] = rate
                 loss, _ = worker.fit_epoch(model, training, plan, teacher)
+                # Changing routes must preserve the inherited predictor until its first real update.
+                head = model.meta["source_polynomial"]
+                if head["max_strength"] != strength:
+                    head["max_strength"] = strength
+                    head["strength"] = strength * min(1.0, head["steps"] / head["ramp_epochs"])
+                    model.validate()
             else:
                 loss, _ = worker.fit_epoch(model, training, plan)
             losses.append(float(loss))
