@@ -1,0 +1,37 @@
+x-team: &team
+  image: ptr-rsi-team:${RSI_IMAGE_TAG:-local}
+  init: true
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+services:
+  platform:
+    <<: *team
+    build:
+      context: .
+      dockerfile: deploy/team.Dockerfile
+      args:
+        SOURCE_REVISION: ${RSI_SOURCE_REVISION:?set RSI_SOURCE_REVISION}
+    ports: ["${RSI_BIND:-127.0.0.1}:${RSI_PORT:-8000}:8000"]
+    volumes: ["db:/data","runs:/runs"]
+    environment:
+      RSI_TEAM_DB: /data/team.sqlite
+      RSI_TEAM_ARTIFACTS: /runs
+      RSI_SEAL_KEY: ${RSI_SEAL_KEY:?set RSI_SEAL_KEY}
+      RSI_WORKER_TOKEN: ${RSI_WORKER_TOKEN:?set RSI_WORKER_TOKEN}
+      RSI_TEAM_WEBHOOK: ${RSI_TEAM_WEBHOOK:-}
+  worker:
+    <<: *team
+    pull_policy: never
+    depends_on: [platform]
+    command: ["python","-m","rsi","team","worker","--name","cpu-1"]
+    volumes: ["runs:/runs"]
+    environment:
+      RSI_TEAM_URL: http://platform:8000
+      RSI_TEAM_ARTIFACTS: /runs
+      RSI_SEAL_KEY: ${RSI_SEAL_KEY}
+      RSI_WORKER_TOKEN: ${RSI_WORKER_TOKEN}
+      RSI_API_KEY: ${RSI_API_KEY:-}
+volumes:
+  db:
+  runs:

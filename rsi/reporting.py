@@ -36,6 +36,8 @@ def render(root):
     comps = {e["round"]: e["payload"] for e in events if e["event"] == "comparison"}
     selected = {e["round"]: e["payload"]["selected"] for e in events if e["event"] == "next_node_chosen"}
     x = sorted(comps)
+    affected = {e["round"] for e in events if e["event"] == "peek"}
+    team = any(e["event"] in ("state_changed", "legacy_imported") for e in events)
     direction = -1 if c["backend"] == "ptr" and c["task"] in ("B", "C") else 1
     measure = "mock score" if c["backend"] == "mock" else "macro-F1" if direction == 1 else "RMSE"
 
@@ -48,6 +50,19 @@ def render(root):
         sections.append((title, text, code))
 
     reason = next((e["payload"]["reason"] for e in events if e["event"] == "experiment_ended"), "in progress")
+    if team:
+        valid = [k for k in x if k not in affected]
+        excluded = ", ".join(map(str, sorted(affected))) or "无"
+        section(
+            "软盲评审计",
+            f"盲评受影响的轮次：{excluded}。盲评有效统计纳入 {len(valid)}/{len(x)} 个已揭晓轮次。",
+        )
+        pairs = [v["A_B"]["mean"] for k in valid for v in comps[k].get("pairs", {"B": comps[k]}).values()]
+        if pairs:
+            section(
+                "盲评有效的配对比较",
+                f"模型相对人工方案的平均原始差值 {sum(pairs) / len(pairs):+.8g}，共 {len(pairs)} 对分支。每对分支等权。",
+            )
     section(
         "实验", f"{root.name} | 后端 {c['backend']} | 驱动 {c['driver']} | 指标 {measure} | 状态 {reason}"
     )
@@ -85,6 +100,11 @@ def render(root):
                 "score_revealed",
                 "comparison",
                 "next_node_chosen",
+                "peek",
+                "decision_locked",
+                "additional_human_decision",
+                "vote_cast",
+                "comment_added",
             )
         ]
         for e in public:
@@ -139,6 +159,43 @@ def render(root):
     ax.set_xlabel("Added + removed JSON lines")
     ax.xaxis.set_major_locator(AutoLocator())
     ax.scatter([sizes[k] for k in x], series("A_B", "mean"))
+    if team:
+        ax = figure("deciders", "Score by decision maker", measure)
+        actors = sorted(
+            {who for k in x for label, who in comps[k].get("authors", {}).items() if label != "A"}
+        )
+        for actor in actors:
+            points = [
+                (k, comps[k][label]["mean"])
+                for k in x
+                for label, who in comps[k].get("authors", {}).items()
+                if who == actor
+            ]
+            ax.scatter(*zip(*points), label=actor)
+        if actors:
+            ax.legend()
+        for name, _, fig in figures:
+            chart = fig.axes[0]
+            for k in sorted(affected.intersection(x)):
+                if name in ("budget", "edit-size"):
+                    for label in ("A", "B") if name == "budget" else ("A_B",):
+                        location = times.get((k, label), 0) if name == "budget" else sizes[k]
+                        chart.scatter(location, comps[k][label]["mean"], marker="x", s=100, color="crimson")
+                        chart.annotate(
+                            f"R{k} peek", (location, comps[k][label]["mean"]), color="crimson", fontsize=8
+                        )
+                else:
+                    chart.axvspan(k - 0.13, k + 0.13, color="crimson", alpha=0.15)
+                    chart.text(
+                        k,
+                        0.98,
+                        f"R{k} peek",
+                        transform=chart.get_xaxis_transform(),
+                        va="top",
+                        ha="center",
+                        color="crimson",
+                        fontsize=8,
+                    )
     md = ["# RSI 实验报告", "[逐轮决策路径](decisions.html)"]
     body = ["<h2>逐轮决策路径</h2>", write_local_view(root, c, events), "<h2>实验图表</h2>"]
     for name, title, fig in figures:

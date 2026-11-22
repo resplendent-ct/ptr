@@ -1,4 +1,5 @@
 """Command-line entry points for the shared service and harness worker."""
+
 import argparse
 import json
 import os
@@ -10,6 +11,7 @@ import httpx
 
 from rsi.config import configuration
 from rsi.experiment import initialize
+
 from .jobs import Client, work_once
 from .service import Service
 from .store import identifier
@@ -41,20 +43,25 @@ def main(argv):
     artifacts = Path(os.environ.get("RSI_TEAM_ARTIFACTS", "runs"))
     if args.action == "serve":
         import uvicorn
+
         uvicorn.run("rsi.team.api:create_app", factory=True, host=args.host, port=args.port, access_log=False)
         return 0
     if args.action == "add-user":
-        service = Service(os.environ.get("RSI_TEAM_DB", "team/team.sqlite"), artifacts, os.environ["RSI_SEAL_KEY"])
+        service = Service(
+            os.environ.get("RSI_TEAM_DB", "team/team.sqlite"), artifacts, os.environ["RSI_SEAL_KEY"]
+        )
         print(service.add_user(args.name))
         return 0
     worker_mode = args.action == "worker"
-    client = Client(os.environ.get("RSI_TEAM_URL", "http://127.0.0.1:8000"),
-                    os.environ["RSI_WORKER_TOKEN" if worker_mode else "RSI_MEMBER_TOKEN"])
+    client = Client(
+        os.environ.get("RSI_TEAM_URL", "http://127.0.0.1:8000"),
+        os.environ["RSI_WORKER_TOKEN" if worker_mode else "RSI_MEMBER_TOKEN"],
+    )
     try:
         if worker_mode:
             while True:
                 try:
-                    busy = work_once(client,args.name,artifacts,os.environ["RSI_SEAL_KEY"])
+                    busy = work_once(client, args.name, artifacts, os.environ["RSI_SEAL_KEY"])
                 except httpx.TransportError:
                     if args.once:
                         raise
@@ -68,15 +75,18 @@ def main(argv):
         if args.action == "run":
             root = artifacts / args.experiment
             if not root.exists():
-                initialize(root,configuration(args.config,args.dry_run))
+                initialize(root, configuration(args.config, args.dry_run))
             else:
                 from rsi.experiment import prepare
                 from rsi.storage import exclusive
+
                 with exclusive(root):
                     prepare(root)
-            result = client.post(url,settings=json.loads(args.settings.read_bytes()) if args.settings else {})
+            result = client.post(
+                url, settings=json.loads(args.settings.read_bytes()) if args.settings else {}
+            )
         elif args.action == "import":
-            result = client.post(url,**{"import": True})
+            result = client.post(url, **{"import": True})
         elif args.action == "reveal":
             result = client.post(f"{url}/rounds/{args.round}/reveal")
         else:
