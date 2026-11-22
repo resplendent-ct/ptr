@@ -6,6 +6,90 @@ A Batch3-6 pooled development accuracy: v20 local best 90.95%, v21 official-pare
 
 Batch3–6 开发集准确率 **60.49% → 73.04%**，Macro-F1 **0.5311 → 0.7351**；旧 Batch2 准确率 **98.79% → 98.39%**。另保留旧指标不退步版（新 Macro-F1 0.5791 / 准确率 62.70%）。两份模型已通过真实续训、恢复与独立 SDK 测试，SwanLab 全量回读通过；未提交平台。用户追加目标为新开发集准确率 90%，**尚未达到**，继续另轮优化。Batch3–6 已用于选模，Batch7–10 封存。[完整记录](output/A_generalization_v19_20261121/README.md)。
 
+## RSI 盲评与回滚实验
+
+### B 任务的预测头归因
+
+B 的官方父模型续训中，上一轮相对 `clean_polish` 的 39.20 分钟 RMSE 改善可以拆成两项。把源数据多项式预测头按 10% 混入，可降低 42.90 分钟；在相同终点关闭预测头，其余改动合计比对照高 3.69 分钟。把占比单独提高到 25%，在三个原种子上进一步降低 58.81 分钟，三个新种子也复现了这个方向。公开验证中 90.23% 的样本来自同一根轴承，其余两根均有回退。九次整根轴承留出、从头训练父模型后，六根的 RMSE 改善，按行汇总的改善缩小至 1.17%。[逐设备结果、封存验证与复现命令](research/b-head-attribution/README.md)
+
+本地模型驱动与人工可以通过 `rsi.b-head.yaml` 在两种占比之间选择。每轮揭晓后，决策页同时展示每根轴承的验证行数、样本占比和配对误差差值，下一轮模型可读取同一结果。配置继续使用既有的预训练权重与优化器。
+
+### 阶段变化与三方晋级
+
+使用 `rsi replay research/rsi-stage-search/platform-public.json` 可以离线回放三个任务的 30 个真实试运行轮次。每轮先从历史前缀和当前父模型的公开测量生成 `before_decision`，再附上原记录的动作和结果。历史样例的未训练轮使用平台展示的同一产物公开值，原请求和逐轮验证文件摘要未随旧记录提供。回放无需调用模型。
+
+在本地实验配置中设置 `next_node_policy: best_guarded` 可启用模型、人工与父节点三方选择。A 的 Macro-F1 须提升超过 1e-8 且准确率不降低；B/C 的 RMSE 须降低超过 0.001 且 MAE 不升。固定的首个种子、至少三分之二配对种子、跨种子均值均须通过。合格分支先比较主指标增益、再比较次指标，完全相同取 A；两支都未达门槛时逐字节继承父状态。A 的混淆矩阵、B 的逐轴承误差、C 的逐发动机误差、NASA 非对称总分和高估误差第 95 百分位均随分支成绩封存。设备分组只取官方元数据。报告和下一轮提示词可使用已揭晓的诊断。
+
+B 对照可运行 `rsi run paired-b --config rsi.b-paired.yaml`，先按下文提供 `RSI_SEAL_KEY`。示例的模拟提案选择 `v15_anchor`，在人工提示输入 `edit` 再输入 `{"changes":[]}` 即可在相同预算下训练 `clean_polish`。两路共用冻结的 v15 运行时。新路线复用源数据多项式、固定父模型预测约束和余弦学习率，保留父骨干宽度、优化器和已有专家。已有多项式随 checkpoint 继承。A/B 两支使用相同的官方开发包父 checkpoint，此设置可独立复跑。[实测与解释](research/rsi-stage-search/README.md)
+
+比赛阶段提示词版本在 v1 决策记录镜像上增加基于当前公开验证文件摘要、父产物 ID、最近路线结果的摘要。它记录同一产物的退化幅度、实际试过的路线和可用的其他选项。按下文构建 v1 后，在仓库根运行 `docker build -f artifacts/contest-stage-aware-v2/Dockerfile -t ptr-harness:stage-aware-v2 .`。比赛运行保持全自动；B 的新研究路线目前通过本地盲评 CLI 使用。
+
+### 本地 RSI 盲评实验
+
+在仓库根目录安装 Python 3.11+ 的可编辑包。下面的三轮演示使用模拟驱动、模拟训练和三个配对种子，B 自动选择不训练。去掉 `--auto-human skip` 即可交互决策。实验 ID 在同一个 `--runs` 目录内唯一。
+
+```sh
+python -m venv .venv
+# Linux/macOS
+source .venv/bin/activate
+# Windows PowerShell 可改用 .\.venv\Scripts\Activate.ps1
+python -m pip install -e .
+rsi run demo --dry-run --auto-human skip
+rsi status demo
+rsi resume demo
+rsi report demo
+python -m unittest discover -s tests -v
+```
+
+中断后用相同的实验 ID 和 `--runs` 路径恢复。四个命令也可以通过 `python -m rsi` 调用。人工阶段支持 adopt、edit、rewrite、skip 和 stop，也支持对应中文选项。edit 接受以 `changes` 数组为单位的 JSON Merge Patch，rewrite 接受完整的 `{"changes":[...]}`。两条路径都重新验证白名单和旧值。终止保留已封存结果。EOF 或 Ctrl+C 会暂停，之后可继续。
+
+### 查看逐轮决策路径
+
+**本地 RSI 实验。** 终端等待人工决策时，打开它打印的 `runs/<exp_id>/decisions.html`。点开节点即可查看提问时的基线、允许修改的参数范围、预算、模型公开理由与预期效果。在终端输入人工方案。揭晓后，页面并排显示模型与人工方案、diff、各个种子的配对成绩和晋级 checkpoint。使用 `next_node_policy: ask` 时，在终端选择下一节点前刷新页面即可看到已揭晓的对照。多轮页面顶部可以直接跳到任一轮。暂停或结束后可执行 `rsi report <exp_id>`，重新生成决策页和内嵌决策视图的完整报告。
+
+**比赛 harness。** 将该次运行导出的 `saved-state` 放在本地，用下列命令生成单文件 HTML。页面列出每轮的模型绑定、模型选择与理由、调用重试、公开验证指标、harness 的最终选择及产物 ID。
+
+```sh
+rsi contest-view saved-state/history-A.json --output contest-A.html
+```
+
+v9 旧记录可直接读取。为了在后续比赛运行中查看实际提供给模型的每个候选、未运行的选项及每次重试的原文，可从已加载的 v9 镜像构建独立版本。构建后用新镜像运行时，保存的状态中会包含 `A-round-1-model-inputs.json` 一类文件。将它们与同次运行的 `history-A.json` 放在一起，仍使用上面的命令。B、C 使用各自的历史文件。
+
+```sh
+docker build -t ptr-harness:decision-trace-v1 artifacts/contest-decision-trace-v1
+```
+
+### 接入真实训练和驱动
+
+生产入口在 `artifacts/contest-abc-parentfix-v9/harness.py`。官方 SDK 分派 `describe/train/predict`，`contest_submission.train(rnd)` 按宿主摘要选择父 checkpoint，通过 `rnd.model(...)` 发送消息，`execute` 训练，`measure` 评分。任务 A 使用 macro-F1 和准确率，任务 B/C 使用 RMSE 和 MAE。生产流程按验证表现选择 checkpoint，并把包含成绩的 trace 写入 `training.json`。
+
+RSI 的独立 CLI 用 `rsi/worker.py` 调用相同模型、`rows_data`、`plans_for`、单轮优化器更新、更新检查和 `measure`。它在固定预算后评估最终 checkpoint。模型驱动可连接兼容 Chat Completions 的 HTTP 网关。比赛平台的 `trio://` 模型绑定通过宿主 SDK 可用，本地 CLI 需要单独配置可访问的网关及其模型名。
+
+以 `rsi.example.yaml` 为起点，设置开发包目录、任务和网关，再运行 `rsi run study --config rsi.example.yaml`。开发包中需要 `checkpoint.npz`、`public/train.jsonl` 和 `public/validation.jsonl`。实验会复制这些输入、冻结评测源码、记录文件摘要。真实训练也可以设 `driver: mock` 离线测试。HTTP 凭据只通过 `RSI_API_KEY` 环境变量提供，URL 中勿放凭据。真实实验的 `RSI_SEAL_KEY` 由运行者保存并在恢复时提供。以下命令在 PowerShell 中创建实验密钥，不向终端打印。
+
+```powershell
+$env:RSI_SEAL_KEY = python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+```
+
+### 假设与默认值
+
+- 本地决策页按轮读取公开事件与该轮起点元数据。只有本轮的 `score_revealed` 事件能提供分支成绩。页面在人工交互点和生成报告时写出，已经打开的浏览器标签需要手动刷新。
+- 本地可搜索范围由配置声明，比赛可选策略来自实际请求。历史文件缺少请求副本时，页面注明候选清单缺失。公开理由来自模型的结构化返回；驱动来源取自运行记录。比赛视图按调用 ID 匹配候选和回执，公开验证指标沿用产物中的原始名称。新比赛版本复用 v9 的选择、训练、评测和 SDK，额外保存每次有回执的 harness 提问。
+
+- 每个种子在每个节点各有一份 checkpoint，保存权重、优化器及计数器。A 和 B 从同一份逐字节复制的状态开始，使用相同的种子序列和线程设置。每次晋级一起继承所选分支的全部种子。每个节点包含配置和数据摘要、代码 commit 和源码摘要、运行环境、已揭晓历史。
+- 白名单采用扁平训练参数名。默认开放学习率；A 可在配置中再开放 `input_dropout`。新参数需要受信任适配器实现其训练语义并给出安全范围。数值变更按范围校验。B 可额外声明固定的 route 枚举。训练和评测脚本路径、数据路径、预算和种子均由运行者控制。
+- 每种子默认最多 128 个优化器步、1 个完整 epoch，每分支上限为 120 秒（含启动和评测）。每轮预留两支相同预算；人工选 skip 时 B 沿用基线且花费为零。训练分支不调用语言模型，两个分支的训练 token 均为零。规划调用有独立的输出 token 上限与校验重试次数。为防止崩溃后超支，总步数按每次已启动训练的上限扣减。人工输入的等待时间不计训练预算。
+- `best` 在 A/B 中依主指标均值选择。分类和 mock 越大越好，回归 RMSE 越小越好，平分选 A。`llm` 固定选 A，`human` 固定选 B，`ask` 在揭晓后询问。每轮报告逐种子原始成绩、均值、最小至最大区间，以及同种子的配对差；区间描述实际观测范围。单种子输出仅供描述。
+- 模型提示词、网关返回的正文和可见思考块、用量、结构化方案和 `rationale` 进入事件记录。模型未提供的块保持为空。网关请求发出后若回执丢失，恢复会要求运行者决定是否以同一请求 ID 重发。服务商能否去重取决于其网关实现。
+- 以独立工作目录运行受信任的训练代码。Fernet 加密成绩和随机的 32 字节 nonce。承诺为规范 JSON 的 UTF-8 字节拼接 nonce 原始字节后的 SHA-256。带诊断指标的成绩 JSON 为含 scores 与 metrics 的对象；早期仅含主分的格式使用 scores 数组。公开事件先写承诺，揭晓事件写入原值和十六进制 nonce。mock 默认在 `sealed/mock.key` 存放演示密钥。持有密钥或管理进程权限的人员可以主动解密；正式盲评应由独立运行账号保管密钥及私有 checkpoint，让决策人仅接触公开交互和报告。
+- 日志按单写者锁串行追加，恢复时修复未写完的末行。完整分支先原子发布，再记完成事件。未发布的工作目录可能在强制退出后留下；重试从已校验节点重新开始，消耗新的尝试预算。代码或环境摘要改变时恢复会报错。公开日志在揭晓前扫描，已公开的相同数值可能合法重复。
+
+每个实验在 `runs/<exp_id>/` 下保存 `config.snapshot.yaml`、`events.jsonl`、终端日志、节点、只读输入、分支和封存文件。结束自动生成 `report.md`、带内嵌 PNG 的 `report.html` 以及 `charts/` 中的五张图。随时可以重新生成报告。生成物和开发包由 Git 忽略。
+
+`budget.round_steps` 和 `budget.round_seconds` 可进一步限制每轮累计工作量。默认允许四次分支尝试的步数，以及 `(5 + retries) × seconds` 的主动工作时长。调度器按每次任务的上限预留额度，进程被强制结束后也会保留这笔预留。每次训练及 HTTP 规划请求均有独立的子进程超时。
+
+要单独复跑已经揭晓的分支，可以在相同 checkout 和环境里用 `shutil.copytree` 将 `nodes/N<k>/state` 复制到新的临时目录。将 `config.snapshot.yaml`、临时目录、实验的 `inputs/`、对应 `train_started.payload.parameters` 和 `True` 依次传给 `rsi.experiment.compute`，返回的 `scores` 顺序和配置的种子一致。可将结果与 `score_revealed` 逐种子核对，并核对 checkpoint 摘要。直接读取 `events.jsonl` 或打开 HTML 即可查看已记录的决策和差值。
+
 ## A 优先续训结果（2026-11-21，v17）
 
 完成 33 个实验，A 3,456 个真实 epoch，C 192 个。A 原开发集 Macro-F1 **0.971672 → 0.972373**，准确率 **98.7138% → 98.7942%**，三个种子均改善，但只是多判对 1 条样本。长程及类别均衡对照未通过；C 保留原成绩，B 未再训练。68 项测试和 3 个隔离 SDK 预测通过，SwanLab 三组记录已逐点核验。未提交平台，未读外部 audit。[报告与实验链接](output/continuation_fusion_v17_20261121/REPORT.md) · [新训练数据核查](output/additional_training_20261121/REPORT.md)。

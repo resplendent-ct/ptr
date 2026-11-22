@@ -1,0 +1,17 @@
+goal: 比较同一官方 B 父节点上的 v15 源数据多项式与 clean_polish
+backend: ptr
+driver: mock
+task: B
+dataset: cpu-b-rul-20261110-v1
+rounds: 1
+seeds: [42, 43, 44]
+next_node_policy: best_guarded
+parameters: {learning_rate: 0.00001, route: clean_polish}
+mutable_space:
+  route: [clean_polish, v15_anchor]
+  learning_rate: [0.00001, 0.00001]
+budget:
+  epochs: 32
+  steps: 1760
+  seconds: 600
+  total_steps: 10560

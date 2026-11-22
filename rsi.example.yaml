@@ -1,0 +1,23 @@
+goal: 改善 A 任务的公开验证 macro-F1
+backend: ptr
+driver: http
+task: A
+dataset: cpu-a-guide-20261110-v1
+endpoint: http://127.0.0.1:8000/v1/chat/completions
+model: your-served-model
+rounds: 3
+seeds: [11, 29, 47]
+retries: 2
+next_node_policy: best
+parameters:
+  learning_rate: 0.001
+  input_dropout: 0.0
+mutable_space:
+  learning_rate: [0.00001, 0.01]
+  input_dropout: [0.0, 0.3]
+budget:
+  epochs: 1
+  steps: 128
+  seconds: 120
+  output_tokens: 512
+  total_steps: 100000
