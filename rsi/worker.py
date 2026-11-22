@@ -48,12 +48,12 @@ def ptr(seed, state, params, train, budget, c, inputs):
         if set(training["ids"]) & set(valid["ids"]):
             raise ValueError("Training and validation IDs overlap")
         if (
-            key == "B"
+            key in ("B", "C")
             and training.get("group_membership_known")
             and valid.get("group_membership_known")
             and set(training["groups"]) & set(valid["groups"])
         ):
-            raise ValueError("Training and validation bearings overlap")
+            raise ValueError("Training and validation physical devices overlap")
         per_epoch = math.ceil(len(training["y"]) / model.meta["batch_size"])
         epochs = min(budget["epochs"], budget["steps"] // per_epoch)
         if epochs < 1:
@@ -122,6 +122,10 @@ def ptr(seed, state, params, train, budget, c, inputs):
         used = model.meta["steps"] - start
         if used != per_epoch * epochs:
             raise ValueError("Unexpected optimizer step count")
+        if key in ("A", "C") and "route" in params:
+            # Refit the source readout only after the matched inherited backbone has actually updated.
+            module = importlib.import_module(app.PACKAGES[key] + ".model")
+            module.fit_sensor_readout(model, training["x"], training["y"], params["route"], seed)
         pending = state.with_suffix(".pending.npz")
         model.save(pending)
         pending.replace(state)

@@ -1,0 +1,13 @@
+goal: 检验工况内传感器偏差能否更好地预测未见发动机的剩余寿命
+backend: ptr
+driver: mock
+task: C
+dataset: cpu-c-guide-20261110-v1
+rounds: 1
+seeds: [42, 43, 44]
+next_node_policy: best_guarded
+parameters: {learning_rate: 0.0001, route: engine_global}
+mutable_space:
+  route: [engine_global, engine_regime]
+  learning_rate: [0.0001, 0.0001]
+budget: {epochs: 2, steps: 884, seconds: 900, total_steps: 5304}

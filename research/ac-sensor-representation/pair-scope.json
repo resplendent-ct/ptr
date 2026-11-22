@@ -1,0 +1,9 @@
+{
+  "stage": "After the two A representation studies, before evaluating selective fusion",
+  "task": "A",
+  "hypothesis": "The six-way correction harms unrelated classes. Use the identical trained within-sensor kinetics head only when the continued backbone currently predicts Ethanol or Acetaldehyde (108 of 109 acetaldehyde errors went to ethanol in the initial official confusion matrix).",
+  "control": "gas_kinetics",
+  "candidate": "gas_pair_kinetics",
+  "change": "Same head tensors, source references, three-neighbour evidence, 80% blend within the pair and identical backbone. Conserve the original pair probability mass. On other rows return the entire backbone result unchanged.",
+  "gate": "Report both previous A development projections for every seed. Require temporal pooled Macro-F1 and accuracy above the unrestricted matched head and the continued backbone, and report the comparison with v17. No further A variants in this study. Batch 7-10 remain sealed."
+}

@@ -117,14 +117,25 @@ def _build(root, c):
                 destination = inputs / "runtime" / path.relative_to(runtime)
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, destination)
-            if "route" in c["mutable_space"]:
+            if "route" in c["mutable_space"] and c["task"] in ("A", "C"):
+                package = "trial_a" if c["task"] == "A" else "harness_c_v6"
+                # package_candidate already declares model.py in its standalone SDK prediction bundle.
+                with (inputs / "runtime" / package / "model.py").open("ab") as model_file:
+                    model_file.write(b"\n" + (ROOT / "rsi/sensor_readout.py").read_bytes())
+                    model_file.write(b"\nclass Model(SensorReadoutMixin, Model):\n    pass\n")
+            if "route" in c["mutable_space"] and c["task"] == "B":
                 protocol = read(ROOT / "output/continuation_averaging_v15_20261120/protocol.json")
                 atomic(inputs / "v15-plan.json", encoded(protocol["plans"]["B"]))
             for name in ("train", "validation"):
                 dst = inputs / (name + ".jsonl")
                 shutil.copyfile(data / "public" / dst.name, dst)
+            initial = c.get("initial_checkpoint")
+            parent_path = Path(initial["path"]) if initial else data / "checkpoint.npz"
             for seed in c["seeds"]:
-                shutil.copyfile(data / "checkpoint.npz", state / f"{seed}.npz")
+                checkpoint = state / f"{seed}.npz"
+                shutil.copyfile(parent_path, checkpoint)
+                if initial and file_hash(checkpoint) != initial["sha256"]:
+                    raise ValueError("Initial checkpoint differs from the declared SHA-256")
         else:
             for seed in c["seeds"]:
                 atomic(state / f"{seed}.npz", encoded({"updates": 0, "w": 0.1}))

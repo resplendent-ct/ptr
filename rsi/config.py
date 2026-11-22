@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 import yaml
 
 from .planning import number
+from .sensor_readout import ENGINE_ROUTES, GAS_ROUTES
 from .storage import digest, encoded, file_hash
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +15,7 @@ V9 = ROOT / "artifacts/contest-abc-parentfix-v9"
 V15 = ROOT / "artifacts/contest-abc-averaging-v15"
 POLYNOMIAL_STRENGTH = {"v15_anchor": 0.10, "v15_poly25": 0.25}
 B_ROUTES = {"clean_polish", *POLYNOMIAL_STRENGTH}
+ROUTES = {"A": GAS_ROUTES, "B": B_ROUTES, "C": ENGINE_ROUTES}
 
 
 def runtime_for(c):
@@ -26,6 +28,7 @@ DEFAULT = {
     "driver": "http",
     "task": "A",
     "dataset": None,
+    "initial_checkpoint": None,
     "endpoint": None,
     "model": None,
     "rounds": 3,
@@ -73,6 +76,21 @@ def configuration(path, dry):
         if not c["dataset"]:
             raise ValueError("PTR backend needs an official dataset directory")
         c["dataset"] = str(((path.parent if path else Path.cwd()) / c["dataset"]).resolve())
+        initial = c["initial_checkpoint"]
+        if initial is not None:
+            if (
+                not isinstance(initial, dict)
+                or set(initial) != {"path", "sha256"}
+                or not isinstance(initial["path"], str)
+                or not initial["path"]
+                or not isinstance(initial["sha256"], str)
+                or len(initial["sha256"]) != 64
+                or any(ch not in "0123456789abcdef" for ch in initial["sha256"])
+            ):
+                raise ValueError("Expected an initial checkpoint path and lowercase SHA-256")
+            c["initial_checkpoint"] = initial | {
+                "path": str(((path.parent if path else Path.cwd()) / initial["path"]).resolve())
+            }
     if (
         c["next_node_policy"] not in ("llm", "human", "best", "best_guarded", "ask")
         or c["task"] not in "ABC"
@@ -111,7 +129,7 @@ def configuration(path, dry):
         not isinstance(space, dict)
         or not space
         or ("route" in space and "learning_rate" not in space)
-        or set(space) - allowed.keys() - ({"route"} if c["task"] == "B" else set())
+        or set(space) - allowed.keys() - {"route"}
         or space.keys() != c["parameters"].keys()
     ):
         raise ValueError("Only supported training parameters may be declared mutable")
@@ -120,11 +138,13 @@ def configuration(path, dry):
             if (
                 not isinstance(bounds, list)
                 or len(bounds) != 2
-                or not all(isinstance(v, str) and v in B_ROUTES for v in bounds)
+                or not all(isinstance(v, str) and v in ROUTES[c["task"]] for v in bounds)
                 or bounds[0] == bounds[1]
                 or c["parameters"][name] not in bounds
             ):
-                raise ValueError("Expected two distinct registered B routes including the initial route")
+                raise ValueError(
+                    "Expected two distinct routes registered for the task, including the initial route"
+                )
             continue
         if not isinstance(bounds, list) or len(bounds) != 2 or not all(number(v) for v in bounds):
             raise ValueError("Invalid range for " + name)
