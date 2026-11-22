@@ -1,0 +1,126 @@
+[
+  {
+    "round": 1,
+    "profile": "C-Tuning",
+    "family": "condition_capacity",
+    "proposed_family": "condition_capacity",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "2bfedcae3e74f9b67c9ff029e79232f7da140f3cdbe53f23d079ef83a09c25f4",
+      "validation_sha256": "e1988d34f35c4c8d50e8c726abe1dafbb89f984b299032fb500437610a275bf5",
+      "train_rows": 113089,
+      "validation_rows": 23049,
+      "physical_groups_available": true,
+      "training_partition_sha256": "fe3231039ba42ffb84707d67b9594f6a7ced4d2786a5e14a2cefbc1861b482dc"
+    },
+    "parent_validation": {
+      "rmse": 52.86857256611151,
+      "mae": 38.89982982666355
+    },
+    "plan_sha256": "fcb2ef597d24c51af8d6404c0c6ab1aab05838d9b098e0cea0a0c2b6e4e079a1",
+    "parent_sha256": "98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-1-1",
+    "model_reply": "{\"family\": \"condition_capacity\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-1-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 109,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-1",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 52.86857256611151,
+        "mae": 38.89982982666355
+      },
+      "selected": {
+        "rmse": 46.3568005926636,
+        "mae": 32.494655969551786
+      },
+      "best_epoch": 45,
+      "epochs": 61,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 425.00197279197164,
+      "group_source": "meta.source_subset+meta.unit",
+      "grouped_augmentation_enabled": false
+    }
+  },
+  {
+    "round": 2,
+    "profile": "C-Tuning",
+    "family": "clean_polish",
+    "proposed_family": "clean_polish",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "2bfedcae3e74f9b67c9ff029e79232f7da140f3cdbe53f23d079ef83a09c25f4",
+      "validation_sha256": "e1988d34f35c4c8d50e8c726abe1dafbb89f984b299032fb500437610a275bf5",
+      "train_rows": 113089,
+      "validation_rows": 23049,
+      "physical_groups_available": true,
+      "training_partition_sha256": "fe3231039ba42ffb84707d67b9594f6a7ced4d2786a5e14a2cefbc1861b482dc"
+    },
+    "parent_validation": {
+      "rmse": 46.3568005926636,
+      "mae": 32.494655969551786
+    },
+    "plan_sha256": "e472170288dd359ab934debc55619e3ced4afd6bed337ce33467d150dc5c70eb",
+    "parent_sha256": "10d59b43725bbd26df4a2c1d8b36143205a8a79dce562b2ebcf3039dd5575c7c",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-2-1",
+    "model_reply": "{\"family\": \"clean_polish\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-2-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 103,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Local validation gate failed; retain parent",
+    "selected_artifact_id": "offline-parent-2",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "rmse": 46.3568005926636,
+        "mae": 32.494655969551786
+      },
+      "selected": {
+        "rmse": 46.3568005926636,
+        "mae": 32.494655969551786
+      },
+      "best_epoch": 0,
+      "epochs": 16,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 5.564870374975726,
+      "group_source": "meta.source_subset+meta.unit",
+      "grouped_augmentation_enabled": false
+    }
+  }
+]

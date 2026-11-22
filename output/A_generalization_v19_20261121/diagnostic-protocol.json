@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-11-21T08:43:57.522513+00:00",
+  "parent_sha256": "57f08552978f18cab53f004c7b990299d2151242dc006516283f23a581dcf950",
+  "data": {
+    "source": {
+      "path": "cpu-a-guide-20261110-v1/public/train.jsonl",
+      "sha256": "c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0"
+    },
+    "old": {
+      "path": "cpu-a-guide-20261110-v1/public/validation.jsonl",
+      "sha256": "6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+    },
+    "new": {
+      "path": "data/local-temporal-validation-20261121/validation.jsonl",
+      "sha256": "ec5b882d3674794ae97ccf7518414a5ab02d5ebb9d71bb8edec3945127b0f482"
+    }
+  },
+  "source_only_fit": true,
+  "families": [
+    "log",
+    "normalized",
+    "shape",
+    "kinetics",
+    "sensor_centered",
+    "double_centered",
+    "steady_centered",
+    "kinetics_normalized"
+  ],
+  "gamma_multipliers": [
+    0.5,
+    2.0
+  ],
+  "ridge_alpha": [
+    0.1,
+    1.0
+  ],
+  "blend_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "purpose": "Representation diagnostic and development-only model selection; all failed arms retained. Not an independent generalization claim.",
+  "sealed_batches_read": false,
+  "paid_calls": 0,
+  "platform_submitted": false
+}

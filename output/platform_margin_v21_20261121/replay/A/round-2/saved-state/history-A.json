@@ -1,0 +1,124 @@
+[
+  {
+    "round": 1,
+    "profile": "A-Tuning",
+    "family": "capacity64",
+    "proposed_family": "capacity64",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.7140297220788709,
+      "accuracy": 0.8786173633440515
+    },
+    "plan_sha256": "d24aaddcf48c956f1652c50ebdc2df96ebdb09cd64e2ed280a40048cca03da94",
+    "parent_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-1-1",
+    "model_reply": "{\"family\": \"capacity64\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-1-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 101,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-1",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "macro_f1": 0.7140297220788709,
+        "accuracy": 0.8786173633440515
+      },
+      "selected": {
+        "macro_f1": 0.7268296482589388,
+        "accuracy": 0.8866559485530546
+      },
+      "best_epoch": 19,
+      "epochs": 35,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 2.0955364999826998,
+      "group_source": null,
+      "grouped_augmentation_enabled": false
+    }
+  },
+  {
+    "round": 2,
+    "profile": "A-Tuning",
+    "family": "shape_pair",
+    "proposed_family": "shape_pair",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.7268296482589388,
+      "accuracy": 0.8866559485530546
+    },
+    "plan_sha256": "ee0c7cd497f6b78264cd3dbb3a8959b11493a28dc8a6f066adbdc6148eac2694",
+    "parent_sha256": "6235b9469cfdf5b789849419b3d33bf90c7e4201c0223305186434c020bc9661",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-2-1",
+    "model_reply": "{\"family\": \"shape_pair\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-2-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 101,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-2",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "macro_f1": 0.7268296482589388,
+        "accuracy": 0.8866559485530546
+      },
+      "selected": {
+        "macro_f1": 0.9232548003192073,
+        "accuracy": 0.9678456591639871
+      },
+      "best_epoch": 7,
+      "epochs": 23,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 5.631483917008154,
+      "group_source": null,
+      "grouped_augmentation_enabled": false
+    }
+  }
+]

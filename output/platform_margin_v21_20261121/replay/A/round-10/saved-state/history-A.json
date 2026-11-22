@@ -1,0 +1,544 @@
+[
+  {
+    "round": 1,
+    "profile": "A-Tuning",
+    "family": "capacity64",
+    "proposed_family": "capacity64",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.7140297220788709,
+      "accuracy": 0.8786173633440515
+    },
+    "plan_sha256": "d24aaddcf48c956f1652c50ebdc2df96ebdb09cd64e2ed280a40048cca03da94",
+    "parent_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-1-1",
+    "model_reply": "{\"family\": \"capacity64\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-1-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 101,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-1",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "macro_f1": 0.7140297220788709,
+        "accuracy": 0.8786173633440515
+      },
+      "selected": {
+        "macro_f1": 0.7268296482589388,
+        "accuracy": 0.8866559485530546
+      },
+      "best_epoch": 19,
+      "epochs": 35,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 2.0955364999826998,
+      "group_source": null,
+      "grouped_augmentation_enabled": false
+    }
+  },
+  {
+    "round": 2,
+    "profile": "A-Tuning",
+    "family": "shape_pair",
+    "proposed_family": "shape_pair",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.7268296482589388,
+      "accuracy": 0.8866559485530546
+    },
+    "plan_sha256": "ee0c7cd497f6b78264cd3dbb3a8959b11493a28dc8a6f066adbdc6148eac2694",
+    "parent_sha256": "6235b9469cfdf5b789849419b3d33bf90c7e4201c0223305186434c020bc9661",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-2-1",
+    "model_reply": "{\"family\": \"shape_pair\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-2-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 101,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-2",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "macro_f1": 0.7268296482589388,
+        "accuracy": 0.8866559485530546
+      },
+      "selected": {
+        "macro_f1": 0.9232548003192073,
+        "accuracy": 0.9678456591639871
+      },
+      "best_epoch": 7,
+      "epochs": 23,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 5.631483917008154,
+      "group_source": null,
+      "grouped_augmentation_enabled": false
+    }
+  },
+  {
+    "round": 3,
+    "profile": "A-Tuning",
+    "family": "margin_features",
+    "proposed_family": "margin_features",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.9232548003192073,
+      "accuracy": 0.9678456591639871
+    },
+    "plan_sha256": "7214d6ec90eb8c4ae793b75b7d24b2d54fe594b9c2fd1185d146365d71783a3b",
+    "parent_sha256": "53003e45c1af558791b70b7f310c262381a7f307fbfd98b8c8e6f62c94d1620b",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-3-1",
+    "model_reply": "{\"family\": \"margin_features\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-3-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 106,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Reloaded candidate improved measured public validation with secondary metric guard",
+    "selected_artifact_id": "offline-candidate-3",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "macro_f1": 0.9232548003192073,
+        "accuracy": 0.9678456591639871
+      },
+      "selected": {
+        "macro_f1": 0.935421378965193,
+        "accuracy": 0.9807073954983923
+      },
+      "best_epoch": 64,
+      "epochs": 64,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 74.7158750409726,
+      "group_source": null,
+      "grouped_augmentation_enabled": false
+    }
+  },
+  {
+    "round": 4,
+    "profile": "A-Tuning",
+    "family": "fusion_lr2e-06",
+    "proposed_family": "fusion_lr2e-06",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.935421378965193,
+      "accuracy": 0.9807073954983923
+    },
+    "plan_sha256": "25e28bd274cdeb300e4faf5b96d9606687dd2c9939675f151be58c3535175ae6",
+    "parent_sha256": "16bbfd5cc694445f1dfbb18dbfa0ddb6f8f76f97a7e7207901db2f9d21c2603f",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-4-1",
+    "model_reply": "{\"family\": \"fusion_lr2e-06\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-4-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 105,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Local validation gate failed; retain parent",
+    "selected_artifact_id": "offline-parent-4",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "macro_f1": 0.935421378965193,
+        "accuracy": 0.9807073954983923
+      },
+      "selected": {
+        "macro_f1": 0.935421378965193,
+        "accuracy": 0.9807073954983923
+      },
+      "best_epoch": 0,
+      "epochs": 16,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 9.61055787501391,
+      "group_source": null,
+      "grouped_augmentation_enabled": false
+    }
+  },
+  {
+    "round": 5,
+    "profile": "A-Tuning",
+    "family": "fusion_lr1e-05",
+    "proposed_family": "fusion_lr1e-05",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.935421378965193,
+      "accuracy": 0.9807073954983923
+    },
+    "plan_sha256": "648f5bbfffe275c3eaaf920e91207435658200c3c4c7373ec16ffc5ccc47e184",
+    "parent_sha256": "16bbfd5cc694445f1dfbb18dbfa0ddb6f8f76f97a7e7207901db2f9d21c2603f",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-5-1",
+    "model_reply": "{\"family\": \"fusion_lr1e-05\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-5-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 105,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Local validation gate failed; retain parent",
+    "selected_artifact_id": "offline-parent-5",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "macro_f1": 0.935421378965193,
+        "accuracy": 0.9807073954983923
+      },
+      "selected": {
+        "macro_f1": 0.935421378965193,
+        "accuracy": 0.9807073954983923
+      },
+      "best_epoch": 0,
+      "epochs": 16,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 12.87560599995777,
+      "group_source": null,
+      "grouped_augmentation_enabled": false
+    }
+  },
+  {
+    "round": 6,
+    "profile": "A-Tuning",
+    "family": "fusion_lr2e-05",
+    "proposed_family": "fusion_lr2e-05",
+    "policy_reason": "model_selected_eligible_experiment",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.935421378965193,
+      "accuracy": 0.9807073954983923
+    },
+    "plan_sha256": "09898daf21f479f14938ff9d6942f35f6f18a09ecb34334c11852b54a878446c",
+    "parent_sha256": "16bbfd5cc694445f1dfbb18dbfa0ddb6f8f76f97a7e7207901db2f9d21c2603f",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-6-1",
+    "model_reply": "{\"family\": \"fusion_lr2e-05\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-6-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 105,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "Local validation gate failed; retain parent",
+    "selected_artifact_id": "offline-parent-6",
+    "host_candidate": null,
+    "training": {
+      "parent": {
+        "macro_f1": 0.935421378965193,
+        "accuracy": 0.9807073954983923
+      },
+      "selected": {
+        "macro_f1": 0.935421378965193,
+        "accuracy": 0.9807073954983923
+      },
+      "best_epoch": 0,
+      "epochs": 16,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "search_complete": true,
+      "seconds": 13.02043183404021,
+      "group_source": null,
+      "grouped_augmentation_enabled": false
+    }
+  },
+  {
+    "round": 7,
+    "profile": "A-Tuning",
+    "family": "retain_parent",
+    "proposed_family": "retain_parent",
+    "policy_reason": "all_routes_measured_on_same_parent_and_projection",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.935421378965193,
+      "accuracy": 0.9807073954983923
+    },
+    "plan_sha256": null,
+    "parent_sha256": "16bbfd5cc694445f1dfbb18dbfa0ddb6f8f76f97a7e7207901db2f9d21c2603f",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-7-1",
+    "model_reply": "{\"family\": \"retain_parent\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-7-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 104,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "all_routes_measured_on_same_parent_and_projection",
+    "selected_artifact_id": "offline-parent-7",
+    "host_candidate": null,
+    "training": null
+  },
+  {
+    "round": 8,
+    "profile": "A-Tuning",
+    "family": "retain_parent",
+    "proposed_family": "retain_parent",
+    "policy_reason": "all_routes_measured_on_same_parent_and_projection",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.935421378965193,
+      "accuracy": 0.9807073954983923
+    },
+    "plan_sha256": null,
+    "parent_sha256": "16bbfd5cc694445f1dfbb18dbfa0ddb6f8f76f97a7e7207901db2f9d21c2603f",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-8-1",
+    "model_reply": "{\"family\": \"retain_parent\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-8-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 104,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "all_routes_measured_on_same_parent_and_projection",
+    "selected_artifact_id": "offline-parent-8",
+    "host_candidate": null,
+    "training": null
+  },
+  {
+    "round": 9,
+    "profile": "A-Tuning",
+    "family": "retain_parent",
+    "proposed_family": "retain_parent",
+    "policy_reason": "all_routes_measured_on_same_parent_and_projection",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.935421378965193,
+      "accuracy": 0.9807073954983923
+    },
+    "plan_sha256": null,
+    "parent_sha256": "16bbfd5cc694445f1dfbb18dbfa0ddb6f8f76f97a7e7207901db2f9d21c2603f",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-9-1",
+    "model_reply": "{\"family\": \"retain_parent\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-9-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 104,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "all_routes_measured_on_same_parent_and_projection",
+    "selected_artifact_id": "offline-parent-9",
+    "host_candidate": null,
+    "training": null
+  },
+  {
+    "round": 10,
+    "profile": "A-Tuning",
+    "family": "retain_parent",
+    "proposed_family": "retain_parent",
+    "policy_reason": "all_routes_measured_on_same_parent_and_projection",
+    "policy_version": "source-margin-continuation-v21",
+    "projection": {
+      "train_sha256": "ce70bfda6e9d7c1602dd115cb1c6c03b040907516fc004b03bc91b471b51d4f0",
+      "validation_sha256": "895e32c778f75fdaf1d23309d6fa0ae7a6ae5f7060a448f55b37e1aedbe4deb6",
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "physical_groups_available": false
+    },
+    "parent_validation": {
+      "macro_f1": 0.935421378965193,
+      "accuracy": 0.9807073954983923
+    },
+    "plan_sha256": null,
+    "parent_sha256": "16bbfd5cc694445f1dfbb18dbfa0ddb6f8f76f97a7e7207901db2f9d21c2603f",
+    "model_binding": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+    "model_call_id": "offline-call-10-1",
+    "model_reply": "{\"family\": \"retain_parent\", \"reason\": \"Offline test route; real CPU training, simulated model receipt.\"}",
+    "model_attempts": [
+      {
+        "attempt": 1,
+        "call_id": "offline-call-10-1",
+        "max_tokens": 1024,
+        "enable_thinking": false,
+        "content_bytes": 104,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 100,
+          "completion_tokens": 32
+        },
+        "status": "accepted"
+      }
+    ],
+    "model_reason": "Offline test route; real CPU training, simulated model receipt.",
+    "decision": "all_routes_measured_on_same_parent_and_projection",
+    "selected_artifact_id": "offline-parent-10",
+    "host_candidate": null,
+    "training": null
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "configs": [
+    {
+      "id": "A0-control",
+      "spec": {}
+    },
+    {
+      "id": "A1-C1",
+      "spec": {
+        "static_C": 1.0
+      }
+    },
+    {
+      "id": "A2-C100",
+      "spec": {
+        "static_C": 100.0
+      }
+    },
+    {
+      "id": "A3-smooth",
+      "spec": {
+        "static_gamma_scale": 0.25
+      }
+    },
+    {
+      "id": "A4-local",
+      "spec": {
+        "static_gamma_scale": 4.0
+      }
+    },
+    {
+      "id": "A5-shrink",
+      "spec": {
+        "static_shrink": 0.3
+      }
+    },
+    {
+      "id": "A6-dynamic",
+      "spec": {
+        "weights": [
+          0.15,
+          0.35,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "A7-static",
+      "spec": {
+        "weights": [
+          0.15,
+          0.7,
+          0.15
+        ]
+      }
+    }
+  ],
+  "epochs": 64,
+  "parent_sha256": "53003e45c1af558791b70b7f310c262381a7f307fbfd98b8c8e6f62c94d1620b",
+  "incumbent_sha256": "16bbfd5cc694445f1dfbb18dbfa0ddb6f8f76f97a7e7207901db2f9d21c2603f",
+  "source_only": "Batch1 fits all feature maps, margins and gradients",
+  "development": "Batch2 and reused Batch3-6; fixed endpoint, no epoch selection",
+  "selection": "Temporal accuracy strictly improves over incumbent; old accuracy and old/temporal Macro-F1 nonregressing. Top feasible arm confirmed on seeds42/43/44. Fixed seed42 representative.",
+  "sealed_scored": false
+}

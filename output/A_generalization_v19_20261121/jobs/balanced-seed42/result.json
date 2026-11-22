@@ -1,0 +1,413 @@
+{
+  "id": "balanced-seed42",
+  "arm": "balanced",
+  "seed": 42,
+  "epochs": 16,
+  "learning_rate": 2e-06,
+  "anchor": 5.0,
+  "guard": {
+    "cutoff_factor": 0.8,
+    "width": 0.0,
+    "shape_strength": 0.2,
+    "odds_weight": 4.0,
+    "evidence_cap": 1.0986122886681098,
+    "ramp_epochs": 4
+  },
+  "checkpoint": {
+    "path": "output/A_generalization_v19_20261121/jobs/balanced-seed42/last.npz",
+    "sha256": "f6fbc748620aa11a2efdf96f66dd1fa1398ae34d8ad90cec21f07403f4c59840"
+  },
+  "trace": [
+    {
+      "epoch": 1,
+      "loss": 0.27749789908917954,
+      "components": {
+        "fused_ce": 0.11568961661938611,
+        "anchor_kl": 4.4404532182429705e-09,
+        "pair_loss": 0.13143963092238783,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.00018519369780240549,
+      "update": {
+        "steps_before": 532,
+        "steps_after": 536,
+        "epochs_before": 133,
+        "epochs_after": 134,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 0.25
+    },
+    {
+      "epoch": 2,
+      "loss": 0.2742950535478311,
+      "components": {
+        "fused_ce": 0.11450244597176465,
+        "anchor_kl": 7.678371667593067e-08,
+        "pair_loss": 0.12942388368539748,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.00040889408974185217,
+      "update": {
+        "steps_before": 536,
+        "steps_after": 540,
+        "epochs_before": 134,
+        "epochs_after": 135,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 0.5
+    },
+    {
+      "epoch": 3,
+      "loss": 0.27146146620537437,
+      "components": {
+        "fused_ce": 0.11363041637691419,
+        "anchor_kl": 3.939267086638573e-07,
+        "pair_loss": 0.1274620087947992,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0006768149333978144,
+      "update": {
+        "steps_before": 540,
+        "steps_after": 544,
+        "epochs_before": 135,
+        "epochs_after": 136,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 0.75
+    },
+    {
+      "epoch": 4,
+      "loss": 0.268859511239275,
+      "components": {
+        "fused_ce": 0.11293836091193377,
+        "anchor_kl": 1.1609854451958273e-06,
+        "pair_loss": 0.1255513422349437,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0009599308928279858,
+      "update": {
+        "steps_before": 544,
+        "steps_after": 548,
+        "epochs_before": 136,
+        "epochs_after": 137,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 5,
+      "loss": 0.26642477109767226,
+      "components": {
+        "fused_ce": 0.11236758204889881,
+        "anchor_kl": 2.4045593268921365e-06,
+        "pair_loss": 0.12368613738249425,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0012466051421331878,
+      "update": {
+        "steps_before": 548,
+        "steps_after": 552,
+        "epochs_before": 137,
+        "epochs_after": 138,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 6,
+      "loss": 0.26448603475910104,
+      "components": {
+        "fused_ce": 0.11224384594587244,
+        "anchor_kl": 4.195648100047179e-06,
+        "pair_loss": 0.12186934605817626,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0015402298471483666,
+      "update": {
+        "steps_before": 552,
+        "steps_after": 556,
+        "epochs_before": 138,
+        "epochs_after": 139,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 7,
+      "loss": 0.26259585705886734,
+      "components": {
+        "fused_ce": 0.11212615565709556,
+        "anchor_kl": 6.60882205006307e-06,
+        "pair_loss": 0.1200944454727694,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0018545133190386311,
+      "update": {
+        "steps_before": 556,
+        "steps_after": 560,
+        "epochs_before": 139,
+        "epochs_after": 140,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 8,
+      "loss": 0.2607455330578069,
+      "components": {
+        "fused_ce": 0.11200711013932693,
+        "anchor_kl": 9.487173491460919e-06,
+        "pair_loss": 0.11836028863803617,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.002157549771636174,
+      "update": {
+        "steps_before": 560,
+        "steps_after": 564,
+        "epochs_before": 140,
+        "epochs_after": 141,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 9,
+      "loss": 0.2589407839412723,
+      "components": {
+        "fused_ce": 0.11189559192305948,
+        "anchor_kl": 1.266266316322261e-05,
+        "pair_loss": 0.1166638822480972,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0024522807615525275,
+      "update": {
+        "steps_before": 564,
+        "steps_after": 568,
+        "epochs_before": 141,
+        "epochs_after": 142,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 10,
+      "loss": 0.25717532193665327,
+      "components": {
+        "fused_ce": 0.11178522321486707,
+        "anchor_kl": 1.631673508361578e-05,
+        "pair_loss": 0.11500513487975023,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0027174924331268622,
+      "update": {
+        "steps_before": 568,
+        "steps_after": 572,
+        "epochs_before": 142,
+        "epochs_after": 143,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 11,
+      "loss": 0.2554421722247969,
+      "components": {
+        "fused_ce": 0.11167747637148713,
+        "anchor_kl": 2.0298138362413647e-05,
+        "pair_loss": 0.11337575060799507,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0029707507695210453,
+      "update": {
+        "steps_before": 572,
+        "steps_after": 576,
+        "epochs_before": 143,
+        "epochs_after": 144,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 12,
+      "loss": 0.2537480041628555,
+      "components": {
+        "fused_ce": 0.11157395606423108,
+        "anchor_kl": 2.401662981970637e-05,
+        "pair_loss": 0.11178138436185234,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0032277971382244286,
+      "update": {
+        "steps_before": 576,
+        "steps_after": 580,
+        "epochs_before": 144,
+        "epochs_after": 145,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 13,
+      "loss": 0.25208078447976273,
+      "components": {
+        "fused_ce": 0.11147115956528911,
+        "anchor_kl": 2.8450205463911947e-05,
+        "pair_loss": 0.1102125276020574,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0034708622347720975,
+      "update": {
+        "steps_before": 580,
+        "steps_after": 584,
+        "epochs_before": 145,
+        "epochs_after": 146,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 14,
+      "loss": 0.25044422087153345,
+      "components": {
+        "fused_ce": 0.11137308056986502,
+        "anchor_kl": 3.249716514462416e-05,
+        "pair_loss": 0.10866999602957149,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.0037402282023316228,
+      "update": {
+        "steps_before": 584,
+        "steps_after": 588,
+        "epochs_before": 146,
+        "epochs_after": 147,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 15,
+      "loss": 0.24883227719115805,
+      "components": {
+        "fused_ce": 0.11127469557051826,
+        "anchor_kl": 3.762933134979914e-05,
+        "pair_loss": 0.10715130518233769,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.003990381446703261,
+      "update": {
+        "steps_before": 588,
+        "steps_after": 592,
+        "epochs_before": 147,
+        "epochs_after": 148,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    },
+    {
+      "epoch": 16,
+      "loss": 0.24724623733582443,
+      "components": {
+        "fused_ce": 0.11117971015256956,
+        "anchor_kl": 4.243680986958426e-05,
+        "pair_loss": 0.10565544326643293,
+        "expert_loss": 0.030368647106952334
+      },
+      "backbone_distance": 0.004247891165299848,
+      "update": {
+        "steps_before": 592,
+        "steps_after": 596,
+        "epochs_before": 148,
+        "epochs_after": 149,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "guard_strength": 1.0
+    }
+  ],
+  "source_rows": 445,
+  "steps_added": 64,
+  "migration_max_delta": 0.0,
+  "optimizer_preserved": true,
+  "source_scaler_preserved": true,
+  "seconds": 0.5576784999575466,
+  "development_scored": false
+}

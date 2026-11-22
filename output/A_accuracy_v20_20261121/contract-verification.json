@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "candidates": {
+    "target90": {
+      "checkpoint": {
+        "path": "output/A_accuracy_v20_20261121/jobs/margin-seed42/last.npz",
+        "sha256": "65a8271f6dd1525addd7dcef64ef60fa4399123c6e2673fe9881e8780b8a2084"
+      },
+      "artifact": "output/A_accuracy_v20_20261121/verified-artifacts/target90/candidate",
+      "descriptor": {
+        "checkpoint_paths": [
+          "checkpoint.npz"
+        ],
+        "code_paths": [
+          "contest_harness/__init__.py",
+          "contest_harness/__main__.py",
+          "contest_harness/cli.py",
+          "contest_harness/data.py",
+          "contest_harness/errors.py",
+          "contest_harness/predict.py",
+          "contest_harness/protocol.py",
+          "contest_harness/round.py",
+          "contest_harness/transport.py",
+          "contest_submission.py",
+          "continuation_policy.py",
+          "fusion_training.py",
+          "gas_experts.py",
+          "gas_margin_heads.py",
+          "gas_pair.py",
+          "gas_support_guard.py",
+          "harness.py",
+          "input_schema.py",
+          "model_decisions.py",
+          "residual_branch.py",
+          "robust_training.py",
+          "source_polynomial.py",
+          "stability_training.py",
+          "trial_a/__init__.py",
+          "trial_a/model.py"
+        ],
+        "predict_argv": [
+          "python3",
+          "/app/harness.py",
+          "predict"
+        ]
+      },
+      "layouts": {
+        "nested": {
+          "passed": true,
+          "rows": 32,
+          "flushed_before_next_request": true,
+          "max_delta": 1.9262369477246466e-14
+        },
+        "outside": {
+          "passed": true,
+          "rows": 32,
+          "flushed_before_next_request": true,
+          "max_delta": 1.9262369477246466e-14
+        }
+      },
+      "invalid_selected_path": {
+        "passed": true,
+        "returncode": 1,
+        "no_prediction_emitted": true
+      },
+      "batch_vs_single_max_delta": 5.4262150328554526e-15
+    }
+  },
+  "image_id": "sha256:6639582e56270bd44fea7ebf1f22a0c659e0cbc9ae56b9c13552454f0afac022",
+  "network": "none",
+  "read_only": true,
+  "cpu": 2,
+  "memory_gib": 4,
+  "paid_calls": 0,
+  "platform_submissions": 0
+}

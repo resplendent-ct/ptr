@@ -1,0 +1,3202 @@
+{
+  "arm": "B0",
+  "seed": 43,
+  "selected_checkpoint": "output/recovery_v22_20261122/B/seed43/B0/round3/checkpoint.npz",
+  "sha256": "648a81189e99b3c6f32d4c02c99e1449644e07711805e0e36e5591c0c07adcbf",
+  "metrics": {
+    "overall": {
+      "rows": 1679,
+      "rmse": 234.53179202976082,
+      "mae": 183.07465194391958,
+      "bias": -51.308211835022306,
+      "p95_abs": 423.14339604180253,
+      "max_over": 1170.1301088615783
+    },
+    "life_ranges": [
+      {
+        "lower": 0,
+        "upper": 30,
+        "samples": 93,
+        "rmse": 240.24332837283816,
+        "mae": 155.19789529544175,
+        "bias": 146.98096893285728
+      },
+      {
+        "lower": 30,
+        "upper": 240,
+        "samples": 312,
+        "rmse": 273.63784317934386,
+        "mae": 181.937194028449,
+        "bias": 160.97259633435735
+      },
+      {
+        "lower": 240,
+        "upper": null,
+        "samples": 1274,
+        "rmse": 223.473657010435,
+        "mae": 185.3881725388452,
+        "bias": -117.77014743962138
+      }
+    ],
+    "by_group": {
+      "Bearing1_4": {
+        "rows": 122,
+        "rmse": 296.1224491499619,
+        "mae": 270.05948964043216,
+        "bias": 269.9080794572984,
+        "p95_abs": 411.95106026011763,
+        "max_over": 1170.1301088615783
+      },
+      "Bearing2_4": {
+        "rows": 42,
+        "rmse": 60.241167911737094,
+        "mae": 40.79659508947357,
+        "bias": 18.310158950295367,
+        "p95_abs": 139.6208690143723,
+        "max_over": 195.3754539794444
+      },
+      "Bearing3_4": {
+        "rows": 1515,
+        "rmse": 231.94293509370308,
+        "mae": 180.01427451085834,
+        "bias": -79.10514854171963,
+        "p95_abs": 425.63961598051185,
+        "max_over": 1162.0001648507412
+      }
+    },
+    "macro_group_rmse": 196.1021840518007,
+    "macro_group_mae": 163.62345308025468
+  },
+  "stages": [
+    {
+      "parent": {
+        "rmse": 265.3386485803001,
+        "mae": 210.80475417938874
+      },
+      "selected": {
+        "rmse": 234.53179202976082,
+        "mae": 183.07465194391958
+      },
+      "best_epoch": 41,
+      "epochs": 57,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "trace": [
+        {
+          "epoch": 1,
+          "metrics": {
+            "rmse": 266.36951260596527,
+            "mae": 211.39385924465012
+          },
+          "loss": 0.06829675321507739,
+          "steps": 4345,
+          "update": {
+            "steps_before": 4290,
+            "steps_after": 4345,
+            "epochs_before": 78,
+            "epochs_after": 79,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 2,
+          "metrics": {
+            "rmse": 270.97366855433035,
+            "mae": 215.24641685484278
+          },
+          "loss": 0.06629411270912233,
+          "steps": 4400,
+          "update": {
+            "steps_before": 4345,
+            "steps_after": 4400,
+            "epochs_before": 79,
+            "epochs_after": 80,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 3,
+          "metrics": {
+            "rmse": 264.0813716066173,
+            "mae": 208.83044788050358
+          },
+          "loss": 0.06750795720806906,
+          "steps": 4455,
+          "update": {
+            "steps_before": 4400,
+            "steps_after": 4455,
+            "epochs_before": 80,
+            "epochs_after": 81,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 253.49651721886923,
+              "mae": 153.20199743313188,
+              "bias": 137.45894154810537
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 279.7587832519069,
+              "mae": 185.43201541302457,
+              "bias": 143.50554505176186
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 260.8656556281958,
+              "mae": 218.62146579373672,
+              "bias": -179.3204872262653
+            }
+          ]
+        },
+        {
+          "epoch": 4,
+          "metrics": {
+            "rmse": 274.04509143212584,
+            "mae": 218.20668347374092
+          },
+          "loss": 0.06601574224256737,
+          "steps": 4510,
+          "update": {
+            "steps_before": 4455,
+            "steps_after": 4510,
+            "epochs_before": 81,
+            "epochs_after": 82,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 5,
+          "metrics": {
+            "rmse": 265.965949256961,
+            "mae": 212.64326897146935
+          },
+          "loss": 0.0693937359425567,
+          "steps": 4565,
+          "update": {
+            "steps_before": 4510,
+            "steps_after": 4565,
+            "epochs_before": 82,
+            "epochs_after": 83,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 6,
+          "metrics": {
+            "rmse": 258.9825404245667,
+            "mae": 206.9941926713309
+          },
+          "loss": 0.06725601461094483,
+          "steps": 4620,
+          "update": {
+            "steps_before": 4565,
+            "steps_after": 4620,
+            "epochs_before": 83,
+            "epochs_after": 84,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 247.0625985582037,
+              "mae": 167.47825905583016,
+              "bias": 156.88869986797917
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 270.63649202263207,
+              "mae": 185.90223426605417,
+              "bias": 149.41745772783364
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 256.90608558009114,
+              "mae": 215.04417135946898,
+              "bias": -173.29078000135806
+            }
+          ]
+        },
+        {
+          "epoch": 7,
+          "metrics": {
+            "rmse": 267.0011133427364,
+            "mae": 211.91126409267295
+          },
+          "loss": 0.06776177325735917,
+          "steps": 4675,
+          "update": {
+            "steps_before": 4620,
+            "steps_after": 4675,
+            "epochs_before": 84,
+            "epochs_after": 85,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 8,
+          "metrics": {
+            "rmse": 252.57806864812747,
+            "mae": 199.32222589851094
+          },
+          "loss": 0.06801340161049854,
+          "steps": 4730,
+          "update": {
+            "steps_before": 4675,
+            "steps_after": 4730,
+            "epochs_before": 85,
+            "epochs_after": 86,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 215.50740778121778,
+              "mae": 137.9741419801425,
+              "bias": 124.0955205595707
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 264.05881980216446,
+              "mae": 175.00212910088334,
+              "bias": 130.65073089307324
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 252.20980184027707,
+              "mae": 209.7564817896162,
+              "bias": -162.20525441927705
+            }
+          ]
+        },
+        {
+          "epoch": 9,
+          "metrics": {
+            "rmse": 263.6548083051751,
+            "mae": 209.2261124109427
+          },
+          "loss": 0.06958259132776771,
+          "steps": 4785,
+          "update": {
+            "steps_before": 4730,
+            "steps_after": 4785,
+            "epochs_before": 86,
+            "epochs_after": 87,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 217.87485471512073,
+              "mae": 137.53787132844957,
+              "bias": 123.53388163801579
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 254.66840782769088,
+              "mae": 171.12388864133953,
+              "bias": 129.70730286146525
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 268.8192057013399,
+              "mae": 223.79039831109034,
+              "bias": -188.36853120232962
+            }
+          ]
+        },
+        {
+          "epoch": 10,
+          "metrics": {
+            "rmse": 269.78098226772676,
+            "mae": 214.78818296561224
+          },
+          "loss": 0.06682997212415126,
+          "steps": 4840,
+          "update": {
+            "steps_before": 4785,
+            "steps_after": 4840,
+            "epochs_before": 87,
+            "epochs_after": 88,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 11,
+          "metrics": {
+            "rmse": 265.5076482849041,
+            "mae": 212.40435197992872
+          },
+          "loss": 0.06656493005513961,
+          "steps": 4895,
+          "update": {
+            "steps_before": 4840,
+            "steps_after": 4895,
+            "epochs_before": 88,
+            "epochs_after": 89,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 12,
+          "metrics": {
+            "rmse": 256.8964490859792,
+            "mae": 201.74811701423286
+          },
+          "loss": 0.06575607890526287,
+          "steps": 4950,
+          "update": {
+            "steps_before": 4895,
+            "steps_after": 4950,
+            "epochs_before": 89,
+            "epochs_after": 90,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 233.6174820290013,
+              "mae": 142.54173004930706,
+              "bias": 127.80698214573012
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 283.1095773350834,
+              "mae": 187.0285541799946,
+              "bias": 157.10525009306556
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 251.7195631609125,
+              "mae": 209.67488121519082,
+              "bias": -161.42343982619113
+            }
+          ]
+        },
+        {
+          "epoch": 13,
+          "metrics": {
+            "rmse": 261.5389981599563,
+            "mae": 209.6555663182339
+          },
+          "loss": 0.06545453857477718,
+          "steps": 5005,
+          "update": {
+            "steps_before": 4950,
+            "steps_after": 5005,
+            "epochs_before": 90,
+            "epochs_after": 91,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 234.8384542869934,
+              "mae": 154.1145343344675,
+              "bias": 142.91309144289482
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 258.1035211446673,
+              "mae": 171.83107471555894,
+              "bias": 109.597639864605
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 264.21077281267804,
+              "mae": 222.97311526213093,
+              "bias": -186.1713441730509
+            }
+          ]
+        },
+        {
+          "epoch": 14,
+          "metrics": {
+            "rmse": 243.32504640545946,
+            "mae": 192.93555988419072
+          },
+          "loss": 0.06878850132058176,
+          "steps": 5060,
+          "update": {
+            "steps_before": 5005,
+            "steps_after": 5060,
+            "epochs_before": 91,
+            "epochs_after": 92,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 240.6271999340026,
+              "mae": 161.53746116790555,
+              "bias": 150.03706625103186
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 269.0252125342736,
+              "mae": 184.6344170497199,
+              "bias": 152.85291797492746
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 236.80729808767916,
+              "mae": 197.2605047389548,
+              "bias": -142.20201946184096
+            }
+          ]
+        },
+        {
+          "epoch": 15,
+          "metrics": {
+            "rmse": 265.71511767033223,
+            "mae": 214.15074453446636
+          },
+          "loss": 0.06577406721644373,
+          "steps": 5115,
+          "update": {
+            "steps_before": 5060,
+            "steps_after": 5115,
+            "epochs_before": 92,
+            "epochs_after": 93,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 16,
+          "metrics": {
+            "rmse": 261.0113275080606,
+            "mae": 208.20778159833677
+          },
+          "loss": 0.06776979289804944,
+          "steps": 5170,
+          "update": {
+            "steps_before": 5115,
+            "steps_after": 5170,
+            "epochs_before": 93,
+            "epochs_after": 94,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 256.9548356110411,
+              "mae": 173.4196332298377,
+              "bias": 166.26845773298635
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 289.13327292593056,
+              "mae": 194.02200622858675,
+              "bias": 143.51283947740552
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 253.9516533061288,
+              "mae": 214.22132925424918,
+              "bias": -170.87633592821493
+            }
+          ]
+        },
+        {
+          "epoch": 17,
+          "metrics": {
+            "rmse": 264.644124295202,
+            "mae": 212.05616336559441
+          },
+          "loss": 0.06838423081801198,
+          "steps": 5225,
+          "update": {
+            "steps_before": 5170,
+            "steps_after": 5225,
+            "epochs_before": 94,
+            "epochs_after": 95,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 18,
+          "metrics": {
+            "rmse": 259.6467294737074,
+            "mae": 206.04075886736916
+          },
+          "loss": 0.06812235916100758,
+          "steps": 5280,
+          "update": {
+            "steps_before": 5225,
+            "steps_after": 5280,
+            "epochs_before": 95,
+            "epochs_after": 96,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 237.2672827219033,
+              "mae": 140.86213357718466,
+              "bias": 126.62483949950958
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 267.93666569215026,
+              "mae": 177.73646715504464,
+              "bias": 128.27287768114076
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 259.1469104127178,
+              "mae": 217.73035946880742,
+              "bias": -176.20189249312295
+            }
+          ]
+        },
+        {
+          "epoch": 19,
+          "metrics": {
+            "rmse": 244.02848068352867,
+            "mae": 191.28217105003714
+          },
+          "loss": 0.06600251565413558,
+          "steps": 5335,
+          "update": {
+            "steps_before": 5280,
+            "steps_after": 5335,
+            "epochs_before": 96,
+            "epochs_after": 97,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 259.25291399672324,
+              "mae": 157.82682037773515,
+              "bias": 141.752261432318
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 279.48939645031635,
+              "mae": 191.00365271503213,
+              "bias": 162.61802084868953
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 233.33277377758193,
+              "mae": 193.79256770077944,
+              "bias": -134.6106073587079
+            }
+          ]
+        },
+        {
+          "epoch": 20,
+          "metrics": {
+            "rmse": 241.75976385917494,
+            "mae": 190.0721634662854
+          },
+          "loss": 0.06645746698057153,
+          "steps": 5390,
+          "update": {
+            "steps_before": 5335,
+            "steps_after": 5390,
+            "epochs_before": 97,
+            "epochs_after": 98,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 244.7000775197524,
+              "mae": 164.3110308093736,
+              "bias": 156.83214740022396
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 273.39468541145914,
+              "mae": 180.4836741826674,
+              "bias": 157.4252214788385
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 233.13579769820606,
+              "mae": 194.30088716611397,
+              "bias": -139.5302177795828
+            }
+          ]
+        },
+        {
+          "epoch": 21,
+          "metrics": {
+            "rmse": 260.0845202022606,
+            "mae": 205.55876630354675
+          },
+          "loss": 0.06857151571343092,
+          "steps": 5445,
+          "update": {
+            "steps_before": 5390,
+            "steps_after": 5445,
+            "epochs_before": 98,
+            "epochs_after": 99,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 229.56340927074964,
+              "mae": 142.10829880599513,
+              "bias": 129.5355249895925
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 269.0303313005845,
+              "mae": 171.97312111540066,
+              "bias": 131.7288436256151
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 259.95326373073186,
+              "mae": 218.41560678704275,
+              "bias": -179.3532635988036
+            }
+          ]
+        },
+        {
+          "epoch": 22,
+          "metrics": {
+            "rmse": 249.81141468993383,
+            "mae": 195.86349720769115
+          },
+          "loss": 0.0653815731515197,
+          "steps": 5500,
+          "update": {
+            "steps_before": 5445,
+            "steps_after": 5500,
+            "epochs_before": 99,
+            "epochs_after": 100,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 245.56982402862886,
+              "mae": 153.3875147553695,
+              "bias": 141.28186479817504
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 286.1571743249745,
+              "mae": 186.8510714496082,
+              "bias": 158.63311630807453
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 240.39232487565212,
+              "mae": 201.1713019208684,
+              "bias": -148.0652374188969
+            }
+          ]
+        },
+        {
+          "epoch": 23,
+          "metrics": {
+            "rmse": 250.37745625549363,
+            "mae": 196.62726250179088
+          },
+          "loss": 0.06580329881874195,
+          "steps": 5555,
+          "update": {
+            "steps_before": 5500,
+            "steps_after": 5555,
+            "epochs_before": 100,
+            "epochs_after": 101,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 249.2263065286951,
+              "mae": 159.8241881905377,
+              "bias": 149.05093498915545
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 284.5984189861165,
+              "mae": 188.41156180231758,
+              "bias": 163.03190557761928
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 241.34500417882714,
+              "mae": 201.32583748545045,
+              "bias": -150.05341213027768
+            }
+          ]
+        },
+        {
+          "epoch": 24,
+          "metrics": {
+            "rmse": 245.9041058481203,
+            "mae": 192.09505625112723
+          },
+          "loss": 0.06655851790431103,
+          "steps": 5610,
+          "update": {
+            "steps_before": 5555,
+            "steps_after": 5610,
+            "epochs_before": 101,
+            "epochs_after": 102,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 247.4500065184998,
+              "mae": 146.90502736790805,
+              "bias": 131.19176134707396
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 276.3137070026063,
+              "mae": 184.26529016980137,
+              "bias": 161.21862638909224
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 237.74791033290114,
+              "mae": 197.31135115184387,
+              "bias": -142.7207145124354
+            }
+          ]
+        },
+        {
+          "epoch": 25,
+          "metrics": {
+            "rmse": 251.6609681597023,
+            "mae": 198.8981596507739
+          },
+          "loss": 0.06670547343350819,
+          "steps": 5665,
+          "update": {
+            "steps_before": 5610,
+            "steps_after": 5665,
+            "epochs_before": 102,
+            "epochs_after": 103,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 254.35052485963544,
+              "mae": 162.01145825137488,
+              "bias": 153.15649843430768
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 279.3393820256421,
+              "mae": 188.0091598743908,
+              "bias": 158.67628377464325
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 244.20190421500806,
+              "mae": 204.25752476880814,
+              "bias": -157.15082892448675
+            }
+          ]
+        },
+        {
+          "epoch": 26,
+          "metrics": {
+            "rmse": 241.8773663073167,
+            "mae": 189.24120374682371
+          },
+          "loss": 0.06674491037250306,
+          "steps": 5720,
+          "update": {
+            "steps_before": 5665,
+            "steps_after": 5720,
+            "epochs_before": 103,
+            "epochs_after": 104,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 262.74249013657766,
+              "mae": 177.7741220716468,
+              "bias": 170.8305366143998
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 281.7117387702245,
+              "mae": 188.75195520349146,
+              "bias": 174.7819612510932
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 229.40851051594578,
+              "mae": 190.19809867720923,
+              "bias": -133.37287004218686
+            }
+          ]
+        },
+        {
+          "epoch": 27,
+          "metrics": {
+            "rmse": 245.24343922018392,
+            "mae": 193.7597006327351
+          },
+          "loss": 0.06631200361379742,
+          "steps": 5775,
+          "update": {
+            "steps_before": 5720,
+            "steps_after": 5775,
+            "epochs_before": 104,
+            "epochs_after": 105,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 236.21699131274343,
+              "mae": 147.43645793409723,
+              "bias": 134.07576256941533
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 263.93393812560447,
+              "mae": 173.43957872217385,
+              "bias": 138.5161934846724
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 241.10360202166075,
+              "mae": 202.1175810150494,
+              "bias": -152.82457811323584
+            }
+          ]
+        },
+        {
+          "epoch": 28,
+          "metrics": {
+            "rmse": 250.81645805111015,
+            "mae": 194.74113997719076
+          },
+          "loss": 0.06575464630621575,
+          "steps": 5830,
+          "update": {
+            "steps_before": 5775,
+            "steps_after": 5830,
+            "epochs_before": 105,
+            "epochs_after": 106,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 216.65984634694945,
+              "mae": 136.2847188325963,
+              "bias": 124.17390638130539
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 279.934288921882,
+              "mae": 177.92215945863822,
+              "bias": 158.13165056539822
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 245.53973639094812,
+              "mae": 203.12730095696753,
+              "bias": -151.57401044113132
+            }
+          ]
+        },
+        {
+          "epoch": 29,
+          "metrics": {
+            "rmse": 242.65383579432955,
+            "mae": 190.3816813298629
+          },
+          "loss": 0.06721177546761763,
+          "steps": 5885,
+          "update": {
+            "steps_before": 5830,
+            "steps_after": 5885,
+            "epochs_before": 106,
+            "epochs_after": 107,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 230.66412657796042,
+              "mae": 155.3758085896964,
+              "bias": 146.261970058778
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 269.7122470337694,
+              "mae": 175.71773166283367,
+              "bias": 149.18078070562302
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 236.43165349537153,
+              "mae": 196.5282264326483,
+              "bias": -139.49310738563008
+            }
+          ]
+        },
+        {
+          "epoch": 30,
+          "metrics": {
+            "rmse": 242.49505099113114,
+            "mae": 190.4656711671379
+          },
+          "loss": 0.06544387551809075,
+          "steps": 5940,
+          "update": {
+            "steps_before": 5885,
+            "steps_after": 5940,
+            "epochs_before": 107,
+            "epochs_after": 108,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 251.32694510592802,
+              "mae": 167.92674692302307,
+              "bias": 159.7497470640724
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 273.6637537824843,
+              "mae": 182.8474360694593,
+              "bias": 156.42657026480316
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 233.5499028908664,
+              "mae": 193.97666748203463,
+              "bias": -131.8758860190282
+            }
+          ]
+        },
+        {
+          "epoch": 31,
+          "metrics": {
+            "rmse": 251.40486076036552,
+            "mae": 199.10535365089177
+          },
+          "loss": 0.06724760854325357,
+          "steps": 5995,
+          "update": {
+            "steps_before": 5940,
+            "steps_after": 5995,
+            "epochs_before": 108,
+            "epochs_after": 109,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 220.84700916958514,
+              "mae": 149.04891888640321,
+              "bias": 142.0298060066724
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 265.64360019358656,
+              "mae": 168.26003752133764,
+              "bias": 115.98704879666109
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 249.90973729818327,
+              "mae": 210.31334977767227,
+              "bias": -169.3111705405282
+            }
+          ]
+        },
+        {
+          "epoch": 32,
+          "metrics": {
+            "rmse": 245.0129421251774,
+            "mae": 191.44572768146529
+          },
+          "loss": 0.06631888187638134,
+          "steps": 6050,
+          "update": {
+            "steps_before": 5995,
+            "steps_after": 6050,
+            "epochs_before": 109,
+            "epochs_after": 110,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 255.1253857295265,
+              "mae": 166.92081572471736,
+              "bias": 158.4184644773694
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 282.8980637588083,
+              "mae": 187.44816291778474,
+              "bias": 169.39040067682362
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 234.0175013791037,
+              "mae": 194.21500320599114,
+              "bias": -136.26116062013406
+            }
+          ]
+        },
+        {
+          "epoch": 33,
+          "metrics": {
+            "rmse": 240.2155173375335,
+            "mae": 188.18294224434828
+          },
+          "loss": 0.06401990127656795,
+          "steps": 6105,
+          "update": {
+            "steps_before": 6050,
+            "steps_after": 6105,
+            "epochs_before": 110,
+            "epochs_after": 111,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 230.91687401329602,
+              "mae": 148.92372834802472,
+              "bias": 136.5806192064811
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 271.203424974558,
+              "mae": 175.24167515166937,
+              "bias": 144.78819693817394
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 232.68476188524622,
+              "mae": 194.21809312760882,
+              "bias": -135.43971773610232
+            }
+          ]
+        },
+        {
+          "epoch": 34,
+          "metrics": {
+            "rmse": 255.97153551827472,
+            "mae": 205.44669429769232
+          },
+          "loss": 0.06533336421579539,
+          "steps": 6160,
+          "update": {
+            "steps_before": 6105,
+            "steps_after": 6160,
+            "epochs_before": 111,
+            "epochs_after": 112,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 259.55194933223555,
+              "mae": 198.89707930897964,
+              "bias": 190.7795402209836
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 276.5786050373571,
+              "mae": 184.22887734070088,
+              "bias": 129.2365721303912
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 250.39789193495386,
+              "mae": 211.12100598099815,
+              "bias": -166.88659662824676
+            }
+          ]
+        },
+        {
+          "epoch": 35,
+          "metrics": {
+            "rmse": 247.9999439286022,
+            "mae": 197.16216849978764
+          },
+          "loss": 0.06665683463298254,
+          "steps": 6215,
+          "update": {
+            "steps_before": 6160,
+            "steps_after": 6215,
+            "epochs_before": 112,
+            "epochs_after": 113,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 250.14245372631547,
+              "mae": 183.29964282240292,
+              "bias": 176.65448153208033
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 280.961566263937,
+              "mae": 185.45721306234782,
+              "bias": 136.03939929802888
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 239.07354868806897,
+              "mae": 201.04063081099486,
+              "bias": -151.45541650538095
+            }
+          ]
+        },
+        {
+          "epoch": 36,
+          "metrics": {
+            "rmse": 240.2350559086527,
+            "mae": 187.44527794649701
+          },
+          "loss": 0.06632699022110161,
+          "steps": 6270,
+          "update": {
+            "steps_before": 6215,
+            "steps_after": 6270,
+            "epochs_before": 113,
+            "epochs_after": 114,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 239.54338767338393,
+              "mae": 151.20465525005167,
+              "bias": 138.4934403879763
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 281.31747781924105,
+              "mae": 185.03360708573578,
+              "bias": 158.67167964224973
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 229.1064506360262,
+              "mae": 190.68139978270338,
+              "bias": -130.6348499262201
+            }
+          ]
+        },
+        {
+          "epoch": 37,
+          "metrics": {
+            "rmse": 246.04249099450914,
+            "mae": 193.46629351064897
+          },
+          "loss": 0.06704534381155292,
+          "steps": 6325,
+          "update": {
+            "steps_before": 6270,
+            "steps_after": 6325,
+            "epochs_before": 114,
+            "epochs_after": 115,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 227.3375911815521,
+              "mae": 141.40707941476262,
+              "bias": 130.30356586906626
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 262.09338535432397,
+              "mae": 168.1038669848748,
+              "bias": 130.31601346231454
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 243.28147803136588,
+              "mae": 203.4777409101458,
+              "bias": -155.5132345108373
+            }
+          ]
+        },
+        {
+          "epoch": 38,
+          "metrics": {
+            "rmse": 253.9966977844876,
+            "mae": 201.42160577707347
+          },
+          "loss": 0.06720102110147928,
+          "steps": 6380,
+          "update": {
+            "steps_before": 6325,
+            "steps_after": 6380,
+            "epochs_before": 115,
+            "epochs_after": 116,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 252.90322293665153,
+              "mae": 152.0528467605346,
+              "bias": 140.58568283383542
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 265.3695661131074,
+              "mae": 176.9117031202423,
+              "bias": 134.0836396225819
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 251.21355324565644,
+              "mae": 211.02787282375274,
+              "bias": -165.8335048429972
+            }
+          ]
+        },
+        {
+          "epoch": 39,
+          "metrics": {
+            "rmse": 243.08335057489364,
+            "mae": 192.87283928507824
+          },
+          "loss": 0.06770728695897485,
+          "steps": 6435,
+          "update": {
+            "steps_before": 6380,
+            "steps_after": 6435,
+            "epochs_before": 116,
+            "epochs_after": 117,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 243.79464120211694,
+              "mae": 169.58934941374935,
+              "bias": 160.25791939835142
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 266.25519155136357,
+              "mae": 180.10788460744226,
+              "bias": 151.469164479039
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 237.0102805010009,
+              "mae": 197.69860884352093,
+              "bias": -141.35505168074178
+            }
+          ]
+        },
+        {
+          "epoch": 40,
+          "metrics": {
+            "rmse": 249.55198375419292,
+            "mae": 199.4923778536899
+          },
+          "loss": 0.06696101158119362,
+          "steps": 6490,
+          "update": {
+            "steps_before": 6435,
+            "steps_after": 6490,
+            "epochs_before": 117,
+            "epochs_after": 118,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 235.6437941306153,
+              "mae": 175.0104054457121,
+              "bias": 166.89009602864036
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 265.7958060330791,
+              "mae": 176.44983624340944,
+              "bias": 143.23357273038275
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 246.41165972129167,
+              "mae": 206.92259482099715,
+              "bias": -161.1406984555547
+            }
+          ]
+        },
+        {
+          "epoch": 41,
+          "metrics": {
+            "rmse": 234.53179202976082,
+            "mae": 183.07465194391958
+          },
+          "loss": 0.06662505881771674,
+          "steps": 6545,
+          "update": {
+            "steps_before": 6490,
+            "steps_after": 6545,
+            "epochs_before": 118,
+            "epochs_after": 119,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 240.24332837283816,
+              "mae": 155.19789529544175,
+              "bias": 146.98096893285728
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 273.63784317934386,
+              "mae": 181.937194028449,
+              "bias": 160.97259633435735
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 223.473657010435,
+              "mae": 185.3881725388452,
+              "bias": -117.77014743962138
+            }
+          ]
+        },
+        {
+          "epoch": 42,
+          "metrics": {
+            "rmse": 237.0390666272266,
+            "mae": 185.38708919396174
+          },
+          "loss": 0.06717434125270665,
+          "steps": 6600,
+          "update": {
+            "steps_before": 6545,
+            "steps_after": 6600,
+            "epochs_before": 119,
+            "epochs_after": 120,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 245.27242026802023,
+              "mae": 150.2824440942314,
+              "bias": 137.72099111747707
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 266.7190152178505,
+              "mae": 175.88342116365803,
+              "bias": 148.3503107449133
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 228.55205990656808,
+              "mae": 190.2771020822896,
+              "bias": -131.2096193567097
+            }
+          ]
+        },
+        {
+          "epoch": 43,
+          "metrics": {
+            "rmse": 246.8411511213649,
+            "mae": 195.1607028601425
+          },
+          "loss": 0.06554319980007278,
+          "steps": 6655,
+          "update": {
+            "steps_before": 6600,
+            "steps_after": 6655,
+            "epochs_before": 120,
+            "epochs_after": 121,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 234.9143071128936,
+              "mae": 154.2372838474403,
+              "bias": 146.5652790020502
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 267.66829882258486,
+              "mae": 175.84537410292006,
+              "bias": 134.55494909191006
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 242.33390410216293,
+              "mae": 202.87833279768938,
+              "bias": -153.78371187798595
+            }
+          ]
+        },
+        {
+          "epoch": 44,
+          "metrics": {
+            "rmse": 238.74358537811725,
+            "mae": 186.13471104910923
+          },
+          "loss": 0.06636316728201855,
+          "steps": 6710,
+          "update": {
+            "steps_before": 6655,
+            "steps_after": 6710,
+            "epochs_before": 121,
+            "epochs_after": 122,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 238.9914627812966,
+              "mae": 153.19628979672692,
+              "bias": 143.39344374012165
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 267.0986473950492,
+              "mae": 174.99971423405069,
+              "bias": 149.32928823487106
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 231.25145981171616,
+              "mae": 191.26610208739007,
+              "bias": -128.30018360797925
+            }
+          ]
+        },
+        {
+          "epoch": 45,
+          "metrics": {
+            "rmse": 246.13847996059172,
+            "mae": 196.03129658692538
+          },
+          "loss": 0.06582010215219816,
+          "steps": 6765,
+          "update": {
+            "steps_before": 6710,
+            "steps_after": 6765,
+            "epochs_before": 122,
+            "epochs_after": 123,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 230.35813567297478,
+              "mae": 169.35785670761507,
+              "bias": 161.45257100509224
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 259.398053472417,
+              "mae": 173.07825870506107,
+              "bias": 138.12112922845603
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 243.9086863712136,
+              "mae": 203.5995679589171,
+              "bias": -153.08356799854192
+            }
+          ]
+        },
+        {
+          "epoch": 46,
+          "metrics": {
+            "rmse": 241.48221904320252,
+            "mae": 191.5588782167862
+          },
+          "loss": 0.06654961027846723,
+          "steps": 6820,
+          "update": {
+            "steps_before": 6765,
+            "steps_after": 6820,
+            "epochs_before": 123,
+            "epochs_after": 124,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 258.12267962877837,
+              "mae": 168.31288825296522,
+              "bias": 160.95363120488304
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 266.4078859155274,
+              "mae": 179.76460724012833,
+              "bias": 141.6800116737422
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 233.68032158740218,
+              "mae": 196.144191883468,
+              "bias": -145.3290240239944
+            }
+          ]
+        },
+        {
+          "epoch": 47,
+          "metrics": {
+            "rmse": 249.29463554807776,
+            "mae": 198.25895474496346
+          },
+          "loss": 0.06763778884543369,
+          "steps": 6875,
+          "update": {
+            "steps_before": 6820,
+            "steps_after": 6875,
+            "epochs_before": 124,
+            "epochs_after": 125,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 243.99038017842037,
+              "mae": 166.53589813740462,
+              "bias": 157.6979434960531
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 251.2045838796979,
+              "mae": 164.31906228231145,
+              "bias": 119.90717658302474
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 249.20816937396313,
+              "mae": 208.88649847561524,
+              "bias": -165.474896026245
+            }
+          ]
+        },
+        {
+          "epoch": 48,
+          "metrics": {
+            "rmse": 249.5675873964607,
+            "mae": 198.64326871514692
+          },
+          "loss": 0.0661451629810818,
+          "steps": 6930,
+          "update": {
+            "steps_before": 6875,
+            "steps_after": 6930,
+            "epochs_before": 125,
+            "epochs_after": 126,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 256.650339904139,
+              "mae": 169.87830265069812,
+              "bias": 162.77934834864192
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 270.77348575587916,
+              "mae": 183.49946325318933,
+              "bias": 144.99936428364052
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 243.5569202243423,
+              "mae": 204.45175313282706,
+              "bias": -152.07201426692805
+            }
+          ]
+        },
+        {
+          "epoch": 49,
+          "metrics": {
+            "rmse": 245.3911967974486,
+            "mae": 195.4422391851
+          },
+          "loss": 0.06559356426749753,
+          "steps": 6985,
+          "update": {
+            "steps_before": 6930,
+            "steps_after": 6985,
+            "epochs_before": 126,
+            "epochs_after": 127,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 277.81788330838145,
+              "mae": 213.88038497653696,
+              "bias": 205.56371808221132
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 284.2941433901179,
+              "mae": 196.11363245062557,
+              "bias": 167.17350850764237
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 232.23244147865265,
+              "mae": 193.93186064707203,
+              "bias": -135.08770599119407
+            }
+          ]
+        },
+        {
+          "epoch": 50,
+          "metrics": {
+            "rmse": 263.09592941053444,
+            "mae": 208.47909584143255
+          },
+          "loss": 0.06613180501967111,
+          "steps": 7040,
+          "update": {
+            "steps_before": 6985,
+            "steps_after": 7040,
+            "epochs_before": 127,
+            "epochs_after": 128,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 258.15455184844564,
+              "mae": 173.87689349687778,
+              "bias": 166.6510870452649
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 283.2098956988831,
+              "mae": 187.26568358084486,
+              "bias": 147.9980052289247
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 258.29529361920345,
+              "mae": 216.20012366195607,
+              "bias": -174.16479526560076
+            }
+          ]
+        },
+        {
+          "epoch": 51,
+          "metrics": {
+            "rmse": 253.90663887607136,
+            "mae": 202.6396781447592
+          },
+          "loss": 0.06676905313712035,
+          "steps": 7095,
+          "update": {
+            "steps_before": 7040,
+            "steps_after": 7095,
+            "epochs_before": 128,
+            "epochs_after": 129,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 250.1014333277462,
+              "mae": 175.74470433135542,
+              "bias": 167.35760755716186
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 267.66785407420156,
+              "mae": 178.69641361934677,
+              "bias": 143.921998082947
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 250.70067172150848,
+              "mae": 210.46662563029702,
+              "bias": -167.2775674441635
+            }
+          ]
+        },
+        {
+          "epoch": 52,
+          "metrics": {
+            "rmse": 260.0032415464601,
+            "mae": 207.53626242242473
+          },
+          "loss": 0.06671337323491895,
+          "steps": 7150,
+          "update": {
+            "steps_before": 7095,
+            "steps_after": 7150,
+            "epochs_before": 129,
+            "epochs_after": 130,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 239.05846849628844,
+              "mae": 164.6229055033739,
+              "bias": 155.63305987810915
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 256.009494230803,
+              "mae": 167.5137487870043,
+              "bias": 121.00911966659503
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 262.42982017092083,
+              "mae": 220.4703020203234,
+              "bias": -182.35117667023638
+            }
+          ]
+        },
+        {
+          "epoch": 53,
+          "metrics": {
+            "rmse": 249.58580802436563,
+            "mae": 198.77801587852528
+          },
+          "loss": 0.0670303538855875,
+          "steps": 7205,
+          "update": {
+            "steps_before": 7150,
+            "steps_after": 7205,
+            "epochs_before": 130,
+            "epochs_after": 131,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 237.71313286758937,
+              "mae": 172.9014097704175,
+              "bias": 165.67484070258234
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 262.6620778335861,
+              "mae": 173.02834019740462,
+              "bias": 133.35334131791132
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 247.1335936667336,
+              "mae": 206.9730105257495,
+              "bias": -160.10070602883198
+            }
+          ]
+        },
+        {
+          "epoch": 54,
+          "metrics": {
+            "rmse": 248.85378746934666,
+            "mae": 196.9649670896662
+          },
+          "loss": 0.06720452452459784,
+          "steps": 7260,
+          "update": {
+            "steps_before": 7205,
+            "steps_after": 7260,
+            "epochs_before": 131,
+            "epochs_after": 132,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 232.60863517798083,
+              "mae": 151.01177737660447,
+              "bias": 139.8557989291398
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 268.0001345545844,
+              "mae": 176.06671063049774,
+              "bias": 129.85323299072715
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 245.10341212656596,
+              "mae": 205.43741815605185,
+              "bias": -156.8896170730376
+            }
+          ]
+        },
+        {
+          "epoch": 55,
+          "metrics": {
+            "rmse": 251.81195333915474,
+            "mae": 199.55931460909656
+          },
+          "loss": 0.06641540859336548,
+          "steps": 7315,
+          "update": {
+            "steps_before": 7260,
+            "steps_after": 7315,
+            "epochs_before": 132,
+            "epochs_after": 133,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 251.5817158708746,
+              "mae": 175.7670972420213,
+              "bias": 168.5120306107852
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 273.51451117939763,
+              "mae": 179.96135194606975,
+              "bias": 144.7388286591268
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 246.22277793344017,
+              "mae": 206.09561018680643,
+              "bias": -160.34185893972574
+            }
+          ]
+        },
+        {
+          "epoch": 56,
+          "metrics": {
+            "rmse": 250.35685789537467,
+            "mae": 194.9930850107537
+          },
+          "loss": 0.0667389219768097,
+          "steps": 7370,
+          "update": {
+            "steps_before": 7315,
+            "steps_after": 7370,
+            "epochs_before": 133,
+            "epochs_after": 134,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 213.2257136932283,
+              "mae": 141.8077861988109,
+              "bias": 133.37767867192917
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 276.9083306642502,
+              "mae": 171.34895011595245,
+              "bias": 135.8619579511697
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 245.98092196079799,
+              "mae": 204.6659287130211,
+              "bias": -154.2863145470082
+            }
+          ]
+        },
+        {
+          "epoch": 57,
+          "metrics": {
+            "rmse": 236.35286169581653,
+            "mae": 183.6824099680148
+          },
+          "loss": 0.06796043885885149,
+          "steps": 7425,
+          "update": {
+            "steps_before": 7370,
+            "steps_after": 7425,
+            "epochs_before": 134,
+            "epochs_after": 135,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 277.07442500061717,
+              "mae": 186.0854159935888,
+              "bias": 178.19568334044646
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 287.1778667848817,
+              "mae": 194.00632966230683,
+              "bias": 176.4623279016184
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 218.6780749605198,
+              "mae": 180.9786874366196,
+              "bias": -107.39984704765573
+            }
+          ]
+        }
+      ],
+      "search_complete": true,
+      "seconds": 1.2026582909747958,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": false,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 260.8575691431849,
+            "mae": 158.44365852821818,
+            "bias": 141.21785207660528
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 268.4130800251529,
+            "mae": 181.33335699608978,
+            "bias": 141.8352456806947
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 264.90536044358095,
+            "mae": 221.84451698688335,
+            "bias": -184.98417415281173
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 240.24332837283816,
+            "mae": 155.19789529544175,
+            "bias": 146.98096893285728
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 273.63784317934386,
+            "mae": 181.937194028449,
+            "bias": 160.97259633435735
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 223.473657010435,
+            "mae": 185.3881725388452,
+            "bias": -117.77014743962138
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 38,
+        "enforced": false,
+        "tolerance": null,
+        "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+      },
+      "plan": {
+        "aux_weight": 0,
+        "balance_power": 0,
+        "consistency_weight": 0,
+        "distill_weight": 0,
+        "dropout": 0.05,
+        "features": "raw_log_physics",
+        "freeze_backbone": 0,
+        "freeze_encoder": 0,
+        "group_mean_weight": 0,
+        "hidden": 24,
+        "huber_delta": 0,
+        "l2": 0.003,
+        "late_over_weight": 0,
+        "late_threshold": 30,
+        "learning_rate": 0.001,
+        "max_epochs": 64,
+        "migration_seed": 0,
+        "min_delta": 0.001,
+        "min_epochs": 12,
+        "mixup_alpha": 0,
+        "mixup_decay_epochs": 0,
+        "mixup_end_probability": 0,
+        "mixup_local_fraction": 0,
+        "mixup_probability": 0,
+        "noise": 0.03,
+        "pair_local_fraction": 0,
+        "pair_local_minutes": 0,
+        "pair_weight": 0,
+        "pair_wide_fraction": 0,
+        "pair_wide_minutes": 0,
+        "pair_wide_probability": 0,
+        "patience": 16,
+        "phase_isolated": 0,
+        "projected_tail_weight": 0,
+        "rbf_centers": 0,
+        "rbf_l2": 0.001,
+        "rbf_learning_rate": 0.003,
+        "saturation_weight": 0,
+        "strategy": "log_physics",
+        "tail_anchor_weight": 0,
+        "tail_mixup_scale": 1,
+        "training_seed": 43
+      },
+      "parent_sha256": "5732cee6afe34a53638d69ae4d02a551edf7d8cec40f22fc9c70b19b1821dd6a",
+      "selected_checkpoint": "output/recovery_v22_20261122/B/seed43/B0/round3/checkpoint.npz",
+      "selected_sha256": "648a81189e99b3c6f32d4c02c99e1449644e07711805e0e36e5591c0c07adcbf"
+    },
+    {
+      "parent": {
+        "rmse": 234.53179202976082,
+        "mae": 183.07465194391958
+      },
+      "selected": {
+        "rmse": 234.53179202976082,
+        "mae": 183.07465194391958
+      },
+      "best_epoch": 0,
+      "epochs": 16,
+      "migration_max_delta": 0.0,
+      "optimizer_preserved": true,
+      "trace": [
+        {
+          "epoch": 1,
+          "metrics": {
+            "rmse": 237.0390666272266,
+            "mae": 185.38708919396174
+          },
+          "loss": 0.06717434125270665,
+          "steps": 6600,
+          "update": {
+            "steps_before": 6545,
+            "steps_after": 6600,
+            "epochs_before": 119,
+            "epochs_after": 120,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 2,
+          "metrics": {
+            "rmse": 246.8411511213649,
+            "mae": 195.1607028601425
+          },
+          "loss": 0.06554319980007278,
+          "steps": 6655,
+          "update": {
+            "steps_before": 6600,
+            "steps_after": 6655,
+            "epochs_before": 120,
+            "epochs_after": 121,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 3,
+          "metrics": {
+            "rmse": 238.74358537811725,
+            "mae": 186.13471104910923
+          },
+          "loss": 0.06636316728201855,
+          "steps": 6710,
+          "update": {
+            "steps_before": 6655,
+            "steps_after": 6710,
+            "epochs_before": 121,
+            "epochs_after": 122,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 4,
+          "metrics": {
+            "rmse": 246.13847996059172,
+            "mae": 196.03129658692538
+          },
+          "loss": 0.06582010215219816,
+          "steps": 6765,
+          "update": {
+            "steps_before": 6710,
+            "steps_after": 6765,
+            "epochs_before": 122,
+            "epochs_after": 123,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 5,
+          "metrics": {
+            "rmse": 241.48221904320252,
+            "mae": 191.5588782167862
+          },
+          "loss": 0.06654961027846723,
+          "steps": 6820,
+          "update": {
+            "steps_before": 6765,
+            "steps_after": 6820,
+            "epochs_before": 123,
+            "epochs_after": 124,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 6,
+          "metrics": {
+            "rmse": 249.29463554807776,
+            "mae": 198.25895474496346
+          },
+          "loss": 0.06763778884543369,
+          "steps": 6875,
+          "update": {
+            "steps_before": 6820,
+            "steps_after": 6875,
+            "epochs_before": 124,
+            "epochs_after": 125,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 7,
+          "metrics": {
+            "rmse": 249.5675873964607,
+            "mae": 198.64326871514692
+          },
+          "loss": 0.0661451629810818,
+          "steps": 6930,
+          "update": {
+            "steps_before": 6875,
+            "steps_after": 6930,
+            "epochs_before": 125,
+            "epochs_after": 126,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 8,
+          "metrics": {
+            "rmse": 245.3911967974486,
+            "mae": 195.4422391851
+          },
+          "loss": 0.06559356426749753,
+          "steps": 6985,
+          "update": {
+            "steps_before": 6930,
+            "steps_after": 6985,
+            "epochs_before": 126,
+            "epochs_after": 127,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 9,
+          "metrics": {
+            "rmse": 263.09592941053444,
+            "mae": 208.47909584143255
+          },
+          "loss": 0.06613180501967111,
+          "steps": 7040,
+          "update": {
+            "steps_before": 6985,
+            "steps_after": 7040,
+            "epochs_before": 127,
+            "epochs_after": 128,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 10,
+          "metrics": {
+            "rmse": 253.90663887607136,
+            "mae": 202.6396781447592
+          },
+          "loss": 0.06676905313712035,
+          "steps": 7095,
+          "update": {
+            "steps_before": 7040,
+            "steps_after": 7095,
+            "epochs_before": 128,
+            "epochs_after": 129,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 11,
+          "metrics": {
+            "rmse": 260.0032415464601,
+            "mae": 207.53626242242473
+          },
+          "loss": 0.06671337323491895,
+          "steps": 7150,
+          "update": {
+            "steps_before": 7095,
+            "steps_after": 7150,
+            "epochs_before": 129,
+            "epochs_after": 130,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 12,
+          "metrics": {
+            "rmse": 249.58580802436563,
+            "mae": 198.77801587852528
+          },
+          "loss": 0.0670303538855875,
+          "steps": 7205,
+          "update": {
+            "steps_before": 7150,
+            "steps_after": 7205,
+            "epochs_before": 130,
+            "epochs_after": 131,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 13,
+          "metrics": {
+            "rmse": 248.85378746934666,
+            "mae": 196.9649670896662
+          },
+          "loss": 0.06720452452459784,
+          "steps": 7260,
+          "update": {
+            "steps_before": 7205,
+            "steps_after": 7260,
+            "epochs_before": 131,
+            "epochs_after": 132,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 14,
+          "metrics": {
+            "rmse": 251.81195333915474,
+            "mae": 199.55931460909656
+          },
+          "loss": 0.06641540859336548,
+          "steps": 7315,
+          "update": {
+            "steps_before": 7260,
+            "steps_after": 7315,
+            "epochs_before": 132,
+            "epochs_after": 133,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 15,
+          "metrics": {
+            "rmse": 250.35685789537467,
+            "mae": 194.9930850107537
+          },
+          "loss": 0.0667389219768097,
+          "steps": 7370,
+          "update": {
+            "steps_before": 7315,
+            "steps_after": 7370,
+            "epochs_before": 133,
+            "epochs_after": 134,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        },
+        {
+          "epoch": 16,
+          "metrics": {
+            "rmse": 236.35286169581653,
+            "mae": 183.6824099680148
+          },
+          "loss": 0.06796043885885149,
+          "steps": 7425,
+          "update": {
+            "steps_before": 7370,
+            "steps_after": 7425,
+            "epochs_before": 134,
+            "epochs_after": 135,
+            "inherited_parameter_tensors_changed": [
+              "w1",
+              "b1",
+              "w2",
+              "b2"
+            ]
+          },
+          "range_allowed": true,
+          "life_ranges": null
+        }
+      ],
+      "search_complete": true,
+      "seconds": 0.3166947499848902,
+      "group_source": "meta.bearing",
+      "grouped_augmentation_enabled": false,
+      "life_range_diagnostics": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 240.24332837283816,
+            "mae": 155.19789529544175,
+            "bias": 146.98096893285728
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 273.63784317934386,
+            "mae": 181.937194028449,
+            "bias": 160.97259633435735
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 223.473657010435,
+            "mae": 185.3881725388452,
+            "bias": -117.77014743962138
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 240.24332837283816,
+            "mae": 155.19789529544175,
+            "bias": 146.98096893285728
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 273.63784317934386,
+            "mae": 181.937194028449,
+            "bias": 160.97259633435735
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 223.473657010435,
+            "mae": 185.3881725388452,
+            "bias": -117.77014743962138
+          }
+        ],
+        "global_gain_with_range_regression_epochs": 0,
+        "enforced": false,
+        "tolerance": null,
+        "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+      },
+      "plan": {
+        "aux_weight": 0,
+        "balance_power": 0,
+        "consistency_weight": 0,
+        "distill_weight": 0,
+        "dropout": 0.05,
+        "features": "raw_log_physics",
+        "freeze_backbone": 0,
+        "freeze_encoder": 0,
+        "group_mean_weight": 0,
+        "hidden": 24,
+        "huber_delta": 0,
+        "l2": 0.003,
+        "late_over_weight": 0,
+        "late_threshold": 30,
+        "learning_rate": 0.001,
+        "max_epochs": 64,
+        "migration_seed": 0,
+        "min_delta": 0.001,
+        "min_epochs": 12,
+        "mixup_alpha": 0,
+        "mixup_decay_epochs": 0,
+        "mixup_end_probability": 0,
+        "mixup_local_fraction": 0,
+        "mixup_probability": 0,
+        "noise": 0.03,
+        "pair_local_fraction": 0,
+        "pair_local_minutes": 0,
+        "pair_weight": 0,
+        "pair_wide_fraction": 0,
+        "pair_wide_minutes": 0,
+        "pair_wide_probability": 0,
+        "patience": 16,
+        "phase_isolated": 0,
+        "projected_tail_weight": 0,
+        "rbf_centers": 0,
+        "rbf_l2": 0.001,
+        "rbf_learning_rate": 0.003,
+        "saturation_weight": 0,
+        "strategy": "log_physics",
+        "tail_anchor_weight": 0,
+        "tail_mixup_scale": 1,
+        "training_seed": 43
+      },
+      "parent_sha256": "648a81189e99b3c6f32d4c02c99e1449644e07711805e0e36e5591c0c07adcbf",
+      "selected_checkpoint": "output/recovery_v22_20261122/B/seed43/B0/round3/checkpoint.npz",
+      "selected_sha256": "648a81189e99b3c6f32d4c02c99e1449644e07711805e0e36e5591c0c07adcbf"
+    }
+  ],
+  "steps": 6545
+}

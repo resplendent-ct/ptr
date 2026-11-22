@@ -1,127 +1,42 @@
 {
   "sdk_version": "1.0.4",
   "protocol": "contest.harness.workspace.v2",
-  "package": "artifacts/contest-abc-updateguard-v7",
+  "package": "artifacts/contest-abc-platform-v21",
   "source": "vendor/contest-harness-sdk-1.0.4",
-  "image_tag": "ptr-harness:updateguard-abc-v7-sdk104",
-  "image_archive": "artifacts/ptr-harness-updateguard-abc-v7-sdk104.tar",
-  "image_sha256": "fd266432e0dae7b819f564fca91f4d0a8650a4529d5ffe20f6a77e6383dbf97f",
-  "source_archive": "output/platform_updateguard_v7_20261119/github-upload/ptr-updateguard-v7-source.zip",
-  "source_sha256": "8ab8a6a24993bd94713b811dc9ba4903758311fa0c109f034de0b859b55b131b",
-  "source_url": "https://github.com/resplendent-ct/ptr/tree/main/updateguard-20261119-v7",
-  "source_commit": "f37f5f22c5b6d318e6de48ef8eb68b590b02ce5e",
-  "status": "v5_preflight_noncompliant_reported_by_user",
-  "platform_version": 5,
-  "platform_image_number": 5,
+  "image_tag": "ptr-harness:platform-margin-v21-sdk104",
+  "image_archive": "artifacts/ptr-harness-platform-margin-v21-sdk104.tar",
+  "image_sha256": "b2053f62256630a3742395404ec99cdc0c3c4dc422a076f346dbe247ea1b5c48",
+  "source_url": "https://github.com/resplendent-ct/ptr/tree/87107672d074cdc1e8afc795674e58eaa564ebbc/artifacts/contest-abc-platform-v21",
+  "source_commit": "87107672d074cdc1e8afc795674e58eaa564ebbc",
+  "status": "v6_validated_trial_preparing",
+  "platform_version": 6,
+  "platform_image_number": 6,
+  "platform_image_id": "f96bc70d428792eb120381969cd6cf41",
   "platform_version_saved": true,
   "validation": "passed",
-  "platform_compliance_review": "noncompliant_reported_by_user",
+  "platform_compliance_review": "pending",
   "new_trial_launches": 1,
   "formal_evaluation_started": false,
-  "user_forbids_trial_usage": true,
-  "submission_receipt": "output/platform_updateguard_v7_20261119/submission_receipt.json",
-  "extended_verification": "output/platform_updateguard_v7_20261119/local-acceptance.json",
-  "prior_v3_status": "PREFLIGHT_NONCOMPLIANT",
-  "prior_v3_failure": "A/B candidate omitted dependency needed for independent prediction",
-  "platform_image_id": "32f45a1576f9c7d80fed7e9e2df3f951",
-  "user_trial_authorization": "Exactly one v5 full trial, authorized after successful upload and validation; no automatic retry or formal evaluation.",
-  "cloud_verification": "output/platform_updateguard_v7_20261119/cloud-acceptance.json",
-  "trial_status": "PREFLIGHT_NONCOMPLIANT_reported_by_user",
-  "trial_created_at": "2026-11-19T11:53:23+08:00",
-  "trial_count": 4,
+  "submission_receipt": "output/platform_margin_v21_20261121/submission-receipt.json",
+  "extended_verification": "output/platform_margin_v21_20261121/linux-verification.json",
+  "trial_status": "preparing",
+  "trial_created_at": "2026-11-21T21:41:11+08:00",
+  "trial_count": 5,
   "formal_count": 0,
   "budget_total_cny": 50,
   "budget_reset": false,
-  "updated_at": "2026-11-19T15:56:05.956288+08:00",
-  "latest_diagnostic_source": "output/platform_pathfix_v8_20261119/user-diagnostic.json",
-  "local_draft": {
-    "package": "artifacts/contest-abc-experts-v12",
-    "status": "AB_features_locally_verified_swanlab_uploaded_not_submitted",
-    "verification": "output/continuation_a_v12_20261120/verification-summary.json",
-    "report": "output/continuation_a_v12_20261120/verification-report.html",
-    "source_archive": "artifacts/contest-abc-experts-v12-source.zip",
-    "source_sha256": "05029e599cb1ac5ded79cd1b0ebcb21fcfe60a3e537737855515273327ab8441",
-    "test_image_tag": "ptr-harness:experts-abc-v12-sdk104",
-    "test_image_id": "sha256:316565cbd440e786537af5ae463f03e013023d1222949f32c3dfd0e0a84fbfd9",
-    "metrics": {
-      "A": {
-        "macro_f1": 0.971671744074722,
-        "accuracy": 0.9871382636655949
-      },
-      "B": {
-        "rmse": 198.7833400523077,
-        "mae": 161.00617376606502
-      }
-    },
-    "uploaded": false,
-    "submitted": false,
-    "github": {
-      "status": "not_uploaded"
-    },
-    "swanlab": {
-      "status": "uploaded_and_readback_verified",
-      "receipt": "output/continuation_a_v12_20261120/swanlab/verification.json"
-    }
-  },
+  "updated_at": "2026-11-21T21:43:24.314176+08:00",
+  "user_trial_authorization": "User explicitly authorized credential submission and exactly one v21 trial; consumed. No automatic additional trial or formal evaluation.",
   "additional_trial_authorized": false,
-  "prior_local_drafts": [
-    {
-      "package": "artifacts/contest-abc-parentfix-v9",
-      "status": "F1_fixed_and_locally_verified_not_submitted",
-      "verification": "output/platform_parentfix_v9_20261119/verification-summary.json",
-      "usage_audit": "output/platform_usage_audit_20261119/audit-summary.json",
-      "finding_closure": "output/platform_parentfix_v9_20261119/finding-closure.json",
-      "unresolved": [
-        "U1",
-        "U2",
-        "U3"
-      ],
-      "uploaded": false,
-      "submitted": false,
-      "github": {
-        "status": "uploaded_and_verified",
-        "checked_at": "2026-11-19T16:26:48.467295+08:00",
-        "repository_url": "https://github.com/resplendent-ct/ptr",
-        "commit": "8e5a5f5931856eb0d055d89a8250d256fc2c39a4",
-        "release_url": "https://github.com/resplendent-ct/ptr/releases/tag/parentfix-20261119-v9",
-        "release_tag": "parentfix-20261119-v9",
-        "private": true,
-        "receipt": "output/platform_parentfix_v9_20261119/github-upload-receipt.json"
-      }
-    },
-    {
-      "package": "artifacts/contest-abc-adaptive-v10",
-      "status": "AB_policy_locally_verified_not_submitted",
-      "verification": "output/continuation_ab_v10_20261120/verification-summary.json",
-      "report": "output/continuation_ab_v10_20261120/verification-report.html",
-      "source_archive": "artifacts/contest-abc-adaptive-v10-source.zip",
-      "source_sha256": "ce682d0ec6cb94994df1c2fc8543203e3acd5529ee624e206dca183ae1bed9ff",
-      "test_image_tag": "ptr-harness:adaptive-abc-v10-sdk104",
-      "test_image_id": "sha256:748658ea9221e63c73604c852fe6b048b4079884b34677b1bf6e7d590d0b120e",
-      "unresolved": [
-        "U1",
-        "U2",
-        "U3"
-      ],
-      "uploaded": false,
-      "submitted": false,
-      "github": {
-        "status": "not_uploaded"
-      }
-    },
-    {
-      "package": "artifacts/contest-abc-feature-v11",
-      "status": "locally_verified_swanlab_uploaded_not_submitted",
-      "verification": "tmp/continuation_ab_v11_state.json",
-      "swanlab": "output/continuation_ab_v11_20261120/swanlab/verification.json",
-      "submitted": false,
-      "github": {
-        "status": "not_uploaded"
-      }
-    }
-  ],
-  "prior_additional_trial_authorization": false,
-  "latest_user_instruction": "2026-11-21: prioritize A training, smaller C optimization; keep B; find additional labeled training sources; SwanLab/GitHub synchronization remains authorized; no platform submission.",
+  "latest_user_instruction": "2026-11-21: submit the prepared v21 and start exactly one trial; completed.",
+  "previous_current_snapshot": "output/platform_margin_v21_20261121/prior-contest-current.json",
+  "local_development_metrics": {
+    "macro_f1": 0.8764484476178079,
+    "accuracy": 0.9057492931196984
+  },
+  "development_scope": "Pooled Batch3-6, reused for selection, not platform hidden test",
+  "sealed_test_scored": false,
+  "report": "output/pdf/ptr-v21-harness-report.pdf",
   "research_draft": {
     "version": "continuation-v17",
     "source_paths": [
@@ -177,12 +92,24 @@
       "external_scored": false,
       "audit_scored": false
     },
-    "github_status": "source_package_included_in_continuation-20261121-v17",
+    "github_status": "uploaded_and_verified",
     "swanlab_status": "uploaded_and_readback_verified",
     "production_promoted": false,
     "platform_submitted": false,
     "external_scored": false,
-    "audit_scored": false
+    "audit_scored": false,
+    "github": {
+      "status": "uploaded_and_verified",
+      "commit": "69c41b4633999f99a9fee8cb48ef67931da61f1d",
+      "private": true,
+      "files_verified": 169,
+      "report_url": "https://github.com/resplendent-ct/ptr/blob/69c41b4633999f99a9fee8cb48ef67931da61f1d/output/continuation_fusion_v17_20261121/REPORT.md",
+      "source_url": "https://github.com/resplendent-ct/ptr/tree/69c41b4633999f99a9fee8cb48ef67931da61f1d/artifacts/contest-abc-fusion-v17",
+      "checked_at": "2026-11-21T05:38:06.667176+00:00",
+      "raw_data_uploaded": false,
+      "new_weights_uploaded": false,
+      "platform_submitted": false
+    }
   },
   "prior_research_drafts": [
     {
@@ -307,5 +234,21 @@
         }
       }
     }
-  ]
+  ],
+  "A_generalization_research": {
+    "version": "v19",
+    "report": "output/A_generalization_v19_20261121/README.md",
+    "strict_candidate": {
+      "path": "output/A_generalization_v19_20261121/jobs/conservative-seed42/last.npz",
+      "sha256": "8faa957418fd15852d0abf5d938bb7e757bfec28f812b09af93d4fb72bddab2c"
+    },
+    "tradeoff_candidate": {
+      "path": "output/A_generalization_v19_20261121/jobs/balanced-seed42/last.npz",
+      "sha256": "f6fbc748620aa11a2efdf96f66dd1fa1398ae34d8ad90cec21f07403f4c59840"
+    },
+    "production_promoted": false,
+    "platform_submitted": false,
+    "target_accuracy": 0.9,
+    "target_met": false
+  }
 }
