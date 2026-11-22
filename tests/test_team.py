@@ -195,6 +195,10 @@ class TeamTest(unittest.TestCase):
                         self.req("POST", "/api/worker/" + endpoint, actor, json={}).status_code, 401
                     )
             zipdata = self.req("GET", self.base + "/export.zip").content
+            exported = [
+                json.loads(line) for line in self.req("GET", self.base + "/events.jsonl").text.splitlines()
+            ]
+            self.assertEqual((exported[-1]["event"], exported[-1]["actor"]), ("archive_exported", "alice"))
             with ZipFile(io.BytesIO(zipdata)) as archive:
                 for name in archive.namelist():
                     if not name.endswith(".png"):

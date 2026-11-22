@@ -212,10 +212,20 @@ def create_app(service=None, worker_key=None, background=True):
         from fastapi.responses import Response
 
         with s.tx() as db:
-            user(db, req)
+            actor = user(db, req)
             data = exports.snapshot(s, db, e)
         bundle, html = exports.render_bundle(data)
         if req.url.path.endswith(".zip"):
+            with s.tx() as db:
+                s.log(
+                    db,
+                    e,
+                    0,
+                    actor,
+                    "archive_exported",
+                    snapshot_head=data["events"][-1]["hash"],
+                    sha256=digest(bundle),
+                )
             return Response(
                 bundle,
                 media_type="application/zip",
