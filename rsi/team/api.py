@@ -90,4 +90,38 @@ def create_app(service=None,worker_key=None,background=True):
         with s.tx() as db:
             user(db,req)
             return {"head":s.verify(db)}
+    from .views import experiment, round_view, home
+
+    @app.middleware("http")
+    async def privacy(req, call_next):
+        response = await call_next(req)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        return response
+
+    @app.get("/api/home")
+    def dashboard(req:Request):
+        with s.tx() as db:
+            return home(db,user(db,req))
+
+    @app.get("/api/experiments/{e}")
+    def tree(e:str,req:Request):
+        with s.tx() as db:
+            user(db,req)
+            return experiment(s,db,e)
+
+    @app.get("/api/experiments/{e}/rounds/{k}")
+    def view(e:str,k:int,req:Request):
+        with s.tx() as db:
+            return round_view(s,db,e,k,user(db,req))
+
+    @app.post("/api/experiments/{e}/rounds/{k}/{action}")
+    def act(e:str,k:int,action:str,req:Request,body:dict):
+        operations={"decision":s.submit,"peek":s.peek,"reveal":s.reveal,"reopen":s.reopen,"vote":s.vote}
+        require(action in operations,"Unknown action")
+        with s.tx() as db:
+            actor=user(db,req)
+            s.tick(db)
+            return operations[action](db,e,k,actor,**body) or {"ok":True}
     return app

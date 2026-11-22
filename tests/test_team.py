@@ -70,3 +70,70 @@ class TeamTest(unittest.TestCase):
         self.assertEqual(self.req("POST",self.base,json={"import":True}).status_code,200)
         self.assertIsNone(self.job())
         self.assertIn("legacy_imported", self.req("GET",self.base+"/events.jsonl").text)
+
+    def window(self,**settings):
+        self.register(**settings)
+        self.complete(self.job())
+        return self.complete(self.job())
+
+    def act(self,action,actor="alice",k=1,**body):
+        return self.req("POST",f"{self.base}/rounds/{k}/{action}",actor,json=body)
+
+    def test_isolation_peek_and_concurrency(self):
+        receipt=self.window()
+        score=json.loads(Fernet(self.key).decrypt(receipt["result"]["cipher"]))["scores"][0]
+        plan={"changes":[{"path":"learning_rate","from":0.001,"to":0.0087654321}]}
+        self.assertEqual(self.act("decision",action_ignored=True).status_code,400)
+        def submit(actor,action,**extra):
+            return self.req("POST",self.base+"/rounds/1/decision",actor,json={"action":action,**extra})
+        self.assertEqual(submit("bob","rewrite",plan=plan).status_code,200)
+        for endpoint in ("/api/home",self.base,self.base+"/events.jsonl",self.base+"/rounds/1","/api/audit/verify"):
+            body=self.req("GET",endpoint).text
+            self.assertNotIn(str(score),body)
+            self.assertNotIn("0.0087654321",body)
+        self.assertEqual(self.act("reveal").status_code,409)
+        self.assertEqual(self.act("peek",kind="plan",target="bob").status_code,409)
+        self.assertEqual(self.act("peek",kind="plan",target="bob",confirm=True).json()["value"],plan)
+        self.assertEqual(self.act("peek",kind="score",target="A",confirm=True).json()["value"][0],score)
+        self.assertNotIn(str(score),self.req("GET",self.base+"/events.jsonl").text)
+        with concurrent.futures.ThreadPoolExecutor(2) as pool:
+            outcomes=list(pool.map(lambda n:submit(n,"skip").status_code,("alice","chen")))
+        self.assertEqual(outcomes,[200,200])
+        view=self.req("GET",self.base+"/rounds/1").json()
+        self.assertTrue(view["affected"])
+        self.assertEqual(view["state"],"DECISIONS_LOCKED")
+        self.assertEqual(len(view["plans"]),3)
+        for who in self.tokens.keys()-{"worker"}:
+            self.assertEqual(self.act("vote",who,choice="bob").status_code,200)
+        self.complete(self.job())
+        with concurrent.futures.ThreadPoolExecutor(2) as pool:
+            a,b=pool.map(lambda n:self.act("reveal",n).json(),("bob","chen"))
+        self.assertEqual(a,b)
+        self.assertTrue(a["verified"])
+        events=self.req("GET",self.base+"/events.jsonl").text
+        self.assertEqual(events.count('"event": "score_revealed"'),1)
+        self.assertEqual(events.count('"event": "peek"'),2)
+
+    def test_timeout_pause_and_audit_tamper(self):
+        self.window(window_seconds=3)
+        self.now+=4
+        self.s.maintain()
+        self.assertTrue(self.req("GET",self.base+"/rounds/1").json()["paused"])
+        self.assertEqual(self.act("reopen","chen").status_code,200)
+        with self.assertRaises(sqlite3.IntegrityError), self.s.tx() as db:
+            db.execute("UPDATE audit_log SET actor='tampered' WHERE id=1")
+        with self.s.tx() as db:
+            db.execute("DROP TRIGGER audit_no_update")
+            db.execute("UPDATE audit_log SET actor='tampered' WHERE id=1")
+        self.assertEqual(self.req("GET","/api/audit/verify").status_code,409)
+
+    def test_timeout_skip_and_commitment_tamper(self):
+        self.window(on_timeout="skip",window_seconds=3)
+        self.now+=4
+        self.s.maintain()
+        self.assertEqual(self.req("GET",self.base+"/rounds/1").json()["state"],"REVEALABLE")
+        with self.s.tx() as db:
+            db.execute("DROP TRIGGER seal_no_update")
+            db.execute("UPDATE sealed_scores SET commitment=?",("0"*64,))
+        self.assertEqual(self.act("reveal").status_code,409)
+        self.assertNotIn("score_revealed",self.req("GET",self.base+"/events.jsonl").text)

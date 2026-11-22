@@ -3,9 +3,10 @@ import math
 from rsi import planning
 from rsi.storage import digest,encoded
 from .store import Store,require,one,dump
+from .workflow import Workflow
 
 
-class Service(Store):
+class Service(Workflow, Store):
     def report(self,db,job,lease,result=None,error=None):
         r=self.lease(db,job,lease)
         fingerprint=digest(encoded([result,error]))
