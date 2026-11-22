@@ -91,6 +91,36 @@ def create_app(service=None,worker_key=None,background=True):
             user(db,req)
             return {"head":s.verify(db)}
     from .views import experiment, round_view, home
+    from pathlib import Path
+    from fastapi.responses import FileResponse, StreamingResponse
+
+    assets=Path(__file__).parent
+
+    @app.get("/")
+    def index():
+        return FileResponse(assets/"index.html")
+
+    @app.get("/assets/{name}")
+    def asset(name:str):
+        if name not in ("team.css","team.js"):
+            raise HTTPException(404)
+        return FileResponse(assets/name)
+
+    @app.get("/api/stream")
+    async def stream(req:Request):
+        with s.tx() as db:
+            user(db,req)
+        def revision():
+            with s.tx() as db:
+                return db.execute("SELECT coalesce(max(id),0) FROM audit_log").fetchone()[0]
+        async def frames():
+            previous=None
+            while not await req.is_disconnected():
+                current=await asyncio.to_thread(revision)
+                yield f"data: {current}\n\n" if current!=previous else ": heartbeat\n\n"
+                previous=current
+                await asyncio.sleep(2)
+        return StreamingResponse(frames(),media_type="text/event-stream",headers={"X-Accel-Buffering":"no"})
 
     @app.middleware("http")
     async def privacy(req, call_next):

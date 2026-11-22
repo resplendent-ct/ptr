@@ -67,6 +67,11 @@ class TeamTest(unittest.TestCase):
         self.assertEqual(self.req("GET","/api/audit/verify").status_code,200)
 
     def test_metadata_import(self):
+        self.assertIn("RSI",self.http.get("/").text)
+        self.assertEqual(self.http.get("/api/home").status_code,401)
+        self.assertEqual(self.http.get("/api/stream").status_code,401)
+        self.assertEqual(self.http.get("/assets/schema.sql").status_code,404)
+        self.assertEqual(self.http.get("/assets/team.js").status_code,200)
         self.assertEqual(self.req("POST",self.base,json={"import":True}).status_code,200)
         self.assertIsNone(self.job())
         self.assertIn("legacy_imported", self.req("GET",self.base+"/events.jsonl").text)
