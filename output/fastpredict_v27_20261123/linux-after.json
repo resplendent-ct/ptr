@@ -1,0 +1,48 @@
+{
+  "tag": "linux-after",
+  "scope": "Local public validation and fixed v26 selected checkpoints; no platform trial or remote call.",
+  "datasets": {
+    "A": {
+      "rows": 1244,
+      "probe_rows": 128,
+      "checkpoint_sha256": "54a7db3f833ff77fc580dffe8ef8eedc381bacc253fc6b95b78c62e5be065aca",
+      "load_seconds": 0.20352520800952334,
+      "first_prediction_seconds": 0.0340098750020843,
+      "probe_seconds": 0.18291233300988097,
+      "seconds_per_row": 0.001429002601639695,
+      "batch_seconds": 0.21967237599892542,
+      "stream_batch_max_delta": 5.262457136723242e-14,
+      "full_stream_seconds": 1.6964953749993583,
+      "full_stream_batch_max_delta": 6.372680161348399e-14,
+      "profile": "         13442 function calls in 0.031 seconds\n\n   Ordered by: cumulative time\n   List reduced from 137 to 18 due to restriction <18>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       16    0.000    0.000    0.031    0.002 /app/trial_a/model.py:256(predict)\n       16    0.002    0.000    0.010    0.001 /app/source_gas_pairs.py:83(predict)\n       96    0.005    0.000    0.008    0.000 /app/gas_experts.py:20(kernel)\n       16    0.001    0.000    0.007    0.000 /app/gas_experts.py:101(predict)\n       64    0.001    0.000    0.007    0.000 /app/gas_experts.py:25(features)\n       16    0.001    0.000    0.007    0.000 /app/gas_margin_heads.py:220(predict)\n       25    0.001    0.000    0.005    0.000 /app/source_gas_pairs.py:28(transform)\n       16    0.000    0.000    0.004    0.000 /app/gas_margin_heads.py:210(probabilities)\n       16    0.000    0.000    0.004    0.000 /app/gas_margin_heads.py:211(<dictcomp>)\n      871    0.004    0.000    0.004    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n       33    0.001    0.000    0.004    0.000 /app/gas_conditional_drift.py:8(raw)\n       32    0.000    0.000    0.004    0.000 /app/gas_margin_heads.py:18(features)\n      417    0.000    0.000    0.004    0.000 {method 'sum' of 'numpy.ndarray' objects}\n      417    0.000    0.000    0.003    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/_methods.py:49(_sum)\n       16    0.000    0.000    0.003    0.000 /app/gas_pair.py:121(predict)\n       16    0.000    0.000    0.003    0.000 /app/gas_conditional_drift.py:56(predict)\n       25    0.000    0.000    0.002    0.000 /app/source_gas_pairs.py:33(tree_logits)\n       25    0.001    0.000    0.002    0.000 /app/numeric_runtime.py:61(predict_forest)\n\n\n"
+    },
+    "B": {
+      "rows": 1679,
+      "probe_rows": 128,
+      "checkpoint_sha256": "65cd76d4d0cd2c517b01e826e3478440f61f5450923b0d412107d296f0046928",
+      "load_seconds": 0.03173208401130978,
+      "first_prediction_seconds": 0.005777833997854032,
+      "probe_seconds": 0.08056745800422505,
+      "seconds_per_row": 0.0006294332656580082,
+      "batch_seconds": 0.11318670900072902,
+      "stream_batch_max_delta": 9.526957001071423e-11,
+      "full_stream_seconds": 1.033792917005485,
+      "full_stream_batch_max_delta": 1.368789526168257e-10,
+      "profile": "         5406 function calls in 0.014 seconds\n\n   Ordered by: cumulative time\n   List reduced from 75 to 18 due to restriction <18>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       16    0.000    0.000    0.014    0.001 /app/harness_b_router_v17/model.py:213(predict)\n       16    0.000    0.000    0.005    0.000 /app/source_quantile_trees.py:74(combine)\n       48    0.001    0.000    0.004    0.000 /app/harness_b_router_v17/model.py:138(normalized)\n       16    0.000    0.000    0.004    0.000 /app/source_spectral_mix.py:52(combine)\n       16    0.000    0.000    0.004    0.000 /app/source_quantile_trees.py:52(predict_values)\n       16    0.003    0.000    0.004    0.000 /app/numeric_runtime.py:61(predict_forest)\n       16    0.001    0.000    0.003    0.000 /app/source_spectral_mix.py:38(heads)\n       16    0.001    0.000    0.003    0.000 /app/residual_branch.py:29(features)\n       48    0.002    0.000    0.003    0.000 /app/harness_b_router_v17/features.py:31(extra_features)\n       16    0.000    0.000    0.001    0.000 /usr/local/lib/python3.11/site-packages/numpy/lib/_twodim_base_impl.py:1054(triu_indices)\n      393    0.001    0.000    0.001    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n      208    0.000    0.000    0.001    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:2241(clip)\n      128    0.000    0.000    0.001    0.000 {method 'sum' of 'numpy.ndarray' objects}\n      208    0.000    0.000    0.001    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:51(_wrapfunc)\n      128    0.000    0.000    0.001    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/_methods.py:49(_sum)\n      208    0.000    0.000    0.001    0.000 {method 'clip' of 'numpy.ndarray' objects}\n       16    0.000    0.000    0.001    0.000 /app/source_spectral_mix.py:45(mixture)\n       16    0.000    0.000    0.001    0.000 /app/residual_branch.py:9(raw_features)\n\n\n"
+    },
+    "C": {
+      "rows": 23049,
+      "probe_rows": 128,
+      "checkpoint_sha256": "40f442b6e50c11a56e377f7b0154425c49b6f84060e0cbb7927b2d2794c422ed",
+      "load_seconds": 0.06986420899920631,
+      "first_prediction_seconds": 0.023381332997814752,
+      "probe_seconds": 0.0845242499926826,
+      "seconds_per_row": 0.0006603457030678328,
+      "batch_seconds": 1.9683352510037366,
+      "stream_batch_max_delta": 9.414691248821327e-14,
+      "full_stream_seconds": 13.947907756999484,
+      "full_stream_batch_max_delta": 1.7053025658242404e-13,
+      "profile": "         5429 function calls in 0.012 seconds\n\n   Ordered by: cumulative time\n   List reduced from 64 to 18 due to restriction <18>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       16    0.000    0.000    0.012    0.001 /app/harness_c_v6/model.py:196(predict)\n       16    0.000    0.000    0.010    0.001 /app/source_compensation.py:51(combine)\n       16    0.000    0.000    0.010    0.001 /app/source_compensation.py:30(outputs)\n       32    0.000    0.000    0.008    0.000 /app/source_quantile_trees.py:52(predict_values)\n       32    0.006    0.000    0.008    0.000 /app/numeric_runtime.py:61(predict_forest)\n       32    0.000    0.000    0.003    0.000 /app/harness_c_v6/model.py:121(normalized)\n       32    0.001    0.000    0.002    0.000 /app/harness_c_v6/features.py:31(extra_features)\n      484    0.000    0.000    0.001    0.000 {method 'any' of 'numpy.ndarray' objects}\n      484    0.000    0.000    0.001    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/_methods.py:57(_any)\n      580    0.001    0.000    0.001    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n      160    0.001    0.000    0.001    0.000 {built-in method numpy.asarray}\n       32    0.000    0.000    0.000    0.000 /app/harness_c_v6/features.py:6(distances)\n       16    0.000    0.000    0.000    0.000 /usr/local/lib/python3.11/site-packages/numpy/lib/_index_tricks_impl.py:344(__getitem__)\n       64    0.000    0.000    0.000    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/fromnumeric.py:2241(clip)\n       32    0.000    0.000    0.000    0.000 /usr/local/lib/python3.11/site-packages/numpy/lib/_stride_tricks_impl.py:367(broadcast_to)\n       32    0.000    0.000    0.000    0.000 /usr/local/lib/python3.11/site-packages/numpy/lib/_stride_tricks_impl.py:340(_broadcast_to)\n       16    0.000    0.000    0.000    0.000 /app/source_compensation.py:44(mixture)\n       16    0.000    0.000    0.000    0.000 /app/source_compensation.py:25(reference)\n\n\n"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "tag": "linux-before",
+  "scope": "Local public validation and fixed v26 selected checkpoints; no platform trial or remote call.",
+  "datasets": {
+    "A": {
+      "rows": 1244,
+      "probe_rows": 128,
+      "checkpoint_sha256": "54a7db3f833ff77fc580dffe8ef8eedc381bacc253fc6b95b78c62e5be065aca",
+      "load_seconds": 0.20927637501154095,
+      "first_prediction_seconds": 0.053905459004454315,
+      "probe_seconds": 3.8487629599985667,
+      "seconds_per_row": 0.030068460624988802,
+      "batch_seconds": 0.4933247089938959,
+      "stream_batch_max_delta": 5.262457136723242e-14,
+      "profile": "         25845 function calls in 0.483 seconds\n\n   Ordered by: cumulative time\n   List reduced from 134 to 18 due to restriction <18>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       16    0.001    0.000    0.483    0.030 /app/trial_a/model.py:254(predict)\n      696    0.408    0.001    0.408    0.001 {built-in method numpy.asarray}\n       64    0.002    0.000    0.182    0.003 /app/gas_experts.py:24(features)\n       16    0.002    0.000    0.137    0.009 /app/gas_experts.py:100(predict)\n       16    0.001    0.000    0.126    0.008 /app/gas_margin_heads.py:219(predict)\n       16    0.005    0.000    0.090    0.006 /app/source_gas_pairs.py:91(predict)\n       16    0.000    0.000    0.076    0.005 /app/gas_margin_heads.py:209(probabilities)\n       16    0.000    0.000    0.076    0.005 /app/gas_margin_heads.py:210(<dictcomp>)\n       32    0.000    0.000    0.075    0.002 /app/gas_margin_heads.py:17(features)\n       80    0.008    0.000    0.069    0.001 /app/source_gas_pairs.py:32(tree_logits)\n       16    0.000    0.000    0.060    0.004 /app/gas_ethylene_drift.py:34(predict)\n       16    0.000    0.000    0.059    0.004 /app/gas_conditional_drift.py:55(predict)\n       16    0.002    0.000    0.059    0.004 /app/gas_ethylene_drift.py:25(labels)\n       16    0.000    0.000    0.059    0.004 /app/gas_conditional_drift.py:60(labels)\n       16    0.001    0.000    0.058    0.004 /app/gas_conditional_drift.py:43(scores)\n       16    0.000    0.000    0.049    0.003 /app/gas_support_guard.py:66(predict)\n       80    0.003    0.000    0.015    0.000 /app/source_gas_pairs.py:27(transform)\n      112    0.003    0.000    0.014    0.000 /app/gas_conditional_drift.py:7(raw)\n\n\n"
+    },
+    "B": {
+      "rows": 1679,
+      "probe_rows": 128,
+      "checkpoint_sha256": "65cd76d4d0cd2c517b01e826e3478440f61f5450923b0d412107d296f0046928",
+      "load_seconds": 0.03528362499491777,
+      "first_prediction_seconds": 0.031236583992722444,
+      "probe_seconds": 3.7543707100121537,
+      "seconds_per_row": 0.02933102117196995,
+      "batch_seconds": 0.16444658300315496,
+      "stream_batch_max_delta": 9.526957001071423e-11,
+      "profile": "         296825 function calls in 0.587 seconds\n\n   Ordered by: cumulative time\n   List reduced from 71 to 18 due to restriction <18>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       16    0.001    0.000    0.587    0.037 /app/harness_b_router_v17/model.py:211(predict)\n       16    0.000    0.000    0.574    0.036 /app/source_quantile_trees.py:84(combine)\n       16    0.400    0.025    0.572    0.036 /app/source_quantile_trees.py:52(predict_values)\n    33805    0.012    0.000    0.063    0.000 {method 'any' of 'numpy.ndarray' objects}\n       16    0.057    0.004    0.057    0.004 {built-in method numpy.asarray}\n    33805    0.013    0.000    0.051    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/_methods.py:57(_any)\n    33997    0.040    0.000    0.040    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n    56426    0.023    0.000    0.023    0.000 {method 'astype' of 'numpy.ndarray' objects}\n     5616    0.009    0.000    0.012    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/numeric.py:324(full)\n    84586    0.009    0.000    0.009    0.000 {built-in method builtins.len}\n       16    0.000    0.000    0.006    0.000 /app/source_spectral_mix.py:52(combine)\n       48    0.001    0.000    0.005    0.000 /app/harness_b_router_v17/model.py:136(normalized)\n       16    0.002    0.000    0.005    0.000 /app/source_spectral_mix.py:38(heads)\n    28221    0.004    0.000    0.004    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/multiarray.py:391(where)\n     5664    0.004    0.000    0.004    0.000 {built-in method numpy.arange}\n       16    0.001    0.000    0.004    0.000 /app/residual_branch.py:29(features)\n       48    0.003    0.000    0.003    0.000 /app/harness_b_router_v17/features.py:31(extra_features)\n     5648    0.002    0.000    0.002    0.000 {built-in method numpy.empty}\n\n\n"
+    },
+    "C": {
+      "rows": 23049,
+      "probe_rows": 128,
+      "checkpoint_sha256": "40f442b6e50c11a56e377f7b0154425c49b6f84060e0cbb7927b2d2794c422ed",
+      "load_seconds": 0.07037962500180583,
+      "first_prediction_seconds": 0.0781892910017632,
+      "probe_seconds": 9.520544630009681,
+      "seconds_per_row": 0.07437925492195063,
+      "batch_seconds": 2.8471279590012273,
+      "stream_batch_max_delta": 9.414691248821327e-14,
+      "profile": "         592185 function calls in 1.335 seconds\n\n   Ordered by: cumulative time\n   List reduced from 52 to 18 due to restriction <18>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       16    0.000    0.000    1.335    0.083 /app/harness_c_v6/model.py:194(predict)\n       16    0.000    0.000    1.331    0.083 /app/source_compensation.py:51(combine)\n       16    0.000    0.000    1.330    0.083 /app/source_compensation.py:30(outputs)\n       32    0.804    0.025    1.327    0.041 /app/source_quantile_trees.py:52(predict_values)\n      192    0.293    0.002    0.293    0.002 {built-in method numpy.asarray}\n    68151    0.023    0.000    0.127    0.000 {method 'any' of 'numpy.ndarray' objects}\n    68151    0.026    0.000    0.104    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/_methods.py:57(_any)\n    68247    0.079    0.000    0.079    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n   113902    0.047    0.000    0.047    0.000 {method 'astype' of 'numpy.ndarray' objects}\n    11232    0.017    0.000    0.023    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/numeric.py:324(full)\n   170014    0.017    0.000    0.017    0.000 {built-in method builtins.len}\n    56951    0.009    0.000    0.009    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/multiarray.py:391(where)\n    11200    0.008    0.000    0.008    0.000 {built-in method numpy.arange}\n       32    0.001    0.000    0.005    0.000 /app/harness_c_v6/model.py:119(normalized)\n    11232    0.005    0.000    0.005    0.000 {built-in method numpy.empty}\n       32    0.001    0.000    0.004    0.000 /app/harness_c_v6/features.py:31(extra_features)\n    11232    0.002    0.000    0.002    0.000 /usr/local/lib/python3.11/site-packages/numpy/_core/multiarray.py:1106(copyto)\n       32    0.001    0.000    0.001    0.000 /app/harness_c_v6/features.py:6(distances)\n\n\n"
+    }
+  }
+}

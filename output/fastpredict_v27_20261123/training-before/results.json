@@ -1,0 +1,51 @@
+{
+  "A": {
+    "route": "source_gas_pairs",
+    "epochs": 2,
+    "migration_max_delta": 0.0,
+    "optimizer_preserved": true,
+    "reload_equal": true,
+    "steps": 2300,
+    "metrics": {
+      "macro_f1": 0.9062140556705773,
+      "accuracy": 0.96875
+    },
+    "losses": [
+      1.2860005997447597,
+      1.2867765927690489
+    ]
+  },
+  "B": {
+    "route": "spectral_continue",
+    "epochs": 2,
+    "migration_max_delta": 0.0,
+    "optimizer_preserved": true,
+    "reload_equal": true,
+    "steps": 6883,
+    "metrics": {
+      "rmse": 174.28745422240473,
+      "mae": 125.83588571952207
+    },
+    "losses": [
+      0.1060456132103108,
+      0.10604546385864361
+    ]
+  },
+  "C": {
+    "route": "source_compensation",
+    "epochs": 2,
+    "migration_max_delta": 0.0,
+    "optimizer_preserved": true,
+    "reload_equal": true,
+    "steps": 30060,
+    "metrics": {
+      "rmse": 45.1996060475446,
+      "mae": 31.282185493723258,
+      "nasa_score": 38848137.32932587
+    },
+    "losses": [
+      0.31521652272744055,
+      0.31521651725424893
+    ]
+  }
+}
