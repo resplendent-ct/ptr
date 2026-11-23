@@ -1,0 +1,186 @@
+--- v22/model.py
++++ v23/model.py
+@@ -1,4 +1,4 @@
+-"""Frozen-parent residuals with explicit sensor missingness and kinetic contrasts."""
++"""Kinetic residuals with input-conditioned routing or clean-gradient protection."""
+ import io
+ import json
+ import math
+@@ -29,7 +29,7 @@
+     missing=np.all(raw==0.,axis=2)
+     if strategy in ('post_free','missing_shape'):
+         values=shape_features(x);observed=np.repeat(~missing,6,axis=1)
+-    elif strategy=='kinetic_mask':
++    elif strategy in ('kinetic_mask','mask_gated','clean_projected'):
+         logs=np.log(np.maximum(np.abs(raw),1e-6))
+         kinetics=logs[:,:,2:].reshape(-1,16,2,3)
+         centered=(kinetics-kinetics.mean(3,keepdims=True)).reshape(-1,96)
+@@ -47,13 +47,33 @@
+     loss=-float(np.sum(target*np.log(np.maximum(prob,1e-300)))/len(prob))
+     return loss,delta,prob
+ 
++def branch_gradient(features,hidden,delta,w2):
++    hd=(delta@w2.T)*(1-hidden**2)
++    return {'w1':features.T@hd,'b1':hd.sum(0),'w2':hidden.T@delta,'b2':delta.sum(0)}
++
++def protect_clean_gradient(clean,augmented):
++    """One-sided PCGrad-inspired projection BEFORE L2/clipping/Adam.
++
++    This preserves the clean reference gradient, unlike symmetric/random-order
++    PCGrad. It guarantees only the projected raw augmented gradient's dot
++    product with clean is nonnegative (up to float error), not validation
++    monotonicity or the direction after Adam's preconditioning.
++    Source: Yu et al., https://arxiv.org/abs/2001.06782 .
++    """
++    dot=sum(float(np.sum(clean[k]*augmented[k])) for k in clean)
++    norm=sum(float(np.sum(v*v)) for v in clean.values())
++    conflict=dot<0. and norm>1e-24
++    projected={k:augmented[k]-(dot/norm)*clean[k] if conflict else augmented[k].copy() for k in clean}
++    return {k:clean[k]+projected[k] for k in clean},bool(conflict),projected
++
+ class Head:
+     def __init__(self,parent,plan,x=None):
+         if parent.meta.get('fusion_mix')!=1. or parent.strength<=0:raise ValueError('active full-fusion parent required')
+         self.parent=parent;self.plan=dict(plan);self.epochs=0;self.steps=0
++        self.projection_events=0;self.projection_calls=0
+         self.origin_epochs=parent.meta['epochs'];self.origin_steps=parent.meta['steps']
+         self.q=np.ones(4)/4;self.extra={};self.first={};self.second={}
+-        if plan['strategy'] in ('post_free','missing_shape','kinetic_mask'):
++        if plan['strategy'] in ('kinetic_mask','mask_gated','clean_projected'):
+             if x is None:raise ValueError('source features required for new branch')
+             f,observed,_=feature_values(x,plan['strategy'])
+             if plan['strategy']=='post_free':self.mean=f.mean(0);self.scale=f.std(0)
+@@ -70,11 +90,13 @@
+         self.validate()
+ 
+     def validate(self):
+-        if self.plan['strategy'] not in ('post_free','missing_shape','kinetic_mask'):raise ValueError('unknown mechanism')
++        if self.plan['strategy'] not in ('kinetic_mask','mask_gated','clean_projected'):raise ValueError('unknown mechanism')
++        if not 0<=self.projection_events<=self.projection_calls<=self.steps:raise ValueError('projection counters invalid')
++        if self.plan['strategy']!='clean_projected' and self.projection_calls:raise ValueError('unexpected projection')
+         bound=self.plan['residual_bound']
+         if not math.isfinite(bound) or bound!=0:raise ValueError('invalid residual bound')
+         if self.q.shape!=(4,) or not np.isfinite(self.q).all() or (self.q<=0).any() or not np.isclose(self.q.sum(),1):raise ValueError('invalid group weights')
+-        feature_dim=112 if self.plan['strategy']=='kinetic_mask' else 96
++        feature_dim=112
+         dim=feature_dim+(16 if self.plan['strategy']!='post_free' else 0)
+         if self.mean.shape!=(feature_dim,) or self.scale.shape!=(feature_dim,) or (self.scale<=0).any() or not np.isfinite(self.mean).all() or not np.isfinite(self.scale).all():raise ValueError('invalid source scale')
+         for group in (self.extra,self.first,self.second):
+@@ -96,6 +118,11 @@
+     def predict(self,x,exclude_ids=None):
+         if not self.extra or not any(np.any(self.extra[k]) for k in ('w2','b2')):return self.parent.predict(x,exclude_ids=exclude_ids)
+         base=self.parent.predict(x,exclude_ids=exclude_ids);residual=self.branch(x)[2]
++        if self.plan['strategy']=='mask_gated':
++            gate=feature_values(x,self.plan['strategy'])[2].any(1)
++            prob=base.copy()
++            if gate.any():prob[gate]=post_loss_delta(base[gate],residual[gate],np.zeros_like(base[gate]))[2]
++            return prob
+         return post_loss_delta(base,residual,np.zeros_like(base),self.plan['residual_bound'])[2]
+ 
+     def epoch(self,x,y,identifiers,teacher):
+@@ -110,13 +137,19 @@
+             features,hidden,residual=self.branch(raw)
+             source_ids=[identifiers[i] for _ in range(view_count) for i in ids]
+             base=self.parent.predict(raw,exclude_ids=source_ids)
+-            _,delta,prob=post_loss_delta(base,residual,combined,p['residual_bound'])
++            gate=feature_values(raw,p['strategy'])[2].any(1)[:,None] if p['strategy']=='mask_gated' else np.ones((len(raw),1))
++            _,delta,prob=post_loss_delta(base,residual*gate,combined,p['residual_bound'])
++            if p['strategy']=='mask_gated':prob=np.where(gate,prob,base)
+             logs=np.log(np.maximum(prob,1e-300));teacher_ce=-np.sum(teach*logs,1)
+             losses=-np.sum(target*logs,1)+p['teacher_weight']*teacher_ce
+             total+=float(losses.mean())*count;teacher_total+=float(teacher_ce.mean())*count
+-            delta*=1+p['teacher_weight']
+-            hd=(delta@self.extra['w2'].T)*(1-hidden**2)
+-            gradients={'w1':features.T@hd,'b1':hd.sum(0),'w2':hidden.T@delta,'b2':delta.sum(0)}
++            delta*=(1+p['teacher_weight'])*gate
++            if p['strategy']=='clean_projected':
++                clean=branch_gradient(features[:count],hidden[:count],delta[:count],self.extra['w2'])
++                augmented=branch_gradient(features[count:],hidden[count:],delta[count:],self.extra['w2'])
++                gradients,conflict,_=protect_clean_gradient(clean,augmented)
++                self.projection_calls+=1;self.projection_events+=int(conflict)
++            else:gradients=branch_gradient(features,hidden,delta,self.extra['w2'])
+             for k in ('w1','w2'):gradients[k]+=2*p['l2']*self.extra[k]
+             norm=math.sqrt(sum(float((g*g).sum()) for g in gradients.values()))
+             if not math.isfinite(norm):raise ValueError('nonfinite gradient')
+@@ -134,7 +167,7 @@
+             p=Path(directory)/'mlp.npz';self.parent.parent.save(p);self.parent.parent_bytes=np.frombuffer(p.read_bytes(),dtype=np.uint8).copy()
+             self.parent.meta['embedded_checkpoint_sha256']=checkpoint_digest(p)
+             p=Path(directory)/'pair.npz';self.parent.save(p);parent=np.frombuffer(p.read_bytes(),dtype=np.uint8).copy()
+-        meta={k:getattr(self,k) for k in ('plan','epochs','steps','origin_epochs','origin_steps')};meta['format']='gas-missingness-v22'
++        meta={k:getattr(self,k) for k in ('plan','epochs','steps','origin_epochs','origin_steps','projection_events','projection_calls')};meta['format']='gas-protection-v23'
+         arrays=dict(parent_checkpoint=parent,q=self.q,mean=self.mean,scale=self.scale,metadata=np.asarray(json.dumps(meta,sort_keys=True)))
+         for group in ('extra','first','second'):arrays.update({group+'_'+k:v for k,v in getattr(self,group).items()})
+         with Path(path).open('xb') as stream,zipfile.ZipFile(stream,'w',zipfile.ZIP_STORED) as z:
+@@ -147,7 +180,7 @@
+         obj=cls.__new__(cls)
+         with np.load(path,allow_pickle=False) as a:
+             meta=json.loads(str(a['metadata']))
+-            if meta.pop('format')!='gas-missingness-v22':raise ValueError('unknown wrapper')
++            if meta.pop('format')!='gas-protection-v23':raise ValueError('unknown wrapper')
+             for k,v in meta.items():setattr(obj,k,v)
+             for k in ('mean','scale','q'):setattr(obj,k,a[k].copy())
+             for group in ('extra','first','second'):setattr(obj,group,{k[len(group)+1:]:a[k].copy() for k in a.files if k.startswith(group+'_')})
+--- v22/engine.py
++++ v23/engine.py
+@@ -37,7 +37,7 @@
+     return measured
+ 
+ def guards(v,b):
+-    return (v['accuracy']>=b['accuracy']-.005-1e-15 and v['macro_f1']>=b['macro_f1']-.01-1e-15
++    return (v['accuracy']>=b['accuracy']-.002-1e-15 and v['macro_f1']>=b['macro_f1']-.003-1e-15
+             and all(v[k]>=b[k]-.01-1e-15 for k in ('train_direct_accuracy','train_loo_accuracy'))
+             and all(v['stress'][k]['macro_f1']>=b['stress'][k]['macro_f1']-.015-1e-15 for k in b['stress']))
+ 
+@@ -96,6 +96,8 @@
+         path=root/f'epoch-{h["epoch"]:04d}.npz';m=Head.load(path)
+         if digest(path)!=h['checkpoint_sha256'] or m.plan!=p or m.steps!=h['steps'] or m.epochs!=h['epoch']:raise ValueError('checkpoint differs')
+         if m.steps!=previous.steps+math.ceil(s['split']['train_rows']/p['batch_size']):raise ValueError('Adam age differs')
++        if m.projection_calls!=(m.steps if p['strategy']=='clean_projected' else 0):raise ValueError('projection call count differs')
++        if m.projection_events<previous.projection_events:raise ValueError('projection event count regressed')
+         for k in ('centers','center_labels','theta','first','second'):
+             if not np.array_equal(getattr(m.parent,k),getattr(ancestor,k)):raise ValueError('pair adapter changed')
+         for k in ('center_ids','temperature','strength','adapter_steps'):
+--- v22/robustness.py
++++ v23/robustness.py
+@@ -1,9 +1,9 @@
+ """Source synthetic views and fixed public diagnostic panel, not real domains."""
+ import numpy as np
+-SCENARIOS=('sensor_gain','transient_drift','batch_gain','single_sensor_loss','gain_and_transient','two_sensor_loss')
++SCENARIOS=('sensor_gain','transient_drift','batch_gain','single_sensor_loss','gain_and_transient','two_sensor_loss','adjacent_two_sensor_loss','gain_two_sensor_loss')
+ SELECTION_SEEDS=(2741,4127)
+-AUDIT_SEEDS=(15401,16811)
+-AUDIT_SCENARIOS=SCENARIOS+('adjacent_two_sensor_loss','gain_two_sensor_loss')
++AUDIT_SEEDS=(19001,20333)
++AUDIT_SCENARIOS=SCENARIOS+('transient_two_sensor_loss',)
+ 
+ def perturb(x,kind,seed,severity=1.):
+     rng=np.random.default_rng(seed);z=np.asarray(x,dtype=float).reshape(-1,16,8).copy();n=len(z)
+@@ -21,6 +21,8 @@
+         z[np.arange(n),first,:]=0.;z[np.arange(n),second,:]=0.
+     elif kind=='gain_two_sensor_loss':
+         return perturb(perturb(x,'batch_gain',int(rng.integers(2**31)),severity),'two_sensor_loss',int(rng.integers(2**31)),severity)
++    elif kind=='transient_two_sensor_loss':
++        return perturb(perturb(x,'transient_drift',int(rng.integers(2**31)),severity),'two_sensor_loss',int(rng.integers(2**31)),severity)
+     elif kind=='gain_and_transient':
+         return perturb(perturb(x,'batch_gain',int(rng.integers(2**31)),severity),'transient_drift',int(rng.integers(2**31)),severity)
+     else:raise ValueError('unknown scenario')
+--- v22/README.md
++++ v23/README.md
+@@ -1,11 +1,11 @@
+-# A v22：缺失感知与分段动态特征
++# A v23：输入分路与干净样本梯度保护
+ 
+-三条路径各运行两个初始化、两个训练顺序/增强种子的完整组合，共十二条实验。post_free 使用原 96 维 shape 和四种视图；missing_shape 将缺失特征标准化后置零、追加 16 个缺失标记，并增加双传感器缺失视图；kinetic_mask 使用 16 维 normalized response 与 96 维分段动态特征，采用相同的缺失处理和五种视图。不同维度使用相同种子编号不代表初始矩阵相同；路径比较包含表示、增强或维度变化，不能归因于单一因素。
++三条路径共享 v22 的分段动态特征、缺失标记、五种训练视图及分支结构。kinetic_mask 是对照；mask_gated 仅在当前输入存在一个完整八维零传感器块时启用修正，完整输入精确保留父预测；clean_projected 在增强梯度与干净样本梯度冲突时，仅投影增强梯度。每条路径运行初始化 6601/7701 × 顺序/增强种子 3101/3102，共十二条实验，同组合初始参数和训练视图完全相同。
+ 
+-本地 v22 与 GitHub 的 contest-abc-recovery-v22 是不同实验。这里参考固定提交 76de24e9db7e69f25c63b5943693e77c177e3f80 的特征分解思路，独立实现 rising/falling 三元组对数中心化。没有导入远端 SVM、拟合权重或 Batch3–6 开发数据。只有整个传感器的八个输入均为零才记为缺失。标准化仅在公开训练源有效观测拟合；推理只读当前输入。旧模型与优化器冻结，新增分支初始输出为零，独立 Adam。
++梯度路径借鉴 Yu 等人的 [PCGrad](https://arxiv.org/abs/2001.06782)，这里是固定干净梯度作为参考的单向变体，不是原论文的对称/随机顺序算法。投影发生在 L2、裁剪和 Adam 之前，只保证投影后的原始增强梯度不与干净梯度冲突，不保证 Adam 更新方向、验证集或隐藏集单调改善。缺失门控不能修复没有零传感器块的漂移。
+ 
+-十二项合成探针选路，同时保留普通验证、训练和逐项压力退化门槛与早停。机制必须四个组合均通过，按最弱组合改善选路。冻结候选后再测十六项预留扰动，新增相邻双传感器缺失及增益与双缺失组合。所有合成检查仍复用公开样本，不属于独立采集域或隐藏评测。失败不进行事后换路，原推荐登记不自动变更。
++标准化和梯度只使用原有 445 条训练样本。十六项合成探针选路，普通验证 F1/准确率退化上限收紧到 0.003/0.002，训练准确率和逐项压力保护不变，保留早停。四组合均通过才能选中整条机制；冻结后测新种子 19001/20333 的十八项预留探针，包括动态漂移与双缺失组合。这些仍是重复使用的公开验证样本，不是独立域。失败不事后换路，不自动更改原 A/B/C 推荐登记。
+ 
+-入口：`scripts/run_a_missingness_v22.py`；复核：`scripts/a_v22_audit.py`；交付和同步：`scripts/deliver_a_v22.py verify` / `upload`。SwanLab 始终使用 A-Harness，保持 A 的 60 个指标键，额外诊断写入 config。
++入口：`scripts/run_a_protection_v23.py`；复核：`scripts/a_v23_audit.py`；交付和同步：`scripts/deliver_a_v23.py verify` / `upload`。SwanLab 使用 A-Harness，严格保持 A 的 60 个指标键，梯度冲突及压力诊断仅写 config。
+ 
+-模型预测包在 `artifacts/a-missingness-v22/trial-XX.zip`，证据在 `runs/harness/a-missingness-v22/`。`initial.npz` 表示拒绝训练候选后保留父模型；ACCEPTED 仅代表通过本批选路门槛。
++模型预测包保留在本机 `artifacts/a-protection-v23/trial-XX.zip`，完整证据在 `runs/harness/a-protection-v23/`。GitHub 同步源代码与指标证据，不包含数据、凭据和临时训练检查点。ACCEPTED 仅代表通过本批选路门槛。
