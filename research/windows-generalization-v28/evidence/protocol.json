@@ -1,0 +1,159 @@
+{
+  "version": 28,
+  "parent_sha256": "f9553ecb5b45f08d29e4027625979969ef2c2171bbf0a700206748b139696e36",
+  "plans": {
+    "source_pairs_joint_early": {
+      "learning_rate": 1e-08,
+      "hidden": 64,
+      "input_dropout": 0.0,
+      "class_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_epochs": 16,
+      "patience": 6,
+      "pair_preserve_strength": true,
+      "fusion_anchor": 5.0,
+      "fixed_endpoint": false,
+      "margin_fit_maximum": 2048,
+      "margin_kernel_geometry": "rkhs",
+      "margin_dictionary_maximum": 1024,
+      "margin_dictionary_new": 128,
+      "margin_global_strength": 0.9,
+      "margin_step_size": 0.001,
+      "extend_margin_dictionary": false,
+      "gas_conditional_drift": {
+        "strength": 0.7,
+        "minimum_log_odds": 1.0986122886681098
+      },
+      "gas_ethylene_drift": {
+        "strength": 0.7
+      },
+      "source_gas_pairs": {
+        "enabled": true
+      },
+      "training_seed": 42,
+      "min_epochs": 6,
+      "min_selection_epoch": 1
+    },
+    "source_pairs_isolated_early": {
+      "learning_rate": 1e-08,
+      "hidden": 64,
+      "input_dropout": 0.0,
+      "class_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_epochs": 16,
+      "patience": 6,
+      "pair_preserve_strength": true,
+      "fusion_anchor": 5.0,
+      "fixed_endpoint": false,
+      "margin_fit_maximum": 2048,
+      "margin_kernel_geometry": "rkhs",
+      "margin_dictionary_maximum": 1024,
+      "margin_dictionary_new": 128,
+      "margin_global_strength": 0.9,
+      "margin_step_size": 0.001,
+      "extend_margin_dictionary": false,
+      "source_gas_pairs": {
+        "enabled": true
+      },
+      "training_seed": 42,
+      "min_epochs": 6,
+      "min_selection_epoch": 1
+    },
+    "conditional_drift_isolated_early": {
+      "learning_rate": 1e-08,
+      "hidden": 64,
+      "input_dropout": 0.0,
+      "class_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_epochs": 16,
+      "patience": 6,
+      "pair_preserve_strength": true,
+      "fusion_anchor": 5.0,
+      "fixed_endpoint": false,
+      "margin_fit_maximum": 2048,
+      "margin_kernel_geometry": "rkhs",
+      "margin_dictionary_maximum": 1024,
+      "margin_dictionary_new": 128,
+      "margin_global_strength": 0.9,
+      "margin_step_size": 0.001,
+      "extend_margin_dictionary": false,
+      "gas_conditional_drift": {
+        "strength": 0.7,
+        "minimum_log_odds": 1.0986122886681098
+      },
+      "gas_ethylene_drift": {
+        "strength": 0.7
+      },
+      "training_seed": 42,
+      "min_epochs": 6,
+      "min_selection_epoch": 1
+    }
+  },
+  "data": {
+    "train": {
+      "sha256": "c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+      "rows": 445
+    },
+    "validation": {
+      "sha256": "6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee",
+      "rows": 1244
+    },
+    "external": {
+      "sha256": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4",
+      "source": "https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset",
+      "train_threshold": 0.32,
+      "validation_end": 0.4,
+      "batches": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "batch10_used": false
+    },
+    "actual_rows": {
+      "train": 3222,
+      "validation": 1909
+    }
+  },
+  "source": "GitHub v26 curriculum continued from verified Windows v27 checkpoint; Mac chat not read",
+  "profile": "A-Harness",
+  "screen_seed": 42,
+  "confirmation_seeds": [
+    43,
+    44
+  ],
+  "selection": "unchanged pooled accuracy/F1 guard, Batch2 guard and 0.5 mean + 0.5 worst batch F1; all three seeds must pass; choose seed42",
+  "min_selection_epoch": 1,
+  "early_stop_patience": 6,
+  "minimum_epochs": 6,
+  "maximum_epochs": 16,
+  "planner": "FLAML CFO bounded categorical comparison, all three predeclared mechanisms measured",
+  "qwen_role": "one budgeted diagnostic advisory if authorized; never changes gates or fits weights",
+  "actual_model_calls_scope": "see qwen-status.json; no per-trial model calls",
+  "hidden_access": false,
+  "batch10_for_selection": false,
+  "registry_promoted": false,
+  "train_metric_semantics": "train excludes exact gas_pair references only, not full expert refits"
+}
