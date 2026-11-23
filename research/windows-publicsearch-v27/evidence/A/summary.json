@@ -1,0 +1,158 @@
+{
+  "task": "A",
+  "profile": "A-Harness",
+  "original_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+  "selected_checkpoint": "WORKSPACE\\runs\\harness\\integrated-v27-configured\\A\\bootstrap-02-shape_pair\\checkpoint.npz",
+  "selected_sha256": "6c382abb5b49107511869b9e4ea8a87e7cc46cb936f05850b53e30212eeb5bb8",
+  "selected_metrics": {
+    "macro_f1": 0.7011088697654587,
+    "accuracy": 0.8119434258774227
+  },
+  "selected_view": {
+    "score": 0.32854905641618765,
+    "allowed": true,
+    "by_group": {
+      "batch2": {
+        "macro_f1": 0.9239549458073109,
+        "accuracy": 0.9686495176848875
+      },
+      "batch3": {
+        "macro_f1": 0.7853664879611584,
+        "accuracy": 0.9491525423728814
+      },
+      "batch4": {
+        "macro_f1": 0.4407407407407407,
+        "accuracy": 0.5714285714285714
+      },
+      "batch5": {
+        "macro_f1": 0.7761904761904761,
+        "accuracy": 0.9090909090909091
+      },
+      "batch6": {
+        "macro_f1": 0.3039902514678188,
+        "accuracy": 0.5061728395061729
+      },
+      "batch7": {
+        "macro_f1": 0.3209864449359418,
+        "accuracy": 0.39603960396039606
+      },
+      "batch8": {
+        "macro_f1": 0.2888888888888889,
+        "accuracy": 0.2857142857142857
+      },
+      "batch9": {
+        "macro_f1": 0.1574074074074074,
+        "accuracy": 0.20930232558139536
+      }
+    },
+    "values": {
+      "progress/epoch": 37,
+      "progress/optimizer_steps": 148,
+      "train/accuracy": 0.6250775915580384,
+      "train/macro_f1": 0.5768531713261492,
+      "train_direct/accuracy": 0.6260086902545003,
+      "train_direct/macro_f1": 0.5778613192307135,
+      "validation/accuracy": 0.8119434258774227,
+      "validation/macro_f1": 0.7011088697654587,
+      "validation_class/Ethanol/precision": 0.5538160469667319,
+      "validation_class/Ethanol/recall": 0.9433333333333334,
+      "validation_class/Ethanol/f1": 0.6979038224414303,
+      "validation_class/Ethanol/support": 300.0,
+      "validation_class/Ethanol/predicted_count": 511.0,
+      "validation_class/Ethylene/precision": 0.8206106870229007,
+      "validation_class/Ethylene/recall": 0.9071729957805907,
+      "validation_class/Ethylene/f1": 0.8617234468937875,
+      "validation_class/Ethylene/support": 474.0,
+      "validation_class/Ethylene/predicted_count": 524.0,
+      "validation_class/Ammonia/precision": 0.9333333333333333,
+      "validation_class/Ammonia/recall": 0.8860759493670886,
+      "validation_class/Ammonia/f1": 0.9090909090909091,
+      "validation_class/Ammonia/support": 158.0,
+      "validation_class/Ammonia/predicted_count": 150.0,
+      "validation_class/Acetaldehyde/precision": 0.9302325581395349,
+      "validation_class/Acetaldehyde/recall": 0.6217616580310881,
+      "validation_class/Acetaldehyde/f1": 0.7453416149068323,
+      "validation_class/Acetaldehyde/support": 193.0,
+      "validation_class/Acetaldehyde/predicted_count": 129.0,
+      "validation_class/Acetone/precision": 0.9947826086956522,
+      "validation_class/Acetone/recall": 0.8461538461538461,
+      "validation_class/Acetone/f1": 0.9144684252597922,
+      "validation_class/Acetone/support": 676.0,
+      "validation_class/Acetone/predicted_count": 575.0,
+      "validation_class/Toluene/precision": 0.25,
+      "validation_class/Toluene/recall": 0.046296296296296294,
+      "validation_class/Toluene/f1": 0.078125,
+      "validation_class/Toluene/support": 108.0,
+      "validation_class/Toluene/predicted_count": 20.0,
+      "adapter/temperature": 0.0009048155421131543,
+      "adapter/strength": 0.5833333333333334,
+      "adapter/fusion_mix": 0.0,
+      "train/parent_loss": 1.4463825833594561
+    }
+  },
+  "search_promoted": false,
+  "bootstrap": [
+    {
+      "name": "bootstrap-01-capacity64",
+      "role": "upstream_curriculum",
+      "family": "capacity64",
+      "best_epoch": 10
+    },
+    {
+      "name": "bootstrap-02-shape_pair",
+      "role": "upstream_curriculum",
+      "family": "shape_pair",
+      "best_epoch": 7
+    },
+    {
+      "name": "bootstrap-03-margin_features",
+      "role": "upstream_curriculum",
+      "family": "margin_features",
+      "best_epoch": 0
+    },
+    {
+      "name": "bootstrap-04-source_gas_pairs",
+      "role": "structurally_ineligible_skip",
+      "family": "source_gas_pairs",
+      "best_epoch": 0
+    }
+  ],
+  "search": [
+    "search-01-source_margin_ramp_earlystop",
+    "search-02-source_class_balance",
+    "search-03-source_gain_invariance"
+  ],
+  "confirmations": [],
+  "actual_model_calls": 0,
+  "hidden_test_verified": false,
+  "source": {
+    "train": {
+      "sha256": "c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+      "rows": 445
+    },
+    "validation": {
+      "sha256": "6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee",
+      "rows": 1244
+    },
+    "external": {
+      "sha256": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4",
+      "source": "https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset",
+      "train_threshold": 0.32,
+      "validation_end": 0.4,
+      "batches": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "batch10_used": false
+    },
+    "actual_rows": {
+      "train": 3222,
+      "validation": 1909
+    }
+  }
+}

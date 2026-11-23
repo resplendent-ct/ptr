@@ -1,0 +1,114 @@
+{
+  "parent_sha256": "6c382abb5b49107511869b9e4ea8a87e7cc46cb936f05850b53e30212eeb5bb8",
+  "plans": {
+    "source_margin_ramp_earlystop": {
+      "learning_rate": 0.0001,
+      "hidden": 64,
+      "input_dropout": 0.0,
+      "class_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_epochs": 48,
+      "patience": 12,
+      "pair_preserve_strength": true,
+      "fusion_anchor": 1.0,
+      "fixed_endpoint": false,
+      "margin_fit_maximum": 2048,
+      "margin_kernel_geometry": "rkhs",
+      "margin_dictionary_maximum": 1024,
+      "margin_dictionary_new": 128,
+      "margin_global_strength": 0.9,
+      "gas_experts": {
+        "alpha": 1.0,
+        "ramp_epochs": 8
+      },
+      "gas_support_guard": {
+        "cutoff_factor": 0.8,
+        "width": 0.0,
+        "shape_strength": 0.2,
+        "odds_weight": 4.0,
+        "evidence_cap": 1.0986122886681098,
+        "ramp_epochs": 8
+      },
+      "gas_margin_heads": {
+        "weights": [
+          0.25,
+          0.5,
+          0.25
+        ],
+        "cutoff_factor": 0.8,
+        "width": 0.0,
+        "ramp_epochs": 8
+      },
+      "min_selection_epoch": 8
+    },
+    "source_class_balance": {
+      "learning_rate": 0.0005,
+      "hidden": 64,
+      "input_dropout": 0.15,
+      "class_weights": [
+        0.9047638150233517,
+        0.8672374763212983,
+        1.2213380640374174,
+        1.1240682415959922,
+        0.9167200155197115,
+        1.1201218224801541
+      ],
+      "max_epochs": 48,
+      "patience": 12,
+      "pair_preserve_strength": true
+    },
+    "source_gain_invariance": {
+      "learning_rate": 0.0005,
+      "hidden": 64,
+      "input_dropout": 0.15,
+      "class_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_epochs": 48,
+      "patience": 12,
+      "pair_preserve_strength": true,
+      "amplitude_jitter": 0.15
+    }
+  },
+  "data": {
+    "train": {
+      "sha256": "c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+      "rows": 445
+    },
+    "validation": {
+      "sha256": "6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee",
+      "rows": 1244
+    },
+    "external": {
+      "sha256": "91e8f466f202e7a093d657673ce47311c3e90416f7df3057966058961c351fe4",
+      "source": "https://archive.ics.uci.edu/dataset/224/gas+sensor+array+drift+dataset",
+      "train_threshold": 0.32,
+      "validation_end": 0.4,
+      "batches": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "batch10_used": false
+    },
+    "actual_rows": {
+      "train": 3222,
+      "validation": 1909
+    }
+  }
+}
