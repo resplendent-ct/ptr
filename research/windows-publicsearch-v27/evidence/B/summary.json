@@ -1,0 +1,136 @@
+{
+  "task": "B",
+  "profile": "B-Harness",
+  "original_sha256": "c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+  "selected_checkpoint": "WORKSPACE\\runs\\harness\\integrated-v27-configured\\B\\bootstrap-06-source_spectral_mix\\checkpoint.npz",
+  "selected_sha256": "3288df62bf6930930b1729941065b99cfd63f008a625fbc58e485df076a1693c",
+  "selected_metrics": {
+    "rmse": 172.6419417919449,
+    "mae": 124.01352248768252
+  },
+  "selected_view": {
+    "score": -124.01352248768252,
+    "allowed": true,
+    "by_group": {
+      "Bearing1_4": {
+        "rmse": 276.5401959443115,
+        "mae": 269.50833719782565
+      },
+      "Bearing2_4": {
+        "rmse": 33.51003738773617,
+        "mae": 19.105650870885796
+      },
+      "Bearing3_4": {
+        "rmse": 163.83592525874096,
+        "mae": 115.2054454007307
+      }
+    },
+    "values": {
+      "progress/epoch": 125,
+      "progress/optimizer_steps": 6875,
+      "train/rmse_minutes": 252.23600689922466,
+      "train/mae_minutes": 178.365583701399,
+      "train/bias_minutes": -63.726074476647554,
+      "train_bearing/Bearing1_1/rmse_minutes": 54.883373386084294,
+      "train_bearing/Bearing1_1/mae_minutes": 45.50167558503242,
+      "train_bearing/Bearing1_1/bias_minutes": -30.400977359461923,
+      "train_bearing/Bearing1_2/rmse_minutes": 120.04204100081196,
+      "train_bearing/Bearing1_2/mae_minutes": 90.24117615818675,
+      "train_bearing/Bearing1_2/bias_minutes": 27.993024785635114,
+      "train_bearing/Bearing1_3/rmse_minutes": 151.88203686381192,
+      "train_bearing/Bearing1_3/mae_minutes": 95.22695163468539,
+      "train_bearing/Bearing1_3/bias_minutes": 62.754150532864685,
+      "train_bearing/Bearing2_1/rmse_minutes": 89.76545744399552,
+      "train_bearing/Bearing2_1/mae_minutes": 70.85740226197271,
+      "train_bearing/Bearing2_1/bias_minutes": 2.425341021637303,
+      "train_bearing/Bearing2_2/rmse_minutes": 169.28762892233217,
+      "train_bearing/Bearing2_2/mae_minutes": 107.52186051455355,
+      "train_bearing/Bearing2_2/bias_minutes": 83.27039585658507,
+      "train_bearing/Bearing2_3/rmse_minutes": 91.2244599095055,
+      "train_bearing/Bearing2_3/mae_minutes": 72.98073657022609,
+      "train_bearing/Bearing2_3/bias_minutes": -55.63721641329785,
+      "train_bearing/Bearing3_1/rmse_minutes": 306.74937017621625,
+      "train_bearing/Bearing3_1/mae_minutes": 231.9773220983047,
+      "train_bearing/Bearing3_1/bias_minutes": -141.96320578631992,
+      "train_bearing/Bearing3_2/rmse_minutes": 264.9455806507223,
+      "train_bearing/Bearing3_2/mae_minutes": 194.62538272351938,
+      "train_bearing/Bearing3_2/bias_minutes": -53.57647866680118,
+      "train_bearing/Bearing3_3/rmse_minutes": 194.48275545765347,
+      "train_bearing/Bearing3_3/mae_minutes": 144.34300636853493,
+      "train_bearing/Bearing3_3/bias_minutes": 135.53180305260807,
+      "validation/rmse_minutes": 172.6419417919449,
+      "validation/mae_minutes": 124.01352248768252,
+      "validation/bias_minutes": 15.181494388941921,
+      "validation_bearing/Bearing1_4/rmse_minutes": 276.54019594431156,
+      "validation_bearing/Bearing1_4/mae_minutes": 269.50833719782565,
+      "validation_bearing/Bearing1_4/bias_minutes": 269.50833719782565,
+      "validation_bearing/Bearing2_4/rmse_minutes": 33.51003738773617,
+      "validation_bearing/Bearing2_4/mae_minutes": 19.105650870885796,
+      "validation_bearing/Bearing2_4/bias_minutes": 15.851146576408112,
+      "validation_bearing/Bearing3_4/rmse_minutes": 163.83592525874096,
+      "validation_bearing/Bearing3_4/mae_minutes": 115.2054454007307,
+      "validation_bearing/Bearing3_4/bias_minutes": -5.317515653670231
+    }
+  },
+  "search_promoted": false,
+  "bootstrap": [
+    {
+      "name": "bootstrap-01-log_physics",
+      "role": "upstream_curriculum",
+      "family": "log_physics",
+      "best_epoch": 59
+    },
+    {
+      "name": "bootstrap-02-clean_polish",
+      "role": "upstream_curriculum",
+      "family": "clean_polish",
+      "best_epoch": 0
+    },
+    {
+      "name": "bootstrap-03-physical_residual",
+      "role": "upstream_curriculum",
+      "family": "physical_residual",
+      "best_epoch": 24
+    },
+    {
+      "name": "bootstrap-04-log_physics",
+      "role": "upstream_curriculum",
+      "family": "log_physics",
+      "best_epoch": 14
+    },
+    {
+      "name": "bootstrap-05-quantile_trees",
+      "role": "upstream_curriculum",
+      "family": "quantile_trees",
+      "best_epoch": 5
+    },
+    {
+      "name": "bootstrap-06-source_spectral_mix",
+      "role": "upstream_curriculum",
+      "family": "source_spectral_mix",
+      "best_epoch": 8
+    }
+  ],
+  "search": [
+    "search-01-spectral_continue",
+    "search-02-bearing_balanced_huber",
+    "search-03-late_life_asymmetric"
+  ],
+  "confirmations": [],
+  "actual_model_calls": 0,
+  "hidden_test_verified": false,
+  "source": {
+    "train": {
+      "sha256": "71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+      "rows": 7032
+    },
+    "validation": {
+      "sha256": "23673a66bc22a166bf2f47b18f9c9d594f7e66a9aad88ddbccbcaea2310d9eb3",
+      "rows": 1679
+    },
+    "actual_rows": {
+      "train": 7032,
+      "validation": 1679
+    }
+  }
+}

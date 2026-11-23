@@ -1,0 +1,1014 @@
+{
+  "study": "a-protection-v23",
+  "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+  "parent_sha256": "sha256:bee0e1d32573e50903f2487ca42ff4a6fb037f5565238403c33c1d9f1be9220d",
+  "data": {
+    "train": "sha256:c724014feb2c968d144e167f4997d2ad2125df3825abf4306c9c87c8f08de6c0",
+    "validation": "sha256:6be1370388bf67d017f7426a51e149a65baf9bc1186f5f41f6731ce5006ffbee"
+  },
+  "runtime_module": "harness_a_v23",
+  "predictor_sha256": "32c9448f55465cdd6a58b3af2ba7b9edf92eae779f1b8514cbf0bcce5db89eff",
+  "independent_domain_validation": false,
+  "hidden_test_verified": false,
+  "promoted": false,
+  "github_commit": "76de24e9db7e69f25c63b5943693e77c177e3f80",
+  "attempts": [
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "kinetic_mask",
+        "seed": 3101,
+        "initialization_seed": 6601,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 0,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "not_audited"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "kinetic_mask",
+        "seed": 3102,
+        "initialization_seed": 6601,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 1,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "not_audited"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "kinetic_mask",
+        "seed": 3101,
+        "initialization_seed": 7701,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 2,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "not_audited"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "kinetic_mask",
+        "seed": 3102,
+        "initialization_seed": 7701,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 3,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "not_audited"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "mask_gated",
+        "seed": 3101,
+        "initialization_seed": 6601,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 4,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "passed"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "mask_gated",
+        "seed": 3102,
+        "initialization_seed": 6601,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 5,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "passed"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "mask_gated",
+        "seed": 3101,
+        "initialization_seed": 7701,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 6,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "passed"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "mask_gated",
+        "seed": 3102,
+        "initialization_seed": 7701,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 7,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "passed"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "clean_projected",
+        "seed": 3101,
+        "initialization_seed": 6601,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 8,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "not_audited"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "clean_projected",
+        "seed": 3102,
+        "initialization_seed": 6601,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 9,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "not_audited"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "clean_projected",
+        "seed": 3101,
+        "initialization_seed": 7701,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 10,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "not_audited"
+    },
+    {
+      "scope": "eab5fa465096bb3a9170a34670359003adff5be5200071b3bfe4659ff24d91db",
+      "plan": {
+        "strategy": "clean_projected",
+        "seed": 3102,
+        "initialization_seed": 7701,
+        "residual_bound": 0.0,
+        "branch_learning_rate": 0.001,
+        "batch_size": 128,
+        "teacher_weight": 0.25,
+        "l2": 3e-05,
+        "max_epochs": 40,
+        "min_epochs": 8,
+        "patience": 8,
+        "min_delta": 0.002
+      },
+      "status": "completed",
+      "trial": 11,
+      "local_selection_status": "ACCEPTED",
+      "audit_status": "not_audited"
+    }
+  ],
+  "family_results": [
+    {
+      "family": "kinetic_mask",
+      "trials": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "eligible": true,
+      "weakest_gain": 0.003626176384907809,
+      "gains": [
+        0.0038845694532141373,
+        0.003626176384907809,
+        0.004070906985050193,
+        0.006808405276418461
+      ],
+      "paired_control_deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "family": "mask_gated",
+      "trials": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "eligible": true,
+      "weakest_gain": 0.024375349917286737,
+      "gains": [
+        0.031624599019220656,
+        0.024375349917286737,
+        0.029699745724694915,
+        0.027510863674109265
+      ],
+      "paired_control_deltas": [
+        0.02774002956600652,
+        0.02074917353237893,
+        0.02562883873964472,
+        0.020702458397690804
+      ]
+    },
+    {
+      "family": "clean_projected",
+      "trials": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "eligible": true,
+      "weakest_gain": 0.003626176384907809,
+      "gains": [
+        0.0038845694532141373,
+        0.003626176384907809,
+        0.004070906985050193,
+        0.006808405276418461
+      ],
+      "paired_control_deltas": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "audit_summary": {
+    "status": "COMPLETE",
+    "passed": true,
+    "selected_trials": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "executed": true,
+    "reason": "All four frozen combinations must pass eighteen reserved probes; no fallback"
+  },
+  "interpretation": "Changing the feature path, handling missing sensors and fitting on training only improves the design; actual gains require matched-seed guards and reserved checks.",
+  "next_rule": "Exclude these complete plans only within their parent/data/predictor scope; no hidden-domain claim; no post-audit fallback; keep new mechanisms eligible.",
+  "early_stopping_diagnostics": [
+    {
+      "trial": 0,
+      "selected_epoch": 2,
+      "executed_epochs": 10,
+      "clean_f1_last": 0.9233205948340433,
+      "clean_f1_selected": 0.9320376621898028,
+      "robust_score_last": 0.6406627537812879,
+      "robust_score_selected": 0.6228923267593549
+    },
+    {
+      "trial": 1,
+      "selected_epoch": 3,
+      "executed_epochs": 10,
+      "clean_f1_last": 0.9247657476151238,
+      "clean_f1_selected": 0.9312988302292191,
+      "robust_score_last": 0.6384572320227646,
+      "robust_score_selected": 0.6226339336910486
+    },
+    {
+      "trial": 2,
+      "selected_epoch": 2,
+      "executed_epochs": 10,
+      "clean_f1_last": 0.92323737092951,
+      "clean_f1_selected": 0.9307796085021888,
+      "robust_score_last": 0.6403519162262101,
+      "robust_score_selected": 0.623078664291191
+    },
+    {
+      "trial": 3,
+      "selected_epoch": 4,
+      "executed_epochs": 12,
+      "clean_f1_last": 0.9222587314653644,
+      "clean_f1_selected": 0.9295044722797217,
+      "robust_score_last": 0.6433572009577275,
+      "robust_score_selected": 0.6258161625825592
+    },
+    {
+      "trial": 4,
+      "selected_epoch": 27,
+      "executed_epochs": 28,
+      "clean_f1_last": 0.9320376621898028,
+      "clean_f1_selected": 0.9320376621898028,
+      "robust_score_last": 0.6501584906980182,
+      "robust_score_selected": 0.6506323563253614
+    },
+    {
+      "trial": 5,
+      "selected_epoch": 27,
+      "executed_epochs": 29,
+      "clean_f1_last": 0.9320376621898028,
+      "clean_f1_selected": 0.9320376621898028,
+      "robust_score_last": 0.6430389711782959,
+      "robust_score_selected": 0.6433831072234275
+    },
+    {
+      "trial": 6,
+      "selected_epoch": 19,
+      "executed_epochs": 25,
+      "clean_f1_last": 0.9320376621898028,
+      "clean_f1_selected": 0.9320376621898028,
+      "robust_score_last": 0.6464120172781787,
+      "robust_score_selected": 0.6487075030308357
+    },
+    {
+      "trial": 7,
+      "selected_epoch": 19,
+      "executed_epochs": 27,
+      "clean_f1_last": 0.9320376621898028,
+      "clean_f1_selected": 0.9320376621898028,
+      "robust_score_last": 0.6439320341832913,
+      "robust_score_selected": 0.64651862098025
+    },
+    {
+      "trial": 8,
+      "selected_epoch": 2,
+      "executed_epochs": 10,
+      "clean_f1_last": 0.9233205948340433,
+      "clean_f1_selected": 0.9320376621898028,
+      "robust_score_last": 0.6406627537812879,
+      "robust_score_selected": 0.6228923267593549
+    },
+    {
+      "trial": 9,
+      "selected_epoch": 3,
+      "executed_epochs": 10,
+      "clean_f1_last": 0.9247657476151238,
+      "clean_f1_selected": 0.9312988302292191,
+      "robust_score_last": 0.6384572320227646,
+      "robust_score_selected": 0.6226339336910486
+    },
+    {
+      "trial": 10,
+      "selected_epoch": 2,
+      "executed_epochs": 10,
+      "clean_f1_last": 0.92323737092951,
+      "clean_f1_selected": 0.9307796085021888,
+      "robust_score_last": 0.6403519162262101,
+      "robust_score_selected": 0.623078664291191
+    },
+    {
+      "trial": 11,
+      "selected_epoch": 4,
+      "executed_epochs": 12,
+      "clean_f1_last": 0.9222587314653644,
+      "clean_f1_selected": 0.9295044722797217,
+      "robust_score_last": 0.6433572009577275,
+      "robust_score_selected": 0.6258161625825592
+    }
+  ],
+  "reserved_probe_macro_f1": {
+    "parent": {
+      "sensor_gain-19001": 0.8101423834665812,
+      "sensor_gain-20333": 0.8396448511913439,
+      "transient_drift-19001": 0.8324519104758625,
+      "transient_drift-20333": 0.8586273572793889,
+      "batch_gain-19001": 0.6256965375523449,
+      "batch_gain-20333": 0.8122389449203626,
+      "single_sensor_loss-19001": 0.6412115083899208,
+      "single_sensor_loss-20333": 0.6625588253673621,
+      "gain_and_transient-19001": 0.658902898524309,
+      "gain_and_transient-20333": 0.6468088698605178,
+      "two_sensor_loss-19001": 0.56459575856534,
+      "two_sensor_loss-20333": 0.5647191682941809,
+      "adjacent_two_sensor_loss-19001": 0.5375518283400673,
+      "adjacent_two_sensor_loss-20333": 0.5177975924629228,
+      "gain_two_sensor_loss-19001": 0.5394404158442193,
+      "gain_two_sensor_loss-20333": 0.4512092135612704,
+      "transient_two_sensor_loss-19001": 0.5927788547210916,
+      "transient_two_sensor_loss-20333": 0.5659273898777805
+    },
+    "trial-04": {
+      "sensor_gain-19001": 0.8101423834665812,
+      "sensor_gain-20333": 0.8396448511913439,
+      "transient_drift-19001": 0.8324519104758625,
+      "transient_drift-20333": 0.8586273572793889,
+      "batch_gain-19001": 0.6256965375523449,
+      "batch_gain-20333": 0.8122389449203626,
+      "single_sensor_loss-19001": 0.7202602630355833,
+      "single_sensor_loss-20333": 0.6904514404554815,
+      "gain_and_transient-19001": 0.658902898524309,
+      "gain_and_transient-20333": 0.6468088698605178,
+      "two_sensor_loss-19001": 0.5806266500827119,
+      "two_sensor_loss-20333": 0.5857305998817615,
+      "adjacent_two_sensor_loss-19001": 0.5868252277848428,
+      "adjacent_two_sensor_loss-20333": 0.5825890535700865,
+      "gain_two_sensor_loss-19001": 0.5290568387159297,
+      "gain_two_sensor_loss-20333": 0.4858135593801191,
+      "transient_two_sensor_loss-19001": 0.61657445291627,
+      "transient_two_sensor_loss-20333": 0.5808037909128484
+    },
+    "trial-05": {
+      "sensor_gain-19001": 0.8101423834665812,
+      "sensor_gain-20333": 0.8396448511913439,
+      "transient_drift-19001": 0.8324519104758625,
+      "transient_drift-20333": 0.8586273572793889,
+      "batch_gain-19001": 0.6256965375523449,
+      "batch_gain-20333": 0.8122389449203626,
+      "single_sensor_loss-19001": 0.6952354531963713,
+      "single_sensor_loss-20333": 0.6756063144168548,
+      "gain_and_transient-19001": 0.658902898524309,
+      "gain_and_transient-20333": 0.6468088698605178,
+      "two_sensor_loss-19001": 0.5675948361601518,
+      "two_sensor_loss-20333": 0.5711121867873286,
+      "adjacent_two_sensor_loss-19001": 0.5714146966882008,
+      "adjacent_two_sensor_loss-20333": 0.5513050953077452,
+      "gain_two_sensor_loss-19001": 0.5305174383199371,
+      "gain_two_sensor_loss-20333": 0.46377607837266854,
+      "transient_two_sensor_loss-19001": 0.6123652566552286,
+      "transient_two_sensor_loss-20333": 0.5830035440241731
+    },
+    "trial-06": {
+      "sensor_gain-19001": 0.8101423834665812,
+      "sensor_gain-20333": 0.8396448511913439,
+      "transient_drift-19001": 0.8324519104758625,
+      "transient_drift-20333": 0.8586273572793889,
+      "batch_gain-19001": 0.6256965375523449,
+      "batch_gain-20333": 0.8122389449203626,
+      "single_sensor_loss-19001": 0.697648118521002,
+      "single_sensor_loss-20333": 0.6999310890170692,
+      "gain_and_transient-19001": 0.658902898524309,
+      "gain_and_transient-20333": 0.6468088698605178,
+      "two_sensor_loss-19001": 0.5969940943268606,
+      "two_sensor_loss-20333": 0.5895587828081855,
+      "adjacent_two_sensor_loss-19001": 0.5756668763349602,
+      "adjacent_two_sensor_loss-20333": 0.5629984851027388,
+      "gain_two_sensor_loss-19001": 0.5647663465001906,
+      "gain_two_sensor_loss-20333": 0.46271076980963294,
+      "transient_two_sensor_loss-19001": 0.6125925570797075,
+      "transient_two_sensor_loss-20333": 0.5970996836968542
+    },
+    "trial-07": {
+      "sensor_gain-19001": 0.8101423834665812,
+      "sensor_gain-20333": 0.8396448511913439,
+      "transient_drift-19001": 0.8324519104758625,
+      "transient_drift-20333": 0.8586273572793889,
+      "batch_gain-19001": 0.6256965375523449,
+      "batch_gain-20333": 0.8122389449203626,
+      "single_sensor_loss-19001": 0.6942708181517872,
+      "single_sensor_loss-20333": 0.6901108374269027,
+      "gain_and_transient-19001": 0.658902898524309,
+      "gain_and_transient-20333": 0.6468088698605178,
+      "two_sensor_loss-19001": 0.5888406537450459,
+      "two_sensor_loss-20333": 0.5848142946303889,
+      "adjacent_two_sensor_loss-19001": 0.5712786657776446,
+      "adjacent_two_sensor_loss-20333": 0.5617599003150816,
+      "gain_two_sensor_loss-19001": 0.5495931733929517,
+      "gain_two_sensor_loss-20333": 0.4568798345345039,
+      "transient_two_sensor_loss-19001": 0.6112486626498911,
+      "transient_two_sensor_loss-20333": 0.5937548889172665
+    }
+  },
+  "path_outcome_diagnostics": [
+    {
+      "trial": 0,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 10,
+      "raw_peak_gain": 0.021654996475147126,
+      "raw_peak_clean_f1": 0.9233205948340433,
+      "raw_peak_guard_failures": {
+        "macro_f1": {
+          "delta": -0.0087170673557595,
+          "allowed_loss": 0.003
+        },
+        "accuracy": {
+          "delta": -0.008842443729903615,
+          "allowed_loss": 0.002
+        }
+      },
+      "selected_gain": 0.0038845694532141373,
+      "eligible_epochs": 2,
+      "selected_class_f1_deltas": {
+        "Ethanol": 0.0,
+        "Ethylene": 0.0,
+        "Ammonia": 0.0,
+        "Acetaldehyde": 0.0,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 1,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 10,
+      "raw_peak_gain": 0.019449474716623838,
+      "raw_peak_clean_f1": 0.9247657476151238,
+      "raw_peak_guard_failures": {
+        "macro_f1": {
+          "delta": -0.007271914574679017,
+          "allowed_loss": 0.003
+        },
+        "accuracy": {
+          "delta": -0.007234726688102877,
+          "allowed_loss": 0.002
+        }
+      },
+      "selected_gain": 0.003626176384907809,
+      "eligible_epochs": 3,
+      "selected_class_f1_deltas": {
+        "Ethanol": -0.0029024206187960866,
+        "Ethylene": -0.0015305711447061165,
+        "Ammonia": 0.0,
+        "Acetaldehyde": 0.0,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 2,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 10,
+      "raw_peak_gain": 0.021344158920069356,
+      "raw_peak_clean_f1": 0.92323737092951,
+      "raw_peak_guard_failures": {
+        "macro_f1": {
+          "delta": -0.008800291260292803,
+          "allowed_loss": 0.003
+        },
+        "accuracy": {
+          "delta": -0.008038585209003246,
+          "allowed_loss": 0.002
+        }
+      },
+      "selected_gain": 0.004070906985050193,
+      "eligible_epochs": 2,
+      "selected_class_f1_deltas": {
+        "Ethanol": -0.0029024206187960866,
+        "Ethylene": 0.0,
+        "Ammonia": 0.0,
+        "Acetaldehyde": -0.004645901506888039,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 3,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 12,
+      "raw_peak_gain": 0.024349443651586755,
+      "raw_peak_clean_f1": 0.9222587314653644,
+      "raw_peak_guard_failures": {
+        "macro_f1": {
+          "delta": -0.009778930724438362,
+          "allowed_loss": 0.003
+        },
+        "accuracy": {
+          "delta": -0.009646302250803873,
+          "allowed_loss": 0.002
+        }
+      },
+      "selected_gain": 0.006808405276418461,
+      "eligible_epochs": 4,
+      "selected_class_f1_deltas": {
+        "Ethanol": -0.006230529595015577,
+        "Ethylene": 0.0,
+        "Ammonia": 0.0,
+        "Acetaldehyde": -0.008968609865470878,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 4,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 27,
+      "raw_peak_gain": 0.031624599019220656,
+      "raw_peak_clean_f1": 0.9320376621898028,
+      "raw_peak_guard_failures": {},
+      "selected_gain": 0.031624599019220656,
+      "eligible_epochs": 28,
+      "selected_class_f1_deltas": {
+        "Ethanol": 0.0,
+        "Ethylene": 0.0,
+        "Ammonia": 0.0,
+        "Acetaldehyde": 0.0,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 5,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 27,
+      "raw_peak_gain": 0.024375349917286737,
+      "raw_peak_clean_f1": 0.9320376621898028,
+      "raw_peak_guard_failures": {},
+      "selected_gain": 0.024375349917286737,
+      "eligible_epochs": 29,
+      "selected_class_f1_deltas": {
+        "Ethanol": 0.0,
+        "Ethylene": 0.0,
+        "Ammonia": 0.0,
+        "Acetaldehyde": 0.0,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 6,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 19,
+      "raw_peak_gain": 0.029699745724694915,
+      "raw_peak_clean_f1": 0.9320376621898028,
+      "raw_peak_guard_failures": {},
+      "selected_gain": 0.029699745724694915,
+      "eligible_epochs": 25,
+      "selected_class_f1_deltas": {
+        "Ethanol": 0.0,
+        "Ethylene": 0.0,
+        "Ammonia": 0.0,
+        "Acetaldehyde": 0.0,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 7,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 19,
+      "raw_peak_gain": 0.027510863674109265,
+      "raw_peak_clean_f1": 0.9320376621898028,
+      "raw_peak_guard_failures": {},
+      "selected_gain": 0.027510863674109265,
+      "eligible_epochs": 27,
+      "selected_class_f1_deltas": {
+        "Ethanol": 0.0,
+        "Ethylene": 0.0,
+        "Ammonia": 0.0,
+        "Acetaldehyde": 0.0,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 8,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 10,
+      "raw_peak_gain": 0.021654996475147126,
+      "raw_peak_clean_f1": 0.9233205948340433,
+      "raw_peak_guard_failures": {
+        "macro_f1": {
+          "delta": -0.0087170673557595,
+          "allowed_loss": 0.003
+        },
+        "accuracy": {
+          "delta": -0.008842443729903615,
+          "allowed_loss": 0.002
+        }
+      },
+      "selected_gain": 0.0038845694532141373,
+      "eligible_epochs": 2,
+      "selected_class_f1_deltas": {
+        "Ethanol": 0.0,
+        "Ethylene": 0.0,
+        "Ammonia": 0.0,
+        "Acetaldehyde": 0.0,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 9,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 10,
+      "raw_peak_gain": 0.019449474716623838,
+      "raw_peak_clean_f1": 0.9247657476151238,
+      "raw_peak_guard_failures": {
+        "macro_f1": {
+          "delta": -0.007271914574679017,
+          "allowed_loss": 0.003
+        },
+        "accuracy": {
+          "delta": -0.007234726688102877,
+          "allowed_loss": 0.002
+        }
+      },
+      "selected_gain": 0.003626176384907809,
+      "eligible_epochs": 3,
+      "selected_class_f1_deltas": {
+        "Ethanol": -0.0029024206187960866,
+        "Ethylene": -0.0015305711447061165,
+        "Ammonia": 0.0,
+        "Acetaldehyde": 0.0,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 10,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 10,
+      "raw_peak_gain": 0.021344158920069356,
+      "raw_peak_clean_f1": 0.92323737092951,
+      "raw_peak_guard_failures": {
+        "macro_f1": {
+          "delta": -0.008800291260292803,
+          "allowed_loss": 0.003
+        },
+        "accuracy": {
+          "delta": -0.008038585209003246,
+          "allowed_loss": 0.002
+        }
+      },
+      "selected_gain": 0.004070906985050193,
+      "eligible_epochs": 2,
+      "selected_class_f1_deltas": {
+        "Ethanol": -0.0029024206187960866,
+        "Ethylene": 0.0,
+        "Ammonia": 0.0,
+        "Acetaldehyde": -0.004645901506888039,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    },
+    {
+      "trial": 11,
+      "case": "individual_guarded_gain",
+      "raw_peak_epoch": 12,
+      "raw_peak_gain": 0.024349443651586755,
+      "raw_peak_clean_f1": 0.9222587314653644,
+      "raw_peak_guard_failures": {
+        "macro_f1": {
+          "delta": -0.009778930724438362,
+          "allowed_loss": 0.003
+        },
+        "accuracy": {
+          "delta": -0.009646302250803873,
+          "allowed_loss": 0.002
+        }
+      },
+      "selected_gain": 0.006808405276418461,
+      "eligible_epochs": 4,
+      "selected_class_f1_deltas": {
+        "Ethanol": -0.006230529595015577,
+        "Ethylene": 0.0,
+        "Ammonia": 0.0,
+        "Acetaldehyde": -0.008968609865470878,
+        "Acetone": 0.0,
+        "Toluene": 0.0
+      }
+    }
+  ],
+  "projection_diagnostics": [
+    {
+      "trial": 0,
+      "projection_calls": 0,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 1,
+      "projection_calls": 0,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 2,
+      "projection_calls": 0,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 3,
+      "projection_calls": 0,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 4,
+      "projection_calls": 0,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 5,
+      "projection_calls": 0,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 6,
+      "projection_calls": 0,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 7,
+      "projection_calls": 0,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 8,
+      "projection_calls": 40,
+      "projection_events": 1,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 9,
+      "projection_calls": 40,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 10,
+      "projection_calls": 40,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    },
+    {
+      "trial": 11,
+      "projection_calls": 48,
+      "projection_events": 0,
+      "selected_projection_events": 0
+    }
+  ],
+  "projection_interpretation": "Check activation before treating a route as effective: selected checkpoints with zero conflict events are effectively the control, apart from floating-point summation differences.",
+  "weakest_reserved_scenarios": {
+    "parent": "gain_two_sensor_loss-20333",
+    "trial-04": "gain_two_sensor_loss-20333",
+    "trial-05": "gain_two_sensor_loss-20333",
+    "trial-06": "gain_two_sensor_loss-20333",
+    "trial-07": "gain_two_sensor_loss-20333"
+  },
+  "reserved_scenario_averages": {
+    "sensor_gain": {
+      "parent_mean_f1": 0.8248936173289625,
+      "candidate_mean_min": 0.8248936173289625,
+      "candidate_mean_max": 0.8248936173289625
+    },
+    "transient_drift": {
+      "parent_mean_f1": 0.8455396338776258,
+      "candidate_mean_min": 0.8455396338776258,
+      "candidate_mean_max": 0.8455396338776258
+    },
+    "batch_gain": {
+      "parent_mean_f1": 0.7189677412363538,
+      "candidate_mean_min": 0.7189677412363538,
+      "candidate_mean_max": 0.7189677412363538
+    },
+    "single_sensor_loss": {
+      "parent_mean_f1": 0.6518851668786414,
+      "candidate_mean_min": 0.685420883806613,
+      "candidate_mean_max": 0.7053558517455324
+    },
+    "gain_and_transient": {
+      "parent_mean_f1": 0.6528558841924135,
+      "candidate_mean_min": 0.6528558841924135,
+      "candidate_mean_max": 0.6528558841924135
+    },
+    "two_sensor_loss": {
+      "parent_mean_f1": 0.5646574634297604,
+      "candidate_mean_min": 0.5693535114737402,
+      "candidate_mean_max": 0.5932764385675231
+    },
+    "adjacent_two_sensor_loss": {
+      "parent_mean_f1": 0.527674710401495,
+      "candidate_mean_min": 0.561359895997973,
+      "candidate_mean_max": 0.5847071406774647
+    },
+    "gain_two_sensor_loss": {
+      "parent_mean_f1": 0.49532481470274486,
+      "candidate_mean_min": 0.49714675834630284,
+      "candidate_mean_max": 0.5137385581549118
+    },
+    "transient_two_sensor_loss": {
+      "parent_mean_f1": 0.579353122299436,
+      "candidate_mean_min": 0.5976844003397008,
+      "candidate_mean_max": 0.6048461203882809
+    }
+  },
+  "preferred_family_for_next_study": "mask_gated",
+  "candidate_checkpoints": [
+    {
+      "trial": 4,
+      "path": "D:\\Desktop\\ptr\\runs\\harness\\a-protection-v23\\trial-04\\epoch-0027.npz",
+      "sha256": "sha256:347f258f2cbe643216f1f40e899e2927b936ca33cb35761b57b26ddcbf5311aa"
+    },
+    {
+      "trial": 5,
+      "path": "D:\\Desktop\\ptr\\runs\\harness\\a-protection-v23\\trial-05\\epoch-0027.npz",
+      "sha256": "sha256:5ce95aaafc58d1a939712dbe19c243b081ff34904a9f0c46892ddeb4a40f81b8"
+    },
+    {
+      "trial": 6,
+      "path": "D:\\Desktop\\ptr\\runs\\harness\\a-protection-v23\\trial-06\\epoch-0019.npz",
+      "sha256": "sha256:69814f9d663938ce16c96aae1e6159a11fb397ae39e36e42f088798476983647"
+    },
+    {
+      "trial": 7,
+      "path": "D:\\Desktop\\ptr\\runs\\harness\\a-protection-v23\\trial-07\\epoch-0019.npz",
+      "sha256": "sha256:7b1030a52672dce93d948eeb4fe0c2f74105dd73dac57fb9974f2bf5bedcad0f"
+    }
+  ],
+  "preferred_scope": "only samples with at least one fully zero sensor block; complete inputs use unchanged parent",
+  "next_probe_rule": "All v23 probe seeds and compositions are now exposed; never relabel them as independent evidence.",
+  "next_path_hypotheses": [
+    "Require independent allowed-domain evidence before deployment promotion.",
+    "Keep missing-only routing separate from complete-input drift; raw-gradient conflict reduction is not a guarantee after Adam."
+  ]
+}

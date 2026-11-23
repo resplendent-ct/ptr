@@ -1,0 +1,777 @@
+{
+  "parent": {
+    "rmse": 46.35034957073897,
+    "mae": 32.32650877195643,
+    "nasa_score": 6735349369.852965
+  },
+  "selected": {
+    "rmse": 46.35034957073897,
+    "mae": 32.32650877195643,
+    "nasa_score": 6735349369.852965
+  },
+  "best_epoch": 0,
+  "epochs": 6,
+  "dictionary_growth": null,
+  "nasa_guard_enforced": true,
+  "reference_reproduction": false,
+  "migration_max_delta": 0.0,
+  "optimizer_preserved": true,
+  "trace": [
+    {
+      "epoch": 1,
+      "metrics": {
+        "rmse": 47.15454735458221,
+        "mae": 32.96193954582941,
+        "nasa_score": 109196290801.3147
+      },
+      "loss": 0.34657002461047814,
+      "steps": 30498,
+      "update": {
+        "steps_before": 30056,
+        "steps_after": 30498,
+        "epochs_before": 68,
+        "epochs_after": 69,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": -47.15454735458221,
+        "allowed": true,
+        "by_group": {
+          "FD001": {
+            "rmse": 37.4594093052706,
+            "mae": 28.396507018415928,
+            "nasa_score": 935800.8552476737
+          },
+          "FD002": {
+            "rmse": 38.908986930881,
+            "mae": 28.946175855603506,
+            "nasa_score": 6048624.402644774
+          },
+          "FD003": {
+            "rmse": 48.006199578815654,
+            "mae": 31.374550549839846,
+            "nasa_score": 108123617753.56923
+          },
+          "FD004": {
+            "rmse": 55.777908930794716,
+            "mae": 38.79230962848397,
+            "nasa_score": 1065688622.4875855
+          }
+        },
+        "values": {
+          "progress/epoch": 69,
+          "progress/optimizer_steps": 30498,
+          "train/rmse_cycles": 49.56198776648507,
+          "train/mae_cycles": 35.10525490575423,
+          "train/bias_cycles": 1.7262029513632078,
+          "train_subset/FD001/rmse_cycles": 39.654134682157135,
+          "train_subset/FD001/mae_cycles": 28.12409497826094,
+          "train_subset/FD001/bias_cycles": 4.589828319944822,
+          "train_subset/FD002/rmse_cycles": 43.19894948397316,
+          "train_subset/FD002/mae_cycles": 31.77350989154861,
+          "train_subset/FD002/bias_cycles": 3.4030728675412543,
+          "train_subset/FD003/rmse_cycles": 53.91025921433196,
+          "train_subset/FD003/mae_cycles": 37.764836929993585,
+          "train_subset/FD003/bias_cycles": 2.611018090666093,
+          "train_subset/FD004/rmse_cycles": 55.49575917612014,
+          "train_subset/FD004/mae_cycles": 39.224149880933616,
+          "train_subset/FD004/bias_cycles": -1.0332915049648945,
+          "train_late_le30/rmse_cycles": 12.060608662218414,
+          "train_late_le30/mae_cycles": 7.662096470603114,
+          "train_late_le30/bias_cycles": 3.0665806947392222,
+          "validation/rmse_cycles": 47.15454735458221,
+          "validation/mae_cycles": 32.96193954582941,
+          "validation/bias_cycles": 1.6054728485541612,
+          "validation_subset/FD001/rmse_cycles": 37.4594093052706,
+          "validation_subset/FD001/mae_cycles": 28.396507018415928,
+          "validation_subset/FD001/bias_cycles": 3.915892423173454,
+          "validation_subset/FD002/rmse_cycles": 38.908986930881,
+          "validation_subset/FD002/mae_cycles": 28.946175855603506,
+          "validation_subset/FD002/bias_cycles": 6.167782085524084,
+          "validation_subset/FD003/rmse_cycles": 48.006199578815654,
+          "validation_subset/FD003/mae_cycles": 31.374550549839846,
+          "validation_subset/FD003/bias_cycles": 15.216065941459822,
+          "validation_subset/FD004/rmse_cycles": 55.777908930794716,
+          "validation_subset/FD004/mae_cycles": 38.79230962848397,
+          "validation_subset/FD004/bias_cycles": -8.780482753568847,
+          "validation_late_le30/rmse_cycles": 11.778556568890746,
+          "validation_late_le30/mae_cycles": 7.540310262307812,
+          "validation_late_le30/bias_cycles": 3.011998826601277,
+          "train/learning_rate": 0.0005
+        }
+      },
+      "logged_values": null
+    },
+    {
+      "epoch": 2,
+      "metrics": {
+        "rmse": 46.94676712686729,
+        "mae": 32.772970331040625,
+        "nasa_score": 96394055598.75966
+      },
+      "loss": 0.3464221683129958,
+      "steps": 30940,
+      "update": {
+        "steps_before": 30498,
+        "steps_after": 30940,
+        "epochs_before": 69,
+        "epochs_after": 70,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": -46.94676712686729,
+        "allowed": true,
+        "by_group": {
+          "FD001": {
+            "rmse": 37.47343084995801,
+            "mae": 28.41053830129407,
+            "nasa_score": 1011855.6633100008
+          },
+          "FD002": {
+            "rmse": 38.99434685008798,
+            "mae": 28.847304945395162,
+            "nasa_score": 6017239.117950651
+          },
+          "FD003": {
+            "rmse": 47.67877651029517,
+            "mae": 31.155984232111642,
+            "nasa_score": 95436523653.4504
+          },
+          "FD004": {
+            "rmse": 55.371563387177076,
+            "mae": 38.46207313303502,
+            "nasa_score": 950502850.5280092
+          }
+        },
+        "values": {
+          "progress/epoch": 70,
+          "progress/optimizer_steps": 30940,
+          "train/rmse_cycles": 49.49593982390308,
+          "train/mae_cycles": 35.00114859195761,
+          "train/bias_cycles": 0.3865510136796492,
+          "train_subset/FD001/rmse_cycles": 39.4497575235003,
+          "train_subset/FD001/mae_cycles": 28.005979236288127,
+          "train_subset/FD001/bias_cycles": 1.937078311886972,
+          "train_subset/FD002/rmse_cycles": 43.02471862072999,
+          "train_subset/FD002/mae_cycles": 31.457013405013935,
+          "train_subset/FD002/bias_cycles": 1.6181473765417167,
+          "train_subset/FD003/rmse_cycles": 53.898700581433225,
+          "train_subset/FD003/mae_cycles": 37.80282237174952,
+          "train_subset/FD003/bias_cycles": 0.9209238530337476,
+          "train_subset/FD004/rmse_cycles": 55.512733029299206,
+          "train_subset/FD004/mae_cycles": 39.253357113707374,
+          "train_subset/FD004/bias_cycles": -1.4135805258586323,
+          "train_late_le30/rmse_cycles": 11.365357370965487,
+          "train_late_le30/mae_cycles": 7.379562036302808,
+          "train_late_le30/bias_cycles": 0.5239256133994868,
+          "validation/rmse_cycles": 46.94676712686729,
+          "validation/mae_cycles": 32.772970331040625,
+          "validation/bias_cycles": 0.1262885916682355,
+          "validation_subset/FD001/rmse_cycles": 37.47343084995801,
+          "validation_subset/FD001/mae_cycles": 28.41053830129407,
+          "validation_subset/FD001/bias_cycles": 0.9141367081718355,
+          "validation_subset/FD002/rmse_cycles": 38.99434685008798,
+          "validation_subset/FD002/mae_cycles": 28.847304945395162,
+          "validation_subset/FD002/bias_cycles": 3.9384860540498163,
+          "validation_subset/FD003/rmse_cycles": 47.67877651029517,
+          "validation_subset/FD003/mae_cycles": 31.155984232111642,
+          "validation_subset/FD003/bias_cycles": 14.351162493123756,
+          "validation_subset/FD004/rmse_cycles": 55.371563387177076,
+          "validation_subset/FD004/mae_cycles": 38.46207313303502,
+          "validation_subset/FD004/bias_cycles": -9.295599048911528,
+          "validation_late_le30/rmse_cycles": 11.077306273503105,
+          "validation_late_le30/mae_cycles": 7.22842610581073,
+          "validation_late_le30/bias_cycles": 0.5536511826539466,
+          "train/learning_rate": 0.0005
+        }
+      },
+      "logged_values": null
+    },
+    {
+      "epoch": 3,
+      "metrics": {
+        "rmse": 46.835049015239164,
+        "mae": 32.49604244532842,
+        "nasa_score": 62535794439.28587
+      },
+      "loss": 0.3466518626198472,
+      "steps": 31382,
+      "update": {
+        "steps_before": 30940,
+        "steps_after": 31382,
+        "epochs_before": 70,
+        "epochs_after": 71,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": -46.835049015239164,
+        "allowed": true,
+        "by_group": {
+          "FD001": {
+            "rmse": 37.226170004739615,
+            "mae": 27.79456411647563,
+            "nasa_score": 1136267.5128463716
+          },
+          "FD002": {
+            "rmse": 38.36978895929084,
+            "mae": 28.38574416063156,
+            "nasa_score": 4984044.381899446
+          },
+          "FD003": {
+            "rmse": 46.93905698659005,
+            "mae": 30.832062835955867,
+            "nasa_score": 61455267202.74741
+          },
+          "FD004": {
+            "rmse": 55.81893840656902,
+            "mae": 38.490224249674476,
+            "nasa_score": 1074406924.643712
+          }
+        },
+        "values": {
+          "progress/epoch": 71,
+          "progress/optimizer_steps": 31382,
+          "train/rmse_cycles": 49.42153635131779,
+          "train/mae_cycles": 34.68358445144214,
+          "train/bias_cycles": -1.1846853914083189,
+          "train_subset/FD001/rmse_cycles": 39.22175275943401,
+          "train_subset/FD001/mae_cycles": 27.270753697819146,
+          "train_subset/FD001/bias_cycles": -1.694317305220648,
+          "train_subset/FD002/rmse_cycles": 42.878877982441125,
+          "train_subset/FD002/mae_cycles": 31.13463176628682,
+          "train_subset/FD002/bias_cycles": 0.7473697907076426,
+          "train_subset/FD003/rmse_cycles": 53.875178443923076,
+          "train_subset/FD003/mae_cycles": 37.390099059498716,
+          "train_subset/FD003/bias_cycles": -1.903368682452529,
+          "train_subset/FD004/rmse_cycles": 55.5007102770279,
+          "train_subset/FD004/mae_cycles": 39.11444606106665,
+          "train_subset/FD004/bias_cycles": -2.4217784056427254,
+          "train_late_le30/rmse_cycles": 11.795134611900725,
+          "train_late_le30/mae_cycles": 7.705624152980908,
+          "train_late_le30/bias_cycles": 3.8777944538534834,
+          "validation/rmse_cycles": 46.835049015239164,
+          "validation/mae_cycles": 32.49604244532842,
+          "validation/bias_cycles": -1.1052938676092117,
+          "validation_subset/FD001/rmse_cycles": 37.226170004739615,
+          "validation_subset/FD001/mae_cycles": 27.79456411647563,
+          "validation_subset/FD001/bias_cycles": -2.6077266007265667,
+          "validation_subset/FD002/rmse_cycles": 38.36978895929084,
+          "validation_subset/FD002/mae_cycles": 28.38574416063156,
+          "validation_subset/FD002/bias_cycles": 3.485980201129944,
+          "validation_subset/FD003/rmse_cycles": 46.93905698659005,
+          "validation_subset/FD003/mae_cycles": 30.832062835955867,
+          "validation_subset/FD003/bias_cycles": 12.312427967699568,
+          "validation_subset/FD004/rmse_cycles": 55.81893840656902,
+          "validation_subset/FD004/mae_cycles": 38.490224249674476,
+          "validation_subset/FD004/bias_cycles": -10.03137002138694,
+          "validation_late_le30/rmse_cycles": 11.64072196708094,
+          "validation_late_le30/mae_cycles": 7.71308903241752,
+          "validation_late_le30/bias_cycles": 3.9742197241439428,
+          "train/learning_rate": 0.0005
+        }
+      },
+      "logged_values": null
+    },
+    {
+      "epoch": 4,
+      "metrics": {
+        "rmse": 46.65090439162004,
+        "mae": 32.38498744935944,
+        "nasa_score": 50305675269.9113
+      },
+      "loss": 0.3466885254375902,
+      "steps": 31824,
+      "update": {
+        "steps_before": 31382,
+        "steps_after": 31824,
+        "epochs_before": 71,
+        "epochs_after": 72,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": -46.65090439162004,
+        "allowed": true,
+        "by_group": {
+          "FD001": {
+            "rmse": 36.97357667781867,
+            "mae": 27.783755126132306,
+            "nasa_score": 955163.3482577754
+          },
+          "FD002": {
+            "rmse": 38.389847544623386,
+            "mae": 28.485199705689734,
+            "nasa_score": 4936423.144745019
+          },
+          "FD003": {
+            "rmse": 46.36980539875839,
+            "mae": 30.2941648759869,
+            "nasa_score": 49235293992.87418
+          },
+          "FD004": {
+            "rmse": 55.65456416829634,
+            "mae": 38.333180128970895,
+            "nasa_score": 1064489690.5441165
+          }
+        },
+        "values": {
+          "progress/epoch": 72,
+          "progress/optimizer_steps": 31824,
+          "train/rmse_cycles": 49.379853176667105,
+          "train/mae_cycles": 34.70784876368394,
+          "train/bias_cycles": -0.6387319819347254,
+          "train_subset/FD001/rmse_cycles": 39.20706097855685,
+          "train_subset/FD001/mae_cycles": 27.443177923002253,
+          "train_subset/FD001/bias_cycles": 1.0923140282425279,
+          "train_subset/FD002/rmse_cycles": 42.88908952923535,
+          "train_subset/FD002/mae_cycles": 31.28530875039459,
+          "train_subset/FD002/bias_cycles": 1.7704364174351037,
+          "train_subset/FD003/rmse_cycles": 53.842799430189764,
+          "train_subset/FD003/mae_cycles": 37.43987885928194,
+          "train_subset/FD003/bias_cycles": -1.8541585385006132,
+          "train_subset/FD004/rmse_cycles": 55.41311132590524,
+          "train_subset/FD004/mae_cycles": 38.9693689567557,
+          "train_subset/FD004/bias_cycles": -2.8229143700671155,
+          "train_late_le30/rmse_cycles": 11.949607445766583,
+          "train_late_le30/mae_cycles": 7.7024709923346,
+          "train_late_le30/bias_cycles": 4.590259532776654,
+          "validation/rmse_cycles": 46.65090439162004,
+          "validation/mae_cycles": 32.38498744935944,
+          "validation/bias_cycles": -0.5202623824105084,
+          "validation_subset/FD001/rmse_cycles": 36.97357667781867,
+          "validation_subset/FD001/mae_cycles": 27.783755126132306,
+          "validation_subset/FD001/bias_cycles": 0.4592785505951444,
+          "validation_subset/FD002/rmse_cycles": 38.389847544623386,
+          "validation_subset/FD002/mae_cycles": 28.485199705689734,
+          "validation_subset/FD002/bias_cycles": 4.594238031305136,
+          "validation_subset/FD003/rmse_cycles": 46.36980539875839,
+          "validation_subset/FD003/mae_cycles": 30.2941648759869,
+          "validation_subset/FD003/bias_cycles": 10.789601043408979,
+          "validation_subset/FD004/rmse_cycles": 55.65456416829634,
+          "validation_subset/FD004/mae_cycles": 38.333180128970895,
+          "validation_subset/FD004/bias_cycles": -9.956539357030145,
+          "validation_late_le30/rmse_cycles": 11.846396978147084,
+          "validation_late_le30/mae_cycles": 7.756425010107571,
+          "validation_late_le30/bias_cycles": 4.748755522172947,
+          "train/learning_rate": 0.0005
+        }
+      },
+      "logged_values": null
+    },
+    {
+      "epoch": 5,
+      "metrics": {
+        "rmse": 46.76977676857046,
+        "mae": 32.64993321709761,
+        "nasa_score": 43570037339.43469
+      },
+      "loss": 0.34646044940153337,
+      "steps": 32266,
+      "update": {
+        "steps_before": 31824,
+        "steps_after": 32266,
+        "epochs_before": 72,
+        "epochs_after": 73,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": -46.76977676857046,
+        "allowed": true,
+        "by_group": {
+          "FD001": {
+            "rmse": 37.25754163589157,
+            "mae": 28.231864318577482,
+            "nasa_score": 869712.1793137343
+          },
+          "FD002": {
+            "rmse": 38.62571387114661,
+            "mae": 28.657738784779205,
+            "nasa_score": 5616156.547760732
+          },
+          "FD003": {
+            "rmse": 46.86839010695104,
+            "mae": 30.953612019571317,
+            "nasa_score": 42560266297.88605
+          },
+          "FD004": {
+            "rmse": 55.536060682760635,
+            "mae": 38.44991586823647,
+            "nasa_score": 1003285172.8215711
+          }
+        },
+        "values": {
+          "progress/epoch": 73,
+          "progress/optimizer_steps": 32266,
+          "train/rmse_cycles": 49.399207619424764,
+          "train/mae_cycles": 34.898357029281065,
+          "train/bias_cycles": 0.8976399670307532,
+          "train_subset/FD001/rmse_cycles": 39.48546090738841,
+          "train_subset/FD001/mae_cycles": 27.960901485220255,
+          "train_subset/FD001/bias_cycles": 3.964710651856473,
+          "train_subset/FD002/rmse_cycles": 42.93392043048189,
+          "train_subset/FD002/mae_cycles": 31.424797802869236,
+          "train_subset/FD002/bias_cycles": 2.7107957934607256,
+          "train_subset/FD003/rmse_cycles": 53.91229731474567,
+          "train_subset/FD003/mae_cycles": 37.80843872182601,
+          "train_subset/FD003/bias_cycles": 1.0306611005821336,
+          "train_subset/FD004/rmse_cycles": 55.3359251394983,
+          "train_subset/FD004/mae_cycles": 39.026128631878215,
+          "train_subset/FD004/bias_cycles": -1.7438708848691247,
+          "train_late_le30/rmse_cycles": 11.944293860953675,
+          "train_late_le30/mae_cycles": 7.702871463148035,
+          "train_late_le30/bias_cycles": 4.355129606703518,
+          "validation/rmse_cycles": 46.76977676857046,
+          "validation/mae_cycles": 32.64993321709761,
+          "validation/bias_cycles": 0.9021071240321565,
+          "validation_subset/FD001/rmse_cycles": 37.25754163589157,
+          "validation_subset/FD001/mae_cycles": 28.231864318577482,
+          "validation_subset/FD001/bias_cycles": 3.484809048029383,
+          "validation_subset/FD002/rmse_cycles": 38.62571387114661,
+          "validation_subset/FD002/mae_cycles": 28.657738784779205,
+          "validation_subset/FD002/bias_cycles": 5.386759456410341,
+          "validation_subset/FD003/rmse_cycles": 46.86839010695104,
+          "validation_subset/FD003/mae_cycles": 30.953612019571317,
+          "validation_subset/FD003/bias_cycles": 13.663434821292933,
+          "validation_subset/FD004/rmse_cycles": 55.536060682760635,
+          "validation_subset/FD004/mae_cycles": 38.44991586823647,
+          "validation_subset/FD004/bias_cycles": -9.169723563265576,
+          "validation_late_le30/rmse_cycles": 11.713629834163557,
+          "validation_late_le30/mae_cycles": 7.637383703501212,
+          "validation_late_le30/bias_cycles": 4.489106623929191,
+          "train/learning_rate": 0.0005
+        }
+      },
+      "logged_values": null
+    },
+    {
+      "epoch": 6,
+      "metrics": {
+        "rmse": 46.78764771514956,
+        "mae": 32.64402707965061,
+        "nasa_score": 101258397209.42303
+      },
+      "loss": 0.34663749834737057,
+      "steps": 32708,
+      "update": {
+        "steps_before": 32266,
+        "steps_after": 32708,
+        "epochs_before": 73,
+        "epochs_after": 74,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": -46.78764771514956,
+        "allowed": true,
+        "by_group": {
+          "FD001": {
+            "rmse": 37.54851818351468,
+            "mae": 28.186151267120472,
+            "nasa_score": 1247172.763426844
+          },
+          "FD002": {
+            "rmse": 38.83239337187785,
+            "mae": 28.829257311234255,
+            "nasa_score": 6203757.325064976
+          },
+          "FD003": {
+            "rmse": 46.851986385472365,
+            "mae": 30.356996263835153,
+            "nasa_score": 100379911030.2817
+          },
+          "FD004": {
+            "rmse": 55.383539905291286,
+            "mae": 38.545434125819774,
+            "nasa_score": 871035249.0528548
+          }
+        },
+        "values": {
+          "progress/epoch": 74,
+          "progress/optimizer_steps": 32708,
+          "train/rmse_cycles": 49.41526222721369,
+          "train/mae_cycles": 34.882979356845325,
+          "train/bias_cycles": 0.38482026206557385,
+          "train_subset/FD001/rmse_cycles": 39.35870553281144,
+          "train_subset/FD001/mae_cycles": 27.618012414310773,
+          "train_subset/FD001/bias_cycles": -0.9413923045245541,
+          "train_subset/FD002/rmse_cycles": 43.01873343414849,
+          "train_subset/FD002/mae_cycles": 31.509688905571018,
+          "train_subset/FD002/bias_cycles": 2.9910676113549077,
+          "train_subset/FD003/rmse_cycles": 53.840158975939055,
+          "train_subset/FD003/mae_cycles": 37.487795919926796,
+          "train_subset/FD003/bias_cycles": -2.0392812963193965,
+          "train_subset/FD004/rmse_cycles": 55.37331048509164,
+          "train_subset/FD004/mae_cycles": 39.15281718492913,
+          "train_subset/FD004/bias_cycles": -0.4884065768140883,
+          "train_late_le30/rmse_cycles": 11.637298845061398,
+          "train_late_le30/mae_cycles": 7.4593550771013035,
+          "train_late_le30/bias_cycles": 2.4661290725118294,
+          "validation/rmse_cycles": 46.78764771514956,
+          "validation/mae_cycles": 32.64402707965061,
+          "validation/bias_cycles": 0.13151688462829697,
+          "validation_subset/FD001/rmse_cycles": 37.54851818351468,
+          "validation_subset/FD001/mae_cycles": 28.186151267120472,
+          "validation_subset/FD001/bias_cycles": -2.15284927596358,
+          "validation_subset/FD002/rmse_cycles": 38.83239337187785,
+          "validation_subset/FD002/mae_cycles": 28.829257311234255,
+          "validation_subset/FD002/bias_cycles": 5.534328420973691,
+          "validation_subset/FD003/rmse_cycles": 46.851986385472365,
+          "validation_subset/FD003/mae_cycles": 30.356996263835153,
+          "validation_subset/FD003/bias_cycles": 11.356100839706265,
+          "validation_subset/FD004/rmse_cycles": 55.383539905291286,
+          "validation_subset/FD004/mae_cycles": 38.545434125819774,
+          "validation_subset/FD004/bias_cycles": -8.317212845560912,
+          "validation_late_le30/rmse_cycles": 11.539554371126272,
+          "validation_late_le30/mae_cycles": 7.399267628324873,
+          "validation_late_le30/bias_cycles": 2.4739461008822676,
+          "train/learning_rate": 0.0005
+        }
+      },
+      "logged_values": null
+    }
+  ],
+  "search_complete": true,
+  "seconds": 18.156000000191852,
+  "group_source": "meta.source_subset+meta.unit",
+  "grouped_augmentation_enabled": false,
+  "identity": {
+    "plan": {
+      "learning_rate": 0.0005,
+      "noise": 0.01,
+      "dropout": 0.01,
+      "l2": 3e-05,
+      "features": "condition_sensors",
+      "hidden": 128,
+      "pair_weight": 0.0,
+      "late_over_weight": 0.3,
+      "late_threshold": 30.0,
+      "max_epochs": 12,
+      "min_epochs": 6,
+      "patience": 6,
+      "min_delta": 0.001,
+      "mixup_alpha": 0.0,
+      "mixup_probability": 0.0,
+      "local_cycles": 0.0,
+      "balance_power": 0.0,
+      "augmentation_seed": 808,
+      "mixup_local_cycles": 0.0,
+      "rng_streams": 1,
+      "mixup_hold_epochs": 0,
+      "mixup_decay_epochs": 0,
+      "wide_cycles": 0.0,
+      "wide_probability": 0.0,
+      "pair_scope": "condition",
+      "saturation_weight": 0.0005,
+      "residual_order": 0,
+      "freeze_backbone": 0,
+      "residual_learning_rate": 0.001,
+      "residual_l2": 0.003,
+      "lr_decay_epochs": 0,
+      "lr_end_ratio": 1.0,
+      "condition_balance_power": 0.0,
+      "late_ramp_epochs": 12,
+      "strategy": "late_penalty",
+      "fixed_endpoint": false,
+      "training_seed": 42
+    },
+    "parent_sha256": "695e76e293557b930531231d2631655baf683ceef50412db7e8d9e52385b98d6"
+  },
+  "name": "capped-02-late_penalty",
+  "seed": 42,
+  "initial": {
+    "progress/epoch": 68,
+    "progress/optimizer_steps": 30056,
+    "train/rmse_cycles": 49.58222325061399,
+    "train/mae_cycles": 34.834613206587164,
+    "train/bias_cycles": -1.9982081135272716,
+    "train_subset/FD001/rmse_cycles": 39.296176675182515,
+    "train_subset/FD001/mae_cycles": 27.179128251283682,
+    "train_subset/FD001/bias_cycles": -3.013988984470527,
+    "train_subset/FD002/rmse_cycles": 42.98511631667715,
+    "train_subset/FD002/mae_cycles": 31.404232983139032,
+    "train_subset/FD002/bias_cycles": 1.8053310181617113,
+    "train_subset/FD003/rmse_cycles": 54.67067787511413,
+    "train_subset/FD003/mae_cycles": 37.753696253866124,
+    "train_subset/FD003/bias_cycles": -6.290407357033231,
+    "train_subset/FD004/rmse_cycles": 55.4708026518124,
+    "train_subset/FD004/mae_cycles": 39.15469978372127,
+    "train_subset/FD004/bias_cycles": -3.2672850581492336,
+    "train_late_le30/rmse_cycles": 12.587476385373122,
+    "train_late_le30/mae_cycles": 8.587106061368843,
+    "train_late_le30/bias_cycles": 6.073385385520539,
+    "validation/rmse_cycles": 46.35034957073897,
+    "validation/mae_cycles": 32.32650877195643,
+    "validation/bias_cycles": -1.6588425590357219,
+    "validation_subset/FD001/rmse_cycles": 37.12416811614327,
+    "validation_subset/FD001/mae_cycles": 27.546007910474458,
+    "validation_subset/FD001/bias_cycles": -3.70715234986669,
+    "validation_subset/FD002/rmse_cycles": 38.37389515369422,
+    "validation_subset/FD002/mae_cycles": 28.59908900990629,
+    "validation_subset/FD002/bias_cycles": 4.700879639509876,
+    "validation_subset/FD003/rmse_cycles": 44.48905366775317,
+    "validation_subset/FD003/mae_cycles": 29.688236514467814,
+    "validation_subset/FD003/bias_cycles": 6.405670917273376,
+    "validation_subset/FD004/rmse_cycles": 55.589170167660775,
+    "validation_subset/FD004/mae_cycles": 38.414298598088955,
+    "validation_subset/FD004/bias_cycles": -9.737358584186314,
+    "validation_late_le30/rmse_cycles": 12.393835197941755,
+    "validation_late_le30/mae_cycles": 8.650552495509531,
+    "validation_late_le30/bias_cycles": 6.139299980804572,
+    "train/learning_rate": 1e-09
+  },
+  "after": {
+    "progress/epoch": 68,
+    "progress/optimizer_steps": 30056,
+    "train/rmse_cycles": 49.58222325061399,
+    "train/mae_cycles": 34.834613206587164,
+    "train/bias_cycles": -1.9982081135272716,
+    "train_subset/FD001/rmse_cycles": 39.296176675182515,
+    "train_subset/FD001/mae_cycles": 27.179128251283682,
+    "train_subset/FD001/bias_cycles": -3.013988984470527,
+    "train_subset/FD002/rmse_cycles": 42.98511631667715,
+    "train_subset/FD002/mae_cycles": 31.404232983139032,
+    "train_subset/FD002/bias_cycles": 1.8053310181617113,
+    "train_subset/FD003/rmse_cycles": 54.67067787511413,
+    "train_subset/FD003/mae_cycles": 37.753696253866124,
+    "train_subset/FD003/bias_cycles": -6.290407357033231,
+    "train_subset/FD004/rmse_cycles": 55.4708026518124,
+    "train_subset/FD004/mae_cycles": 39.15469978372127,
+    "train_subset/FD004/bias_cycles": -3.2672850581492336,
+    "train_late_le30/rmse_cycles": 12.587476385373122,
+    "train_late_le30/mae_cycles": 8.587106061368843,
+    "train_late_le30/bias_cycles": 6.073385385520539,
+    "validation/rmse_cycles": 46.35034957073897,
+    "validation/mae_cycles": 32.32650877195643,
+    "validation/bias_cycles": -1.6588425590357219,
+    "validation_subset/FD001/rmse_cycles": 37.12416811614327,
+    "validation_subset/FD001/mae_cycles": 27.546007910474458,
+    "validation_subset/FD001/bias_cycles": -3.70715234986669,
+    "validation_subset/FD002/rmse_cycles": 38.37389515369422,
+    "validation_subset/FD002/mae_cycles": 28.59908900990629,
+    "validation_subset/FD002/bias_cycles": 4.700879639509876,
+    "validation_subset/FD003/rmse_cycles": 44.48905366775317,
+    "validation_subset/FD003/mae_cycles": 29.688236514467814,
+    "validation_subset/FD003/bias_cycles": 6.405670917273376,
+    "validation_subset/FD004/rmse_cycles": 55.589170167660775,
+    "validation_subset/FD004/mae_cycles": 38.414298598088955,
+    "validation_subset/FD004/bias_cycles": -9.737358584186314,
+    "validation_late_le30/rmse_cycles": 12.393835197941755,
+    "validation_late_le30/mae_cycles": 8.650552495509531,
+    "validation_late_le30/bias_cycles": 6.139299980804572,
+    "train/learning_rate": 1e-09
+  },
+  "initial_epochs": 68,
+  "parent_path": "WORKSPACE\\runs\\harness\\integrated-v27-configured\\C\\bootstrap-02-source_compensation\\checkpoint.npz",
+  "selected_checkpoint": "WORKSPACE\\runs\\harness\\integrated-v27-configured\\C\\bootstrap-02-source_compensation\\checkpoint.npz",
+  "selected_sha256": "695e76e293557b930531231d2631655baf683ceef50412db7e8d9e52385b98d6",
+  "selected_view": {
+    "score": -46.35034957073897,
+    "allowed": true,
+    "by_group": {
+      "FD001": {
+        "rmse": 37.12416811614327,
+        "mae": 27.546007910474458,
+        "nasa_score": 1255773.3283552914
+      },
+      "FD002": {
+        "rmse": 38.37389515369422,
+        "mae": 28.59908900990629,
+        "nasa_score": 5074786.269282003
+      },
+      "FD003": {
+        "rmse": 44.48905366775317,
+        "mae": 29.688236514467814,
+        "nasa_score": 5560750491.465744
+      },
+      "FD004": {
+        "rmse": 55.589170167660775,
+        "mae": 38.414298598088955,
+        "nasa_score": 1168268318.7895865
+      }
+    },
+    "values": {
+      "progress/epoch": 68,
+      "progress/optimizer_steps": 30056,
+      "train/rmse_cycles": 49.58222325061399,
+      "train/mae_cycles": 34.834613206587164,
+      "train/bias_cycles": -1.9982081135272716,
+      "train_subset/FD001/rmse_cycles": 39.296176675182515,
+      "train_subset/FD001/mae_cycles": 27.179128251283682,
+      "train_subset/FD001/bias_cycles": -3.013988984470527,
+      "train_subset/FD002/rmse_cycles": 42.98511631667715,
+      "train_subset/FD002/mae_cycles": 31.404232983139032,
+      "train_subset/FD002/bias_cycles": 1.8053310181617113,
+      "train_subset/FD003/rmse_cycles": 54.67067787511413,
+      "train_subset/FD003/mae_cycles": 37.753696253866124,
+      "train_subset/FD003/bias_cycles": -6.290407357033231,
+      "train_subset/FD004/rmse_cycles": 55.4708026518124,
+      "train_subset/FD004/mae_cycles": 39.15469978372127,
+      "train_subset/FD004/bias_cycles": -3.2672850581492336,
+      "train_late_le30/rmse_cycles": 12.587476385373122,
+      "train_late_le30/mae_cycles": 8.587106061368843,
+      "train_late_le30/bias_cycles": 6.073385385520539,
+      "validation/rmse_cycles": 46.35034957073897,
+      "validation/mae_cycles": 32.32650877195643,
+      "validation/bias_cycles": -1.6588425590357219,
+      "validation_subset/FD001/rmse_cycles": 37.12416811614327,
+      "validation_subset/FD001/mae_cycles": 27.546007910474458,
+      "validation_subset/FD001/bias_cycles": -3.70715234986669,
+      "validation_subset/FD002/rmse_cycles": 38.37389515369422,
+      "validation_subset/FD002/mae_cycles": 28.59908900990629,
+      "validation_subset/FD002/bias_cycles": 4.700879639509876,
+      "validation_subset/FD003/rmse_cycles": 44.48905366775317,
+      "validation_subset/FD003/mae_cycles": 29.688236514467814,
+      "validation_subset/FD003/bias_cycles": 6.405670917273376,
+      "validation_subset/FD004/rmse_cycles": 55.589170167660775,
+      "validation_subset/FD004/mae_cycles": 38.414298598088955,
+      "validation_subset/FD004/bias_cycles": -9.737358584186314,
+      "validation_late_le30/rmse_cycles": 12.393835197941755,
+      "validation_late_le30/mae_cycles": 8.650552495509531,
+      "validation_late_le30/bias_cycles": 6.139299980804572,
+      "train/learning_rate": 1e-09
+    }
+  },
+  "wall_seconds": 24.45299999997951,
+  "reload_and_order_verified": true,
+  "hidden_test_verified": false
+}

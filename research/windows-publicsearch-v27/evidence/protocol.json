@@ -1,0 +1,25 @@
+{
+  "version": 27,
+  "upstream": "637184b7466552d4dc95fbc86730de4297d22f1e",
+  "merged": "fab3b9157daac7ffded449622f60dc061e8993b4",
+  "bootstrap_rounds": {
+    "A": 4,
+    "B": 6,
+    "C": 4
+  },
+  "search_trials": 3,
+  "confirmation_seeds": [
+    43,
+    44
+  ],
+  "screen_seed": 42,
+  "planner": "FLAML 2.8.0 CFO categorical mechanism search; forced upstream structural stages are explicitly labelled",
+  "model_calls": 0,
+  "platform_submission": false,
+  "hidden_access": false,
+  "selection": "A pooled nonregression plus worst/mean batch F1 and Batch2 guard; B pooled MAE/RMSE and B1_4/B2_4 MAE/RMSE nonregression; C RMSE with MAE/NASA guard",
+  "budget": "at most 11 measured trials per task, 1800 seconds per trial; frozen route screen has at most 3 candidates",
+  "bootstrap_policy": "checked-in v26 primary/secondary metric guards; extra group guards apply to search only; no incumbent registry promotion",
+  "holdout": "UCI Batch10 excluded from selection; previously disclosed development, never claimed independent",
+  "train_metric_semantics": "A train excludes exact gas_pair retrieval references only; other fitted experts are not full LOO refits; adapter/fusion_mix=0 denotes absent legacy convex adapter"
+}

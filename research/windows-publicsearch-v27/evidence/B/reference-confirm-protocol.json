@@ -1,0 +1,76 @@
+{
+  "parent_sha256": "cf23567941a1d60be1ea1646dc4b507ddd01ff09255b22e4c4d532a6e8936984",
+  "plan": {
+    "learning_rate": 1e-08,
+    "noise": 0.0,
+    "dropout": 0.0,
+    "l2": 0.003,
+    "features": "raw_log_physics",
+    "hidden": 24,
+    "pair_weight": 0.0,
+    "late_over_weight": 0.0,
+    "late_threshold": 30.0,
+    "max_epochs": 8,
+    "min_epochs": 12,
+    "patience": 8,
+    "min_delta": 0.001,
+    "balance_power": 0.0,
+    "saturation_weight": 0.0,
+    "migration_seed": 0,
+    "aux_weight": 0.0,
+    "consistency_weight": 0.0,
+    "mixup_alpha": 0.0,
+    "mixup_probability": 0.0,
+    "pair_local_fraction": 0.0,
+    "mixup_local_fraction": 0.0,
+    "pair_wide_fraction": 0.0,
+    "pair_wide_probability": 0.0,
+    "tail_mixup_scale": 1.0,
+    "mixup_decay_epochs": 0,
+    "mixup_end_probability": 0.0,
+    "tail_anchor_weight": 0.0,
+    "phase_isolated": 0,
+    "pair_local_minutes": 0.0,
+    "pair_wide_minutes": 0.0,
+    "freeze_encoder": 0,
+    "distill_weight": 0.0,
+    "projected_tail_weight": 0.0,
+    "group_mean_weight": 0.0,
+    "huber_delta": 0.0,
+    "rbf_centers": 0,
+    "freeze_backbone": 0,
+    "rbf_learning_rate": 0.003,
+    "rbf_l2": 0.001,
+    "strategy": "clean_polish",
+    "residual_learning_rate": 1e-08,
+    "residual_l2": 0.003,
+    "short_life_tolerance": 0.03,
+    "fixed_endpoint": true,
+    "short_life_mae_tolerance": 0.03,
+    "source_spectral_mix": {
+      "seed": 42
+    },
+    "training_seed": 42
+  },
+  "seeds": [
+    43,
+    44
+  ],
+  "data": {
+    "train": {
+      "sha256": "71b2663fffd3d7ef6dca8a7b3feb31c3feb96c57f385335d03041a5fa431054a",
+      "rows": 7032
+    },
+    "validation": {
+      "sha256": "23673a66bc22a166bf2f47b18f9c9d594f7e66a9aad88ddbccbcaea2310d9eb3",
+      "rows": 1679
+    },
+    "actual_rows": {
+      "train": 7032,
+      "validation": 1679
+    }
+  },
+  "trigger": "Verify v26 terminal source branch with two further seeds; no registry promotion",
+  "scope": "public development only; no hidden or Batch10 selection",
+  "promotion": "All three seed42/43/44 runs must pass; always select seed42, never pick the luckiest seed"
+}

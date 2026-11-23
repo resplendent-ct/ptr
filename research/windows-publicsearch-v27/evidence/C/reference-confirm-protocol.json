@@ -1,0 +1,69 @@
+{
+  "parent_sha256": "d6172e7ae74600f696b58323f90f5b60b578d5420460a2a17712d88a67a42844",
+  "plan": {
+    "learning_rate": 1e-09,
+    "noise": 0.0,
+    "dropout": 0.0,
+    "l2": 3e-05,
+    "features": "condition_sensors",
+    "hidden": 128,
+    "pair_weight": 0.0,
+    "late_over_weight": 0.0,
+    "late_threshold": 30.0,
+    "max_epochs": 8,
+    "min_epochs": 12,
+    "patience": 8,
+    "min_delta": 0.001,
+    "mixup_alpha": 0.0,
+    "mixup_probability": 0.0,
+    "local_cycles": 0.0,
+    "balance_power": 0.0,
+    "augmentation_seed": 808,
+    "mixup_local_cycles": 0.0,
+    "rng_streams": 1,
+    "mixup_hold_epochs": 0,
+    "mixup_decay_epochs": 0,
+    "wide_cycles": 0.0,
+    "wide_probability": 0.0,
+    "pair_scope": "condition",
+    "saturation_weight": 0.0,
+    "residual_order": 0,
+    "freeze_backbone": 0,
+    "residual_learning_rate": 0.001,
+    "residual_l2": 0.003,
+    "lr_decay_epochs": 0,
+    "lr_end_ratio": 1.0,
+    "condition_balance_power": 0.0,
+    "late_ramp_epochs": 0,
+    "strategy": "clean_polish",
+    "fixed_endpoint": true,
+    "source_compensation": {
+      "leaves": 63,
+      "strength": 0.1,
+      "cap": 10.0,
+      "seed": 42
+    },
+    "training_seed": 42
+  },
+  "seeds": [
+    43,
+    44
+  ],
+  "data": {
+    "train": {
+      "sha256": "fcfaeaf1e50a0cc01766dfba5fd34c7369f1fe14bf583111837e847865fac281",
+      "rows": 113089
+    },
+    "validation": {
+      "sha256": "0cc747f9998c5d7ee1e4eac6aec0db9f5ed4d2de149a1b1cbe689cce6b6aaca7",
+      "rows": 23049
+    },
+    "actual_rows": {
+      "train": 113089,
+      "validation": 23049
+    }
+  },
+  "trigger": "Verify v26 terminal source branch with two further seeds; no registry promotion",
+  "scope": "public development only; no hidden or Batch10 selection",
+  "promotion": "All three seed42/43/44 runs must pass; always select seed42, never pick the luckiest seed"
+}
