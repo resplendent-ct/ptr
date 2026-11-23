@@ -12,4 +12,10 @@ dependencies = ["numpy", "matplotlib>=3.7", "cryptography>=41", "PyYAML>=6"]
 rsi = "rsi.cli:main"
 
 [tool.setuptools]
-packages = ["rsi"]
+packages = ["rsi", "rsi.team"]
+
+[project.optional-dependencies]
+team = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "httpx>=0.27,<1"]
+
+[tool.setuptools.package-data]
+"rsi.team" = ["*.sql", "*.html", "*.js", "*.css"]

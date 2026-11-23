@@ -31,7 +31,12 @@ from .storage import (
 
 def compute(c, work, inputs, parameters, train):
     request = {"config": c, "parameters": parameters, "inputs": str(inputs.resolve()), "train": train}
-    env = {k: v for k, v in os.environ.items() if k not in ("RSI_API_KEY", "RSI_SEAL_KEY")}
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if k
+        not in ("RSI_API_KEY", "RSI_SEAL_KEY", "RSI_WORKER_TOKEN", "RSI_MEMBER_TOKEN", "RSI_TEAM_WEBHOOK")
+    }
     env.update(
         PYTHONPATH=str(ROOT),
         PYTHONDONTWRITEBYTECODE="1",

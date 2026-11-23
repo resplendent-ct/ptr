@@ -1,4 +1,5 @@
 import platform
+import os
 import subprocess
 from importlib import metadata
 from pathlib import Path
@@ -138,7 +139,10 @@ def configuration(path, dry):
 def environment():
     paths = list(Path(__file__).parent.glob("*.py")) + list(V9.rglob("*.py"))
     hashes = {p.relative_to(ROOT).as_posix(): file_hash(p) for p in paths}
-    commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    commit = (
+        os.environ.get("RSI_SOURCE_REVISION")
+        or subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    )
     return {
         "commit": commit,
         "code_sha256": digest(encoded(hashes)),

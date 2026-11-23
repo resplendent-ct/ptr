@@ -26,6 +26,11 @@ class Tee:
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["team"]:
+        from .team.cli import main as team
+
+        return team(argv[1:])
     p = argparse.ArgumentParser(prog="rsi")
     sub = p.add_subparsers(dest="command", required=True)
     for name in ("run", "resume", "status", "report"):
