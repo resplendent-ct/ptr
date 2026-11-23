@@ -1,0 +1,1288 @@
+{
+  "parent": {
+    "macro_f1": 0.9786026181241776,
+    "accuracy": 0.9827134625458355
+  },
+  "selected": {
+    "macro_f1": 0.9786026181241776,
+    "accuracy": 0.9827134625458355
+  },
+  "best_epoch": 1,
+  "epochs": 7,
+  "dictionary_growth": null,
+  "source_view_proof": null,
+  "nasa_guard_enforced": false,
+  "reference_reproduction": false,
+  "migration_max_delta": 0.0,
+  "optimizer_preserved": true,
+  "trace": [
+    {
+      "epoch": 1,
+      "metrics": {
+        "macro_f1": 0.9786026181241776,
+        "accuracy": 0.9827134625458355
+      },
+      "loss": 55.89657816959296,
+      "steps": 330,
+      "update": {
+        "steps_before": 304,
+        "steps_after": 330,
+        "epochs_before": 43,
+        "epochs_after": 44,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": 0.9263278676689026,
+        "allowed": true,
+        "by_group": {
+          "batch2": {
+            "macro_f1": 0.934925832316826,
+            "accuracy": 0.9766881028938906
+          },
+          "batch3": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch4": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch5": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch6": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch7": {
+            "macro_f1": 0.9970492231361797,
+            "accuracy": 0.9966996699669967
+          },
+          "batch8": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch9": {
+            "macro_f1": 0.9295778295778296,
+            "accuracy": 0.9302325581395349
+          }
+        },
+        "values": {
+          "progress/epoch": 44,
+          "progress/optimizer_steps": 330,
+          "train/accuracy": 0.9950341402855369,
+          "train/macro_f1": 0.994828097910801,
+          "train_direct/accuracy": 0.9950341402855369,
+          "train_direct/macro_f1": 0.994828097910801,
+          "validation/accuracy": 0.9827134625458355,
+          "validation/macro_f1": 0.9786026181241776,
+          "validation_class/Ethanol/precision": 0.9964285714285714,
+          "validation_class/Ethanol/recall": 0.93,
+          "validation_class/Ethanol/f1": 0.9620689655172414,
+          "validation_class/Ethanol/support": 300.0,
+          "validation_class/Ethanol/predicted_count": 280.0,
+          "validation_class/Ethylene/precision": 0.970954356846473,
+          "validation_class/Ethylene/recall": 0.9873417721518988,
+          "validation_class/Ethylene/f1": 0.9790794979079498,
+          "validation_class/Ethylene/support": 474.0,
+          "validation_class/Ethylene/predicted_count": 482.0,
+          "validation_class/Ammonia/precision": 0.9404761904761905,
+          "validation_class/Ammonia/recall": 1.0,
+          "validation_class/Ammonia/f1": 0.9693251533742331,
+          "validation_class/Ammonia/support": 158.0,
+          "validation_class/Ammonia/predicted_count": 168.0,
+          "validation_class/Acetaldehyde/precision": 0.9795918367346939,
+          "validation_class/Acetaldehyde/recall": 0.9948186528497409,
+          "validation_class/Acetaldehyde/f1": 0.987146529562982,
+          "validation_class/Acetaldehyde/support": 193.0,
+          "validation_class/Acetaldehyde/predicted_count": 196.0,
+          "validation_class/Acetone/precision": 0.9985163204747775,
+          "validation_class/Acetone/recall": 0.9955621301775148,
+          "validation_class/Acetone/f1": 0.997037037037037,
+          "validation_class/Acetone/support": 676.0,
+          "validation_class/Acetone/predicted_count": 674.0,
+          "validation_class/Toluene/precision": 0.9724770642201835,
+          "validation_class/Toluene/recall": 0.9814814814814815,
+          "validation_class/Toluene/f1": 0.9769585253456221,
+          "validation_class/Toluene/support": 108.0,
+          "validation_class/Toluene/predicted_count": 109.0,
+          "adapter/temperature": 0.0009048155421131543,
+          "adapter/strength": 0.5833333333333334,
+          "adapter/fusion_mix": 0.0,
+          "train/parent_loss": 1.091159425838561
+        },
+        "domain_score": 0.876763721981094,
+        "robustness": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9798187150029675,
+            "accuracy": 0.9832372970141435
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9779358103224197,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9699215147447467,
+            "accuracy": 0.9748559455212154
+          }
+        },
+        "robustness_reference": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9798187150029675,
+            "accuracy": 0.9832372970141435
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9779358103224197,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9691679877883884,
+            "accuracy": 0.9743321110529073
+          }
+        },
+        "synthetic_stress_is_not_hidden": true
+      },
+      "eligible": true,
+      "newly_selected": true,
+      "logged_values": null
+    },
+    {
+      "epoch": 2,
+      "metrics": {
+        "macro_f1": 0.9786026181241776,
+        "accuracy": 0.9827134625458355
+      },
+      "loss": 55.30794093950969,
+      "steps": 356,
+      "update": {
+        "steps_before": 330,
+        "steps_after": 356,
+        "epochs_before": 44,
+        "epochs_after": 45,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": 0.9262515651438503,
+        "allowed": false,
+        "by_group": {
+          "batch2": {
+            "macro_f1": 0.934925832316826,
+            "accuracy": 0.9766881028938906
+          },
+          "batch3": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch4": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch5": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch6": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch7": {
+            "macro_f1": 0.9970492231361797,
+            "accuracy": 0.9966996699669967
+          },
+          "batch8": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch9": {
+            "macro_f1": 0.9295778295778296,
+            "accuracy": 0.9302325581395349
+          }
+        },
+        "values": {
+          "progress/epoch": 45,
+          "progress/optimizer_steps": 356,
+          "train/accuracy": 0.9950341402855369,
+          "train/macro_f1": 0.994828097910801,
+          "train_direct/accuracy": 0.9950341402855369,
+          "train_direct/macro_f1": 0.994828097910801,
+          "validation/accuracy": 0.9827134625458355,
+          "validation/macro_f1": 0.9786026181241776,
+          "validation_class/Ethanol/precision": 0.9964285714285714,
+          "validation_class/Ethanol/recall": 0.93,
+          "validation_class/Ethanol/f1": 0.9620689655172414,
+          "validation_class/Ethanol/support": 300.0,
+          "validation_class/Ethanol/predicted_count": 280.0,
+          "validation_class/Ethylene/precision": 0.970954356846473,
+          "validation_class/Ethylene/recall": 0.9873417721518988,
+          "validation_class/Ethylene/f1": 0.9790794979079498,
+          "validation_class/Ethylene/support": 474.0,
+          "validation_class/Ethylene/predicted_count": 482.0,
+          "validation_class/Ammonia/precision": 0.9404761904761905,
+          "validation_class/Ammonia/recall": 1.0,
+          "validation_class/Ammonia/f1": 0.9693251533742331,
+          "validation_class/Ammonia/support": 158.0,
+          "validation_class/Ammonia/predicted_count": 168.0,
+          "validation_class/Acetaldehyde/precision": 0.9795918367346939,
+          "validation_class/Acetaldehyde/recall": 0.9948186528497409,
+          "validation_class/Acetaldehyde/f1": 0.987146529562982,
+          "validation_class/Acetaldehyde/support": 193.0,
+          "validation_class/Acetaldehyde/predicted_count": 196.0,
+          "validation_class/Acetone/precision": 0.9985163204747775,
+          "validation_class/Acetone/recall": 0.9955621301775148,
+          "validation_class/Acetone/f1": 0.997037037037037,
+          "validation_class/Acetone/support": 676.0,
+          "validation_class/Acetone/predicted_count": 674.0,
+          "validation_class/Toluene/precision": 0.9724770642201835,
+          "validation_class/Toluene/recall": 0.9814814814814815,
+          "validation_class/Toluene/f1": 0.9769585253456221,
+          "validation_class/Toluene/support": 108.0,
+          "validation_class/Toluene/predicted_count": 109.0,
+          "adapter/temperature": 0.0009048155421131543,
+          "adapter/strength": 0.5833333333333334,
+          "adapter/fusion_mix": 0.0,
+          "train/parent_loss": 1.0898133353546295
+        },
+        "domain_score": 0.876763721981094,
+        "robustness": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9790991706700757,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9786587177325611,
+            "accuracy": 0.9832372970141435
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9694603365171832,
+            "accuracy": 0.9748559455212154
+          }
+        },
+        "robustness_reference": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9798187150029675,
+            "accuracy": 0.9832372970141435
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9779358103224197,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9691679877883884,
+            "accuracy": 0.9743321110529073
+          }
+        },
+        "synthetic_stress_is_not_hidden": true
+      },
+      "eligible": false,
+      "newly_selected": false,
+      "logged_values": null
+    },
+    {
+      "epoch": 3,
+      "metrics": {
+        "macro_f1": 0.9786026181241776,
+        "accuracy": 0.9827134625458355
+      },
+      "loss": 54.709405190267624,
+      "steps": 382,
+      "update": {
+        "steps_before": 356,
+        "steps_after": 382,
+        "epochs_before": 45,
+        "epochs_after": 46,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": 0.9252800978419538,
+        "allowed": false,
+        "by_group": {
+          "batch2": {
+            "macro_f1": 0.934925832316826,
+            "accuracy": 0.9766881028938906
+          },
+          "batch3": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch4": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch5": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch6": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch7": {
+            "macro_f1": 0.9970492231361797,
+            "accuracy": 0.9966996699669967
+          },
+          "batch8": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch9": {
+            "macro_f1": 0.9295778295778296,
+            "accuracy": 0.9302325581395349
+          }
+        },
+        "values": {
+          "progress/epoch": 46,
+          "progress/optimizer_steps": 382,
+          "train/accuracy": 0.9950341402855369,
+          "train/macro_f1": 0.994828097910801,
+          "train_direct/accuracy": 0.9950341402855369,
+          "train_direct/macro_f1": 0.994828097910801,
+          "validation/accuracy": 0.9827134625458355,
+          "validation/macro_f1": 0.9786026181241776,
+          "validation_class/Ethanol/precision": 0.9964285714285714,
+          "validation_class/Ethanol/recall": 0.93,
+          "validation_class/Ethanol/f1": 0.9620689655172414,
+          "validation_class/Ethanol/support": 300.0,
+          "validation_class/Ethanol/predicted_count": 280.0,
+          "validation_class/Ethylene/precision": 0.970954356846473,
+          "validation_class/Ethylene/recall": 0.9873417721518988,
+          "validation_class/Ethylene/f1": 0.9790794979079498,
+          "validation_class/Ethylene/support": 474.0,
+          "validation_class/Ethylene/predicted_count": 482.0,
+          "validation_class/Ammonia/precision": 0.9404761904761905,
+          "validation_class/Ammonia/recall": 1.0,
+          "validation_class/Ammonia/f1": 0.9693251533742331,
+          "validation_class/Ammonia/support": 158.0,
+          "validation_class/Ammonia/predicted_count": 168.0,
+          "validation_class/Acetaldehyde/precision": 0.9795918367346939,
+          "validation_class/Acetaldehyde/recall": 0.9948186528497409,
+          "validation_class/Acetaldehyde/f1": 0.987146529562982,
+          "validation_class/Acetaldehyde/support": 193.0,
+          "validation_class/Acetaldehyde/predicted_count": 196.0,
+          "validation_class/Acetone/precision": 0.9985163204747775,
+          "validation_class/Acetone/recall": 0.9955621301775148,
+          "validation_class/Acetone/f1": 0.997037037037037,
+          "validation_class/Acetone/support": 676.0,
+          "validation_class/Acetone/predicted_count": 674.0,
+          "validation_class/Toluene/precision": 0.9724770642201835,
+          "validation_class/Toluene/recall": 0.9814814814814815,
+          "validation_class/Toluene/f1": 0.9769585253456221,
+          "validation_class/Toluene/support": 108.0,
+          "validation_class/Toluene/predicted_count": 109.0,
+          "adapter/temperature": 0.0009048155421131543,
+          "adapter/strength": 0.5833333333333334,
+          "adapter/fusion_mix": 0.0,
+          "train/parent_loss": 1.0887907973965005
+        },
+        "domain_score": 0.876763721981094,
+        "robustness": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9790991706700757,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9779358103224197,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9643544401159452,
+            "accuracy": 0.9711891042430592
+          }
+        },
+        "robustness_reference": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9798187150029675,
+            "accuracy": 0.9832372970141435
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9779358103224197,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9691679877883884,
+            "accuracy": 0.9743321110529073
+          }
+        },
+        "synthetic_stress_is_not_hidden": true
+      },
+      "eligible": false,
+      "newly_selected": false,
+      "logged_values": null
+    },
+    {
+      "epoch": 4,
+      "metrics": {
+        "macro_f1": 0.9742952707656901,
+        "accuracy": 0.9795704557359874
+      },
+      "loss": 54.104016606227624,
+      "steps": 408,
+      "update": {
+        "steps_before": 382,
+        "steps_after": 408,
+        "epochs_before": 46,
+        "epochs_after": 47,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": 0.9234807506692528,
+        "allowed": false,
+        "by_group": {
+          "batch2": {
+            "macro_f1": 0.9270319894315339,
+            "accuracy": 0.9718649517684887
+          },
+          "batch3": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch4": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch5": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch6": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch7": {
+            "macro_f1": 0.9970492231361797,
+            "accuracy": 0.9966996699669967
+          },
+          "batch8": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch9": {
+            "macro_f1": 0.9295778295778296,
+            "accuracy": 0.9302325581395349
+          }
+        },
+        "values": {
+          "progress/epoch": 47,
+          "progress/optimizer_steps": 408,
+          "train/accuracy": 0.9950341402855369,
+          "train/macro_f1": 0.994828097910801,
+          "train_direct/accuracy": 0.9950341402855369,
+          "train_direct/macro_f1": 0.994828097910801,
+          "validation/accuracy": 0.9795704557359874,
+          "validation/macro_f1": 0.9742952707656901,
+          "validation_class/Ethanol/precision": 0.9963503649635036,
+          "validation_class/Ethanol/recall": 0.91,
+          "validation_class/Ethanol/f1": 0.9512195121951219,
+          "validation_class/Ethanol/support": 300.0,
+          "validation_class/Ethanol/predicted_count": 274.0,
+          "validation_class/Ethylene/precision": 0.970954356846473,
+          "validation_class/Ethylene/recall": 0.9873417721518988,
+          "validation_class/Ethylene/f1": 0.9790794979079498,
+          "validation_class/Ethylene/support": 474.0,
+          "validation_class/Ethylene/predicted_count": 482.0,
+          "validation_class/Ammonia/precision": 0.9404761904761905,
+          "validation_class/Ammonia/recall": 1.0,
+          "validation_class/Ammonia/f1": 0.9693251533742331,
+          "validation_class/Ammonia/support": 158.0,
+          "validation_class/Ammonia/predicted_count": 168.0,
+          "validation_class/Acetaldehyde/precision": 0.9504950495049505,
+          "validation_class/Acetaldehyde/recall": 0.9948186528497409,
+          "validation_class/Acetaldehyde/f1": 0.9721518987341772,
+          "validation_class/Acetaldehyde/support": 193.0,
+          "validation_class/Acetaldehyde/predicted_count": 202.0,
+          "validation_class/Acetone/precision": 0.9985163204747775,
+          "validation_class/Acetone/recall": 0.9955621301775148,
+          "validation_class/Acetone/f1": 0.997037037037037,
+          "validation_class/Acetone/support": 676.0,
+          "validation_class/Acetone/predicted_count": 674.0,
+          "validation_class/Toluene/precision": 0.9724770642201835,
+          "validation_class/Toluene/recall": 0.9814814814814815,
+          "validation_class/Toluene/f1": 0.9769585253456221,
+          "validation_class/Toluene/support": 108.0,
+          "validation_class/Toluene/predicted_count": 109.0,
+          "adapter/temperature": 0.0009048155421131543,
+          "adapter/strength": 0.5833333333333334,
+          "adapter/fusion_mix": 0.0,
+          "train/parent_loss": 1.0879257078087332
+        },
+        "domain_score": 0.8762703568007632,
+        "robustness": {
+          "sensor_gain_low": {
+            "macro_f1": 0.973380609600684,
+            "accuracy": 0.9785227867993714
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9743383838965983,
+            "accuracy": 0.9800942902042954
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9643544401159452,
+            "accuracy": 0.9711891042430592
+          }
+        },
+        "robustness_reference": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9798187150029675,
+            "accuracy": 0.9832372970141435
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9779358103224197,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9691679877883884,
+            "accuracy": 0.9743321110529073
+          }
+        },
+        "synthetic_stress_is_not_hidden": true
+      },
+      "eligible": false,
+      "newly_selected": false,
+      "logged_values": null
+    },
+    {
+      "epoch": 5,
+      "metrics": {
+        "macro_f1": 0.972155602704888,
+        "accuracy": 0.9779989523310634
+      },
+      "loss": 53.495267676609004,
+      "steps": 434,
+      "update": {
+        "steps_before": 408,
+        "steps_after": 434,
+        "epochs_before": 47,
+        "epochs_after": 48,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": 0.9228856862309129,
+        "allowed": false,
+        "by_group": {
+          "batch2": {
+            "macro_f1": 0.9231168368310002,
+            "accuracy": 0.9694533762057878
+          },
+          "batch3": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch4": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch5": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch6": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch7": {
+            "macro_f1": 0.9970492231361797,
+            "accuracy": 0.9966996699669967
+          },
+          "batch8": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch9": {
+            "macro_f1": 0.9295778295778296,
+            "accuracy": 0.9302325581395349
+          }
+        },
+        "values": {
+          "progress/epoch": 48,
+          "progress/optimizer_steps": 434,
+          "train/accuracy": 0.9950341402855369,
+          "train/macro_f1": 0.994828097910801,
+          "train_direct/accuracy": 0.9950341402855369,
+          "train_direct/macro_f1": 0.994828097910801,
+          "validation/accuracy": 0.9779989523310634,
+          "validation/macro_f1": 0.972155602704888,
+          "validation_class/Ethanol/precision": 0.996309963099631,
+          "validation_class/Ethanol/recall": 0.9,
+          "validation_class/Ethanol/f1": 0.9457092819614711,
+          "validation_class/Ethanol/support": 300.0,
+          "validation_class/Ethanol/predicted_count": 271.0,
+          "validation_class/Ethylene/precision": 0.970954356846473,
+          "validation_class/Ethylene/recall": 0.9873417721518988,
+          "validation_class/Ethylene/f1": 0.9790794979079498,
+          "validation_class/Ethylene/support": 474.0,
+          "validation_class/Ethylene/predicted_count": 482.0,
+          "validation_class/Ammonia/precision": 0.9404761904761905,
+          "validation_class/Ammonia/recall": 1.0,
+          "validation_class/Ammonia/f1": 0.9693251533742331,
+          "validation_class/Ammonia/support": 158.0,
+          "validation_class/Ammonia/predicted_count": 168.0,
+          "validation_class/Acetaldehyde/precision": 0.9365853658536586,
+          "validation_class/Acetaldehyde/recall": 0.9948186528497409,
+          "validation_class/Acetaldehyde/f1": 0.964824120603015,
+          "validation_class/Acetaldehyde/support": 193.0,
+          "validation_class/Acetaldehyde/predicted_count": 205.0,
+          "validation_class/Acetone/precision": 0.9985163204747775,
+          "validation_class/Acetone/recall": 0.9955621301775148,
+          "validation_class/Acetone/f1": 0.997037037037037,
+          "validation_class/Acetone/support": 676.0,
+          "validation_class/Acetone/predicted_count": 674.0,
+          "validation_class/Toluene/precision": 0.9724770642201835,
+          "validation_class/Toluene/recall": 0.9814814814814815,
+          "validation_class/Toluene/f1": 0.9769585253456221,
+          "validation_class/Toluene/support": 108.0,
+          "validation_class/Toluene/predicted_count": 109.0,
+          "adapter/temperature": 0.0009048155421131543,
+          "adapter/strength": 0.5833333333333334,
+          "adapter/fusion_mix": 0.0,
+          "train/parent_loss": 1.0876752830416436
+        },
+        "domain_score": 0.8760256597632299,
+        "robustness": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9705443140832445,
+            "accuracy": 0.9764274489261393
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9743383838965983,
+            "accuracy": 0.9800942902042954
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9643544401159452,
+            "accuracy": 0.9711891042430592
+          }
+        },
+        "robustness_reference": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9798187150029675,
+            "accuracy": 0.9832372970141435
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9779358103224197,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9691679877883884,
+            "accuracy": 0.9743321110529073
+          }
+        },
+        "synthetic_stress_is_not_hidden": true
+      },
+      "eligible": false,
+      "newly_selected": false,
+      "logged_values": null
+    },
+    {
+      "epoch": 6,
+      "metrics": {
+        "macro_f1": 0.972155602704888,
+        "accuracy": 0.9779989523310634
+      },
+      "loss": 52.88395456872831,
+      "steps": 460,
+      "update": {
+        "steps_before": 434,
+        "steps_after": 460,
+        "epochs_before": 48,
+        "epochs_after": 49,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": 0.9229396091622868,
+        "allowed": false,
+        "by_group": {
+          "batch2": {
+            "macro_f1": 0.9231168368310002,
+            "accuracy": 0.9694533762057878
+          },
+          "batch3": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch4": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch5": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch6": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch7": {
+            "macro_f1": 0.9970492231361797,
+            "accuracy": 0.9966996699669967
+          },
+          "batch8": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch9": {
+            "macro_f1": 0.9295778295778296,
+            "accuracy": 0.9302325581395349
+          }
+        },
+        "values": {
+          "progress/epoch": 49,
+          "progress/optimizer_steps": 460,
+          "train/accuracy": 0.9950341402855369,
+          "train/macro_f1": 0.994828097910801,
+          "train_direct/accuracy": 0.9950341402855369,
+          "train_direct/macro_f1": 0.994828097910801,
+          "validation/accuracy": 0.9779989523310634,
+          "validation/macro_f1": 0.972155602704888,
+          "validation_class/Ethanol/precision": 0.996309963099631,
+          "validation_class/Ethanol/recall": 0.9,
+          "validation_class/Ethanol/f1": 0.9457092819614711,
+          "validation_class/Ethanol/support": 300.0,
+          "validation_class/Ethanol/predicted_count": 271.0,
+          "validation_class/Ethylene/precision": 0.970954356846473,
+          "validation_class/Ethylene/recall": 0.9873417721518988,
+          "validation_class/Ethylene/f1": 0.9790794979079498,
+          "validation_class/Ethylene/support": 474.0,
+          "validation_class/Ethylene/predicted_count": 482.0,
+          "validation_class/Ammonia/precision": 0.9404761904761905,
+          "validation_class/Ammonia/recall": 1.0,
+          "validation_class/Ammonia/f1": 0.9693251533742331,
+          "validation_class/Ammonia/support": 158.0,
+          "validation_class/Ammonia/predicted_count": 168.0,
+          "validation_class/Acetaldehyde/precision": 0.9365853658536586,
+          "validation_class/Acetaldehyde/recall": 0.9948186528497409,
+          "validation_class/Acetaldehyde/f1": 0.964824120603015,
+          "validation_class/Acetaldehyde/support": 193.0,
+          "validation_class/Acetaldehyde/predicted_count": 205.0,
+          "validation_class/Acetone/precision": 0.9985163204747775,
+          "validation_class/Acetone/recall": 0.9955621301775148,
+          "validation_class/Acetone/f1": 0.997037037037037,
+          "validation_class/Acetone/support": 676.0,
+          "validation_class/Acetone/predicted_count": 674.0,
+          "validation_class/Toluene/precision": 0.9724770642201835,
+          "validation_class/Toluene/recall": 0.9814814814814815,
+          "validation_class/Toluene/f1": 0.9769585253456221,
+          "validation_class/Toluene/support": 108.0,
+          "validation_class/Toluene/predicted_count": 109.0,
+          "adapter/temperature": 0.0009048155421131543,
+          "adapter/strength": 0.5833333333333334,
+          "adapter/fusion_mix": 0.0,
+          "train/parent_loss": 1.087500647141593
+        },
+        "domain_score": 0.8760256597632299,
+        "robustness": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9705443140832445,
+            "accuracy": 0.9764274489261393
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9743383838965983,
+            "accuracy": 0.9800942902042954
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9646779777041883,
+            "accuracy": 0.9711891042430592
+          }
+        },
+        "robustness_reference": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9798187150029675,
+            "accuracy": 0.9832372970141435
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9779358103224197,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9691679877883884,
+            "accuracy": 0.9743321110529073
+          }
+        },
+        "synthetic_stress_is_not_hidden": true
+      },
+      "eligible": false,
+      "newly_selected": false,
+      "logged_values": null
+    },
+    {
+      "epoch": 7,
+      "metrics": {
+        "macro_f1": 0.972155602704888,
+        "accuracy": 0.9779989523310634
+      },
+      "loss": 52.27219828745923,
+      "steps": 486,
+      "update": {
+        "steps_before": 460,
+        "steps_after": 486,
+        "epochs_before": 49,
+        "epochs_after": 50,
+        "inherited_parameter_tensors_changed": [
+          "w1",
+          "b1",
+          "w2",
+          "b2"
+        ]
+      },
+      "range_allowed": true,
+      "life_ranges": null,
+      "selection": {
+        "score": 0.9229344251421977,
+        "allowed": false,
+        "by_group": {
+          "batch2": {
+            "macro_f1": 0.9231168368310002,
+            "accuracy": 0.9694533762057878
+          },
+          "batch3": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch4": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch5": {
+            "macro_f1": 0.8333333333333334,
+            "accuracy": 1.0
+          },
+          "batch6": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch7": {
+            "macro_f1": 0.9970492231361797,
+            "accuracy": 0.9966996699669967
+          },
+          "batch8": {
+            "macro_f1": 1.0,
+            "accuracy": 1.0
+          },
+          "batch9": {
+            "macro_f1": 0.9295778295778296,
+            "accuracy": 0.9302325581395349
+          }
+        },
+        "values": {
+          "progress/epoch": 50,
+          "progress/optimizer_steps": 486,
+          "train/accuracy": 0.9950341402855369,
+          "train/macro_f1": 0.994828097910801,
+          "train_direct/accuracy": 0.9950341402855369,
+          "train_direct/macro_f1": 0.994828097910801,
+          "validation/accuracy": 0.9779989523310634,
+          "validation/macro_f1": 0.972155602704888,
+          "validation_class/Ethanol/precision": 0.996309963099631,
+          "validation_class/Ethanol/recall": 0.9,
+          "validation_class/Ethanol/f1": 0.9457092819614711,
+          "validation_class/Ethanol/support": 300.0,
+          "validation_class/Ethanol/predicted_count": 271.0,
+          "validation_class/Ethylene/precision": 0.970954356846473,
+          "validation_class/Ethylene/recall": 0.9873417721518988,
+          "validation_class/Ethylene/f1": 0.9790794979079498,
+          "validation_class/Ethylene/support": 474.0,
+          "validation_class/Ethylene/predicted_count": 482.0,
+          "validation_class/Ammonia/precision": 0.9404761904761905,
+          "validation_class/Ammonia/recall": 1.0,
+          "validation_class/Ammonia/f1": 0.9693251533742331,
+          "validation_class/Ammonia/support": 158.0,
+          "validation_class/Ammonia/predicted_count": 168.0,
+          "validation_class/Acetaldehyde/precision": 0.9365853658536586,
+          "validation_class/Acetaldehyde/recall": 0.9948186528497409,
+          "validation_class/Acetaldehyde/f1": 0.964824120603015,
+          "validation_class/Acetaldehyde/support": 193.0,
+          "validation_class/Acetaldehyde/predicted_count": 205.0,
+          "validation_class/Acetone/precision": 0.9985163204747775,
+          "validation_class/Acetone/recall": 0.9955621301775148,
+          "validation_class/Acetone/f1": 0.997037037037037,
+          "validation_class/Acetone/support": 676.0,
+          "validation_class/Acetone/predicted_count": 674.0,
+          "validation_class/Toluene/precision": 0.9724770642201835,
+          "validation_class/Toluene/recall": 0.9814814814814815,
+          "validation_class/Toluene/f1": 0.9769585253456221,
+          "validation_class/Toluene/support": 108.0,
+          "validation_class/Toluene/predicted_count": 109.0,
+          "adapter/temperature": 0.0009048155421131543,
+          "adapter/strength": 0.5833333333333334,
+          "adapter/fusion_mix": 0.0,
+          "train/parent_loss": 1.0873528453150667
+        },
+        "domain_score": 0.8760256597632299,
+        "robustness": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9705443140832445,
+            "accuracy": 0.9764274489261393
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9746308173643068,
+            "accuracy": 0.9800942902042954
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9643544401159452,
+            "accuracy": 0.9711891042430592
+          }
+        },
+        "robustness_reference": {
+          "sensor_gain_low": {
+            "macro_f1": 0.9798187150029675,
+            "accuracy": 0.9832372970141435
+          },
+          "sensor_gain_high": {
+            "macro_f1": 0.9779358103224197,
+            "accuracy": 0.9827134625458355
+          },
+          "sensor0_source_median": {
+            "macro_f1": 0.9691679877883884,
+            "accuracy": 0.9743321110529073
+          }
+        },
+        "synthetic_stress_is_not_hidden": true
+      },
+      "eligible": false,
+      "newly_selected": false,
+      "logged_values": null
+    }
+  ],
+  "search_complete": true,
+  "seconds": 107.20299999997951,
+  "group_source": null,
+  "grouped_augmentation_enabled": false,
+  "executed_ramp_states": {
+    "before": {
+      "gas_margin_heads": {
+        "global_adaptation": {
+          "maximum": 0.9,
+          "ramp_epochs": 8,
+          "steps": 6,
+          "strength": 0.675
+        },
+        "steps": 6,
+        "strength": 0.75
+      },
+      "gas_support_guard": {
+        "steps": 6,
+        "strength": 0.75
+      },
+      "gas_conditional_drift": {
+        "steps": 2,
+        "strength": 0.175
+      },
+      "gas_ethylene_drift": {
+        "steps": 2,
+        "strength": 0.175
+      },
+      "source_gas_pairs": {
+        "steps": 2
+      }
+    },
+    "after": {
+      "gas_margin_heads": {
+        "global_adaptation": {
+          "maximum": 0.9,
+          "ramp_epochs": 8,
+          "steps": 6,
+          "strength": 0.675
+        },
+        "steps": 6,
+        "strength": 0.75
+      },
+      "gas_support_guard": {
+        "steps": 6,
+        "strength": 0.75
+      },
+      "gas_conditional_drift": {
+        "steps": 9,
+        "strength": 0.7
+      },
+      "gas_ethylene_drift": {
+        "steps": 9,
+        "strength": 0.7
+      },
+      "source_gas_pairs": {
+        "steps": 2
+      }
+    }
+  },
+  "identity": {
+    "plan": {
+      "hidden": 64,
+      "class_weights": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "input_dropout": 0.0,
+      "learning_rate": 0.0001,
+      "fusion_anchor": 5.0,
+      "margin_fit_maximum": 2048,
+      "margin_kernel_geometry": "rkhs",
+      "margin_step_size": 0.001,
+      "hold_inherited_ramps": true,
+      "pair_preserve_strength": true,
+      "fixed_endpoint": false,
+      "max_epochs": 12,
+      "min_epochs": 6,
+      "min_selection_epoch": 1,
+      "patience": 6,
+      "advance_ramp_branches": [
+        "gas_conditional_drift",
+        "gas_ethylene_drift"
+      ],
+      "allow_equal_clean_for_robustness": true,
+      "training_seed": 42
+    },
+    "parent_sha256": "961f3d0dc106a871f9ef50bf7204d69afe48c3fad2be0fdda09f9310e288d4d3"
+  },
+  "name": "schedule-mature_drift-42",
+  "seed": 42,
+  "initial": {
+    "progress/epoch": 43,
+    "progress/optimizer_steps": 304,
+    "train/accuracy": 0.9950341402855369,
+    "train/macro_f1": 0.994828097910801,
+    "train_direct/accuracy": 0.9950341402855369,
+    "train_direct/macro_f1": 0.994828097910801,
+    "validation/accuracy": 0.9827134625458355,
+    "validation/macro_f1": 0.9786026181241776,
+    "validation_class/Ethanol/precision": 0.9964285714285714,
+    "validation_class/Ethanol/recall": 0.93,
+    "validation_class/Ethanol/f1": 0.9620689655172414,
+    "validation_class/Ethanol/support": 300.0,
+    "validation_class/Ethanol/predicted_count": 280.0,
+    "validation_class/Ethylene/precision": 0.970954356846473,
+    "validation_class/Ethylene/recall": 0.9873417721518988,
+    "validation_class/Ethylene/f1": 0.9790794979079498,
+    "validation_class/Ethylene/support": 474.0,
+    "validation_class/Ethylene/predicted_count": 482.0,
+    "validation_class/Ammonia/precision": 0.9404761904761905,
+    "validation_class/Ammonia/recall": 1.0,
+    "validation_class/Ammonia/f1": 0.9693251533742331,
+    "validation_class/Ammonia/support": 158.0,
+    "validation_class/Ammonia/predicted_count": 168.0,
+    "validation_class/Acetaldehyde/precision": 0.9795918367346939,
+    "validation_class/Acetaldehyde/recall": 0.9948186528497409,
+    "validation_class/Acetaldehyde/f1": 0.987146529562982,
+    "validation_class/Acetaldehyde/support": 193.0,
+    "validation_class/Acetaldehyde/predicted_count": 196.0,
+    "validation_class/Acetone/precision": 0.9985163204747775,
+    "validation_class/Acetone/recall": 0.9955621301775148,
+    "validation_class/Acetone/f1": 0.997037037037037,
+    "validation_class/Acetone/support": 676.0,
+    "validation_class/Acetone/predicted_count": 674.0,
+    "validation_class/Toluene/precision": 0.9724770642201835,
+    "validation_class/Toluene/recall": 0.9814814814814815,
+    "validation_class/Toluene/f1": 0.9769585253456221,
+    "validation_class/Toluene/support": 108.0,
+    "validation_class/Toluene/predicted_count": 109.0,
+    "adapter/temperature": 0.0009048155421131543,
+    "adapter/strength": 0.5833333333333334,
+    "adapter/fusion_mix": 0.0,
+    "train/parent_loss": 1.0998252924509577
+  },
+  "after": {
+    "progress/epoch": 44,
+    "progress/optimizer_steps": 330,
+    "train/accuracy": 0.9950341402855369,
+    "train/macro_f1": 0.994828097910801,
+    "train_direct/accuracy": 0.9950341402855369,
+    "train_direct/macro_f1": 0.994828097910801,
+    "validation/accuracy": 0.9827134625458355,
+    "validation/macro_f1": 0.9786026181241776,
+    "validation_class/Ethanol/precision": 0.9964285714285714,
+    "validation_class/Ethanol/recall": 0.93,
+    "validation_class/Ethanol/f1": 0.9620689655172414,
+    "validation_class/Ethanol/support": 300.0,
+    "validation_class/Ethanol/predicted_count": 280.0,
+    "validation_class/Ethylene/precision": 0.970954356846473,
+    "validation_class/Ethylene/recall": 0.9873417721518988,
+    "validation_class/Ethylene/f1": 0.9790794979079498,
+    "validation_class/Ethylene/support": 474.0,
+    "validation_class/Ethylene/predicted_count": 482.0,
+    "validation_class/Ammonia/precision": 0.9404761904761905,
+    "validation_class/Ammonia/recall": 1.0,
+    "validation_class/Ammonia/f1": 0.9693251533742331,
+    "validation_class/Ammonia/support": 158.0,
+    "validation_class/Ammonia/predicted_count": 168.0,
+    "validation_class/Acetaldehyde/precision": 0.9795918367346939,
+    "validation_class/Acetaldehyde/recall": 0.9948186528497409,
+    "validation_class/Acetaldehyde/f1": 0.987146529562982,
+    "validation_class/Acetaldehyde/support": 193.0,
+    "validation_class/Acetaldehyde/predicted_count": 196.0,
+    "validation_class/Acetone/precision": 0.9985163204747775,
+    "validation_class/Acetone/recall": 0.9955621301775148,
+    "validation_class/Acetone/f1": 0.997037037037037,
+    "validation_class/Acetone/support": 676.0,
+    "validation_class/Acetone/predicted_count": 674.0,
+    "validation_class/Toluene/precision": 0.9724770642201835,
+    "validation_class/Toluene/recall": 0.9814814814814815,
+    "validation_class/Toluene/f1": 0.9769585253456221,
+    "validation_class/Toluene/support": 108.0,
+    "validation_class/Toluene/predicted_count": 109.0,
+    "adapter/temperature": 0.0009048155421131543,
+    "adapter/strength": 0.5833333333333334,
+    "adapter/fusion_mix": 0.0,
+    "train/parent_loss": 1.091159425838561
+  },
+  "initial_epochs": 43,
+  "parent_path": "WORKSPACE\\runs\\harness\\a-generalization-v28\\A\\screen-source_pairs_joint_early-42\\checkpoint.npz",
+  "selected_checkpoint": "WORKSPACE\\runs\\harness\\a-domain-v29\\A\\schedule-mature_drift-42\\checkpoint.npz",
+  "selected_sha256": "2603fd0abd5ddb9ff7bf210d681f89a248559a7aa8186e69f3546411ac567c19",
+  "selected_view": {
+    "score": 0.9263278676689026,
+    "allowed": true,
+    "by_group": {
+      "batch2": {
+        "macro_f1": 0.934925832316826,
+        "accuracy": 0.9766881028938906
+      },
+      "batch3": {
+        "macro_f1": 0.8333333333333334,
+        "accuracy": 1.0
+      },
+      "batch4": {
+        "macro_f1": 0.8333333333333334,
+        "accuracy": 1.0
+      },
+      "batch5": {
+        "macro_f1": 0.8333333333333334,
+        "accuracy": 1.0
+      },
+      "batch6": {
+        "macro_f1": 1.0,
+        "accuracy": 1.0
+      },
+      "batch7": {
+        "macro_f1": 0.9970492231361797,
+        "accuracy": 0.9966996699669967
+      },
+      "batch8": {
+        "macro_f1": 1.0,
+        "accuracy": 1.0
+      },
+      "batch9": {
+        "macro_f1": 0.9295778295778296,
+        "accuracy": 0.9302325581395349
+      }
+    },
+    "values": {
+      "progress/epoch": 44,
+      "progress/optimizer_steps": 330,
+      "train/accuracy": 0.9950341402855369,
+      "train/macro_f1": 0.994828097910801,
+      "train_direct/accuracy": 0.9950341402855369,
+      "train_direct/macro_f1": 0.994828097910801,
+      "validation/accuracy": 0.9827134625458355,
+      "validation/macro_f1": 0.9786026181241776,
+      "validation_class/Ethanol/precision": 0.9964285714285714,
+      "validation_class/Ethanol/recall": 0.93,
+      "validation_class/Ethanol/f1": 0.9620689655172414,
+      "validation_class/Ethanol/support": 300.0,
+      "validation_class/Ethanol/predicted_count": 280.0,
+      "validation_class/Ethylene/precision": 0.970954356846473,
+      "validation_class/Ethylene/recall": 0.9873417721518988,
+      "validation_class/Ethylene/f1": 0.9790794979079498,
+      "validation_class/Ethylene/support": 474.0,
+      "validation_class/Ethylene/predicted_count": 482.0,
+      "validation_class/Ammonia/precision": 0.9404761904761905,
+      "validation_class/Ammonia/recall": 1.0,
+      "validation_class/Ammonia/f1": 0.9693251533742331,
+      "validation_class/Ammonia/support": 158.0,
+      "validation_class/Ammonia/predicted_count": 168.0,
+      "validation_class/Acetaldehyde/precision": 0.9795918367346939,
+      "validation_class/Acetaldehyde/recall": 0.9948186528497409,
+      "validation_class/Acetaldehyde/f1": 0.987146529562982,
+      "validation_class/Acetaldehyde/support": 193.0,
+      "validation_class/Acetaldehyde/predicted_count": 196.0,
+      "validation_class/Acetone/precision": 0.9985163204747775,
+      "validation_class/Acetone/recall": 0.9955621301775148,
+      "validation_class/Acetone/f1": 0.997037037037037,
+      "validation_class/Acetone/support": 676.0,
+      "validation_class/Acetone/predicted_count": 674.0,
+      "validation_class/Toluene/precision": 0.9724770642201835,
+      "validation_class/Toluene/recall": 0.9814814814814815,
+      "validation_class/Toluene/f1": 0.9769585253456221,
+      "validation_class/Toluene/support": 108.0,
+      "validation_class/Toluene/predicted_count": 109.0,
+      "adapter/temperature": 0.0009048155421131543,
+      "adapter/strength": 0.5833333333333334,
+      "adapter/fusion_mix": 0.0,
+      "train/parent_loss": 1.091159425838561
+    },
+    "domain_score": 0.876763721981094,
+    "robustness": {
+      "sensor_gain_low": {
+        "macro_f1": 0.9798187150029675,
+        "accuracy": 0.9832372970141435
+      },
+      "sensor_gain_high": {
+        "macro_f1": 0.9779358103224197,
+        "accuracy": 0.9827134625458355
+      },
+      "sensor0_source_median": {
+        "macro_f1": 0.9699215147447467,
+        "accuracy": 0.9748559455212154
+      }
+    },
+    "robustness_reference": {
+      "sensor_gain_low": {
+        "macro_f1": 0.9798187150029675,
+        "accuracy": 0.9832372970141435
+      },
+      "sensor_gain_high": {
+        "macro_f1": 0.9779358103224197,
+        "accuracy": 0.9827134625458355
+      },
+      "sensor0_source_median": {
+        "macro_f1": 0.9691679877883884,
+        "accuracy": 0.9743321110529073
+      }
+    },
+    "synthetic_stress_is_not_hidden": true
+  },
+  "wall_seconds": 141.28099999995902,
+  "reload_and_order_verified": true,
+  "hidden_test_verified": false
+}

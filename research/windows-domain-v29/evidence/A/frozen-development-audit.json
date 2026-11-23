@@ -1,0 +1,110 @@
+{
+  "scope": "historically reused Batch10 development diagnostic, NOT independent or hidden",
+  "used_for_selection": false,
+  "rows": 3600,
+  "frozen_summary_sha256": "b6ee06d8e9444f1252005865780d2862c430fe70fd15cbefe54d3ea3848bf7e5",
+  "frozen_checkpoint_sha256": "21cc1575ecbc265b6f1e34249f40dfd3d34f62b3e3349867ac7570a8bc72d918",
+  "metrics": {
+    "parent_v28": {
+      "accuracy": 0.8238888888888889,
+      "macro_f1": 0.8111796134697212
+    },
+    "selected_v29": {
+      "accuracy": 0.8502777777777778,
+      "macro_f1": 0.8390864072456966
+    }
+  },
+  "class_diagnostics": {
+    "parent_v28": {
+      "Ethanol": {
+        "precision": 0.6221743810548978,
+        "recall": 0.9633333333333334,
+        "f1": 0.7560497056899934,
+        "support": 600.0,
+        "predicted_count": 929.0
+      },
+      "Ethylene": {
+        "precision": 0.9131886477462438,
+        "recall": 0.9116666666666666,
+        "f1": 0.9124270225187656,
+        "support": 600.0,
+        "predicted_count": 599.0
+      },
+      "Ammonia": {
+        "precision": 0.9182389937106918,
+        "recall": 0.9733333333333334,
+        "f1": 0.9449838187702265,
+        "support": 600.0,
+        "predicted_count": 636.0
+      },
+      "Acetaldehyde": {
+        "precision": 0.7619047619047619,
+        "recall": 0.3466666666666667,
+        "f1": 0.4765177548682703,
+        "support": 600.0,
+        "predicted_count": 273.0
+      },
+      "Acetone": {
+        "precision": 0.9576427255985267,
+        "recall": 0.8666666666666667,
+        "f1": 0.9098862642169728,
+        "support": 600.0,
+        "predicted_count": 543.0
+      },
+      "Toluene": {
+        "precision": 0.853225806451613,
+        "recall": 0.8816666666666667,
+        "f1": 0.8672131147540983,
+        "support": 600.0,
+        "predicted_count": 620.0
+      }
+    },
+    "selected_v29": {
+      "Ethanol": {
+        "precision": 0.6863207547169812,
+        "recall": 0.97,
+        "f1": 0.8038674033149171,
+        "support": 600.0,
+        "predicted_count": 848.0
+      },
+      "Ethylene": {
+        "precision": 0.9491228070175438,
+        "recall": 0.9016666666666666,
+        "f1": 0.9247863247863248,
+        "support": 600.0,
+        "predicted_count": 570.0
+      },
+      "Ammonia": {
+        "precision": 0.9182389937106918,
+        "recall": 0.9733333333333334,
+        "f1": 0.9449838187702265,
+        "support": 600.0,
+        "predicted_count": 636.0
+      },
+      "Acetaldehyde": {
+        "precision": 0.7961165048543689,
+        "recall": 0.41,
+        "f1": 0.5412541254125413,
+        "support": 600.0,
+        "predicted_count": 309.0
+      },
+      "Acetone": {
+        "precision": 0.950354609929078,
+        "recall": 0.8933333333333333,
+        "f1": 0.9209621993127147,
+        "support": 600.0,
+        "predicted_count": 564.0
+      },
+      "Toluene": {
+        "precision": 0.849925705794948,
+        "recall": 0.9533333333333334,
+        "f1": 0.8986645718774549,
+        "support": 600.0,
+        "predicted_count": 673.0
+      }
+    }
+  },
+  "seed_limitation": "42/43/44 vary inherited optimizer order; source tree and SVM fitting keep their inherited deterministic recipe",
+  "selection_metric_limitation": "Per-domain macro F1 averages all six classes; absent classes contribute zero, as in the historical selector",
+  "original_hidden_report_verified": false
+}
