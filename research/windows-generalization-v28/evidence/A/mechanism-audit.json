@@ -1,0 +1,82 @@
+{
+  "inherited_ramps": {
+    "parent": {
+      "gas_margin_heads": {
+        "steps": 4,
+        "strength": 0.5,
+        "ramp_epochs": 8,
+        "global_adaptation": {
+          "maximum": 0.9,
+          "ramp_epochs": 8,
+          "steps": 4,
+          "strength": 0.45
+        }
+      },
+      "gas_support_guard": {
+        "steps": 4,
+        "strength": 0.5,
+        "ramp_epochs": 8
+      }
+    },
+    "joint": {
+      "gas_margin_heads": {
+        "steps": 6,
+        "strength": 0.75,
+        "ramp_epochs": 8,
+        "global_adaptation": {
+          "maximum": 0.9,
+          "ramp_epochs": 8,
+          "steps": 6,
+          "strength": 0.675
+        }
+      },
+      "gas_support_guard": {
+        "steps": 6,
+        "strength": 0.75,
+        "ramp_epochs": 8
+      },
+      "gas_conditional_drift": {
+        "steps": 2,
+        "strength": 0.175,
+        "maximum": 0.7,
+        "ramp_epochs": 8
+      },
+      "gas_ethylene_drift": {
+        "steps": 2,
+        "strength": 0.175,
+        "maximum": 0.7,
+        "ramp_epochs": 8
+      },
+      "source_gas_pairs": {
+        "steps": 2,
+        "ramp_epochs": 8
+      }
+    },
+    "bank_only": {
+      "gas_margin_heads": {
+        "steps": 6,
+        "strength": 0.75,
+        "ramp_epochs": 8,
+        "global_adaptation": {
+          "maximum": 0.9,
+          "ramp_epochs": 8,
+          "steps": 6,
+          "strength": 0.675
+        }
+      },
+      "gas_support_guard": {
+        "steps": 6,
+        "strength": 0.75,
+        "ramp_epochs": 8
+      },
+      "source_gas_pairs": {
+        "steps": 2,
+        "ramp_epochs": 8
+      }
+    }
+  },
+  "joint_bank_public_hard_prediction_disagreements": 0,
+  "joint_bank_max_probability_delta": 0.08124564328356074,
+  "attribution": "Joint and pair-only hard metrics match. Drift-only fails. Coupled inherited ramps prevent attributing every gain to a single new branch.",
+  "used_to_reselect": false
+}
