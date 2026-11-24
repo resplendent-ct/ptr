@@ -1,0 +1,112 @@
+{
+  "scope": "local repeatedly used public development data, not platform hidden evaluation",
+  "datasets": {
+    "A": {
+      "parent_metrics": {
+        "macro_f1": 0.9555617641852675,
+        "accuracy": 0.9758842443729904
+      },
+      "selected_metrics": {
+        "macro_f1": 0.958149077321103,
+        "accuracy": 0.977491961414791
+      },
+      "source_checkpoint": "output/localgain_v31_20261124/A-long-confirm/anchor20_seed42/checkpoint.npz",
+      "selected_checkpoint": "outputs/localgain-v31-20261124/selected-A/checkpoint.npz",
+      "sha256": "fad6c27eae2ae2e1a0f0e15afc4439cf0f4e0b39eb35cc8eeb726a3cc40fbc6a",
+      "changed": true
+    },
+    "B": {
+      "parent_metrics": {
+        "rmse": 172.7351706294436,
+        "mae": 123.95587515361578
+      },
+      "selected_metrics": {
+        "rmse": 164.61354620696034,
+        "mae": 119.26465003621679
+      },
+      "source_checkpoint": "output/localgain_v31_20261124/B-energy/energy_seed42/checkpoint.npz",
+      "selected_checkpoint": "outputs/localgain-v31-20261124/selected-B/checkpoint.npz",
+      "sha256": "2d6d16d5130b75e0cae1b5e42f888e89b920d14e4010c8a24d8b63693f8040d1",
+      "changed": true,
+      "life_ranges": {
+        "parent": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 187.5341430722325,
+            "mae": 114.39967292166713,
+            "bias": 105.74157458504992
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 201.62309387612183,
+            "mae": 157.89583427206978,
+            "bias": 141.812593388271
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 163.70646619730772,
+            "mae": 116.34163619177401,
+            "bias": -19.974437190282078
+          }
+        ],
+        "selected": [
+          {
+            "lower": 0,
+            "upper": 30,
+            "samples": 93,
+            "rmse": 186.091743172272,
+            "mae": 114.41973580017648,
+            "bias": 103.49500460954073
+          },
+          {
+            "lower": 30,
+            "upper": 240,
+            "samples": 312,
+            "rmse": 182.90887650132635,
+            "mae": 141.2146915085465,
+            "bias": 123.8681585272482
+          },
+          {
+            "lower": 240,
+            "upper": null,
+            "samples": 1274,
+            "rmse": 158.0844307579655,
+            "mae": 114.24280080904637,
+            "bias": -23.947296526046667
+          }
+        ]
+      }
+    },
+    "C": {
+      "parent_metrics": {
+        "rmse": 46.35028713559857,
+        "mae": 32.32658474582094,
+        "nasa_score": 6733715651.592192
+      },
+      "selected_metrics": {
+        "rmse": 46.35028713559857,
+        "mae": 32.32658474582094,
+        "nasa_score": 6733715651.592192
+      },
+      "source_checkpoint": "outputs/prototypes-v26-20261122/selected-C/checkpoint.npz",
+      "selected_checkpoint": "outputs/localgain-v31-20261124/selected-C/checkpoint.npz",
+      "sha256": "40f442b6e50c11a56e377f7b0154425c49b6f84060e0cbb7927b2d2794c422ed",
+      "changed": false
+    }
+  },
+  "targets": {
+    "A_accuracy": 0.9,
+    "B_mae_minutes": 100,
+    "C_mae_cycles": 32
+  },
+  "C_guard": "strict nonregression in all three metrics; rejected all experimental C candidates",
+  "selection": "canonical seed42 after seeds42/43/44 confirmation for A and B",
+  "uploaded": false,
+  "formal_runs": 0
+}

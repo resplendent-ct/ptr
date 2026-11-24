@@ -1,0 +1,195 @@
+{
+  "passed": true,
+  "scope": "offline real public C experiments; fixed proposed route tests feedback override, no Qwen or platform calls",
+  "rounds": [
+    {
+      "round": 1,
+      "proposed": "clean_polish",
+      "effective": "clean_polish",
+      "reason": "model_selected_eligible_experiment",
+      "diagnosis": {
+        "feature_shift_mean": 0.021425374366273897,
+        "feature_shift_max": 0.030785022543116027,
+        "shifted_feature_fraction": 0.0,
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "validation_metric_change": null,
+        "diagnosis": "stable_features"
+      },
+      "evidence": {
+        "condition_capacity": {
+          "trials": 0,
+          "failures": 0,
+          "gain_per_second": 0.0,
+          "observed_seconds": null
+        },
+        "source_compensation": {
+          "trials": 0,
+          "failures": 0,
+          "gain_per_second": 0.0,
+          "observed_seconds": null
+        },
+        "clean_polish": {
+          "trials": 0,
+          "failures": 0,
+          "gain_per_second": 0.0,
+          "observed_seconds": null
+        },
+        "late_penalty": {
+          "trials": 0,
+          "failures": 0,
+          "gain_per_second": 0.0,
+          "observed_seconds": null
+        }
+      },
+      "budget_seconds": 120.0,
+      "training": {
+        "parent": {
+          "rmse": 46.35028713559857,
+          "mae": 32.32658474582094,
+          "nasa_score": 6733715651.592192
+        },
+        "selected": {
+          "rmse": 46.35028713559857,
+          "mae": 32.32658474582094,
+          "nasa_score": 6733715651.592192
+        },
+        "best_epoch": 0,
+        "epochs": 2,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": true,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 0.8588165000110166,
+        "total_seconds": 4.804414041995187,
+        "preparation_seconds": 3.9455973339936463,
+        "budget_seconds": 120.0,
+        "group_source": "meta.source_subset+meta.unit",
+        "grouped_augmentation_enabled": false
+      }
+    },
+    {
+      "round": 2,
+      "proposed": "clean_polish",
+      "effective": "condition_capacity",
+      "reason": "already_measured_route_replaced_by_probe",
+      "diagnosis": {
+        "feature_shift_mean": 0.021425374366273897,
+        "feature_shift_max": 0.030785022543116027,
+        "shifted_feature_fraction": 0.0,
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "validation_metric_change": 0.0,
+        "diagnosis": "stable_features"
+      },
+      "evidence": {
+        "condition_capacity": {
+          "trials": 0,
+          "failures": 0,
+          "gain_per_second": 0.0,
+          "observed_seconds": null
+        },
+        "source_compensation": {
+          "trials": 0,
+          "failures": 0,
+          "gain_per_second": 0.0,
+          "observed_seconds": null
+        },
+        "late_penalty": {
+          "trials": 0,
+          "failures": 0,
+          "gain_per_second": 0.0,
+          "observed_seconds": null
+        }
+      },
+      "budget_seconds": 120.0,
+      "training": {
+        "parent": {
+          "rmse": 46.35028713559857,
+          "mae": 32.32658474582094,
+          "nasa_score": 6733715651.592192
+        },
+        "selected": {
+          "rmse": 46.35028713559857,
+          "mae": 32.32658474582094,
+          "nasa_score": 6733715651.592192
+        },
+        "best_epoch": 0,
+        "epochs": 2,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": true,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 0.9612325410125777,
+        "total_seconds": 4.805417875002604,
+        "preparation_seconds": 3.8441851249954198,
+        "budget_seconds": 120.0,
+        "group_source": "meta.source_subset+meta.unit",
+        "grouped_augmentation_enabled": false
+      }
+    },
+    {
+      "round": 3,
+      "proposed": "clean_polish",
+      "effective": "source_compensation",
+      "reason": "already_measured_route_replaced_by_probe",
+      "diagnosis": {
+        "feature_shift_mean": 0.021425374366273897,
+        "feature_shift_max": 0.030785022543116027,
+        "shifted_feature_fraction": 0.0,
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "validation_metric_change": 0.0,
+        "diagnosis": "stable_features"
+      },
+      "evidence": {
+        "source_compensation": {
+          "trials": 0,
+          "failures": 0,
+          "gain_per_second": 0.0,
+          "observed_seconds": null
+        },
+        "late_penalty": {
+          "trials": 0,
+          "failures": 0,
+          "gain_per_second": 0.0,
+          "observed_seconds": null
+        }
+      },
+      "budget_seconds": 120.0,
+      "training": {
+        "parent": {
+          "rmse": 46.35028713559857,
+          "mae": 32.32658474582094,
+          "nasa_score": 6733715651.592192
+        },
+        "selected": {
+          "rmse": 46.35028713559857,
+          "mae": 32.32658474582094,
+          "nasa_score": 6733715651.592192
+        },
+        "best_epoch": 0,
+        "epochs": 2,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": true,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 0.8101476660085609,
+        "total_seconds": 4.633321375004016,
+        "preparation_seconds": 3.823173583994503,
+        "budget_seconds": 120.0,
+        "group_source": "meta.source_subset+meta.unit",
+        "grouped_augmentation_enabled": false
+      }
+    }
+  ]
+}
