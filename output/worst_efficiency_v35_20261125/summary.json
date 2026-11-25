@@ -1,0 +1,695 @@
+{
+  "scope": "Controlled synthetic stress on repeatedly reused public data, not hidden scores. Confirmation uses new transform parameters on the same data.",
+  "cases": {
+    "dev2": {
+      "A": {
+        "stage-recovery-v34": {
+          "initial": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 0.9598070739549839,
+              "first_after": 0.9598070739549839,
+              "last_after": 0.9598070739549839,
+              "recovery_rounds": null,
+              "censored": true,
+              "observed_rounds": 4,
+              "worst_post": 0.9598070739549839
+            },
+            "return": {
+              "at_switch": 0.9790996784565916,
+              "first_after": 0.9790996784565916,
+              "last_after": 0.9790996784565916,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 0.9790996784565916
+            }
+          },
+          "metric": "accuracy",
+          "worst_post": 0.9598070739549839,
+          "worst_including_switch": 0.9598070739549839,
+          "epochs": 112,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/sdk-stage-recovery-v34-A/report.json"
+        },
+        "worst-efficiency-v35": {
+          "initial": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 0.9598070739549839,
+              "first_after": 0.9790996784565916,
+              "last_after": 0.9863344051446945,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 0.9790996784565916
+            },
+            "return": {
+              "at_switch": 0.9790996784565916,
+              "first_after": 0.9790996784565916,
+              "last_after": 0.9790996784565916,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 0.9790996784565916
+            }
+          },
+          "metric": "accuracy",
+          "worst_post": 0.9790996784565916,
+          "worst_including_switch": 0.9598070739549839,
+          "epochs": 38,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/sdk-worst-efficiency-v35-A/report.json"
+        }
+      },
+      "B": {
+        "stage-recovery-v34": {
+          "initial": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 511.2669724082135,
+              "first_after": 511.2669724082135,
+              "last_after": 511.2669724082135,
+              "recovery_rounds": null,
+              "censored": true,
+              "observed_rounds": 4,
+              "worst_post": 511.2669724082135
+            },
+            "return": {
+              "at_switch": 109.77095863973958,
+              "first_after": 109.77095863973958,
+              "last_after": 109.77095863973958,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 109.77095863973958
+            }
+          },
+          "metric": "mae",
+          "worst_post": 511.2669724082135,
+          "worst_including_switch": 511.2669724082135,
+          "epochs": 46,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/sdk-stage-recovery-v34-B/report.json"
+        },
+        "worst-efficiency-v35": {
+          "initial": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 511.2669724082135,
+              "first_after": 135.56349633312013,
+              "last_after": 135.56349633312013,
+              "recovery_rounds": null,
+              "censored": true,
+              "observed_rounds": 4,
+              "worst_post": 135.56349633312013
+            },
+            "return": {
+              "at_switch": 109.77095863973958,
+              "first_after": 109.77095863973958,
+              "last_after": 109.77095863973958,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 109.77095863973958
+            }
+          },
+          "metric": "mae",
+          "worst_post": 135.56349633312013,
+          "worst_including_switch": 511.2669724082135,
+          "epochs": 26,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/sdk-worst-efficiency-v35-B/report.json"
+        }
+      },
+      "C": {
+        "stage-recovery-v34": {
+          "initial": {
+            "rmse": 46.35028713559857,
+            "mae": 32.32658474582094,
+            "nasa_score": 6733715651.592192
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 121.84234236180464,
+              "first_after": 46.35033088924822,
+              "last_after": 46.35033088924822,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.35033088924822
+            },
+            "return": {
+              "at_switch": 46.35028713559857,
+              "first_after": 46.35028713559857,
+              "last_after": 46.35028713559857,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.35028713559857
+            }
+          },
+          "metric": "rmse",
+          "worst_post": 46.35033088924822,
+          "worst_including_switch": 121.84234236180464,
+          "epochs": 52,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/sdk-stage-recovery-v34-C/report.json"
+        },
+        "worst-efficiency-v35": {
+          "initial": {
+            "rmse": 46.35028713559857,
+            "mae": 32.32658474582094,
+            "nasa_score": 6733715651.592192
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 121.84234236180464,
+              "first_after": 46.35033088924822,
+              "last_after": 46.35033088924822,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.35033088924822
+            },
+            "return": {
+              "at_switch": 46.35028713559857,
+              "first_after": 46.35028713559857,
+              "last_after": 46.35028713559857,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.35028713559857
+            }
+          },
+          "metric": "rmse",
+          "worst_post": 46.35033088924822,
+          "worst_including_switch": 121.84234236180464,
+          "epochs": 26,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/sdk-worst-efficiency-v35-C/report.json"
+        }
+      }
+    },
+    "confirm1": {
+      "A": {
+        "stage-recovery-v34": {
+          "initial": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 0.9742765273311897,
+              "first_after": 0.9742765273311897,
+              "last_after": 0.9742765273311897,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 0.9742765273311897
+            },
+            "return": {
+              "at_switch": 0.9790996784565916,
+              "first_after": 0.9790996784565916,
+              "last_after": 0.9790996784565916,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 0.9790996784565916
+            }
+          },
+          "metric": "accuracy",
+          "worst_post": 0.9742765273311897,
+          "worst_including_switch": 0.9742765273311897,
+          "epochs": 112,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/stage-recovery-v34-A-confirm1/report.json"
+        },
+        "worst-efficiency-v35": {
+          "initial": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 0.9742765273311897,
+              "first_after": 0.9790996784565916,
+              "last_after": 0.9863344051446945,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 0.9790996784565916
+            },
+            "return": {
+              "at_switch": 0.9790996784565916,
+              "first_after": 0.9790996784565916,
+              "last_after": 0.9790996784565916,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 0.9790996784565916
+            }
+          },
+          "metric": "accuracy",
+          "worst_post": 0.9790996784565916,
+          "worst_including_switch": 0.9742765273311897,
+          "epochs": 38,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/worst-efficiency-v35-A-confirm1/report.json"
+        }
+      },
+      "B": {
+        "stage-recovery-v34": {
+          "initial": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 553.0760908023144,
+              "first_after": 109.82001610302916,
+              "last_after": 109.82001610302916,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 109.82001610302916
+            },
+            "return": {
+              "at_switch": 109.77096755129267,
+              "first_after": 109.77096755129267,
+              "last_after": 109.77096755129267,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 109.77096755129267
+            }
+          },
+          "metric": "mae",
+          "worst_post": 109.82001610302916,
+          "worst_including_switch": 553.0760908023144,
+          "epochs": 56,
+          "clean_metrics_equal": false,
+          "source": "output/worst_efficiency_v35_20261125/stage-recovery-v34-B-confirm1/report.json"
+        },
+        "worst-efficiency-v35": {
+          "initial": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 553.0760908023144,
+              "first_after": 109.23996573160966,
+              "last_after": 109.23996573160966,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 109.23996573160966
+            },
+            "return": {
+              "at_switch": 109.77095863973958,
+              "first_after": 109.77095863973958,
+              "last_after": 109.77095863973958,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 109.77095863973958
+            }
+          },
+          "metric": "mae",
+          "worst_post": 109.77095863973958,
+          "worst_including_switch": 553.0760908023144,
+          "epochs": 26,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/worst-efficiency-v35-B-confirm1/report.json"
+        }
+      },
+      "C": {
+        "stage-recovery-v34": {
+          "initial": {
+            "rmse": 46.35028713559857,
+            "mae": 32.32658474582094,
+            "nasa_score": 6733715651.592192
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 78.11936285270038,
+              "first_after": 46.349583965494205,
+              "last_after": 46.349583965494205,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.349583965494205
+            },
+            "return": {
+              "at_switch": 46.35028713559857,
+              "first_after": 46.35028713559857,
+              "last_after": 46.35028713559857,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.35028713559857
+            }
+          },
+          "metric": "rmse",
+          "worst_post": 46.35028713559857,
+          "worst_including_switch": 78.11936285270038,
+          "epochs": 52,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/stage-recovery-v34-C-confirm1/report.json"
+        },
+        "worst-efficiency-v35": {
+          "initial": {
+            "rmse": 46.35028713559857,
+            "mae": 32.32658474582094,
+            "nasa_score": 6733715651.592192
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 78.11936285270038,
+              "first_after": 46.349583965494205,
+              "last_after": 46.349583965494205,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.349583965494205
+            },
+            "return": {
+              "at_switch": 46.35028713559857,
+              "first_after": 46.35028713559857,
+              "last_after": 46.35028713559857,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.35028713559857
+            }
+          },
+          "metric": "rmse",
+          "worst_post": 46.35028713559857,
+          "worst_including_switch": 78.11936285270038,
+          "epochs": 26,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/worst-efficiency-v35-C-confirm1/report.json"
+        }
+      }
+    },
+    "confirm2": {
+      "A": {
+        "stage-recovery-v34": {
+          "initial": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 0.9565916398713826,
+              "first_after": 0.9565916398713826,
+              "last_after": 0.9565916398713826,
+              "recovery_rounds": null,
+              "censored": true,
+              "observed_rounds": 4,
+              "worst_post": 0.9565916398713826
+            },
+            "return": {
+              "at_switch": 0.9790996784565916,
+              "first_after": 0.9790996784565916,
+              "last_after": 0.9790996784565916,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 0.9790996784565916
+            }
+          },
+          "metric": "accuracy",
+          "worst_post": 0.9565916398713826,
+          "worst_including_switch": 0.9565916398713826,
+          "epochs": 112,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/stage-recovery-v34-A-confirm2/report.json"
+        },
+        "worst-efficiency-v35": {
+          "initial": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 0.9565916398713826,
+              "first_after": 0.977491961414791,
+              "last_after": 0.9855305466237942,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 0.977491961414791
+            },
+            "return": {
+              "at_switch": 0.9790996784565916,
+              "first_after": 0.9790996784565916,
+              "last_after": 0.9790996784565916,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 0.9790996784565916
+            }
+          },
+          "metric": "accuracy",
+          "worst_post": 0.977491961414791,
+          "worst_including_switch": 0.9565916398713826,
+          "epochs": 38,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/worst-efficiency-v35-A-confirm2/report.json"
+        }
+      },
+      "B": {
+        "stage-recovery-v34": {
+          "initial": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 803.832554927543,
+              "first_after": 109.77096796158318,
+              "last_after": 109.77096796158318,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 109.77096796158318
+            },
+            "return": {
+              "at_switch": 109.77096796158277,
+              "first_after": 109.77096796158277,
+              "last_after": 109.77096796158277,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 109.77096796158277
+            }
+          },
+          "metric": "mae",
+          "worst_post": 109.77096796158318,
+          "worst_including_switch": 803.832554927543,
+          "epochs": 56,
+          "clean_metrics_equal": false,
+          "source": "output/worst_efficiency_v35_20261125/stage-recovery-v34-B-confirm2/report.json"
+        },
+        "worst-efficiency-v35": {
+          "initial": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 803.832554927543,
+              "first_after": 109.17503558930461,
+              "last_after": 109.17503558930461,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 109.17503558930461
+            },
+            "return": {
+              "at_switch": 109.77095863973958,
+              "first_after": 109.77095863973958,
+              "last_after": 109.77095863973958,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 109.77095863973958
+            }
+          },
+          "metric": "mae",
+          "worst_post": 109.77095863973958,
+          "worst_including_switch": 803.832554927543,
+          "epochs": 26,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/worst-efficiency-v35-B-confirm2/report.json"
+        }
+      },
+      "C": {
+        "stage-recovery-v34": {
+          "initial": {
+            "rmse": 46.35028713559857,
+            "mae": 32.32658474582094,
+            "nasa_score": 6733715651.592192
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 141.56322323465574,
+              "first_after": 46.34966229271738,
+              "last_after": 46.34966229271738,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.34966229271738
+            },
+            "return": {
+              "at_switch": 46.35028713559857,
+              "first_after": 46.35028713559857,
+              "last_after": 46.35028713559857,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.35028713559857
+            }
+          },
+          "metric": "rmse",
+          "worst_post": 46.35028713559857,
+          "worst_including_switch": 141.56322323465574,
+          "epochs": 52,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/stage-recovery-v34-C-confirm2/report.json"
+        },
+        "worst-efficiency-v35": {
+          "initial": {
+            "rmse": 46.35028713559857,
+            "mae": 32.32658474582094,
+            "nasa_score": 6733715651.592192
+          },
+          "stages": {
+            "shift": {
+              "at_switch": 141.56322323465574,
+              "first_after": 46.34966229271738,
+              "last_after": 46.34966229271738,
+              "recovery_rounds": 1,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.34966229271738
+            },
+            "return": {
+              "at_switch": 46.35028713559857,
+              "first_after": 46.35028713559857,
+              "last_after": 46.35028713559857,
+              "recovery_rounds": 0,
+              "censored": false,
+              "observed_rounds": 4,
+              "worst_post": 46.35028713559857
+            }
+          },
+          "metric": "rmse",
+          "worst_post": 46.35028713559857,
+          "worst_including_switch": 141.56322323465574,
+          "epochs": 26,
+          "clean_metrics_equal": true,
+          "source": "output/worst_efficiency_v35_20261125/worst-efficiency-v35-C-confirm2/report.json"
+        }
+      }
+    }
+  },
+  "resource": {
+    "A": {
+      "stage-recovery-v34": {
+        "train_wall_seconds": 14.366301915957592,
+        "train_process_cpu_seconds": 14.202133,
+        "episode_seconds": 16.420393167005386,
+        "state_upload_bytes": 8186530,
+        "candidate_upload_bytes": 0,
+        "context_bytes": 16967,
+        "epochs": 112,
+        "model_calls": 10,
+        "worst_post": 0.9598070739549839
+      },
+      "worst-efficiency-v35": {
+        "train_wall_seconds": 11.772640250012046,
+        "train_process_cpu_seconds": 11.674200999999998,
+        "episode_seconds": 14.89127708299202,
+        "state_upload_bytes": 31577365,
+        "candidate_upload_bytes": 16224216,
+        "context_bytes": 17165,
+        "epochs": 38,
+        "model_calls": 10,
+        "worst_post": 0.9790996784565916
+      },
+      "wall_reduction_fraction": 0.18053787823187795,
+      "cpu_reduction_fraction": 0.17799664318028863
+    },
+    "B": {
+      "stage-recovery-v34": {
+        "train_wall_seconds": 18.71151933298097,
+        "train_process_cpu_seconds": 17.92873700000001,
+        "episode_seconds": 21.207868208002765,
+        "state_upload_bytes": 18003951,
+        "candidate_upload_bytes": 0,
+        "context_bytes": 17959,
+        "epochs": 46,
+        "model_calls": 10,
+        "worst_post": 511.2669724082135
+      },
+      "worst-efficiency-v35": {
+        "train_wall_seconds": 15.29031666496303,
+        "train_process_cpu_seconds": 14.700855999999993,
+        "episode_seconds": 18.517504707997432,
+        "state_upload_bytes": 3498460,
+        "candidate_upload_bytes": 4526516,
+        "context_bytes": 17475,
+        "epochs": 26,
+        "model_calls": 10,
+        "worst_post": 135.56349633312013
+      },
+      "wall_reduction_fraction": 0.18283938397176125,
+      "cpu_reduction_fraction": 0.18003950863912022
+    },
+    "C": {
+      "stage-recovery-v34": {
+        "train_wall_seconds": 142.60895371204242,
+        "train_process_cpu_seconds": 141.199613,
+        "episode_seconds": 163.86502937501064,
+        "state_upload_bytes": 10554725,
+        "candidate_upload_bytes": 6994974,
+        "context_bytes": 18955,
+        "epochs": 52,
+        "model_calls": 10,
+        "worst_post": 46.35033088924822
+      },
+      "worst-efficiency-v35": {
+        "train_wall_seconds": 78.87379612604855,
+        "train_process_cpu_seconds": 78.017515,
+        "episode_seconds": 99.62478070799261,
+        "state_upload_bytes": 1987074,
+        "candidate_upload_bytes": 7005244,
+        "context_bytes": 16245,
+        "epochs": 26,
+        "model_calls": 10,
+        "worst_post": 46.35033088924822
+      },
+      "wall_reduction_fraction": 0.4469225523853756,
+      "cpu_reduction_fraction": 0.4474665096992865
+    }
+  },
+  "formal_submission_authorized": true,
+  "formal_runs_started": 0,
+  "confirmation_algorithm_unchanged": true,
+  "resource_scope": "Sequential 10-round official SDK replay for each version and task, same data/seed/magnitude. Real training, simulated planner/host, no paid calls. Initial data synthesis excluded. Includes data loading, local wire serialization, state roundtrips. Single paired run; no hidden resource score inference."
+}

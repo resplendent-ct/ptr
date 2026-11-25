@@ -1,0 +1,10 @@
+{
+ "scope":"Previously failed v34 cases now development cases, not untouched confirmation. Public source data reused. No official score claims.",
+ "development":[{"seed":1701,"magnitude":0.2},{"seed":2903,"magnitude":0.3}],
+ "locked_confirmation":[{"seed":3889,"magnitude":0.25},{"seed":4909,"magnitude":0.35}],
+ "stages":["clean","clean","shift","shift","shift","shift","return","return","return","return"],
+ "constraints":"Never relax B 0-30 MAE or RMSE 3% guard; original A accuracy/F1 and C RMSE/MAE/NASA must not regress; no validation labels fit a predictor.",
+ "recovery":"Original v34 thresholds: A within one percentage point; B MAE / C RMSE <= 1.03 initial. Report censored at 4 rounds and switch-instant vs post-training worst separately.",
+ "resource_goal":"Bounded source-trained recovery with at most two epochs, avoid repeated ineffective routes when parent and projection unchanged, compare sequential matched CPU wall/resource counts. No paid calls, no submissions.",
+ "confirmation":"Freeze code and selected procedure before accessing new confirmation metrics. Report all outcomes."
+}

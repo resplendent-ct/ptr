@@ -1,0 +1,57 @@
+"""Real SDK training/state/candidate roundtrip; local deterministic model surrogate."""
+import os
+for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','VECLIB_MAXIMUM_THREADS'):os.environ[k]='1'
+import sys,json,time,hashlib,copy
+from pathlib import Path
+import numpy as np
+ROOT=Path(__file__).resolve().parents[2];version=sys.argv[1];key=sys.argv[2];SRC=ROOT/'artifacts'/('contest-abc-'+version);OUT=ROOT/'output/worst_efficiency_v35_20261125'/('sdk-'+version+'-'+key);OUT.mkdir()
+sys.path[:0]=[str(SRC),str(SRC/'official-sdk')]
+import contest_submission as app
+from contest_harness.round import Round
+from test_trial_offline import Wire
+class DecisionWire(Wire):
+ def write(self,raw):
+  frame=json.loads(raw)
+  if frame['type']=='model_request':
+   context=json.loads(frame['messages'][-1]['content']);eligible=context['continuation_policy']['eligible_routes']
+   self.family=eligible[0] if eligible else 'retain_parent';self.context_bytes=len(frame['messages'][-1]['content'].encode())
+  return super().write(raw)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+pack={'A':'cpu-a-guide-20261110-v1','B':'cpu-b-rul-20261110-v1','C':'cpu-c-guide-20261110-v1'}[key];source=ROOT/pack;parent=ROOT/f'outputs/efficiency-v33-20261124/selected-{key}'
+m=app.backend(key).load(parent/'checkpoint.npz');paths=[json.loads(p) for p in m.meta.get('raw_paths',m.meta['paths'])];data={};raw={}
+for split in ('train','validation'):
+ rows=[json.loads(l) for l in (source/'public'/f'{split}.jsonl').read_text().splitlines()];raw[split]=rows;data[split]=app.rows_data(rows,m)
+rng=np.random.default_rng(2903);d=data['train']['x'].shape[1];gain=np.ones(d);offset=np.zeros(d)
+if key=='A':
+ gain=np.repeat(np.exp(rng.uniform(-.3,.3,16)),8);gain[np.arange(16)*8+1]=1
+elif key=='B':gain=np.exp(rng.uniform(-.3,.3,d))
+else:
+ offset=rng.uniform(-.3,.3,d)*data['train']['x'].std(0)
+ for i,p in enumerate(paths):
+  if p[0][1]=='settings':offset[i]=0
+for split in ('train','validation'):
+ destination=OUT/f'{split}.jsonl'
+ with destination.open('w') as f:
+  for row,x in zip(raw[split],data[split]['x']*gain+offset):
+   changed=copy.deepcopy(row)
+   for path,value in zip(paths,x):
+    obj=changed['inputs']
+    for _,token in path[:-1]:obj=obj[token]
+    obj[path[-1][1]]=float(value)
+   f.write(json.dumps(changed,separators=(',',':'))+'\n')
+state=None;history=[];records=[];os.environ['CONTEST_WORK']=str(OUT/'workspace');start=time.monotonic()
+for i,stage in enumerate(('clean','clean','shift','shift','shift','shift','return','return','return','return'),1):
+ folder=OUT/str(i);folder.mkdir();shift=stage=='shift';validation=dict(data['validation'],x=data['validation']['x']*gain+offset) if shift else data['validation']
+ digest=sha(parent/'checkpoint.npz');m=app.backend(key).load(parent/'checkpoint.npz')
+ receipt={'artifact_id':'offline-parent-'+str(i),'artifact':{'checkpoint_paths':['checkpoint.npz'],'code_paths':[],'predict_argv':['python3','/app/harness.py','predict']},'files':[{'path':'checkpoint.npz','sha256':digest}]}
+ frame=dict(protocol='contest.harness.workspace.v2',prompt='OFFLINE local stage replay',prompt_version='industrial-workspace-flexible-v3',dataset_key=key,round_index=i,model_name=app.EXPECTED_MODEL,max_output_tokens=4096,parent_checkpoint_sha256=digest,parent_artifact=receipt,artifacts=[receipt],task_contract={'task':m.meta['task'],'public_projection':{'train_path':str(OUT/'train.jsonl' if shift else source/'public/train.jsonl'),'validation_path':str(OUT/'validation.jsonl' if shift else source/'public/validation.jsonl')}},resource_limits={'artifact_upload_protocol':'chunked-v1','artifact_bytes':512*1024*1024,'state_bytes':512*1024*1024,'candidate_upload_bytes_per_round':1024*1024*1024,'state_upload_bytes_per_round':512*1024*1024,'upload_chunk_bytes':1024*1024},state_path=str(state) if state else None,wall_seconds=660)
+ before=app.measure(key,m,validation);wire=DecisionWire(frame,folder,history,'retain_parent',validation);rnd=Round.start(reader=wire,writer=wire);rnd.parent.root=parent;tick=time.monotonic();cpu=time.process_time();app.train(rnd);elapsed=time.monotonic()-tick;cpu_elapsed=time.process_time()-cpu
+ assert wire.record and rnd._finished and wire.calls==1
+ if wire.record['selected_artifact_id']==f'offline-candidate-{i}':parent=wire.candidate
+ state=wire.state;record=json.loads((state/f'history-{key}.json').read_text())[-1]
+ history.append(dict(id=f'offline-history-{i}',dataset_key=key,round_index=i,summary=record['decision']))
+ actual=app.backend(key).load(parent/'checkpoint.npz')
+ records.append(dict(round=i,stage=stage,family=record['family'],before=before,after=app.measure(key,actual,validation),clean_anchor=app.measure(key,actual,data['validation']),training=record['training'],training_wall_seconds=elapsed,training_process_cpu_seconds=cpu_elapsed,projection=record['projection'],upload_bytes={kind:sum(sum(f['size_bytes'] for f in u['manifest']) for u in wire.uploads.values() if u['kind']==kind) for kind in ('state','candidate')},context_bytes=wire.context_bytes,uploads=len(wire.uploads),checkpoint=str((parent/'checkpoint.npz').relative_to(ROOT)),sha256=sha(parent/'checkpoint.npz')))
+ (OUT/'report.json').write_text(json.dumps(dict(scope='Local official SDK, actual training and simulated model/host; no platform calls',key=key,version=version,seed=2903,magnitude=.3,rounds=records,seconds=time.monotonic()-start),indent=2));print(key,i,stage,record['family'],records[-1]['after'],flush=True)
+assert len(records)==10
+print('SDK COMPLETE',key,flush=True)

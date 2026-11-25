@@ -1,0 +1,12 @@
+from pathlib import Path
+p=Path(__file__).parent;s=(p.parent/'stage_recovery_v34_20261125/sdk_replay.py').read_text()
+s=s.replace("SRC=ROOT/'artifacts/contest-abc-stage-recovery-v34';key=sys.argv[1];OUT=ROOT/'output/stage_recovery_v34_20261125'/('sdk-'+key)","version=sys.argv[1];key=sys.argv[2];SRC=ROOT/'artifacts'/('contest-abc-'+version);OUT=ROOT/'output/worst_efficiency_v35_20261125'/('sdk-'+version+'-'+key)")
+s=s.replace("{'B':'cpu-b", "{'A':'cpu-a-guide-20261110-v1','B':'cpu-b")
+s=s.replace('default_rng(1701)','default_rng(2903)').replace('uniform(-.2,.2','uniform(-.3,.3')
+s=s.replace("if key=='B':gain=", "if key=='A':\n gain=np.repeat(np.exp(rng.uniform(-.3,.3,16)),8);gain[np.arange(16)*8+1]=1\nelif key=='B':gain=")
+s=s.replace("('clean','shift','return')", "('clean','clean','shift','shift','shift','shift','return','return','return','return')")
+s=s.replace("rnd.parent.root=parent;app.train(rnd)","rnd.parent.root=parent;tick=time.monotonic();cpu=time.process_time();app.train(rnd);elapsed=time.monotonic()-tick;cpu_elapsed=time.process_time()-cpu")
+s=s.replace("training=record['training'],context_bytes", "training=record['training'],training_wall_seconds=elapsed,training_process_cpu_seconds=cpu_elapsed,projection=record['projection'],upload_bytes={kind:sum(sum(f['size_bytes'] for f in u['manifest']) for u in wire.uploads.values() if u['kind']==kind) for kind in ('state','candidate')},context_bytes")
+s=s.replace("key=key,rounds=records", "key=key,version=version,seed=2903,magnitude=.3,rounds=records")
+s=s.replace("assert records[1]['family']=='sensor_recalibration' and records[1]['training']['best_epoch']>0", "assert len(records)==10")
+(p/'sdk_replay.py').write_text(s)

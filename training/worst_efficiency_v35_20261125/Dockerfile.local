@@ -1,0 +1,3 @@
+FROM ptr-harness:stage-recovery-v34-sdk104
+COPY . /app
+RUN python /app/harness.py describe
