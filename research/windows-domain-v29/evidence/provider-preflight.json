@@ -1,0 +1,31 @@
+{
+  "credential_configured": true,
+  "credential_scope": "user_environment",
+  "generation_calls": 0,
+  "checks": [
+    {
+      "transport": "urllib",
+      "path": "/api/openai/v1/models",
+      "status": 200,
+      "content_type": "application/json",
+      "content_encoding": null,
+      "bytes": 190,
+      "json_dict": true,
+      "seconds": 3.266
+    },
+    {
+      "transport": "httpx",
+      "automatic_retries": 0,
+      "status_code": 200,
+      "content_type": "application/json",
+      "content_encoding": "",
+      "decoded_bytes": 190,
+      "seconds": 0.985
+    }
+  ],
+  "available_qwen": [
+    "Qwen/Qwen3.8-27B",
+    "Qwen/Qwen3.5-4B"
+  ],
+  "httpx_json_dict": true
+}

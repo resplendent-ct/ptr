@@ -1,0 +1,12 @@
+{
+  "max_tokens": 256,
+  "messages": [
+    {
+      "content": "Review gas-sensor domain-generalization experiments. Return only JSON keys preferred_family and reason (one short sentence <=220 characters). Do not change gates, invent metrics or request hidden labels. Parent validation accuracy=.982713,F1=.978603. Inherited margin/global ramps are at .75/.675 and new tree/drift ramps at .25/.175; previous full ramps degraded the old-domain accuracy. Joint vs tree-only best hard metrics tied; drift-only failed. Hidden-test feedback is NOT supplied. All new paths keep inherited mixing proportions constant but perform real Adam/SVM continuation. Allowed families: hold_clean (clean-source control); source_style_mix (same-class cross-source numeric style mixing, bounded sensor amplitude gains while preserving relative-response features); sensor_dropout (source-median replacement of one sensor block in a fixed fraction of training rows). Holdout: source batches3-9 fixed hash split plus original batch2; never Batch10 for selection. Keep pooled accuracy/F1 nonregression, original batch2 guards, mean/worst-domain ranking and early stopping. Use validation sensor perturbation nonregression as an extra robustness guard. Compare all three, confirm selected route with seeds42/43/44. Which intervention is most informative, and what confounding limit matters?",
+      "role": "user"
+    }
+  ],
+  "model": "Qwen/Qwen3.5-4B",
+  "prompt_sha256": "e01a13127e57257595edce7b8ffb216bc4798d1ab12d1dc998acd47c325aa86e",
+  "request_bytes": 1331
+}

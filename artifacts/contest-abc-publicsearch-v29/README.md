@@ -1,0 +1,19 @@
+# v29 A domain-robust continuation and bounded Qwen host transport
+
+This research snapshot starts from GitHub main `00b1c46ab2a081a65dce1f99335c4ce569995ab6`, which includes the reviewed v27/v28 changes. The local A parent is the verified v28 seed42 checkpoint; B/C and official SDK1.0.4 are retained.
+
+`gas_source_views.py` offers clean continuation, same-class source-style mixing, and one-sensor source-median dropout. It keeps inherited mixture schedules fixed while performing real Adam/network/SVM updates. Style views preserve relative-response inputs and bound log gain to0.2; source-only numeric style quartiles choose same-class partners. No validation or inference metadata fit these transformations. This is an original tabular adaptation inspired by [MixStyle](https://github.com/KaiyangZhou/mixstyle-release), not a reproduction of the authors' convolutional implementation.
+
+When those routes fail, a separately declared second stage advances only the pair-bank schedule or only existing conditional-drift schedules. Completed ramps are omitted from the catalogue. No inherited branch, parameter, scaler or optimizer state is removed; real epoch/Adam counters advance even when mixture schedules are held.
+
+All paths retain early stopping. Research selection requires pooled clean accuracy/F1 nonregression, the original cumulative Batch2 floor, nonregression of the composite domain score (half mean plus half worst-domain F1), and nonregression under three predeclared synthetic sensor perturbations. A clean-metric tie can be accepted only with a strictly better composite robustness score. Synthetic stress and reused public development are not hidden evaluation. Domain grouping and stress selection are supplied by the local research runner; the contest entry keeps its stricter clean-improvement promotion gate and has not been platform-tested in this version.
+
+Run `training/publicsearch_v29_20261123/optimize_a.py --workspace WORKSPACE` with separately supplied v28 weights and the historical data split. The second-stage `schedule_a.py` only runs after the first-stage failure trigger. The exact protocols and executed plans are saved before their trials. FLAML CFO compares finite candidate mechanisms; this does not establish searcher superiority.
+
+The local Qwen host uses HTTPX, fixed Qwen3.5-4B, TLS verification, no redirects or automatic retries, a bounded response, and classified diagnostics containing no credentials or response bodies. One real call used 288 input +51 output=339 tokens. A225-character explanation was shortened for display to220 while retaining the exact returned route and raw receipt, without another call. Unknown prior reservations and the original shared50 CNY budget were not reset. The v28 failure's exact cause cannot be recovered from its generic log; the repaired call is verified, not a claim of proven historical root cause.
+
+SwanLab remains A-Harness with exactly the original60 metric keys. Per-epoch feasibility reflects actual protection gates, and robustness/Qwen evidence remains config metadata. Empty optional source-view proof is canonicalized to{} because SwanLab serializes null that way; an already uploaded run retains its original ID and all metric points, with an audit of the local representation repair.
+
+No raw data, weights, credentials, platform trial or production promotion are included. See research/windows-domain-v29 for results and receipts.
+
+The completed study measured nine trials, 61 epochs. The selected `mature_pair_bank` path passes all three seeds at epoch 2 with clean accuracy 0.982713463 and macro F1 0.978934587. Its source-median sensor-drop F1 is 0.972324778 versus the parent 0.969167988. The frozen, historically reused Batch10 diagnostic improves accuracy from 0.823888889 to 0.850277778; it is not independent hidden evidence. All nine SwanLab runs were read back: A-Harness, 60 exact keys, 3,215 verified points.
