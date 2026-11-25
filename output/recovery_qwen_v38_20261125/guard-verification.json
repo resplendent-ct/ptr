@@ -1,0 +1,150 @@
+{
+  "passed": true,
+  "predictor_identity": {
+    "changed_runtime_files": [
+      "adaptive_policy.py",
+      "contest_submission.py",
+      "continuation_policy.py"
+    ],
+    "all_prediction_training_and_promotion_functions_identical_to_v37": true,
+    "stage_recovery_sha256": "e08c9f8f482661188e29b522781c3e435eb4b65b0bfea569328ef5a9beb07782",
+    "only_function_change": "adaptive_policy.compact_context",
+    "constants_changed": "Expected Qwen binding and policy version label"
+  },
+  "startup": {
+    "A": {
+      "rounds": 10,
+      "metrics_identical": true,
+      "weights_and_optimizer_bitwise_identical": true,
+      "scalers_and_metadata_identical": true
+    },
+    "B": {
+      "rounds": 10,
+      "metrics_identical": true,
+      "weights_and_optimizer_bitwise_identical": true,
+      "scalers_and_metadata_identical": true
+    },
+    "C": {
+      "rounds": 10,
+      "metrics_identical": true,
+      "weights_and_optimizer_bitwise_identical": true,
+      "scalers_and_metadata_identical": true
+    }
+  },
+  "clean": {
+    "A": {
+      "checkpoints": 4,
+      "rows": 1244,
+      "bitwise_equal": true
+    },
+    "B": {
+      "checkpoints": 17,
+      "rows": 1679,
+      "bitwise_equal": true
+    },
+    "C": {
+      "checkpoints": 7,
+      "rows": 23049,
+      "bitwise_equal": true
+    }
+  },
+  "historical": {
+    "score-aligned-v37-A-confirm2-recurring": {
+      "within_five_percent": true,
+      "minimum_retention": 0.9991783073130649,
+      "scope": "v37 predictor confirmation; final v38 predictor identical"
+    },
+    "score-aligned-v37-A-confirm1-recurring": {
+      "within_five_percent": true,
+      "minimum_retention": 1.0,
+      "scope": "v37 predictor confirmation; final v38 predictor identical"
+    },
+    "score-aligned-v37-B-confirm1-abrupt": {
+      "within_five_percent": true,
+      "minimum_retention": 1.0,
+      "scope": "v37 predictor confirmation; final v38 predictor identical"
+    },
+    "score-aligned-v37-B-confirm2-gradual": {
+      "within_five_percent": true,
+      "minimum_retention": 1.0,
+      "scope": "v37 predictor confirmation; final v38 predictor identical"
+    },
+    "score-aligned-v37-B-confirm2-recurring": {
+      "within_five_percent": true,
+      "minimum_retention": 1.0,
+      "scope": "v37 predictor confirmation; final v38 predictor identical"
+    },
+    "score-aligned-v37-B-confirm1-gradual": {
+      "within_five_percent": true,
+      "minimum_retention": 0.9999960167989999,
+      "scope": "v37 predictor confirmation; final v38 predictor identical"
+    },
+    "score-aligned-v37-B-confirm2-abrupt": {
+      "within_five_percent": true,
+      "minimum_retention": 1.0,
+      "scope": "v37 predictor confirmation; final v38 predictor identical"
+    },
+    "score-aligned-v37-B-confirm1-recurring": {
+      "within_five_percent": true,
+      "minimum_retention": 1.0,
+      "scope": "v37 predictor confirmation; final v38 predictor identical"
+    },
+    "score-aligned-v37-C-confirm1-recurring": {
+      "within_five_percent": true,
+      "minimum_retention": 1.0,
+      "scope": "v37 predictor confirmation; final v38 predictor identical"
+    },
+    "score-aligned-v37-C-confirm2-gradual": {
+      "within_five_percent": true,
+      "minimum_retention": 0.9998717696720932,
+      "scope": "v37 predictor confirmation; final v38 predictor identical"
+    }
+  },
+  "limits": {
+    "A": {
+      "max_parameters": 34418,
+      "max_bytes": 7805325,
+      "max_expanded_bytes": 7801055
+    },
+    "B": {
+      "max_parameters": 76650,
+      "max_bytes": 3248850,
+      "max_expanded_bytes": 3242342
+    },
+    "C": {
+      "max_parameters": 94610,
+      "max_bytes": 7724126,
+      "max_expanded_bytes": 7720298
+    }
+  },
+  "live_recovery": {
+    "before": {
+      "rmse": 612.0350188665911,
+      "mae": 511.2669724082135
+    },
+    "after": {
+      "rmse": 185.03435858151647,
+      "mae": 130.28493467198342
+    },
+    "short_before": {
+      "lower": 0,
+      "upper": 30,
+      "samples": 93,
+      "rmse": 20.724760660327274,
+      "mae": 14.334070619860208,
+      "bias": -2.274311283115647
+    },
+    "short_after": {
+      "lower": 0,
+      "upper": 30,
+      "samples": 93,
+      "rmse": 21.115047521370723,
+      "mae": 14.416136080570473,
+      "bias": 1.2471756278760708
+    },
+    "actual_training": true,
+    "exact_saved_qwen_requests_replayed": true,
+    "new_paid_calls_during_replay": 0,
+    "official_platform_receipt": false
+  }
+}

@@ -1,0 +1,944 @@
+{
+  "phase": "v37-predictor-reference",
+  "source": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-gradual/report.json",
+  "source_sha256": "081242c5984b8fcaffb25197ff5567ce13c534de0888363862df3ddeca589aa0",
+  "scope": "Local public-data studies plus explicitly authorized paid Qwen calls; exactly one formal submission after passing verification. Confirmation reuses datasets with unseen transforms; no official-score claim.",
+  "rounds": [
+    {
+      "round": 1,
+      "stage": "clean",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {},
+      "training_wall_seconds": 1.5459075830000018,
+      "training_process_cpu_seconds": 1.4756239999999998,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-B/checkpoint.npz",
+      "sha256": "71f0e7ca253fc75d48fa7c5c4d651f2b9ed56d6884bbbb43f9c9d5ff1d21b72b",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "selected": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "seconds": 1.0361557079999955,
+        "total_seconds": 1.5441734579999888,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 2,
+      "stage": "clean",
+      "family": "energy_continue",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {},
+      "training_wall_seconds": 2.403120291999983,
+      "training_process_cpu_seconds": 2.3897320000000004,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-B/checkpoint.npz",
+      "sha256": "71f0e7ca253fc75d48fa7c5c4d651f2b9ed56d6884bbbb43f9c9d5ff1d21b72b",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "selected": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "best_epoch": 0,
+        "epochs": 8,
+        "seconds": 1.8881044999999972,
+        "total_seconds": 2.4017352500000015,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 3,
+      "stage": "gradual1",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 221.16739057452966,
+        "mae": 164.24645081977638
+      },
+      "after": {
+        "rmse": 153.83173569712702,
+        "mae": 109.42150121583582
+      },
+      "static": {
+        "rmse": 221.16739057452966,
+        "mae": 164.24645081977638
+      },
+      "provided_initial_static": {
+        "rmse": 786.0288838953086,
+        "mae": 645.4650361131951
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 1.0064149475281257,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        }
+      },
+      "training_wall_seconds": 1.7209507080000037,
+      "training_process_cpu_seconds": 1.7176600000000004,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-gradual/3/checkpoint.npz",
+      "sha256": "0b22bd6763c15845ad4e57a07b3993f5b7db68ec1603e66770928a840542244d",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 75.52802507063679,
+          "mae": 50.287039831955056,
+          "bias": 33.11888750355138
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 77.07569680748364,
+          "mae": 51.27887998109054,
+          "bias": 34.173906490224915
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 221.16739057452966,
+          "mae": 164.24645081977638
+        },
+        "selected": {
+          "rmse": 153.83173569712702,
+          "mae": 109.42150121583582
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "seconds": 0.594266250000004,
+        "total_seconds": 1.718347792000003,
+        "risk_preservation_search": {
+          "candidates": 100,
+          "feasible": 20,
+          "selected": {
+            "low": 240.0,
+            "high": 285.40970760065306,
+            "fraction": 0.03
+          },
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 4,
+      "stage": "gradual2",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 226.5118454947738,
+        "mae": 167.83410640961765
+      },
+      "after": {
+        "rmse": 162.09297726308708,
+        "mae": 112.82066975508953
+      },
+      "static": {
+        "rmse": 263.6661820930886,
+        "mae": 203.78855976734022
+      },
+      "provided_initial_static": {
+        "rmse": 835.0187401176087,
+        "mae": 703.1693686219947
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.9675623385539174,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "gradual1": {
+          "anchor": {
+            "rmse": 153.83173569712702,
+            "mae": 109.42150121583582
+          },
+          "current": {
+            "rmse": 153.83184536260856,
+            "mae": 109.42193706540498
+          }
+        }
+      },
+      "training_wall_seconds": 2.130141708999986,
+      "training_process_cpu_seconds": 2.1133500000000005,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-gradual/4/checkpoint.npz",
+      "sha256": "d874f1512c7be961fcf667b0176a18dcdb5f94f394dfdedb355085685f38fd86",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 51.911244366673145,
+          "mae": 32.93044957537368,
+          "bias": 12.598769581581855
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 53.01068944872989,
+          "mae": 33.62623935618704,
+          "bias": 13.686993066144403
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 226.5118454947738,
+          "mae": 167.83410640961765
+        },
+        "selected": {
+          "rmse": 162.09297726308708,
+          "mae": 112.82066975508953
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "seconds": 0.6368747919999862,
+        "total_seconds": 2.127371917000005,
+        "risk_preservation_search": {
+          "candidates": 100,
+          "feasible": 20,
+          "selected": {
+            "low": 240.0,
+            "high": 339.4112549695428,
+            "fraction": 0.03
+          },
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 5,
+      "stage": "gradual3",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 230.30325378897183,
+        "mae": 171.99061166376396
+      },
+      "after": {
+        "rmse": 158.12360972342483,
+        "mae": 109.89958294596191
+      },
+      "static": {
+        "rmse": 247.6183772565666,
+        "mae": 191.3678976499078
+      },
+      "provided_initial_static": {
+        "rmse": 834.1491019716852,
+        "mae": 701.4922652718682
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.9984236626056977,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "gradual1": {
+          "anchor": {
+            "rmse": 153.83173569712702,
+            "mae": 109.42150121583582
+          },
+          "current": {
+            "rmse": 153.83184536260856,
+            "mae": 109.42193706540498
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 162.09297726308708,
+            "mae": 112.82066975508953
+          },
+          "current": {
+            "rmse": 162.09295882142513,
+            "mae": 112.8208397179744
+          }
+        }
+      },
+      "training_wall_seconds": 2.08725208300001,
+      "training_process_cpu_seconds": 2.062747,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-gradual/5/checkpoint.npz",
+      "sha256": "ea19590ffafe1af5ebeeae247cb424219ddf2b2f9470af6ea2397dec0bdb303d",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.424344793640344,
+          "mae": 24.784677288339974,
+          "bias": 1.3350600853205297
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 45.612977062256036,
+          "mae": 25.501049625160537,
+          "bias": 3.8252739414795904
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 230.30325378897183,
+          "mae": 171.99061166376396
+        },
+        "selected": {
+          "rmse": 158.12360972342483,
+          "mae": 109.89958294596191
+        },
+        "best_epoch": 2,
+        "epochs": 2,
+        "seconds": 0.591448000000014,
+        "total_seconds": 2.0840100000000064,
+        "risk_preservation_search": {
+          "candidates": 100,
+          "feasible": 60,
+          "selected": {
+            "low": 120.0,
+            "high": 500.0,
+            "fraction": 0.05
+          },
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 6,
+      "stage": "gradual4",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 232.92641905024269,
+        "mae": 175.71451348206048
+      },
+      "after": {
+        "rmse": 168.5622311310907,
+        "mae": 118.6441441572694
+      },
+      "static": {
+        "rmse": 344.68918629993124,
+        "mae": 278.1948455385284
+      },
+      "provided_initial_static": {
+        "rmse": 833.5213666468608,
+        "mae": 700.6627109685514
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.9473163475744862,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "gradual1": {
+          "anchor": {
+            "rmse": 153.83173569712702,
+            "mae": 109.42150121583582
+          },
+          "current": {
+            "rmse": 153.83184536260856,
+            "mae": 109.42193706540498
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 162.09297726308708,
+            "mae": 112.82066975508953
+          },
+          "current": {
+            "rmse": 162.09295882142513,
+            "mae": 112.8208397179744
+          }
+        },
+        "gradual3": {
+          "anchor": {
+            "rmse": 158.12360972342483,
+            "mae": 109.89958294596191
+          },
+          "current": {
+            "rmse": 158.12359411213447,
+            "mae": 109.89954316562489
+          }
+        }
+      },
+      "training_wall_seconds": 2.31689641600002,
+      "training_process_cpu_seconds": 2.2955559999999995,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-gradual/6/checkpoint.npz",
+      "sha256": "8e9612b6202627cbf832805b04037df7017dc4b609ce9549af0c5f67bdc1c9aa",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.43791080717488,
+          "mae": 20.325460074072293,
+          "bias": -4.19414980384178
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.64969961077677,
+          "mae": 20.361871601698134,
+          "bias": -2.3825012146397646
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 232.92641905024269,
+          "mae": 175.71451348206048
+        },
+        "selected": {
+          "rmse": 168.5622311310907,
+          "mae": 118.6441441572694
+        },
+        "best_epoch": 2,
+        "epochs": 2,
+        "seconds": 0.6257788749999804,
+        "total_seconds": 2.312927541999983,
+        "risk_preservation_search": {
+          "candidates": 100,
+          "feasible": 60,
+          "selected": {
+            "low": 120.0,
+            "high": 500.0,
+            "fraction": 0.05
+          },
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 7,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "gradual1": {
+          "anchor": {
+            "rmse": 153.83173569712702,
+            "mae": 109.42150121583582
+          },
+          "current": {
+            "rmse": 153.83184536260856,
+            "mae": 109.42193706540498
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 162.09297726308708,
+            "mae": 112.82066975508953
+          },
+          "current": {
+            "rmse": 162.09295882142513,
+            "mae": 112.8208397179744
+          }
+        },
+        "gradual3": {
+          "anchor": {
+            "rmse": 158.12360972342483,
+            "mae": 109.89958294596191
+          },
+          "current": {
+            "rmse": 158.12359411213447,
+            "mae": 109.89954316562489
+          }
+        },
+        "gradual4": {
+          "anchor": {
+            "rmse": 168.5622311310907,
+            "mae": 118.6441441572694
+          },
+          "current": {
+            "rmse": 168.5622311310907,
+            "mae": 118.6441441572694
+          }
+        }
+      },
+      "training_wall_seconds": 4.125000003796231e-06,
+      "training_process_cpu_seconds": 4.000000000559112e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-gradual/6/checkpoint.npz",
+      "sha256": "8e9612b6202627cbf832805b04037df7017dc4b609ce9549af0c5f67bdc1c9aa",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 8,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "gradual1": {
+          "anchor": {
+            "rmse": 153.83173569712702,
+            "mae": 109.42150121583582
+          },
+          "current": {
+            "rmse": 153.83184536260856,
+            "mae": 109.42193706540498
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 162.09297726308708,
+            "mae": 112.82066975508953
+          },
+          "current": {
+            "rmse": 162.09295882142513,
+            "mae": 112.8208397179744
+          }
+        },
+        "gradual3": {
+          "anchor": {
+            "rmse": 158.12360972342483,
+            "mae": 109.89958294596191
+          },
+          "current": {
+            "rmse": 158.12359411213447,
+            "mae": 109.89954316562489
+          }
+        },
+        "gradual4": {
+          "anchor": {
+            "rmse": 168.5622311310907,
+            "mae": 118.6441441572694
+          },
+          "current": {
+            "rmse": 168.5622311310907,
+            "mae": 118.6441441572694
+          }
+        }
+      },
+      "training_wall_seconds": 4.875000001902663e-06,
+      "training_process_cpu_seconds": 4.000000000559112e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-gradual/6/checkpoint.npz",
+      "sha256": "8e9612b6202627cbf832805b04037df7017dc4b609ce9549af0c5f67bdc1c9aa",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 9,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "gradual1": {
+          "anchor": {
+            "rmse": 153.83173569712702,
+            "mae": 109.42150121583582
+          },
+          "current": {
+            "rmse": 153.83184536260856,
+            "mae": 109.42193706540498
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 162.09297726308708,
+            "mae": 112.82066975508953
+          },
+          "current": {
+            "rmse": 162.09295882142513,
+            "mae": 112.8208397179744
+          }
+        },
+        "gradual3": {
+          "anchor": {
+            "rmse": 158.12360972342483,
+            "mae": 109.89958294596191
+          },
+          "current": {
+            "rmse": 158.12359411213447,
+            "mae": 109.89954316562489
+          }
+        },
+        "gradual4": {
+          "anchor": {
+            "rmse": 168.5622311310907,
+            "mae": 118.6441441572694
+          },
+          "current": {
+            "rmse": 168.5622311310907,
+            "mae": 118.6441441572694
+          }
+        }
+      },
+      "training_wall_seconds": 3.7079999799516372e-06,
+      "training_process_cpu_seconds": 4.000000000559112e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-gradual/6/checkpoint.npz",
+      "sha256": "8e9612b6202627cbf832805b04037df7017dc4b609ce9549af0c5f67bdc1c9aa",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 10,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "gradual1": {
+          "anchor": {
+            "rmse": 153.83173569712702,
+            "mae": 109.42150121583582
+          },
+          "current": {
+            "rmse": 153.83184536260856,
+            "mae": 109.42193706540498
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 162.09297726308708,
+            "mae": 112.82066975508953
+          },
+          "current": {
+            "rmse": 162.09295882142513,
+            "mae": 112.8208397179744
+          }
+        },
+        "gradual3": {
+          "anchor": {
+            "rmse": 158.12360972342483,
+            "mae": 109.89958294596191
+          },
+          "current": {
+            "rmse": 158.12359411213447,
+            "mae": 109.89954316562489
+          }
+        },
+        "gradual4": {
+          "anchor": {
+            "rmse": 168.5622311310907,
+            "mae": 118.6441441572694
+          },
+          "current": {
+            "rmse": 168.5622311310907,
+            "mae": 118.6441441572694
+          }
+        }
+      },
+      "training_wall_seconds": 4.583000020375039e-06,
+      "training_process_cpu_seconds": 4.9999999980343546e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-gradual/6/checkpoint.npz",
+      "sha256": "8e9612b6202627cbf832805b04037df7017dc4b609ce9549af0c5f67bdc1c9aa",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    }
+  ]
+}

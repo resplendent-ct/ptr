@@ -1,0 +1,1116 @@
+{
+  "phase": "v37-predictor-reference",
+  "source": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/report.json",
+  "source_sha256": "d15aaa81edeeb876096f0192f4d80521942327f9fb2be8a4530d538454af6a60",
+  "scope": "Local public-data studies plus explicitly authorized paid Qwen calls; exactly one formal submission after passing verification. Confirmation reuses datasets with unseen transforms; no official-score claim.",
+  "rounds": [
+    {
+      "round": 1,
+      "stage": "clean",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {},
+      "training_wall_seconds": 1.4187310830000115,
+      "training_process_cpu_seconds": 1.394544,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-B/checkpoint.npz",
+      "sha256": "71f0e7ca253fc75d48fa7c5c4d651f2b9ed56d6884bbbb43f9c9d5ff1d21b72b",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "selected": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "seconds": 0.929485542000009,
+        "total_seconds": 1.4170156659999975,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 2,
+      "stage": "clean",
+      "family": "energy_continue",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {},
+      "training_wall_seconds": 2.37304895799997,
+      "training_process_cpu_seconds": 2.32427,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-B/checkpoint.npz",
+      "sha256": "71f0e7ca253fc75d48fa7c5c4d651f2b9ed56d6884bbbb43f9c9d5ff1d21b72b",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "selected": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "best_epoch": 0,
+        "epochs": 8,
+        "seconds": 1.891717041999982,
+        "total_seconds": 2.3717470000000276,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 3,
+      "stage": "shift",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 344.68918629993124,
+        "mae": 278.1948455385284
+      },
+      "after": {
+        "rmse": 168.5655419683044,
+        "mae": 118.64285861516485
+      },
+      "static": {
+        "rmse": 344.68918629993124,
+        "mae": 278.1948455385284
+      },
+      "provided_initial_static": {
+        "rmse": 833.5213666468608,
+        "mae": 700.6627109685514
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.947323980352284,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        }
+      },
+      "training_wall_seconds": 1.6810739160000026,
+      "training_process_cpu_seconds": 1.675186,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/3/checkpoint.npz",
+      "sha256": "d1c745c158fc2484b2f724e519c2d41509c7f22b0e8fb88d9383e5ef78682af8",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.4530896493553,
+          "mae": 20.577721416204785,
+          "bias": -6.244964508367681
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.64969631574137,
+          "mae": 20.361863872204786,
+          "bias": -2.382508296949505
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 344.68918629993124,
+          "mae": 278.1948455385284
+        },
+        "selected": {
+          "rmse": 168.5655419683044,
+          "mae": 118.64285861516485
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "seconds": 0.5587293749999844,
+        "total_seconds": 1.678550457999961,
+        "risk_preservation_search": {
+          "candidates": 100,
+          "feasible": 60,
+          "selected": {
+            "low": 120.0,
+            "high": 500.0,
+            "fraction": 0.05
+          },
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 4,
+      "stage": "shift",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 168.5655419683044,
+        "mae": 118.64285861516485
+      },
+      "after": {
+        "rmse": 168.5655419683044,
+        "mae": 118.64285861516485
+      },
+      "static": {
+        "rmse": 344.68918629993124,
+        "mae": 278.1948455385284
+      },
+      "provided_initial_static": {
+        "rmse": 833.5213666468608,
+        "mae": 700.6627109685514
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.947323980352284,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        }
+      },
+      "training_wall_seconds": 2.103178874999969,
+      "training_process_cpu_seconds": 2.055992,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/3/checkpoint.npz",
+      "sha256": "d1c745c158fc2484b2f724e519c2d41509c7f22b0e8fb88d9383e5ef78682af8",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.64969631574137,
+          "mae": 20.361863872204786,
+          "bias": -2.382508296949505
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.64969631574137,
+          "mae": 20.361863872204786,
+          "bias": -2.382508296949505
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 168.5655419683044,
+          "mae": 118.64285861516485
+        },
+        "selected": {
+          "rmse": 168.5655419683044,
+          "mae": 118.64285861516485
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "seconds": 1.0921140830000127,
+        "total_seconds": 2.1019135000000233,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 5,
+      "stage": "other",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 730.2149072566318,
+        "mae": 641.3226767099907
+      },
+      "after": {
+        "rmse": 157.64749032946173,
+        "mae": 110.66518308486853
+      },
+      "static": {
+        "rmse": 730.2149072566318,
+        "mae": 641.3226767099907
+      },
+      "provided_initial_static": {
+        "rmse": 778.9469708877477,
+        "mae": 625.1934762137842
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.998317709425575,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          },
+          "current": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          }
+        }
+      },
+      "training_wall_seconds": 1.8716402080000307,
+      "training_process_cpu_seconds": 1.8260470000000009,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/5/checkpoint.npz",
+      "sha256": "b41bf52d461e2acd0b4e57ac64883d957227434ceea610693b9af48de74252f4",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 859.566642458388,
+          "mae": 640.5196963067755,
+          "bias": 631.9619970719446
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 228.62628716147972,
+          "mae": 100.41686259301002,
+          "bias": 88.81337826657945
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 730.2149072566318,
+          "mae": 641.3226767099907
+        },
+        "selected": {
+          "rmse": 157.64749032946173,
+          "mae": 110.66518308486853
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "seconds": 0.6289437080000084,
+        "total_seconds": 1.8689008329999979,
+        "risk_preservation_search": {
+          "candidates": 100,
+          "feasible": 100,
+          "selected": {
+            "low": 120.0,
+            "high": 240.0,
+            "fraction": 0.05
+          },
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 6,
+      "stage": "other",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 157.64749032946173,
+        "mae": 110.66518308486853
+      },
+      "after": {
+        "rmse": 157.64749032946173,
+        "mae": 110.66518308486853
+      },
+      "static": {
+        "rmse": 730.2149072566318,
+        "mae": 641.3226767099907
+      },
+      "provided_initial_static": {
+        "rmse": 778.9469708877477,
+        "mae": 625.1934762137842
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.998317709425575,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          },
+          "current": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          }
+        }
+      },
+      "training_wall_seconds": 2.072063666999952,
+      "training_process_cpu_seconds": 2.018236,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/5/checkpoint.npz",
+      "sha256": "b41bf52d461e2acd0b4e57ac64883d957227434ceea610693b9af48de74252f4",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 228.62628716147972,
+          "mae": 100.41686259301002,
+          "bias": 88.81337826657945
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 228.62628716147972,
+          "mae": 100.41686259301002,
+          "bias": 88.81337826657945
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 157.64749032946173,
+          "mae": 110.66518308486853
+        },
+        "selected": {
+          "rmse": 157.64749032946173,
+          "mae": 110.66518308486853
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "seconds": 1.0339057500000308,
+        "total_seconds": 2.070707249999998,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 7,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          },
+          "current": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          },
+          "current": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          }
+        }
+      },
+      "training_wall_seconds": 3.7919999726909737e-06,
+      "training_process_cpu_seconds": 4.000000000559112e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/5/checkpoint.npz",
+      "sha256": "b41bf52d461e2acd0b4e57ac64883d957227434ceea610693b9af48de74252f4",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 8,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          },
+          "current": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          },
+          "current": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          }
+        }
+      },
+      "training_wall_seconds": 4.665999995268066e-06,
+      "training_process_cpu_seconds": 4.999999999810711e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/5/checkpoint.npz",
+      "sha256": "b41bf52d461e2acd0b4e57ac64883d957227434ceea610693b9af48de74252f4",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 9,
+      "stage": "shift",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 168.5655419683044,
+        "mae": 118.64285861516485
+      },
+      "after": {
+        "rmse": 168.5655419683044,
+        "mae": 118.64285861516485
+      },
+      "static": {
+        "rmse": 344.68918629993124,
+        "mae": 278.1948455385284
+      },
+      "provided_initial_static": {
+        "rmse": 833.5213666468608,
+        "mae": 700.6627109685514
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.947323980352284,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          },
+          "current": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          }
+        }
+      },
+      "training_wall_seconds": 4.917000012483186e-06,
+      "training_process_cpu_seconds": 4.000000000559112e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/5/checkpoint.npz",
+      "sha256": "b41bf52d461e2acd0b4e57ac64883d957227434ceea610693b9af48de74252f4",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.64969631574137,
+          "mae": 20.361863872204786,
+          "bias": -2.382508296949505
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.64969631574137,
+          "mae": 20.361863872204786,
+          "bias": -2.382508296949505
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 10,
+      "stage": "shift",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 168.5655419683044,
+        "mae": 118.64285861516485
+      },
+      "after": {
+        "rmse": 168.5655419683044,
+        "mae": 118.64285861516485
+      },
+      "static": {
+        "rmse": 344.68918629993124,
+        "mae": 278.1948455385284
+      },
+      "provided_initial_static": {
+        "rmse": 833.5213666468608,
+        "mae": 700.6627109685514
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.947323980352284,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          },
+          "current": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          }
+        }
+      },
+      "training_wall_seconds": 4.3750000031650416e-06,
+      "training_process_cpu_seconds": 6.000000002615025e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/5/checkpoint.npz",
+      "sha256": "b41bf52d461e2acd0b4e57ac64883d957227434ceea610693b9af48de74252f4",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.64969631574137,
+          "mae": 20.361863872204786,
+          "bias": -2.382508296949505
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 44.64969631574137,
+          "mae": 20.361863872204786,
+          "bias": -2.382508296949505
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 11,
+      "stage": "other",
+      "family": "energy_continue",
+      "before": {
+        "rmse": 157.64749032946173,
+        "mae": 110.66518308486853
+      },
+      "after": {
+        "rmse": 157.64749032946173,
+        "mae": 110.66518308486853
+      },
+      "static": {
+        "rmse": 730.2149072566318,
+        "mae": 641.3226767099907
+      },
+      "provided_initial_static": {
+        "rmse": 778.9469708877477,
+        "mae": 625.1934762137842
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.998317709425575,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          },
+          "current": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          }
+        }
+      },
+      "training_wall_seconds": 3.1776688329999843,
+      "training_process_cpu_seconds": 3.0884719999999994,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/5/checkpoint.npz",
+      "sha256": "b41bf52d461e2acd0b4e57ac64883d957227434ceea610693b9af48de74252f4",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 228.62628716147972,
+          "mae": 100.41686259301002,
+          "bias": 88.81337826657945
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 228.62628716147972,
+          "mae": 100.41686259301002,
+          "bias": 88.81337826657945
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 157.64749032946173,
+          "mae": 110.66518308486853
+        },
+        "selected": {
+          "rmse": 157.64749032946173,
+          "mae": 110.66518308486853
+        },
+        "best_epoch": 0,
+        "epochs": 8,
+        "seconds": 2.045353333000037,
+        "total_seconds": 3.1764249590000304,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 12,
+      "stage": "other",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 157.64749032946173,
+        "mae": 110.66518308486853
+      },
+      "after": {
+        "rmse": 157.64749032946173,
+        "mae": 110.66518308486853
+      },
+      "static": {
+        "rmse": 730.2149072566318,
+        "mae": 641.3226767099907
+      },
+      "provided_initial_static": {
+        "rmse": 778.9469708877477,
+        "mae": 625.1934762137842
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.998317709425575,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          },
+          "current": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          }
+        }
+      },
+      "training_wall_seconds": 5.0419999979567365e-06,
+      "training_process_cpu_seconds": 4.9999999980343546e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/5/checkpoint.npz",
+      "sha256": "b41bf52d461e2acd0b4e57ac64883d957227434ceea610693b9af48de74252f4",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 228.62628716147972,
+          "mae": 100.41686259301002,
+          "bias": 88.81337826657945
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 228.62628716147972,
+          "mae": 100.41686259301002,
+          "bias": 88.81337826657945
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 13,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          },
+          "current": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          },
+          "current": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          }
+        }
+      },
+      "training_wall_seconds": 4.12500003221794e-06,
+      "training_process_cpu_seconds": 4.000000000559112e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/5/checkpoint.npz",
+      "sha256": "b41bf52d461e2acd0b4e57ac64883d957227434ceea610693b9af48de74252f4",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 14,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          },
+          "current": {
+            "rmse": 168.5655419683044,
+            "mae": 118.64285861516485
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          },
+          "current": {
+            "rmse": 157.64749032946173,
+            "mae": 110.66518308486853
+          }
+        }
+      },
+      "training_wall_seconds": 4.208000007110968e-06,
+      "training_process_cpu_seconds": 5.000000001587068e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/score-aligned-v37-B-confirm1-recurring/5/checkpoint.npz",
+      "sha256": "b41bf52d461e2acd0b4e57ac64883d957227434ceea610693b9af48de74252f4",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    }
+  ]
+}

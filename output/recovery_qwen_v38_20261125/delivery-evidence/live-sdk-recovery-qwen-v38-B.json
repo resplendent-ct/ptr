@@ -1,0 +1,216 @@
+{
+  "phase": "pre-prompt-repair",
+  "source": "output/recovery_qwen_v38_20261125/live-sdk-recovery-qwen-v38-B/report.json",
+  "source_sha256": "51c77de47d00f482034d6263fd5fa970c56ea19dddfe031b6e8ad511a08697a6",
+  "scope": "Local SDK adapter and actual training with real Qwen sampler; not official platform evaluation.",
+  "rounds": [
+    {
+      "qwen": {
+        "reused_identical_request": false,
+        "text": "{\n  \"family\": \"risk_continue\",\n  \"reason\": \"Selecting risk_continue to address the high positive bias in the 0-30 minute band with a higher learning rate.\"\n}",
+        "stop_reason": "stop",
+        "prompt_tokens": 855,
+        "completion_tokens": 44,
+        "seconds": 1.828754124999989
+      },
+      "round": 1,
+      "stage": "clean",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {},
+      "training_wall_seconds": 16.941420417000018,
+      "training_process_cpu_seconds": 1.8873349999999998,
+      "projection": {
+        "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+        "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+      },
+      "upload_bytes": {
+        "state": 75526,
+        "candidate": 0
+      },
+      "context_bytes": 2039,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-B/checkpoint.npz",
+      "sha256": "71f0e7ca253fc75d48fa7c5c4d651f2b9ed56d6884bbbb43f9c9d5ff1d21b72b",
+      "effective_parameters": 66586,
+      "checkpoint_bytes": 2702780,
+      "training": {
+        "parent": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "selected": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "seconds": 1.0407357079999997,
+        "total_seconds": 1.5688253750000172,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "qwen": {
+        "reused_identical_request": false,
+        "text": "{\n  \"family\": \"risk_continue\",\n  \"reason\": \"Diagnosis flags response risk, and risk_continue is an eligible route with no prior failures.\"\n}",
+        "stop_reason": "stop",
+        "prompt_tokens": 975,
+        "completion_tokens": 37,
+        "seconds": 1.2776141670000243
+      },
+      "round": 2,
+      "stage": "shift",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 612.0350188665911,
+        "mae": 511.2669724082135
+      },
+      "after": {
+        "rmse": 612.0350188665911,
+        "mae": 511.2669724082135
+      },
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        }
+      },
+      "training_wall_seconds": 4.588865916000003,
+      "training_process_cpu_seconds": 3.0349369999999993,
+      "projection": {
+        "train_sha256": "b3487727d4267724f8ae9cfd0e67b50219b82abe0f01a499d573f12b91541cf9",
+        "validation_sha256": "b2e47f77d9885a4d8ee03266ca6ce995790b1686bde850d7e1ecf8ca27faa619",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "f81b89cc8f0c53e8f84214711dee6d06fe58ca2615feef6b6be150c1af6d524f"
+      },
+      "upload_bytes": {
+        "state": 158909,
+        "candidate": 0
+      },
+      "context_bytes": 2357,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-B/checkpoint.npz",
+      "sha256": "71f0e7ca253fc75d48fa7c5c4d651f2b9ed56d6884bbbb43f9c9d5ff1d21b72b",
+      "effective_parameters": 66586,
+      "checkpoint_bytes": 2702780,
+      "training": {
+        "parent": {
+          "rmse": 612.0350188665911,
+          "mae": 511.2669724082135
+        },
+        "selected": {
+          "rmse": 612.0350188665911,
+          "mae": 511.2669724082135
+        },
+        "best_epoch": 0,
+        "epochs": 8,
+        "seconds": 2.184045791000017,
+        "total_seconds": 2.674343666999988,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "qwen": {
+        "reused_identical_request": false,
+        "text": "{\n  \"family\": \"energy_continue\",\n  \"reason\": \"Selecting energy_continue to address the significant negative bias in the 240+ minute range.\"\n}",
+        "stop_reason": "stop",
+        "prompt_tokens": 894,
+        "completion_tokens": 39,
+        "seconds": 1.6014580419999902
+      },
+      "round": 3,
+      "stage": "shift",
+      "family": "energy_continue",
+      "before": {
+        "rmse": 612.0350188665911,
+        "mae": 511.2669724082135
+      },
+      "after": {
+        "rmse": 612.0350188665911,
+        "mae": 511.2669724082135
+      },
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        }
+      },
+      "training_wall_seconds": 4.7574562920000005,
+      "training_process_cpu_seconds": 2.6896959999999996,
+      "projection": {
+        "train_sha256": "b3487727d4267724f8ae9cfd0e67b50219b82abe0f01a499d573f12b91541cf9",
+        "validation_sha256": "b2e47f77d9885a4d8ee03266ca6ce995790b1686bde850d7e1ecf8ca27faa619",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "f81b89cc8f0c53e8f84214711dee6d06fe58ca2615feef6b6be150c1af6d524f"
+      },
+      "upload_bytes": {
+        "state": 183871,
+        "candidate": 0
+      },
+      "context_bytes": 2150,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-B/checkpoint.npz",
+      "sha256": "71f0e7ca253fc75d48fa7c5c4d651f2b9ed56d6884bbbb43f9c9d5ff1d21b72b",
+      "effective_parameters": 66586,
+      "checkpoint_bytes": 2702780,
+      "training": {
+        "parent": {
+          "rmse": 612.0350188665911,
+          "mae": 511.2669724082135
+        },
+        "selected": {
+          "rmse": 612.0350188665911,
+          "mae": 511.2669724082135
+        },
+        "best_epoch": 0,
+        "epochs": 8,
+        "seconds": 1.8793794590000061,
+        "total_seconds": 2.4136154999999917,
+        "course_max_experiments": 2
+      }
+    }
+  ]
+}

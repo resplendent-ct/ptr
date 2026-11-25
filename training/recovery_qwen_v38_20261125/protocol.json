@@ -1,0 +1,62 @@
+{
+  "reference": "score-aligned-v37",
+  "candidate": "recovery-qwen-v38",
+  "scope": "Local public-data studies plus explicitly authorized paid Qwen calls; exactly one formal submission after passing verification. Confirmation reuses datasets with unseen transforms; no official-score claim.",
+  "development": [
+    {
+      "seed": 1701,
+      "magnitude": 0.2
+    },
+    {
+      "seed": 2903,
+      "magnitude": 0.3
+    }
+  ],
+  "confirmation": [
+    {
+      "seed": 19031,
+      "magnitude": 0.25
+    },
+    {
+      "seed": 21001,
+      "magnitude": 0.35
+    }
+  ],
+  "primary": "Per-task equal-stage gain and minimum gain, post-training and switch-instant separate. Report raw metric, static baseline, reference and denominator. Degenerate denominators not scored.",
+  "proxy_reference": "Unchanged mature source model on original validation inputs: evaluates sensor-shift recovery only, NOT full-label stage retraining upper bound. May be beaten; report unclipped gain and separately clipped score illustration.",
+  "recovery": "Accuracy >=90% of pre-shift accuracy; regression proxy reciprocal error >=90% of pre-shift reciprocal error (loss <=pre/0.9). Provisional until official definition available. Also keep legacy 103% error criterion.",
+  "constraints": "B 0-30 MAE/RMSE3% guard unchanged; A/C original clean predictions preserved; no validation labels fit predictor; fixed bounded configuration selection allowed and disclosed; same overall round time budget.",
+  "selection": "Freeze before reading new confirmation. Require all B mean/worst nonregression, all historical five-percent and short-life three-percent guards. If floor candidate fails, discard it and retain v37 predictor; report failure. Base Qwen replacement evaluated separately on actual requests.",
+  "scenarios": "Abrupt shift; progressive magnitude; recurrence of previously learned shifted regime; return clean. Source-derived statistics only, no transform parameters passed to deployed policy.",
+  "confirmation_matrix": {
+    "A": {
+      "confirm1": [
+        "recurring"
+      ],
+      "confirm2": [
+        "recurring"
+      ]
+    },
+    "B": {
+      "confirm1": [
+        "abrupt",
+        "gradual",
+        "recurring"
+      ],
+      "confirm2": [
+        "abrupt",
+        "gradual",
+        "recurring"
+      ]
+    },
+    "C": {
+      "confirm1": [
+        "recurring"
+      ],
+      "confirm2": [
+        "gradual"
+      ]
+    }
+  },
+  "bounded_memory": "At most three retained affine calibration branches plus current branch; original frozen identity branch remains separate; all weight copies count toward 100k; no larger-than-16MiB archives or expanded arrays."
+}

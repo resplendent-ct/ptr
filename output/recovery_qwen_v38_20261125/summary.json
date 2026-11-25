@@ -1,0 +1,332 @@
+{
+  "final_predictor": "v37 unchanged; rejected floor not deployed",
+  "model": "Qwen/Qwen3.8-27B",
+  "formal_submissions_this_turn": 0,
+  "resource": {
+    "A": {
+      "old": {
+        "cpu_seconds": 16.352523999999995,
+        "wall_seconds": 16.633034790999773,
+        "uploaded_bytes": 65814069,
+        "model_requests": 10,
+        "context_bytes": 20152,
+        "epochs": 48
+      },
+      "new": {
+        "cpu_seconds": 16.449355999999998,
+        "wall_seconds": 16.810176583999464,
+        "uploaded_bytes": 65812156,
+        "model_requests": 10,
+        "context_bytes": 21128,
+        "epochs": 48
+      },
+      "metrics_and_projection_identical": true,
+      "cpu_change_fraction": 0.005921532357940684,
+      "upload_change_fraction": -2.906673343661126e-05
+    },
+    "B": {
+      "old": {
+        "cpu_seconds": 21.076885,
+        "wall_seconds": 21.620384127000307,
+        "uploaded_bytes": 11893964,
+        "model_requests": 10,
+        "context_bytes": 19234,
+        "epochs": 33
+      },
+      "new": {
+        "cpu_seconds": 19.518089999999994,
+        "wall_seconds": 19.887070497999957,
+        "uploaded_bytes": 11892214,
+        "model_requests": 10,
+        "context_bytes": 19666,
+        "epochs": 33
+      },
+      "metrics_and_projection_identical": true,
+      "cpu_change_fraction": -0.07395756061676129,
+      "upload_change_fraction": -0.0001471334535736446
+    },
+    "C": {
+      "old": {
+        "cpu_seconds": 107.97127999999998,
+        "wall_seconds": 109.11675204300036,
+        "uploaded_bytes": 12035249,
+        "model_requests": 10,
+        "context_bytes": 18046,
+        "epochs": 34
+      },
+      "new": {
+        "cpu_seconds": 107.55383299999998,
+        "wall_seconds": 108.2517512500001,
+        "uploaded_bytes": 12032849,
+        "model_requests": 10,
+        "context_bytes": 18478,
+        "epochs": 34
+      },
+      "metrics_and_projection_identical": true,
+      "cpu_change_fraction": -0.003866278143595192,
+      "upload_change_fraction": -0.00019941423729574748
+    }
+  },
+  "rejected_floor_confirmation": [
+    {
+      "key": "A",
+      "scenario": "confirm1",
+      "flow": "recurring",
+      "rounds_each": 14,
+      "old_mean": 0.9797887000459348,
+      "candidate_mean": 0.9797887000459348,
+      "old_worst": 0.9790996784565916,
+      "candidate_worst": 0.9790996784565916,
+      "candidate_historical_min": 1.0,
+      "within_history_guard": true
+    },
+    {
+      "key": "A",
+      "scenario": "confirm2",
+      "flow": "recurring",
+      "rounds_each": 14,
+      "old_mean": 0.981166743224621,
+      "candidate_mean": 0.981166743224621,
+      "old_worst": 0.9782958199356914,
+      "candidate_worst": 0.9782958199356914,
+      "candidate_historical_min": 0.9991783073130649,
+      "within_history_guard": true
+    },
+    {
+      "key": "B",
+      "scenario": "confirm1",
+      "flow": "abrupt",
+      "rounds_each": 10,
+      "old_mean": 113.31971862990967,
+      "candidate_mean": 112.62176173041273,
+      "old_worst": 118.64285861516485,
+      "candidate_worst": 116.89796636642245,
+      "candidate_historical_min": 1.0,
+      "within_history_guard": true
+    },
+    {
+      "key": "B",
+      "scenario": "confirm1",
+      "flow": "gradual",
+      "rounds_each": 10,
+      "old_mean": 110.94116499125941,
+      "candidate_mean": 110.76002060682688,
+      "old_worst": 118.6441441572694,
+      "candidate_worst": 118.04470753580837,
+      "candidate_historical_min": 0.999996012999732,
+      "within_history_guard": true
+    },
+    {
+      "key": "B",
+      "scenario": "confirm1",
+      "flow": "recurring",
+      "rounds_each": 14,
+      "old_mean": 112.56127990275506,
+      "candidate_mean": 111.99711325930105,
+      "old_worst": 118.64285861516485,
+      "candidate_worst": 116.89796636642245,
+      "candidate_historical_min": 1.0,
+      "within_history_guard": true
+    },
+    {
+      "key": "B",
+      "scenario": "confirm2",
+      "flow": "abrupt",
+      "rounds_each": 10,
+      "old_mean": 120.75485165316539,
+      "candidate_mean": 118.70980037843046,
+      "old_worst": 137.33936646547508,
+      "candidate_worst": 132.2207315506768,
+      "candidate_historical_min": 1.0,
+      "within_history_guard": true
+    },
+    {
+      "key": "B",
+      "scenario": "confirm2",
+      "flow": "gradual",
+      "rounds_each": 10,
+      "old_mean": 117.50446697512128,
+      "candidate_mean": 150.57497006186344,
+      "old_worst": 137.33939144213335,
+      "candidate_worst": 303.0704962850362,
+      "candidate_historical_min": 1.0,
+      "within_history_guard": true
+    },
+    {
+      "key": "B",
+      "scenario": "confirm2",
+      "flow": "recurring",
+      "rounds_each": 14,
+      "old_mean": 117.5620963891437,
+      "candidate_mean": 115.99751154014496,
+      "old_worst": 137.33936646547508,
+      "candidate_worst": 132.2207315506768,
+      "candidate_historical_min": 1.0,
+      "within_history_guard": true
+    },
+    {
+      "key": "C",
+      "scenario": "confirm1",
+      "flow": "recurring",
+      "rounds_each": 14,
+      "old_mean": 46.34988886075949,
+      "candidate_mean": 46.34988886075949,
+      "old_worst": 46.35028713559857,
+      "candidate_worst": 46.35028713559857,
+      "candidate_historical_min": 1.0,
+      "within_history_guard": true
+    },
+    {
+      "key": "C",
+      "scenario": "confirm2",
+      "flow": "gradual",
+      "rounds_each": 10,
+      "old_mean": 48.85690572203218,
+      "candidate_mean": 48.85690572203218,
+      "old_worst": 70.67433938871193,
+      "candidate_worst": 70.67433938871193,
+      "candidate_historical_min": 0.9998717696720932,
+      "within_history_guard": true
+    }
+  ],
+  "limitations": [
+    "Final B strong development recovery remains MAE130.28, above clean109.77 and the provisional90% recovery threshold.",
+    "Extra source-floor improvement failed gradual confirmation and was rejected; final predictor gains over v37 are not claimed.",
+    "Real Qwen tests cover B planning contexts only; five valid base responses do not guarantee every future A/B/C decision.",
+    "Repaired SDK training reused actual responses only after exact request equality checks; replay wall time excludes original model latency.",
+    "Repeated public datasets and synthetic shifts are local evidence, not independent hidden test data or official score estimates.",
+    "Calibration memories remain bounded to three prior plus current; original clean reference separate.",
+    "CPU benchmark uses deterministic planner; actual Qwen token evidence and paired model test are separate."
+  ],
+  "final_source_unchanged": true,
+  "qwen": {
+    "actual_sampling_requests": 7,
+    "local_predispatch_failures": 1,
+    "automatic_unknown_retry": false,
+    "base_valid_replies": 5,
+    "tuned_truncated_replies": 2,
+    "input_tokens": 5731,
+    "output_tokens": 1099,
+    "reserved_cny": 0.33580066000000003,
+    "cost_is_reservation_not_invoice": true,
+    "paired_model_messages_identical": true,
+    "prompt_repair_only_two_semantic_fields": true,
+    "receipts": [
+      {
+        "request": "request-02-advice",
+        "model": "Qwen/Qwen3.8-27B",
+        "sampler": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+        "finish": "length",
+        "prompt_tokens": 280,
+        "output_tokens": 512,
+        "encoded_prompt_tokens": 280,
+        "generated_tokens": 512,
+        "seconds": 20.04689754199353,
+        "text": "{\"hypothesis\":\"Use source-trained QDA on aligned signed-log raw features to estimate short-life risk, and require host B's post-update MAE130.28 versus clean109.77 remains because unchanged promotion guards require short-life y<=30 MAE and RMSE <=1.03 times pre-update drifted parent. Drifted raw predictor sometimes clips near zero for true short-life rows; reverting all raw<=120 predictions with calibrated<=~500 also wrongly suppresses long-life predictions. Current fixed low/high/fraction grid100 selects on public validation but fits no labels. We consider source-trained logistic or QDA short-life risk classifier on aligned signed-log raw features to restrict this protection. Constraints: no sample identities, no validation gradient/feature fitting, per-query independence, preserve frozen clean branch and three historic maps; all learned parameters <=100k, no compressed limit tricks. Suggest a compact, falsifiable mechanism and key failure check. Other possibility is routing errors: current map selected only if corrected source Mahalanobis distance < raw distance*.5. Need distinguish map selection from risk-blend cost. to be <=1.03*109.77=113.0631.\",\"experiment\":\"On host B, route each query to the lower of source QDA short-life risk and host B's post-update MAE130.28 versus clean109.77 remains because unchanged promotion guards require short-life y<=30 MAE and RMSE <=1.03 times pre-update drifted parent. Drifted raw predictor sometimes clips near zero for true short-life rows; reverting all raw<=120 predictions with calibrated<=~500 also wrongly suppresses long-life predictions. Current fixed low/high/fraction grid100 selects on public validation but fits no labels. We consider source-trained logistic or QDA short-life risk classifier on aligned signed-log raw features to restrict this protection. Constraints: no sample identities, no validation gradient/feature fitting, per-query independence, preserve frozen clean branch and three historic maps; all learned parameters <=100k, no compressed limit tricks. Suggest a compact, falsifiable mechanism and key failure check. Other possibility is routing errors: current map selected only if corrected source Mahalanobis distance < raw distance*.5. Need distinguish map selection from risk-blend cost.. Require host B's post-update MAE13"
+      },
+      {
+        "request": "request-03-route",
+        "model": "Qwen/Qwen3.8-27B",
+        "sampler": "trio://run_dlx3qfyp236g/sampler_weights/ptr-budget50-policy-e3-20261118",
+        "finish": "length",
+        "prompt_tokens": 855,
+        "output_tokens": 384,
+        "encoded_prompt_tokens": 855,
+        "generated_tokens": 384,
+        "seconds": 16.82581104201381,
+        "text": "{\"family\":\"risk_continue\",\"reason\":\"Test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test"
+      },
+      {
+        "request": "request-04-base",
+        "model": "Qwen/Qwen3.8-27B",
+        "sampler": "Qwen/Qwen3.8-27B",
+        "finish": "stop",
+        "prompt_tokens": 855,
+        "output_tokens": 44,
+        "encoded_prompt_tokens": 855,
+        "generated_tokens": 44,
+        "seconds": 3.431234415998915,
+        "text": "{\n  \"family\": \"risk_continue\",\n  \"reason\": \"Selecting risk_continue to address the high positive bias in the 0-30 minute band with a higher learning rate.\"\n}"
+      },
+      {
+        "request": "request-05-route",
+        "model": "Qwen/Qwen3.8-27B",
+        "sampler": "Qwen/Qwen3.8-27B",
+        "finish": "stop",
+        "prompt_tokens": 855,
+        "output_tokens": 44,
+        "encoded_prompt_tokens": 855,
+        "generated_tokens": 44,
+        "seconds": 1.828754124999989,
+        "text": "{\n  \"family\": \"risk_continue\",\n  \"reason\": \"Selecting risk_continue to address the high positive bias in the 0-30 minute band with a higher learning rate.\"\n}"
+      },
+      {
+        "request": "request-06-route",
+        "model": "Qwen/Qwen3.8-27B",
+        "sampler": "Qwen/Qwen3.8-27B",
+        "finish": "stop",
+        "prompt_tokens": 975,
+        "output_tokens": 37,
+        "encoded_prompt_tokens": 975,
+        "generated_tokens": 37,
+        "seconds": 1.2776141670000243,
+        "text": "{\n  \"family\": \"risk_continue\",\n  \"reason\": \"Diagnosis flags response risk, and risk_continue is an eligible route with no prior failures.\"\n}"
+      },
+      {
+        "request": "request-07-route",
+        "model": "Qwen/Qwen3.8-27B",
+        "sampler": "Qwen/Qwen3.8-27B",
+        "finish": "stop",
+        "prompt_tokens": 894,
+        "output_tokens": 39,
+        "encoded_prompt_tokens": 894,
+        "generated_tokens": 39,
+        "seconds": 1.6014580419999902,
+        "text": "{\n  \"family\": \"energy_continue\",\n  \"reason\": \"Selecting energy_continue to address the significant negative bias in the 240+ minute range.\"\n}"
+      },
+      {
+        "request": "request-08-informed",
+        "model": "Qwen/Qwen3.8-27B",
+        "sampler": "Qwen/Qwen3.8-27B",
+        "finish": "stop",
+        "prompt_tokens": 1017,
+        "output_tokens": 39,
+        "encoded_prompt_tokens": 1017,
+        "generated_tokens": 39,
+        "seconds": 1.5624295410000286,
+        "text": "{\n  \"family\": \"sensor_recalibration\",\n  \"reason\": \"Diagnosis indicates response risk and feature shift, making source recalibration the recommended first probe.\"\n}"
+      }
+    ]
+  },
+  "live_recovery": {
+    "before": {
+      "rmse": 612.0350188665911,
+      "mae": 511.2669724082135
+    },
+    "after": {
+      "rmse": 185.03435858151647,
+      "mae": 130.28493467198342
+    },
+    "short_before": {
+      "lower": 0,
+      "upper": 30,
+      "samples": 93,
+      "rmse": 20.724760660327274,
+      "mae": 14.334070619860208,
+      "bias": -2.274311283115647
+    },
+    "short_after": {
+      "lower": 0,
+      "upper": 30,
+      "samples": 93,
+      "rmse": 21.115047521370723,
+      "mae": 14.416136080570473,
+      "bias": 1.2471756278760708
+    },
+    "actual_training": true,
+    "exact_saved_qwen_requests_replayed": true,
+    "new_paid_calls_during_replay": 0,
+    "official_platform_receipt": false
+  },
+  "resource_scope": "One globally sequential paired local SDK run; actual training/upload accounting, simulated planner, no official platform requests."
+}

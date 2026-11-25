@@ -1,0 +1,3 @@
+FROM ptr-harness:score-aligned-v37-sdk104
+COPY . /app
+RUN python /app/harness.py describe

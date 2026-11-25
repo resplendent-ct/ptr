@@ -1,0 +1,950 @@
+{
+  "phase": "rejected-floor",
+  "source": "output/recovery_qwen_v38_20261125/recovery-qwen-v38-B-confirm2-gradual/report.json",
+  "source_sha256": "5d38ceeebc6631b6796ca282a74347f9d5f66069f432a356ddfce25ac6442f9e",
+  "scope": "Local public-data studies plus explicitly authorized paid Qwen calls; exactly one formal submission after passing verification. Confirmation reuses datasets with unseen transforms; no official-score claim.",
+  "rounds": [
+    {
+      "round": 1,
+      "stage": "clean",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {},
+      "training_wall_seconds": 1.4255865830000403,
+      "training_process_cpu_seconds": 1.4082260000000002,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-B/checkpoint.npz",
+      "sha256": "71f0e7ca253fc75d48fa7c5c4d651f2b9ed56d6884bbbb43f9c9d5ff1d21b72b",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "selected": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "seconds": 0.9237034580000341,
+        "total_seconds": 1.42346283400002,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 2,
+      "stage": "clean",
+      "family": "energy_continue",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {},
+      "training_wall_seconds": 2.568484416999979,
+      "training_process_cpu_seconds": 2.443998,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-B/checkpoint.npz",
+      "sha256": "71f0e7ca253fc75d48fa7c5c4d651f2b9ed56d6884bbbb43f9c9d5ff1d21b72b",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "selected": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "best_epoch": 0,
+        "epochs": 8,
+        "seconds": 2.0661375420000354,
+        "total_seconds": 2.5671432920000257,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 3,
+      "stage": "gradual1",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 370.44364168768055,
+        "mae": 284.7844320841302
+      },
+      "after": {
+        "rmse": 164.88136651991482,
+        "mae": 113.716222304655
+      },
+      "static": {
+        "rmse": 370.44364168768055,
+        "mae": 284.7844320841302
+      },
+      "provided_initial_static": {
+        "rmse": 833.9001872090931,
+        "mae": 702.0918151973215
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.9774573717824703,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        }
+      },
+      "training_wall_seconds": 1.7100340409999717,
+      "training_process_cpu_seconds": 1.7043750000000006,
+      "checkpoint": "output/recovery_qwen_v38_20261125/recovery-qwen-v38-B-confirm2-gradual/3/checkpoint.npz",
+      "sha256": "b5b1f97b4adba6d0afceb981c1f6204dabc0ac8a9b72ff292a8e2d739fa442e5",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 19.29861194215055,
+          "mae": 16.20274353016178,
+          "bias": -11.799771309509504
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 15.836713342834585,
+          "mae": 11.349195272275368,
+          "bias": 2.535030348509426
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 370.44364168768055,
+          "mae": 284.7844320841302
+        },
+        "selected": {
+          "rmse": 164.88136651991482,
+          "mae": 113.716222304655
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "seconds": 0.5461157920000232,
+        "total_seconds": 1.7070797499999912,
+        "risk_preservation_search": {
+          "candidates": 199,
+          "feasible": 120,
+          "selected": {
+            "low": 120.0,
+            "high": 339.4112549695428,
+            "fraction": 0.0625,
+            "floor": 15.0
+          },
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0,
+          "source_floor": 15.0,
+          "source_floor_rows": 279,
+          "source_floor_fit_uses_validation": false
+        },
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 4,
+      "stage": "gradual2",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 378.73529686775584,
+        "mae": 297.3594363529111
+      },
+      "after": {
+        "rmse": 378.73529686775584,
+        "mae": 297.3594363529111
+      },
+      "static": {
+        "rmse": 471.4185780489131,
+        "mae": 378.0180801765165
+      },
+      "provided_initial_static": {
+        "rmse": 838.1913467815824,
+        "mae": 707.9970783997644
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.3006878260669315,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "gradual1": {
+          "anchor": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          },
+          "current": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          }
+        }
+      },
+      "training_wall_seconds": 1.6421153340000387,
+      "training_process_cpu_seconds": 1.6333739999999999,
+      "checkpoint": "output/recovery_qwen_v38_20261125/recovery-qwen-v38-B-confirm2-gradual/3/checkpoint.npz",
+      "sha256": "b5b1f97b4adba6d0afceb981c1f6204dabc0ac8a9b72ff292a8e2d739fa442e5",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 9.688938134331593,
+          "mae": 7.596256985973878,
+          "bias": -1.1915327432942564
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 9.688938134331593,
+          "mae": 7.596256985973878,
+          "bias": -1.1915327432942564
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 378.73529686775584,
+          "mae": 297.3594363529111
+        },
+        "selected": {
+          "rmse": 378.73529686775584,
+          "mae": 297.3594363529111
+        },
+        "best_epoch": 0,
+        "epochs": 2,
+        "seconds": 0.5751949579999973,
+        "total_seconds": 1.6408906660000184,
+        "risk_preservation_search": {
+          "candidates": 199,
+          "feasible": 0,
+          "selected": null,
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0,
+          "source_floor": 15.0,
+          "source_floor_rows": 279,
+          "source_floor_fit_uses_validation": false
+        },
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 5,
+      "stage": "gradual3",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 474.27713362313295,
+        "mae": 380.64168432547905
+      },
+      "after": {
+        "rmse": 188.52580440626213,
+        "mae": 132.97779383759448
+      },
+      "static": {
+        "rmse": 535.8050427255965,
+        "mae": 440.2675249612392
+      },
+      "provided_initial_static": {
+        "rmse": 840.1104187508103,
+        "mae": 711.5170986195408
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.9297819173852483,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "gradual1": {
+          "anchor": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          },
+          "current": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 378.73529686775584,
+            "mae": 297.3594363529111
+          },
+          "current": {
+            "rmse": 366.4625778609764,
+            "mae": 285.1554975037108
+          }
+        }
+      },
+      "training_wall_seconds": 2.174948499999971,
+      "training_process_cpu_seconds": 2.1447710000000004,
+      "checkpoint": "output/recovery_qwen_v38_20261125/recovery-qwen-v38-B-confirm2-gradual/5/checkpoint.npz",
+      "sha256": "48923e6052e725c85b8de3478065aaec0bf382c23aaa272deb92fdff0ea8503d",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 10.86957927964972,
+          "mae": 9.007639721236234,
+          "bias": -3.4547258701616137
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 10.116964506581787,
+          "mae": 8.391656384860102,
+          "bias": 2.2046669466218365
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 474.27713362313295,
+          "mae": 380.64168432547905
+        },
+        "selected": {
+          "rmse": 188.52580440626213,
+          "mae": 132.97779383759448
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "seconds": 0.61263091699999,
+        "total_seconds": 2.172008582999979,
+        "risk_preservation_search": {
+          "candidates": 199,
+          "feasible": 30,
+          "selected": {
+            "low": 30.0,
+            "high": 285.40970760065306,
+            "fraction": 0.03,
+            "floor": 15.0
+          },
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0,
+          "source_floor": 15.0,
+          "source_floor_rows": 279,
+          "source_floor_fit_uses_validation": false
+        },
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 6,
+      "stage": "gradual4",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 382.8005891283466,
+        "mae": 303.0704962850362
+      },
+      "after": {
+        "rmse": 382.8005891283466,
+        "mae": 303.0704962850362
+      },
+      "static": {
+        "rmse": 600.129690940673,
+        "mae": 501.56373010318384
+      },
+      "provided_initial_static": {
+        "rmse": 839.9080432768346,
+        "mae": 711.1974373061033
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": 0.5066281163808245,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        },
+        "gradual1": {
+          "anchor": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          },
+          "current": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 378.73529686775584,
+            "mae": 297.3594363529111
+          },
+          "current": {
+            "rmse": 366.4625778609764,
+            "mae": 285.1554975037108
+          }
+        },
+        "gradual3": {
+          "anchor": {
+            "rmse": 188.52580440626213,
+            "mae": 132.97779383759448
+          },
+          "current": {
+            "rmse": 188.52580440626213,
+            "mae": 132.97779383759448
+          }
+        }
+      },
+      "training_wall_seconds": 1.7571363749999591,
+      "training_process_cpu_seconds": 1.6778779999999998,
+      "checkpoint": "output/recovery_qwen_v38_20261125/recovery-qwen-v38-B-confirm2-gradual/5/checkpoint.npz",
+      "sha256": "48923e6052e725c85b8de3478065aaec0bf382c23aaa272deb92fdff0ea8503d",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 9.109082983000569,
+          "mae": 7.870099824093307,
+          "bias": -0.3119093075636851
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 9.109082983000569,
+          "mae": 7.870099824093307,
+          "bias": -0.3119093075636851
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 382.8005891283466,
+          "mae": 303.0704962850362
+        },
+        "selected": {
+          "rmse": 382.8005891283466,
+          "mae": 303.0704962850362
+        },
+        "best_epoch": 0,
+        "epochs": 2,
+        "seconds": 0.6304395420000333,
+        "total_seconds": 1.7558945000000108,
+        "risk_preservation_search": {
+          "candidates": 199,
+          "feasible": 0,
+          "selected": null,
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0,
+          "source_floor": 15.0,
+          "source_floor_rows": 279,
+          "source_floor_fit_uses_validation": false
+        },
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 7,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "gradual1": {
+          "anchor": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          },
+          "current": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 378.73529686775584,
+            "mae": 297.3594363529111
+          },
+          "current": {
+            "rmse": 366.4625778609764,
+            "mae": 285.1554975037108
+          }
+        },
+        "gradual3": {
+          "anchor": {
+            "rmse": 188.52580440626213,
+            "mae": 132.97779383759448
+          },
+          "current": {
+            "rmse": 188.52580440626213,
+            "mae": 132.97779383759448
+          }
+        },
+        "gradual4": {
+          "anchor": {
+            "rmse": 382.8005891283466,
+            "mae": 303.0704962850362
+          },
+          "current": {
+            "rmse": 382.8005891283466,
+            "mae": 303.0704962850362
+          }
+        }
+      },
+      "training_wall_seconds": 4.332999992584519e-06,
+      "training_process_cpu_seconds": 4.000000000559112e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/recovery-qwen-v38-B-confirm2-gradual/5/checkpoint.npz",
+      "sha256": "48923e6052e725c85b8de3478065aaec0bf382c23aaa272deb92fdff0ea8503d",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 8,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "gradual1": {
+          "anchor": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          },
+          "current": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 378.73529686775584,
+            "mae": 297.3594363529111
+          },
+          "current": {
+            "rmse": 366.4625778609764,
+            "mae": 285.1554975037108
+          }
+        },
+        "gradual3": {
+          "anchor": {
+            "rmse": 188.52580440626213,
+            "mae": 132.97779383759448
+          },
+          "current": {
+            "rmse": 188.52580440626213,
+            "mae": 132.97779383759448
+          }
+        },
+        "gradual4": {
+          "anchor": {
+            "rmse": 382.8005891283466,
+            "mae": 303.0704962850362
+          },
+          "current": {
+            "rmse": 382.8005891283466,
+            "mae": 303.0704962850362
+          }
+        }
+      },
+      "training_wall_seconds": 5.0419999979567365e-06,
+      "training_process_cpu_seconds": 4.999999999810711e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/recovery-qwen-v38-B-confirm2-gradual/5/checkpoint.npz",
+      "sha256": "48923e6052e725c85b8de3478065aaec0bf382c23aaa272deb92fdff0ea8503d",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 9,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "gradual1": {
+          "anchor": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          },
+          "current": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 378.73529686775584,
+            "mae": 297.3594363529111
+          },
+          "current": {
+            "rmse": 366.4625778609764,
+            "mae": 285.1554975037108
+          }
+        },
+        "gradual3": {
+          "anchor": {
+            "rmse": 188.52580440626213,
+            "mae": 132.97779383759448
+          },
+          "current": {
+            "rmse": 188.52580440626213,
+            "mae": 132.97779383759448
+          }
+        },
+        "gradual4": {
+          "anchor": {
+            "rmse": 382.8005891283466,
+            "mae": 303.0704962850362
+          },
+          "current": {
+            "rmse": 382.8005891283466,
+            "mae": 303.0704962850362
+          }
+        }
+      },
+      "training_wall_seconds": 4.042000000481494e-06,
+      "training_process_cpu_seconds": 4.000000000559112e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/recovery-qwen-v38-B-confirm2-gradual/5/checkpoint.npz",
+      "sha256": "48923e6052e725c85b8de3478065aaec0bf382c23aaa272deb92fdff0ea8503d",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    },
+    {
+      "round": 10,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "static": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "provided_initial_static": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "proxy_reference": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "gradual1": {
+          "anchor": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          },
+          "current": {
+            "rmse": 164.88136651991482,
+            "mae": 113.716222304655
+          }
+        },
+        "gradual2": {
+          "anchor": {
+            "rmse": 378.73529686775584,
+            "mae": 297.3594363529111
+          },
+          "current": {
+            "rmse": 366.4625778609764,
+            "mae": 285.1554975037108
+          }
+        },
+        "gradual3": {
+          "anchor": {
+            "rmse": 188.52580440626213,
+            "mae": 132.97779383759448
+          },
+          "current": {
+            "rmse": 188.52580440626213,
+            "mae": 132.97779383759448
+          }
+        },
+        "gradual4": {
+          "anchor": {
+            "rmse": 382.8005891283466,
+            "mae": 303.0704962850362
+          },
+          "current": {
+            "rmse": 382.8005891283466,
+            "mae": 303.0704962850362
+          }
+        }
+      },
+      "training_wall_seconds": 4.541999999219115e-06,
+      "training_process_cpu_seconds": 4.000000000559112e-06,
+      "checkpoint": "output/recovery_qwen_v38_20261125/recovery-qwen-v38-B-confirm2-gradual/5/checkpoint.npz",
+      "sha256": "48923e6052e725c85b8de3478065aaec0bf382c23aaa272deb92fdff0ea8503d",
+      "short_life": {
+        "before": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        },
+        "after": {
+          "lower": 0,
+          "upper": 30,
+          "samples": 93,
+          "rmse": 130.06679936434313,
+          "mae": 82.08065892207101,
+          "bias": 68.74510673692329
+        }
+      },
+      "training": {}
+    }
+  ]
+}

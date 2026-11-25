@@ -1,0 +1,828 @@
+{
+  "phase": "rejected-floor",
+  "source": "output/recovery_qwen_v38_20261125/recovery-qwen-v38-A-confirm1-recurring/report.json",
+  "source_sha256": "1a3dc956d65710edfb75ea06dec6a519c5f28b1b2418e82d65a64ee619bcf369",
+  "scope": "Local public-data studies plus explicitly authorized paid Qwen calls; exactly one formal submission after passing verification. Confirmation reuses datasets with unseen transforms; no official-score claim.",
+  "rounds": [
+    {
+      "round": 1,
+      "stage": "clean",
+      "family": "margin_C50_damped",
+      "before": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "after": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "static": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.7140297220788709,
+        "accuracy": 0.8786173633440515
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {},
+      "training_wall_seconds": 1.3316708750000146,
+      "training_process_cpu_seconds": 1.2905380000000002,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {
+        "parent": {
+          "macro_f1": 0.933014102019492,
+          "accuracy": 0.9790996784565916
+        },
+        "selected": {
+          "macro_f1": 0.933014102019492,
+          "accuracy": 0.9790996784565916
+        },
+        "best_epoch": 0,
+        "epochs": 12,
+        "seconds": 1.144859542000006,
+        "total_seconds": 1.3293417499999975,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 2,
+      "stage": "clean",
+      "family": "margin_C100_damped",
+      "before": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "after": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "static": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.7140297220788709,
+        "accuracy": 0.8786173633440515
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {},
+      "training_wall_seconds": 0.6508744170000114,
+      "training_process_cpu_seconds": 0.6486689999999999,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {
+        "parent": {
+          "macro_f1": 0.933014102019492,
+          "accuracy": 0.9790996784565916
+        },
+        "selected": {
+          "macro_f1": 0.933014102019492,
+          "accuracy": 0.9790996784565916
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "seconds": 0.4709935420000022,
+        "total_seconds": 0.6489786249999838,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 3,
+      "stage": "shift",
+      "family": "sensor_recalibration",
+      "before": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "after": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "static": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.6931627833989408,
+        "accuracy": 0.8657556270096463
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          }
+        }
+      },
+      "training_wall_seconds": 0.6187344589999952,
+      "training_process_cpu_seconds": 0.61599,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {
+        "parent": {
+          "macro_f1": 0.9329625085909394,
+          "accuracy": 0.9790996784565916
+        },
+        "selected": {
+          "macro_f1": 0.9329625085909394,
+          "accuracy": 0.9790996784565916
+        },
+        "best_epoch": 0,
+        "epochs": 2,
+        "seconds": 0.3391256250000083,
+        "total_seconds": 0.616662333000022,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 4,
+      "stage": "shift",
+      "family": "margin_C50_damped",
+      "before": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "after": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "static": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.6931627833989408,
+        "accuracy": 0.8657556270096463
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          }
+        }
+      },
+      "training_wall_seconds": 1.3555472500000008,
+      "training_process_cpu_seconds": 1.3115080000000003,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {
+        "parent": {
+          "macro_f1": 0.9329625085909394,
+          "accuracy": 0.9790996784565916
+        },
+        "selected": {
+          "macro_f1": 0.9329625085909394,
+          "accuracy": 0.9790996784565916
+        },
+        "best_epoch": 0,
+        "epochs": 12,
+        "seconds": 1.1732011669999736,
+        "total_seconds": 1.353466209000004,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 5,
+      "stage": "other",
+      "family": "sensor_recalibration",
+      "before": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "after": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "static": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.7256079464607161,
+        "accuracy": 0.885048231511254
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          }
+        },
+        "shift": {
+          "anchor": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          }
+        }
+      },
+      "training_wall_seconds": 0.6037131660000057,
+      "training_process_cpu_seconds": 0.603561,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {
+        "parent": {
+          "macro_f1": 0.9348720620072455,
+          "accuracy": 0.9815112540192926
+        },
+        "selected": {
+          "macro_f1": 0.9348720620072455,
+          "accuracy": 0.9815112540192926
+        },
+        "best_epoch": 0,
+        "epochs": 2,
+        "seconds": 0.33410200000000145,
+        "total_seconds": 0.60144762500002,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 6,
+      "stage": "other",
+      "family": "margin_C50_damped",
+      "before": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "after": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "static": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.7256079464607161,
+        "accuracy": 0.885048231511254
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          }
+        },
+        "shift": {
+          "anchor": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          }
+        }
+      },
+      "training_wall_seconds": 1.3025341670000046,
+      "training_process_cpu_seconds": 1.2766199999999994,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {
+        "parent": {
+          "macro_f1": 0.9348720620072455,
+          "accuracy": 0.9815112540192926
+        },
+        "selected": {
+          "macro_f1": 0.9348720620072455,
+          "accuracy": 0.9815112540192926
+        },
+        "best_epoch": 0,
+        "epochs": 12,
+        "seconds": 1.1197648750000155,
+        "total_seconds": 1.3003060000000062,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 7,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "after": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "static": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.7140297220788709,
+        "accuracy": 0.8786173633440515
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          }
+        },
+        "other": {
+          "anchor": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          },
+          "current": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          }
+        }
+      },
+      "training_wall_seconds": 6.124999998746716e-06,
+      "training_process_cpu_seconds": 4.999999999810711e-06,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {}
+    },
+    {
+      "round": 8,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "after": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "static": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.7140297220788709,
+        "accuracy": 0.8786173633440515
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          }
+        },
+        "other": {
+          "anchor": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          },
+          "current": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          }
+        }
+      },
+      "training_wall_seconds": 5.375000000640284e-06,
+      "training_process_cpu_seconds": 4.999999999810711e-06,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {}
+    },
+    {
+      "round": 9,
+      "stage": "shift",
+      "family": "retain_parent",
+      "before": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "after": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "static": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.6931627833989408,
+        "accuracy": 0.8657556270096463
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          }
+        },
+        "other": {
+          "anchor": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          },
+          "current": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          }
+        }
+      },
+      "training_wall_seconds": 6.208000002061453e-06,
+      "training_process_cpu_seconds": 5.999999999062311e-06,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {}
+    },
+    {
+      "round": 10,
+      "stage": "shift",
+      "family": "retain_parent",
+      "before": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "after": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "static": {
+        "macro_f1": 0.9329625085909394,
+        "accuracy": 0.9790996784565916
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.6931627833989408,
+        "accuracy": 0.8657556270096463
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          }
+        },
+        "other": {
+          "anchor": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          },
+          "current": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          }
+        }
+      },
+      "training_wall_seconds": 4.3750000031650416e-06,
+      "training_process_cpu_seconds": 4.999999999810711e-06,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {}
+    },
+    {
+      "round": 11,
+      "stage": "other",
+      "family": "retain_parent",
+      "before": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "after": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "static": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.7256079464607161,
+        "accuracy": 0.885048231511254
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          }
+        },
+        "shift": {
+          "anchor": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          }
+        }
+      },
+      "training_wall_seconds": 4.208000007110968e-06,
+      "training_process_cpu_seconds": 4.000000000559112e-06,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {}
+    },
+    {
+      "round": 12,
+      "stage": "other",
+      "family": "retain_parent",
+      "before": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "after": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "static": {
+        "macro_f1": 0.9348720620072455,
+        "accuracy": 0.9815112540192926
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.7256079464607161,
+        "accuracy": 0.885048231511254
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.933014102019492,
+            "accuracy": 0.9790996784565916
+          }
+        },
+        "shift": {
+          "anchor": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          }
+        }
+      },
+      "training_wall_seconds": 4.416999985323855e-06,
+      "training_process_cpu_seconds": 3.999999998782755e-06,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {}
+    },
+    {
+      "round": 13,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "after": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "static": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.7140297220788709,
+        "accuracy": 0.8786173633440515
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          }
+        },
+        "other": {
+          "anchor": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          },
+          "current": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          }
+        }
+      },
+      "training_wall_seconds": 6.667000008064861e-06,
+      "training_process_cpu_seconds": 6.000000000838668e-06,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {}
+    },
+    {
+      "round": 14,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "after": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "static": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "provided_initial_static": {
+        "macro_f1": 0.7140297220788709,
+        "accuracy": 0.8786173633440515
+      },
+      "proxy_reference": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "proxy_gain": null,
+      "clean_anchor": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          },
+          "current": {
+            "macro_f1": 0.9329625085909394,
+            "accuracy": 0.9790996784565916
+          }
+        },
+        "other": {
+          "anchor": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          },
+          "current": {
+            "macro_f1": 0.9348720620072455,
+            "accuracy": 0.9815112540192926
+          }
+        }
+      },
+      "training_wall_seconds": 6.832999986272625e-06,
+      "training_process_cpu_seconds": 5.999999999062311e-06,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-A/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "training": {}
+    }
+  ]
+}

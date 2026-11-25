@@ -1,0 +1,154 @@
+{
+  "phase": "final-sdk",
+  "source": "output/recovery_qwen_v38_20261125/repaired-live-sdk-recovery-qwen-v38-B/report.json",
+  "source_sha256": "e22abdc9699e22f78276134ef7c72111a8ac5d5db714acc24bd84b1fb43c4daa",
+  "scope": "Actual SDK training driven by recorded real Qwen responses to verified identical requests; no new paid calls during replay, not official platform evaluation.",
+  "rounds": [
+    {
+      "qwen": {
+        "reused_identical_request": true,
+        "text": "{\n  \"family\": \"risk_continue\",\n  \"reason\": \"Selecting risk_continue to address the high positive bias in the 0-30 minute band with a higher learning rate.\"\n}",
+        "stop_reason": "stop",
+        "prompt_tokens": 855,
+        "completion_tokens": 44,
+        "seconds": 1.828754124999989
+      },
+      "round": 1,
+      "stage": "clean",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {},
+      "training_wall_seconds": 2.869831750000003,
+      "training_process_cpu_seconds": 1.8976639999999998,
+      "projection": {
+        "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+        "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+      },
+      "upload_bytes": {
+        "state": 75519,
+        "candidate": 0
+      },
+      "context_bytes": 2039,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "outputs/efficiency-v33-20261124/selected-B/checkpoint.npz",
+      "sha256": "71f0e7ca253fc75d48fa7c5c4d651f2b9ed56d6884bbbb43f9c9d5ff1d21b72b",
+      "effective_parameters": 66586,
+      "checkpoint_bytes": 2702780,
+      "training": {
+        "parent": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "selected": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "seconds": 1.2846514579999848,
+        "total_seconds": 2.195510708000029,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "qwen": {
+        "reused_identical_request": true,
+        "text": "{\n  \"family\": \"sensor_recalibration\",\n  \"reason\": \"Diagnosis indicates response risk and feature shift, making source recalibration the recommended first probe.\"\n}",
+        "stop_reason": "stop",
+        "prompt_tokens": 1017,
+        "completion_tokens": 39,
+        "seconds": 1.5624295410000286
+      },
+      "round": 2,
+      "stage": "shift",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 612.0350188665911,
+        "mae": 511.2669724082135
+      },
+      "after": {
+        "rmse": 185.03435858151647,
+        "mae": 130.28493467198342
+      },
+      "clean_anchor": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          },
+          "current": {
+            "rmse": 151.34007973471606,
+            "mae": 109.77095863973958
+          }
+        }
+      },
+      "training_wall_seconds": 3.0768764160000046,
+      "training_process_cpu_seconds": 2.4278560000000002,
+      "projection": {
+        "train_sha256": "b3487727d4267724f8ae9cfd0e67b50219b82abe0f01a499d573f12b91541cf9",
+        "validation_sha256": "b2e47f77d9885a4d8ee03266ca6ce995790b1686bde850d7e1ecf8ca27faa619",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "f81b89cc8f0c53e8f84214711dee6d06fe58ca2615feef6b6be150c1af6d524f"
+      },
+      "upload_bytes": {
+        "state": 252581,
+        "candidate": 2582729
+      },
+      "context_bytes": 2573,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/recovery_qwen_v38_20261125/repaired-live-sdk-recovery-qwen-v38-B/2/candidate/checkpoint.npz",
+      "sha256": "d7eba3ec2a5a8747068447228e5df37afb55d285590eea0aed9d01ade49b1297",
+      "effective_parameters": 69102,
+      "checkpoint_bytes": 2262778,
+      "training": {
+        "parent": {
+          "rmse": 612.0350188665911,
+          "mae": 511.2669724082135
+        },
+        "selected": {
+          "rmse": 185.03435858151647,
+          "mae": 130.28493467198342
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "seconds": 0.9080436670000154,
+        "total_seconds": 2.3493946659999665,
+        "risk_preservation_search": {
+          "candidates": 100,
+          "feasible": 60,
+          "selected": {
+            "low": 240.0,
+            "high": 285.40970760065306,
+            "fraction": 0.05
+          },
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "course_max_experiments": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "phase": "final-sdk",
+  "source": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/report.json",
+  "source_sha256": "94d394707b1440e9175a218f048f4439f6f5d0cf3c492ab473999ff4fd108049",
+  "scope": "OFFLINE model/host simulation, actual official SDK and real public source training; not platform hidden results",
+  "rounds": [
+    {
+      "round": 1,
+      "family": "capacity64",
+      "metrics": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "selected_checkpoint": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/1/candidate/checkpoint.npz",
+      "selected_sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "context_bytes": 1126,
+      "output_limit": 384,
+      "model_format": {
+        "type": "json_object"
+      },
+      "timings": {
+        "input_load_seconds": 0.0622445000000198,
+        "history_restore_seconds": 0.0006805000000440486,
+        "diagnosis_seconds": 0.011150208000003659,
+        "planning_seconds": 0.00043158300002232863,
+        "experiments_seconds": 2.19156487500004,
+        "packaging_seconds": 0.017079083999988143,
+        "candidate_host_rpc_seconds": 0.1421109579999893,
+        "candidate_reload_verify_seconds": 0.07959249999998974,
+        "before_state_save_seconds": 2.528353832999983,
+        "state_host_rpc_seconds": 0.008651875000055043,
+        "before_finish_seconds": 2.53700737500003
+      },
+      "model_calls": 1,
+      "artifact_bytes": 4631582,
+      "training": {
+        "parent": {
+          "macro_f1": 0.7140297220788709,
+          "accuracy": 0.8786173633440515
+        },
+        "selected": {
+          "macro_f1": 0.933014102019492,
+          "accuracy": 0.9790996784565916
+        },
+        "best_epoch": 51,
+        "epochs": 63,
+        "seconds": 1.8886583749999772,
+        "total_seconds": 2.1886448750000227,
+        "course_max_experiments": 3
+      }
+    },
+    {
+      "round": 2,
+      "family": "margin_C50_damped",
+      "metrics": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "selected_checkpoint": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/1/candidate/checkpoint.npz",
+      "selected_sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "context_bytes": 1915,
+      "output_limit": 384,
+      "model_format": {
+        "type": "json_object"
+      },
+      "timings": {
+        "input_load_seconds": 0.10864125000000513,
+        "history_restore_seconds": 0.01143908400001692,
+        "diagnosis_seconds": 0.0840239169999677,
+        "planning_seconds": 0.000656083999956536,
+        "experiments_seconds": 1.3713472919999958,
+        "before_state_save_seconds": 1.6179396250000764,
+        "state_host_rpc_seconds": 0.010737999999946624,
+        "before_finish_seconds": 1.6286795000000893
+      },
+      "model_calls": 1,
+      "artifact_bytes": 697261,
+      "training": {
+        "parent": {
+          "macro_f1": 0.933014102019492,
+          "accuracy": 0.9790996784565916
+        },
+        "selected": {
+          "macro_f1": 0.933014102019492,
+          "accuracy": 0.9790996784565916
+        },
+        "best_epoch": 0,
+        "epochs": 12,
+        "seconds": 1.1794523749999826,
+        "total_seconds": 1.3713004579999506,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 3,
+      "family": "margin_C100_damped",
+      "metrics": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "selected_checkpoint": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/1/candidate/checkpoint.npz",
+      "selected_sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "context_bytes": 1762,
+      "output_limit": 384,
+      "model_format": {
+        "type": "json_object"
+      },
+      "timings": {
+        "input_load_seconds": 0.10739212500004669,
+        "history_restore_seconds": 0.012189667000029658,
+        "diagnosis_seconds": 0.07993645800002014,
+        "planning_seconds": 0.0006070829999771377,
+        "experiments_seconds": 0.6607268330000124,
+        "before_state_save_seconds": 0.8835778339999933,
+        "state_host_rpc_seconds": 0.011262540999950943,
+        "before_finish_seconds": 0.8948412500000131
+      },
+      "model_calls": 1,
+      "artifact_bytes": 714176,
+      "training": {
+        "parent": {
+          "macro_f1": 0.933014102019492,
+          "accuracy": 0.9790996784565916
+        },
+        "selected": {
+          "macro_f1": 0.933014102019492,
+          "accuracy": 0.9790996784565916
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "seconds": 0.4820328340000515,
+        "total_seconds": 0.660683625000047,
+        "course_max_experiments": 2
+      }
+    },
+    {
+      "round": 4,
+      "family": "retain_parent",
+      "metrics": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "selected_checkpoint": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/1/candidate/checkpoint.npz",
+      "selected_sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "context_bytes": 1150,
+      "output_limit": 384,
+      "model_format": {
+        "type": "json_object"
+      },
+      "timings": {
+        "input_load_seconds": 0.10983541699999932,
+        "history_restore_seconds": 0.012805083999978706,
+        "diagnosis_seconds": 0.07944924999992509,
+        "planning_seconds": 0.00046370899997327797,
+        "before_state_save_seconds": 0.2191810419999456,
+        "state_host_rpc_seconds": 0.011322417000087626,
+        "before_finish_seconds": 0.23050462499998048
+      },
+      "model_calls": 1,
+      "artifact_bytes": 717464,
+      "training": {}
+    },
+    {
+      "round": 5,
+      "family": "retain_parent",
+      "metrics": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "selected_checkpoint": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/1/candidate/checkpoint.npz",
+      "selected_sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "context_bytes": 1153,
+      "output_limit": 384,
+      "model_format": {
+        "type": "json_object"
+      },
+      "timings": {
+        "input_load_seconds": 0.11105579200000193,
+        "history_restore_seconds": 0.012898209000013594,
+        "diagnosis_seconds": 0.07720041699997182,
+        "planning_seconds": 0.0005169169999135192,
+        "before_state_save_seconds": 0.21836062499994568,
+        "state_host_rpc_seconds": 0.011734999999930551,
+        "before_finish_seconds": 0.2300975829999743
+      },
+      "model_calls": 1,
+      "artifact_bytes": 720751,
+      "training": {}
+    },
+    {
+      "round": 6,
+      "family": "retain_parent",
+      "metrics": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "selected_checkpoint": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/1/candidate/checkpoint.npz",
+      "selected_sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "context_bytes": 1149,
+      "output_limit": 384,
+      "model_format": {
+        "type": "json_object"
+      },
+      "timings": {
+        "input_load_seconds": 0.11087062499996136,
+        "history_restore_seconds": 0.013096958000005543,
+        "diagnosis_seconds": 0.07929108400003315,
+        "planning_seconds": 0.0005883750000066357,
+        "before_state_save_seconds": 0.2209822920000306,
+        "state_host_rpc_seconds": 0.011906915999929879,
+        "before_finish_seconds": 0.23289058299997123
+      },
+      "model_calls": 1,
+      "artifact_bytes": 724038,
+      "training": {}
+    },
+    {
+      "round": 7,
+      "family": "retain_parent",
+      "metrics": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "selected_checkpoint": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/1/candidate/checkpoint.npz",
+      "selected_sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "context_bytes": 1144,
+      "output_limit": 384,
+      "model_format": {
+        "type": "json_object"
+      },
+      "timings": {
+        "input_load_seconds": 0.11156566700003623,
+        "history_restore_seconds": 0.014694500000018706,
+        "diagnosis_seconds": 0.08341362500004834,
+        "planning_seconds": 0.0005135420000215163,
+        "before_state_save_seconds": 0.22719275000008565,
+        "state_host_rpc_seconds": 0.012567999999987478,
+        "before_finish_seconds": 0.2397625840000046
+      },
+      "model_calls": 1,
+      "artifact_bytes": 727323,
+      "training": {}
+    },
+    {
+      "round": 8,
+      "family": "retain_parent",
+      "metrics": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "selected_checkpoint": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/1/candidate/checkpoint.npz",
+      "selected_sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "context_bytes": 1144,
+      "output_limit": 384,
+      "model_format": {
+        "type": "json_object"
+      },
+      "timings": {
+        "input_load_seconds": 0.11050587500005804,
+        "history_restore_seconds": 0.014315750000037042,
+        "diagnosis_seconds": 0.07869066599994312,
+        "planning_seconds": 0.0004779580000331407,
+        "before_state_save_seconds": 0.22114925000005314,
+        "state_host_rpc_seconds": 0.013385209000034592,
+        "before_finish_seconds": 0.23453666600005363
+      },
+      "model_calls": 1,
+      "artifact_bytes": 730610,
+      "training": {}
+    },
+    {
+      "round": 9,
+      "family": "retain_parent",
+      "metrics": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "selected_checkpoint": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/1/candidate/checkpoint.npz",
+      "selected_sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "context_bytes": 1144,
+      "output_limit": 384,
+      "model_format": {
+        "type": "json_object"
+      },
+      "timings": {
+        "input_load_seconds": 0.10906612500002666,
+        "history_restore_seconds": 0.01480145799996535,
+        "diagnosis_seconds": 0.07970237500001076,
+        "planning_seconds": 0.000593750000007276,
+        "before_state_save_seconds": 0.2215070409999953,
+        "state_host_rpc_seconds": 0.012875042000018766,
+        "before_finish_seconds": 0.23438391599995612
+      },
+      "model_calls": 1,
+      "artifact_bytes": 733893,
+      "training": {}
+    },
+    {
+      "round": 10,
+      "family": "retain_parent",
+      "metrics": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "selected_checkpoint": "output/recovery_qwen_v38_20261125/replay-recovery-qwen-v38-A-start/1/candidate/checkpoint.npz",
+      "selected_sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "context_bytes": 1145,
+      "output_limit": 384,
+      "model_format": {
+        "type": "json_object"
+      },
+      "timings": {
+        "input_load_seconds": 0.10957558400002654,
+        "history_restore_seconds": 0.015579124999931082,
+        "diagnosis_seconds": 0.07918008399997234,
+        "planning_seconds": 0.0005822079999688867,
+        "before_state_save_seconds": 0.22251679199996488,
+        "state_host_rpc_seconds": 0.013480458999993061,
+        "before_finish_seconds": 0.23599879200003215
+      },
+      "model_calls": 1,
+      "artifact_bytes": 737183,
+      "training": {}
+    }
+  ]
+}
