@@ -1,0 +1,41 @@
+{
+  "reference": "average-recovery-v41",
+  "candidate": "source-envelope-v42",
+  "scope": "Local source training and deterministic model/host simulation only. No paid calls or platform submissions.",
+  "development": [
+    {
+      "seed": 1701,
+      "magnitude": 0.2
+    },
+    {
+      "seed": 2903,
+      "magnitude": 0.3
+    }
+  ],
+  "confirmation": [
+    {
+      "seed": 32143,
+      "magnitude": 0.25
+    },
+    {
+      "seed": 37951,
+      "magnitude": 0.35
+    }
+  ],
+  "primary": "Average error improves meaningfully; worst/recovery and short-life/historical guards preserved.",
+  "proxy_reference": "Frozen mature model on unshifted public validation; only a local sensor-shift recovery reference, not hidden upper bound.",
+  "recovery": "First post-shift update with error <= pre-shift reference/0.9; additionally report within 3%. Initial switch error reported separately.",
+  "selection": "Freeze source before confirmation. Both unseen transforms must preserve mean/worst errors and <=3% short-life guards. No relaxation of original promotion rules. Reject failing alternatives.",
+  "constraints": "Source-only fitting; no row IDs/sequence dependence at inference; <=100000 effective parameters; <=16MiB checkpoint; resources supporting metric.",
+  "rejected_confirmation": [
+    {
+      "seed": 5119,
+      "magnitude": 0.25
+    },
+    {
+      "seed": 9127,
+      "magnitude": 0.35
+    }
+  ],
+  "final_design": "Development: source-fitted confidence gated upper-envelope branch introduced at zero effect with inherited real updates. No submission authorized after declined upload."
+}

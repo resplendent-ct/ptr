@@ -1,0 +1,614 @@
+{
+  "status": "local_complete_not_submitted",
+  "baseline": "v41",
+  "candidate": "v42",
+  "confirmation": [
+    {
+      "scenario": "confirm1",
+      "flow": "abrupt",
+      "baseline": {
+        "mean_mae": 111.37915702723826,
+        "worst_mae": 114.15251246989376,
+        "final_mae": 109.53025339880128,
+        "rounds": 10,
+        "recovered_episodes": 1,
+        "total_episodes": 1,
+        "episodes": [
+          {
+            "stage": "shift",
+            "start": 3,
+            "updates": 4,
+            "recovered_after": 1
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 12.415239,
+        "training_epochs": 26,
+        "path": "output/source_envelope_v42_20261126/average-recovery-v41-B-confirm1-abrupt-final/report.json",
+        "sha256": "363f92ab815d7ee4695daa38d8b5e3721d03c1257d0b998d56ca82e4c2cfdbfe"
+      },
+      "candidate": {
+        "mean_mae": 109.0057254366452,
+        "worst_mae": 112.50272360959451,
+        "final_mae": 106.67439332134566,
+        "rounds": 10,
+        "recovered_episodes": 1,
+        "total_episodes": 1,
+        "episodes": [
+          {
+            "stage": "shift",
+            "start": 3,
+            "updates": 4,
+            "recovered_after": 1
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 13.005949999999995,
+        "training_epochs": 31,
+        "path": "output/source_envelope_v42_20261126/source-envelope-v42-B-confirm1-abrupt-final/report.json",
+        "sha256": "87f94c7ed4714a199f699dd2ebbe58ae031de650d8097fd569b2d3a8e87b4eb0"
+      }
+    },
+    {
+      "scenario": "confirm1",
+      "flow": "gradual",
+      "baseline": {
+        "mean_mae": 108.43731374012081,
+        "worst_mae": 112.11768428623927,
+        "final_mae": 109.53025339880128,
+        "rounds": 10,
+        "recovered_episodes": 4,
+        "total_episodes": 4,
+        "episodes": [
+          {
+            "stage": "gradual1",
+            "start": 3,
+            "updates": 1,
+            "recovered_after": 0
+          },
+          {
+            "stage": "gradual2",
+            "start": 4,
+            "updates": 1,
+            "recovered_after": 0
+          },
+          {
+            "stage": "gradual3",
+            "start": 5,
+            "updates": 1,
+            "recovered_after": 0
+          },
+          {
+            "stage": "gradual4",
+            "start": 6,
+            "updates": 1,
+            "recovered_after": 1
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 15.511696,
+        "training_epochs": 20,
+        "path": "output/source_envelope_v42_20261126/average-recovery-v41-B-confirm1-gradual-final/report.json",
+        "sha256": "7f071efc4b19104181b374c92e317a7143e9c30eb78d88a32e482664609572bd"
+      },
+      "candidate": {
+        "mean_mae": 106.11374695097018,
+        "worst_mae": 109.94519408981903,
+        "final_mae": 106.67439332134566,
+        "rounds": 10,
+        "recovered_episodes": 4,
+        "total_episodes": 4,
+        "episodes": [
+          {
+            "stage": "gradual1",
+            "start": 3,
+            "updates": 1,
+            "recovered_after": 0
+          },
+          {
+            "stage": "gradual2",
+            "start": 4,
+            "updates": 1,
+            "recovered_after": 0
+          },
+          {
+            "stage": "gradual3",
+            "start": 5,
+            "updates": 1,
+            "recovered_after": 0
+          },
+          {
+            "stage": "gradual4",
+            "start": 6,
+            "updates": 1,
+            "recovered_after": 1
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 17.634915,
+        "training_epochs": 24,
+        "path": "output/source_envelope_v42_20261126/source-envelope-v42-B-confirm1-gradual-final/report.json",
+        "sha256": "c12783fd33146520282077b646e6ffb8d18812b0293d2365ff0b3d756987ef88"
+      }
+    },
+    {
+      "scenario": "confirm1",
+      "flow": "recurring",
+      "baseline": {
+        "mean_mae": 110.63263257024211,
+        "worst_mae": 114.15251246989376,
+        "final_mae": 109.53025339880128,
+        "rounds": 14,
+        "recovered_episodes": 4,
+        "total_episodes": 4,
+        "episodes": [
+          {
+            "stage": "shift",
+            "start": 3,
+            "updates": 2,
+            "recovered_after": 1
+          },
+          {
+            "stage": "other",
+            "start": 5,
+            "updates": 2,
+            "recovered_after": 1
+          },
+          {
+            "stage": "shift",
+            "start": 9,
+            "updates": 2,
+            "recovered_after": 0
+          },
+          {
+            "stage": "other",
+            "start": 11,
+            "updates": 2,
+            "recovered_after": 0
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 16.856953999999998,
+        "training_epochs": 32,
+        "path": "output/source_envelope_v42_20261126/average-recovery-v41-B-confirm1-recurring-final/report.json",
+        "sha256": "29442385fc3f6d91f15e5c1006e5a356c8056d71d37504cf67def501166b7ce2"
+      },
+      "candidate": {
+        "mean_mae": 108.13657285704714,
+        "worst_mae": 112.50272360959451,
+        "final_mae": 106.67439332134566,
+        "rounds": 14,
+        "recovered_episodes": 4,
+        "total_episodes": 4,
+        "episodes": [
+          {
+            "stage": "shift",
+            "start": 3,
+            "updates": 2,
+            "recovered_after": 1
+          },
+          {
+            "stage": "other",
+            "start": 5,
+            "updates": 2,
+            "recovered_after": 1
+          },
+          {
+            "stage": "shift",
+            "start": 9,
+            "updates": 2,
+            "recovered_after": 0
+          },
+          {
+            "stage": "other",
+            "start": 11,
+            "updates": 2,
+            "recovered_after": 0
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 19.294095999999996,
+        "training_epochs": 37,
+        "path": "output/source_envelope_v42_20261126/source-envelope-v42-B-confirm1-recurring-final/report.json",
+        "sha256": "0db3abc0367d99dab12fce0142baf9619826a6b14fca83b47a988a07d3581da0"
+      }
+    },
+    {
+      "scenario": "confirm2",
+      "flow": "abrupt",
+      "baseline": {
+        "mean_mae": 109.51318923648478,
+        "worst_mae": 109.53025339880128,
+        "final_mae": 109.53025339880128,
+        "rounds": 10,
+        "recovered_episodes": 1,
+        "total_episodes": 1,
+        "episodes": [
+          {
+            "stage": "shift",
+            "start": 3,
+            "updates": 4,
+            "recovered_after": 1
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 13.162848,
+        "training_epochs": 26,
+        "path": "output/source_envelope_v42_20261126/average-recovery-v41-B-confirm2-abrupt-final/report.json",
+        "sha256": "52bca4e3fd25fcaf35f673fc876d5a6218db38ae7999e05fb48c725fbbcbf35e"
+      },
+      "candidate": {
+        "mean_mae": 106.61482152480849,
+        "worst_mae": 106.67439332134566,
+        "final_mae": 106.67439332134566,
+        "rounds": 10,
+        "recovered_episodes": 1,
+        "total_episodes": 1,
+        "episodes": [
+          {
+            "stage": "shift",
+            "start": 3,
+            "updates": 4,
+            "recovered_after": 1
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 14.339022000000007,
+        "training_epochs": 31,
+        "path": "output/source_envelope_v42_20261126/source-envelope-v42-B-confirm2-abrupt-final/report.json",
+        "sha256": "269d018e5432d75e664c21575bc56e273c4004bcd562705b4b5416f38769d123"
+      }
+    },
+    {
+      "scenario": "confirm2",
+      "flow": "gradual",
+      "baseline": {
+        "mean_mae": 113.77504009167455,
+        "worst_mae": 122.31894811396155,
+        "final_mae": 109.53025339880128,
+        "rounds": 10,
+        "recovered_episodes": 2,
+        "total_episodes": 4,
+        "episodes": [
+          {
+            "stage": "gradual1",
+            "start": 3,
+            "updates": 1,
+            "recovered_after": 1
+          },
+          {
+            "stage": "gradual2",
+            "start": 4,
+            "updates": 1,
+            "recovered_after": 1
+          },
+          {
+            "stage": "gradual3",
+            "start": 5,
+            "updates": 1,
+            "recovered_after": null
+          },
+          {
+            "stage": "gradual4",
+            "start": 6,
+            "updates": 1,
+            "recovered_after": null
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 17.298348999999998,
+        "training_epochs": 20,
+        "path": "output/source_envelope_v42_20261126/average-recovery-v41-B-confirm2-gradual-final/report.json",
+        "sha256": "e08af0658d159afb968a02b8ad36d6f22ca441bd18de2d3e9b2c31f54b4566db"
+      },
+      "candidate": {
+        "mean_mae": 109.73666323279363,
+        "worst_mae": 116.25498592012302,
+        "final_mae": 106.67439332134566,
+        "rounds": 10,
+        "recovered_episodes": 4,
+        "total_episodes": 4,
+        "episodes": [
+          {
+            "stage": "gradual1",
+            "start": 3,
+            "updates": 1,
+            "recovered_after": 1
+          },
+          {
+            "stage": "gradual2",
+            "start": 4,
+            "updates": 1,
+            "recovered_after": 1
+          },
+          {
+            "stage": "gradual3",
+            "start": 5,
+            "updates": 1,
+            "recovered_after": 1
+          },
+          {
+            "stage": "gradual4",
+            "start": 6,
+            "updates": 1,
+            "recovered_after": 1
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 15.912214999999996,
+        "training_epochs": 24,
+        "path": "output/source_envelope_v42_20261126/source-envelope-v42-B-confirm2-gradual-final/report.json",
+        "sha256": "df94ccfcef0c3c4ca16db7c2f92cfe566290d739119417a20ddf67bb23819b22"
+      }
+    },
+    {
+      "scenario": "confirm2",
+      "flow": "recurring",
+      "baseline": {
+        "mean_mae": 113.81710959043883,
+        "worst_mae": 124.57691047532403,
+        "final_mae": 109.53025339880128,
+        "rounds": 14,
+        "recovered_episodes": 2,
+        "total_episodes": 4,
+        "episodes": [
+          {
+            "stage": "shift",
+            "start": 3,
+            "updates": 2,
+            "recovered_after": 1
+          },
+          {
+            "stage": "other",
+            "start": 5,
+            "updates": 2,
+            "recovered_after": null
+          },
+          {
+            "stage": "shift",
+            "start": 9,
+            "updates": 2,
+            "recovered_after": 0
+          },
+          {
+            "stage": "other",
+            "start": 11,
+            "updates": 2,
+            "recovered_after": null
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 17.596232000000004,
+        "training_epochs": 32,
+        "path": "output/source_envelope_v42_20261126/average-recovery-v41-B-confirm2-recurring-final/report.json",
+        "sha256": "c6387c382c3516919821a24e26e30d2d69f7327c91ba82a29a89af12e9c3e337"
+      },
+      "candidate": {
+        "mean_mae": 109.20362145918448,
+        "worst_mae": 115.67562129512446,
+        "final_mae": 106.67439332134566,
+        "rounds": 14,
+        "recovered_episodes": 4,
+        "total_episodes": 4,
+        "episodes": [
+          {
+            "stage": "shift",
+            "start": 3,
+            "updates": 2,
+            "recovered_after": 1
+          },
+          {
+            "stage": "other",
+            "start": 5,
+            "updates": 2,
+            "recovered_after": 1
+          },
+          {
+            "stage": "shift",
+            "start": 9,
+            "updates": 2,
+            "recovered_after": 0
+          },
+          {
+            "stage": "other",
+            "start": 11,
+            "updates": 2,
+            "recovered_after": 0
+          }
+        ],
+        "recovery_error_threshold": 121.70028155422364,
+        "process_cpu_seconds": 18.034789999999997,
+        "training_epochs": 38,
+        "path": "output/source_envelope_v42_20261126/source-envelope-v42-B-confirm2-recurring-final/report.json",
+        "sha256": "9927ed4e163872d083d3bbae29a5ba0b9cac1d57e89c6b0ae1fd06dfd5d4dabc"
+      }
+    }
+  ],
+  "confirmation_rounds": 136,
+  "runtime_unchanged_after_confirmation": true,
+  "guard_checks": {
+    "short_life_three_percent": true,
+    "historical_five_percent": true,
+    "improved_clean_bitwise_retained": true,
+    "checkpoints": 20,
+    "max_parameters": 79280,
+    "max_checkpoint_bytes": 3432703,
+    "max_expanded_bytes": 3425807
+  },
+  "actual_model_calls": 0,
+  "platform_submissions": 0,
+  "baseline_aggregate": {
+    "mean_mae": 111.37269692948114,
+    "worst_mae": 124.57691047532403,
+    "recovered": 14,
+    "total_episodes": 18,
+    "process_cpu_seconds": 92.841318
+  },
+  "candidate_aggregate": {
+    "mean_mae": 108.19812193940321,
+    "worst_mae": 116.25498592012302,
+    "recovered": 18,
+    "total_episodes": 18,
+    "process_cpu_seconds": 98.22098799999999
+  },
+  "average_error_reduction_percent": 2.850406856976806,
+  "worst_error_reduction_percent": 6.6801500562573395,
+  "training_cpu_increase_percent": 5.794478273132642,
+  "tests": {
+    "native": 179,
+    "linux": 179,
+    "passed": true
+  },
+  "sdk_comparison": {
+    "v41": {
+      "mean_mae": 111.58307319996752,
+      "worst_mae": 125.31415900318406,
+      "final_mae": 109.53025339880128,
+      "by_round": [
+        {
+          "round": 1,
+          "stage": "clean",
+          "mae": 109.5332493813598,
+          "family": "risk_kernel_refine"
+        },
+        {
+          "round": 2,
+          "stage": "clean",
+          "mae": 109.53025339880128,
+          "family": "risk_kernel_refine"
+        },
+        {
+          "round": 3,
+          "stage": "shift",
+          "mae": 125.31415900318406,
+          "family": "sensor_recalibration"
+        },
+        {
+          "round": 4,
+          "stage": "shift",
+          "mae": 125.31415900318406,
+          "family": "risk_continue"
+        },
+        {
+          "round": 5,
+          "stage": "other",
+          "mae": 100.58808180411982,
+          "family": "sensor_recalibration"
+        },
+        {
+          "round": 6,
+          "stage": "other",
+          "mae": 100.58808180411982,
+          "family": "risk_continue"
+        },
+        {
+          "round": 7,
+          "stage": "clean",
+          "mae": 109.53025339880128,
+          "family": "retain_parent"
+        },
+        {
+          "round": 8,
+          "stage": "shift",
+          "mae": 125.31415900318406,
+          "family": "retain_parent"
+        },
+        {
+          "round": 9,
+          "stage": "other",
+          "mae": 100.58808180411982,
+          "family": "energy_continue"
+        },
+        {
+          "round": 10,
+          "stage": "clean",
+          "mae": 109.53025339880128,
+          "family": "retain_parent"
+        }
+      ],
+      "process_cpu_seconds": 25.544545,
+      "scope": "Local real SDK and actual training; deterministic planner surrogate. No paid or platform calls."
+    },
+    "v42": {
+      "mean_mae": 109.46407038409453,
+      "worst_mae": 120.49851636610634,
+      "final_mae": 107.32482980038316,
+      "by_round": [
+        {
+          "round": 1,
+          "stage": "clean",
+          "mae": 107.32482980038316,
+          "family": "source_risk_envelope"
+        },
+        {
+          "round": 2,
+          "stage": "clean",
+          "mae": 107.32482980038316,
+          "family": "source_risk_envelope"
+        },
+        {
+          "round": 3,
+          "stage": "shift",
+          "mae": 120.49851636610634,
+          "family": "sensor_recalibration"
+        },
+        {
+          "round": 4,
+          "stage": "shift",
+          "mae": 120.28865098020964,
+          "family": "risk_continue"
+        },
+        {
+          "round": 5,
+          "stage": "other",
+          "mae": 101.421855437629,
+          "family": "sensor_recalibration"
+        },
+        {
+          "round": 6,
+          "stage": "other",
+          "mae": 101.421855437629,
+          "family": "risk_continue"
+        },
+        {
+          "round": 7,
+          "stage": "clean",
+          "mae": 107.32482980038316,
+          "family": "retain_parent"
+        },
+        {
+          "round": 8,
+          "stage": "shift",
+          "mae": 120.28865098020964,
+          "family": "retain_parent"
+        },
+        {
+          "round": 9,
+          "stage": "other",
+          "mae": 101.421855437629,
+          "family": "energy_continue"
+        },
+        {
+          "round": 10,
+          "stage": "clean",
+          "mae": 107.32482980038316,
+          "family": "retain_parent"
+        }
+      ],
+      "process_cpu_seconds": 27.491525,
+      "scope": "Local real SDK and actual training; deterministic planner surrogate. No paid or platform calls."
+    }
+  },
+  "trial_runs_started": 0,
+  "formal_runs_started": 0,
+  "submission_hold": "User rejected 0.35% average gain and declined file-upload authorization. No upload, push or platform run. Fresh submission requires renewed authorization.",
+  "limitations": [
+    "All accuracy results use public validation rows; unseen transform seeds are not unseen examples or hidden test data.",
+    "Training is real, but route decisions use an explicit deterministic surrogate rather than new Qwen calls.",
+    "Six confirmation pairs compare the same final v41/v42 source and common parent on new seeds 32143/37951; do not subtract metrics from the earlier v41 confirmation using other seeds.",
+    "The recovery threshold is the common mature parent MAE divided by 0.9, a local reciprocal-error proxy, not the platform recovery score.",
+    "The separate 10-round real-SDK replay improved average/worst, but the other regime MAE rose from 100.5881 to 101.4219. Improvement is not uniform at every individual stage.",
+    "B training CPU increased by about 5.8% in paired confirmation. No overall efficiency or official score gain claimed.",
+    "A/C algorithms are unchanged; current and historical calibration memories remain bounded."
+  ]
+}

@@ -1,0 +1,1196 @@
+{
+  "scope": "Local real SDK and actual training; deterministic planner surrogate. No paid or platform calls.",
+  "key": "B",
+  "version": "source-envelope-v42",
+  "rounds": [
+    {
+      "round": 1,
+      "stage": "clean",
+      "family": "source_risk_envelope",
+      "before": {
+        "rmse": 151.34007973471606,
+        "mae": 109.77095863973958
+      },
+      "after": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "clean_anchor": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "historical": {},
+      "training": {
+        "parent": {
+          "rmse": 151.34007973471606,
+          "mae": 109.77095863973958
+        },
+        "selected": {
+          "rmse": 147.9571976366853,
+          "mae": 107.32482980038316
+        },
+        "best_epoch": 7,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 4.815578124995227,
+        "total_seconds": 6.149755833001109,
+        "preparation_seconds": 0.9702669170001172,
+        "budget_seconds": 600.0,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 130.06679936434313,
+              "mae": 82.08065892207101,
+              "bias": 68.74510673692329
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 113.09211050088923,
+              "mae": 90.7929616213829,
+              "bias": 73.4156301252681
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 160.6789269216008,
+              "mae": 116.43997978846053,
+              "bias": -25.77919130788205
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 96.25060177410788,
+              "mae": 62.60229155993272,
+              "bias": 49.26673937478501
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 75.32388403887252,
+              "mae": 61.32099053867136,
+              "bias": 35.138017398695446
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 163.66051103297013,
+              "mae": 121.85575123367671,
+              "bias": -40.30703542439543
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 8,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 6.869258749997243,
+      "training_process_cpu_seconds": 4.172829999999999,
+      "projection": {
+        "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+        "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+      },
+      "upload_bytes": {
+        "state": 83740,
+        "candidate": 2284446
+      },
+      "context_bytes": 3074,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/source_envelope_v42_20261126/sdk-source-envelope-v42-B-anchor-final/1/candidate/checkpoint.npz",
+      "sha256": "7b07871e0ad10a9ef80e4f6481516be45020d990860daa3d222ddd1856ee3c85",
+      "effective_parameters": 67886,
+      "checkpoint_bytes": 1947651
+    },
+    {
+      "round": 2,
+      "stage": "clean",
+      "family": "source_risk_envelope",
+      "before": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "after": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "clean_anchor": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "historical": {},
+      "training": {
+        "parent": {
+          "rmse": 147.9571976366853,
+          "mae": 107.32482980038316
+        },
+        "selected": {
+          "rmse": 147.9571976366853,
+          "mae": 107.32482980038316
+        },
+        "best_epoch": 0,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 4.424928792002902,
+        "total_seconds": 5.541473249999399,
+        "preparation_seconds": 0.9787221660008072,
+        "budget_seconds": 600.0,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 96.25060177410788,
+              "mae": 62.60229155993272,
+              "bias": 49.26673937478501
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 75.32388403887252,
+              "mae": 61.32099053867136,
+              "bias": 35.138017398695446
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 163.66051103297013,
+              "mae": 121.85575123367671,
+              "bias": -40.30703542439543
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 96.25060177410788,
+              "mae": 62.60229155993272,
+              "bias": 49.26673937478501
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 75.32388403887252,
+              "mae": 61.32099053867136,
+              "bias": 35.138017398695446
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 163.66051103297013,
+              "mae": 121.85575123367671,
+              "bias": -40.30703542439543
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 6.278690541999822,
+      "training_process_cpu_seconds": 3.333813,
+      "projection": {
+        "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+        "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+      },
+      "upload_bytes": {
+        "state": 109177,
+        "candidate": 0
+      },
+      "context_bytes": 3125,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/source_envelope_v42_20261126/sdk-source-envelope-v42-B-anchor-final/1/candidate/checkpoint.npz",
+      "sha256": "7b07871e0ad10a9ef80e4f6481516be45020d990860daa3d222ddd1856ee3c85",
+      "effective_parameters": 67886,
+      "checkpoint_bytes": 1947651
+    },
+    {
+      "round": 3,
+      "stage": "shift",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 612.3896657381396,
+        "mae": 511.6991816146961
+      },
+      "after": {
+        "rmse": 170.21158756271606,
+        "mae": 120.49851636610634
+      },
+      "clean_anchor": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          },
+          "current": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 612.3896657381396,
+          "mae": 511.6991816146961
+        },
+        "selected": {
+          "rmse": 170.21158756271606,
+          "mae": 120.49851636610634
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 1.25020145799499,
+        "total_seconds": 3.8053932080001687,
+        "preparation_seconds": 0.9538283750007395,
+        "budget_seconds": 600.0,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 20.729232124097802,
+              "mae": 14.337643723462069,
+              "bias": -2.2616345834917406
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 107.70297772704573,
+              "mae": 85.98975697596947,
+              "bias": -84.75829753192752
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 700.9755988194966,
+              "mae": 652.2611623926925,
+              "bias": -648.9052346375023
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 20.70838113136702,
+              "mae": 14.204541031100788,
+              "bias": 0.29511041999368387
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 98.87412743734149,
+              "mae": 77.74492198638417,
+              "bias": -52.18210279177632
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 189.0942202793863,
+              "mae": 138.728077710399,
+              "bias": -57.1773218993194
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "risk_preservation_search": {
+          "candidates": 1072,
+          "feasible": 320,
+          "selected": {
+            "low": 240.0,
+            "high": 193.2588398339105,
+            "fraction": 0.05
+          },
+          "anchor": "original_reference",
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 1903.0474251398032,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 4.733093458002259,
+      "training_process_cpu_seconds": 2.872591,
+      "projection": {
+        "train_sha256": "b3487727d4267724f8ae9cfd0e67b50219b82abe0f01a499d573f12b91541cf9",
+        "validation_sha256": "b2e47f77d9885a4d8ee03266ca6ce995790b1686bde850d7e1ecf8ca27faa619",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "f81b89cc8f0c53e8f84214711dee6d06fe58ca2615feef6b6be150c1af6d524f"
+      },
+      "upload_bytes": {
+        "state": 286477,
+        "candidate": 2692144
+      },
+      "context_bytes": 3789,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/source_envelope_v42_20261126/sdk-source-envelope-v42-B-anchor-final/3/candidate/checkpoint.npz",
+      "sha256": "b4547ad1a2dc0ed9fe9aa466220ae959402f28b5e293daf5976dcbea1a22b3d2",
+      "effective_parameters": 70402,
+      "checkpoint_bytes": 2355349
+    },
+    {
+      "round": 4,
+      "stage": "shift",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 170.21158756271606,
+        "mae": 120.49851636610634
+      },
+      "after": {
+        "rmse": 170.1867797439645,
+        "mae": 120.28865098020964
+      },
+      "clean_anchor": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          },
+          "current": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 170.21158756271606,
+          "mae": 120.49851636610634
+        },
+        "selected": {
+          "rmse": 170.1867797439645,
+          "mae": 120.28865098020964
+        },
+        "best_epoch": 1,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 4.1996184999952675,
+        "total_seconds": 7.35421929199947,
+        "preparation_seconds": 0.7310017089985195,
+        "budget_seconds": 600.0,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 20.70838113136702,
+              "mae": 14.204541031100788,
+              "bias": 0.29511041999368387
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 98.87412743734149,
+              "mae": 77.74492198638417,
+              "bias": -52.18210279177632
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 189.0942202793863,
+              "mae": 138.728077710399,
+              "bias": -57.1773218993194
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 20.70892995073187,
+              "mae": 14.205268391029454,
+              "bias": 0.29546444737132926
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 99.1094929508001,
+              "mae": 77.97449651098198,
+              "bias": -51.865403404339304
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 189.03460416572503,
+              "mae": 138.3952214473939,
+              "bias": -52.908926234480575
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 1,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 183.13372159329748,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 8.888437583002087,
+      "training_process_cpu_seconds": 4.863350000000002,
+      "projection": {
+        "train_sha256": "b3487727d4267724f8ae9cfd0e67b50219b82abe0f01a499d573f12b91541cf9",
+        "validation_sha256": "b2e47f77d9885a4d8ee03266ca6ce995790b1686bde850d7e1ecf8ca27faa619",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "f81b89cc8f0c53e8f84214711dee6d06fe58ca2615feef6b6be150c1af6d524f"
+      },
+      "upload_bytes": {
+        "state": 313209,
+        "candidate": 2692144
+      },
+      "context_bytes": 2184,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/source_envelope_v42_20261126/sdk-source-envelope-v42-B-anchor-final/4/candidate/checkpoint.npz",
+      "sha256": "a943ff5fe5896743e9b08af4adc91c061e1c148b0e9fd2dcbe78ccc03fd31877",
+      "effective_parameters": 70402,
+      "checkpoint_bytes": 2355349
+    },
+    {
+      "round": 5,
+      "stage": "other",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 441.4118621396781,
+        "mae": 342.7204594306804
+      },
+      "after": {
+        "rmse": 143.51001692824966,
+        "mae": 101.421855437629
+      },
+      "clean_anchor": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          },
+          "current": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 170.21158756271606,
+            "mae": 120.49851636610634
+          },
+          "current": {
+            "rmse": 170.1867797439645,
+            "mae": 120.28865098020964
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 441.4118621396781,
+          "mae": 342.7204594306804
+        },
+        "selected": {
+          "rmse": 143.51001692824966,
+          "mae": 101.421855437629
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 1.6118210829954478,
+        "total_seconds": 4.235256833002495,
+        "preparation_seconds": 0.44722229200124275,
+        "budget_seconds": 600.0,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 35.31504191358574,
+              "mae": 26.009525251973887,
+              "bias": 5.9128524874452255
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 47.29155368784591,
+              "mae": 40.714006372480796,
+              "bias": 8.889491726765044
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 506.10870494078864,
+              "mae": 439.8006244485595,
+              "bias": -431.49116194473436
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 35.31504191358464,
+              "mae": 26.009525251973617,
+              "bias": 5.91285248744496
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 54.63416283951862,
+              "mae": 43.56305749160676,
+              "bias": 11.738542845891015
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 162.2350355853902,
+              "mae": 121.09633869227962,
+              "bias": -35.60822698233908
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 2,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "risk_preservation_search": {
+          "candidates": 2143,
+          "feasible": 160,
+          "selected": {
+            "low": 240.0,
+            "high": 240.0,
+            "fraction": 0.0
+          },
+          "anchor": "original_reference",
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 1545.250784849924,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 5.458633165995707,
+      "training_process_cpu_seconds": 3.501186999999998,
+      "projection": {
+        "train_sha256": "7fd4b99ec2a2242df9168f1a1beecec33c365e0c17bf5e213ed413ec30c65c3a",
+        "validation_sha256": "658c35dae5cddb9e4e565fe9c062b80581b87c9151c072eb9b7678c46563ac5d",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "a57b901ef369e2201fcab95ffd876d9ec8e7eea75f38592d713c5afe2ba0b073"
+      },
+      "upload_bytes": {
+        "state": 490159,
+        "candidate": 3051158
+      },
+      "context_bytes": 2841,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/source_envelope_v42_20261126/sdk-source-envelope-v42-B-anchor-final/5/candidate/checkpoint.npz",
+      "sha256": "c5f54a34f81f9c4302eba813efbe80908288db8c383254025afa451dc4ac20d7",
+      "effective_parameters": 72918,
+      "checkpoint_bytes": 2714363
+    },
+    {
+      "round": 6,
+      "stage": "other",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 143.51001692824966,
+        "mae": 101.421855437629
+      },
+      "after": {
+        "rmse": 143.51001692824966,
+        "mae": 101.421855437629
+      },
+      "clean_anchor": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          },
+          "current": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 170.21158756271606,
+            "mae": 120.49851636610634
+          },
+          "current": {
+            "rmse": 170.1867797439645,
+            "mae": 120.28865098020964
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 143.51001692824966,
+          "mae": 101.421855437629
+        },
+        "selected": {
+          "rmse": 143.51001692824966,
+          "mae": 101.421855437629
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 2.4155141659939545,
+        "total_seconds": 5.012763250000717,
+        "preparation_seconds": 1.0216892500029644,
+        "budget_seconds": 600.0,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 35.31504191358464,
+              "mae": 26.009525251973617,
+              "bias": 5.91285248744496
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 54.63416283951862,
+              "mae": 43.56305749160676,
+              "bias": 11.738542845891015
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 162.2350355853902,
+              "mae": 121.09633869227962,
+              "bias": -35.60822698233908
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 35.31504191358464,
+              "mae": 26.009525251973617,
+              "bias": 5.91285248744496
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 54.63416283951862,
+              "mae": 43.56305749160676,
+              "bias": 11.738542845891015
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 162.2350355853902,
+              "mae": 121.09633869227962,
+              "bias": -35.60822698233908
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 234.85266563267888,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 5.611440791995847,
+      "training_process_cpu_seconds": 3.272325000000002,
+      "projection": {
+        "train_sha256": "7fd4b99ec2a2242df9168f1a1beecec33c365e0c17bf5e213ed413ec30c65c3a",
+        "validation_sha256": "658c35dae5cddb9e4e565fe9c062b80581b87c9151c072eb9b7678c46563ac5d",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "a57b901ef369e2201fcab95ffd876d9ec8e7eea75f38592d713c5afe2ba0b073"
+      },
+      "upload_bytes": {
+        "state": 513363,
+        "candidate": 0
+      },
+      "context_bytes": 2174,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/source_envelope_v42_20261126/sdk-source-envelope-v42-B-anchor-final/5/candidate/checkpoint.npz",
+      "sha256": "c5f54a34f81f9c4302eba813efbe80908288db8c383254025afa451dc4ac20d7",
+      "effective_parameters": 72918,
+      "checkpoint_bytes": 2714363
+    },
+    {
+      "round": 7,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "after": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "clean_anchor": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "rmse": 170.21158756271606,
+            "mae": 120.49851636610634
+          },
+          "current": {
+            "rmse": 170.1867797439645,
+            "mae": 120.28865098020964
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 143.51001692824966,
+            "mae": 101.421855437629
+          },
+          "current": {
+            "rmse": 143.51001692824966,
+            "mae": 101.421855437629
+          }
+        }
+      },
+      "training": null,
+      "training_wall_seconds": 0.578416542004561,
+      "training_process_cpu_seconds": 0.3957460000000026,
+      "projection": {
+        "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+        "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+      },
+      "upload_bytes": {
+        "state": 516337,
+        "candidate": 0
+      },
+      "context_bytes": 1420,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/source_envelope_v42_20261126/sdk-source-envelope-v42-B-anchor-final/5/candidate/checkpoint.npz",
+      "sha256": "c5f54a34f81f9c4302eba813efbe80908288db8c383254025afa451dc4ac20d7",
+      "effective_parameters": 72918,
+      "checkpoint_bytes": 2714363
+    },
+    {
+      "round": 8,
+      "stage": "shift",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 170.1867797439645,
+        "mae": 120.28865098020964
+      },
+      "after": {
+        "rmse": 170.1867797439645,
+        "mae": 120.28865098020964
+      },
+      "clean_anchor": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          },
+          "current": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 143.51001692824966,
+            "mae": 101.421855437629
+          },
+          "current": {
+            "rmse": 143.51001692824966,
+            "mae": 101.421855437629
+          }
+        }
+      },
+      "training": null,
+      "training_wall_seconds": 0.7203746250015683,
+      "training_process_cpu_seconds": 0.4983380000000004,
+      "projection": {
+        "train_sha256": "b3487727d4267724f8ae9cfd0e67b50219b82abe0f01a499d573f12b91541cf9",
+        "validation_sha256": "b2e47f77d9885a4d8ee03266ca6ce995790b1686bde850d7e1ecf8ca27faa619",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "f81b89cc8f0c53e8f84214711dee6d06fe58ca2615feef6b6be150c1af6d524f"
+      },
+      "upload_bytes": {
+        "state": 519312,
+        "candidate": 0
+      },
+      "context_bytes": 1425,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/source_envelope_v42_20261126/sdk-source-envelope-v42-B-anchor-final/5/candidate/checkpoint.npz",
+      "sha256": "c5f54a34f81f9c4302eba813efbe80908288db8c383254025afa451dc4ac20d7",
+      "effective_parameters": 72918,
+      "checkpoint_bytes": 2714363
+    },
+    {
+      "round": 9,
+      "stage": "other",
+      "family": "energy_continue",
+      "before": {
+        "rmse": 143.51001692824966,
+        "mae": 101.421855437629
+      },
+      "after": {
+        "rmse": 143.51001692824966,
+        "mae": 101.421855437629
+      },
+      "clean_anchor": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          },
+          "current": {
+            "rmse": 147.9571976366853,
+            "mae": 107.32482980038316
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 170.21158756271606,
+            "mae": 120.49851636610634
+          },
+          "current": {
+            "rmse": 170.1867797439645,
+            "mae": 120.28865098020964
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 143.51001692824966,
+          "mae": 101.421855437629
+        },
+        "selected": {
+          "rmse": 143.51001692824966,
+          "mae": 101.421855437629
+        },
+        "best_epoch": 0,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 3.6042188749997877,
+        "total_seconds": 5.7353546250014915,
+        "preparation_seconds": 0.6704115829998045,
+        "budget_seconds": 600.0,
+        "group_source": "meta.bearing",
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 35.31504191358464,
+              "mae": 26.009525251973617,
+              "bias": 5.91285248744496
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 54.63416283951862,
+              "mae": 43.56305749160676,
+              "bias": 11.738542845891015
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 162.2350355853902,
+              "mae": 121.09633869227962,
+              "bias": -35.60822698233908
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 35.31504191358464,
+              "mae": 26.009525251973617,
+              "bias": 5.91285248744496
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 54.63416283951862,
+              "mae": 43.56305749160676,
+              "bias": 11.738542845891015
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 162.2350355853902,
+              "mae": 121.09633869227962,
+              "bias": -35.60822698233908
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 234.85266563267888,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 6.284949792003317,
+      "training_process_cpu_seconds": 4.187273999999999,
+      "projection": {
+        "train_sha256": "7fd4b99ec2a2242df9168f1a1beecec33c365e0c17bf5e213ed413ec30c65c3a",
+        "validation_sha256": "658c35dae5cddb9e4e565fe9c062b80581b87c9151c072eb9b7678c46563ac5d",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "a57b901ef369e2201fcab95ffd876d9ec8e7eea75f38592d713c5afe2ba0b073"
+      },
+      "upload_bytes": {
+        "state": 545144,
+        "candidate": 0
+      },
+      "context_bytes": 1915,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/source_envelope_v42_20261126/sdk-source-envelope-v42-B-anchor-final/5/candidate/checkpoint.npz",
+      "sha256": "c5f54a34f81f9c4302eba813efbe80908288db8c383254025afa451dc4ac20d7",
+      "effective_parameters": 72918,
+      "checkpoint_bytes": 2714363
+    },
+    {
+      "round": 10,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "after": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "clean_anchor": {
+        "rmse": 147.9571976366853,
+        "mae": 107.32482980038316
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "rmse": 170.21158756271606,
+            "mae": 120.49851636610634
+          },
+          "current": {
+            "rmse": 170.1867797439645,
+            "mae": 120.28865098020964
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 143.51001692824966,
+            "mae": 101.421855437629
+          },
+          "current": {
+            "rmse": 143.51001692824966,
+            "mae": 101.421855437629
+          }
+        }
+      },
+      "training": null,
+      "training_wall_seconds": 0.5106610840011854,
+      "training_process_cpu_seconds": 0.39407099999999673,
+      "projection": {
+        "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+        "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": true,
+        "training_partition_sha256": "c66145b90d5f03ce10b6175976dd9123f0cc38ca847f95688a7c577824a8ee05"
+      },
+      "upload_bytes": {
+        "state": 548124,
+        "candidate": 0
+      },
+      "context_bytes": 1416,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/source_envelope_v42_20261126/sdk-source-envelope-v42-B-anchor-final/5/candidate/checkpoint.npz",
+      "sha256": "c5f54a34f81f9c4302eba813efbe80908288db8c383254025afa451dc4ac20d7",
+      "effective_parameters": 72918,
+      "checkpoint_bytes": 2714363
+    }
+  ],
+  "seconds": 52.39011241700064
+}
