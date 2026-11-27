@@ -1,0 +1,301 @@
+{
+  "version": "c-speed-v49",
+  "status": "local_aggregate_quality_speed_and_resource_gates_passed",
+  "scope": "Public-data offline actual SDK replay with deterministic planner surrogate; native macOS and Linux/amd64. No new platform or paid model calls.",
+  "cold_start_tolerance": "User accepted a few milliseconds of cold-start overhead on 2026-11-27.",
+  "native_training": {
+    "candidate": {
+      "first_wall_seconds": 25.079431875026785,
+      "first_cpu_seconds": 25.179119,
+      "total_wall_seconds": 68.35895379300928,
+      "total_cpu_seconds": 70.175307,
+      "peak_rss_bytes": 1973043200,
+      "candidate_bytes": 5274310,
+      "state_bytes": 1382854,
+      "calls": 10,
+      "context_bytes": 17636,
+      "max_parameters": 34822,
+      "max_checkpoint_bytes": 1830192
+    },
+    "v38": {
+      "first_wall_seconds": 26.46818070797599,
+      "first_cpu_seconds": 25.978794,
+      "total_wall_seconds": 105.68763783198665,
+      "total_cpu_seconds": 103.81380899999999,
+      "peak_rss_bytes": 1436729344,
+      "candidate_bytes": 5534859,
+      "state_bytes": 2731114,
+      "calls": 10,
+      "context_bytes": 20482,
+      "max_parameters": 81040,
+      "max_checkpoint_bytes": 3241592
+    },
+    "v47": {
+      "first_wall_seconds": 61.459614167019026,
+      "first_cpu_seconds": 60.877442,
+      "total_wall_seconds": 151.34995829200489,
+      "total_cpu_seconds": 149.17151300000006,
+      "peak_rss_bytes": 1995145216,
+      "candidate_bytes": 9301930,
+      "state_bytes": 1541586,
+      "calls": 10,
+      "context_bytes": 18635,
+      "max_parameters": 54342,
+      "max_checkpoint_bytes": 3594791
+    },
+    "speed": {
+      "first_wall_seconds": true,
+      "first_cpu_seconds": true,
+      "total_wall_seconds": true,
+      "total_cpu_seconds": true
+    },
+    "resources": {
+      "peak_rss_bytes": true,
+      "candidate_bytes": true,
+      "state_bytes": true,
+      "calls": true,
+      "context_bytes": true,
+      "max_parameters": true,
+      "max_checkpoint_bytes": true
+    }
+  },
+  "quality": {
+    "native_all_10_round_metrics_vs_v47": true,
+    "linux_all_10_round_metrics_vs_v47": true,
+    "historical_739": {
+      "aggregate": {
+        "baseline": {
+          "rmse": {
+            "mean": 87.17491553971666,
+            "worst": 599.3055896611995
+          },
+          "mae": {
+            "mean": 68.35287251573621,
+            "worst": 588.9127420155237
+          },
+          "nasa_score": {
+            "mean": 2.1535306960086906e+44,
+            "worst": 8.050693331508288e+46
+          }
+        },
+        "v47": {
+          "rmse": {
+            "mean": 71.91400798821623,
+            "worst": 166.03556194291406
+          },
+          "mae": {
+            "mean": 55.640771632987914,
+            "worst": 150.5574049918425
+          },
+          "nasa_score": {
+            "mean": 45076828768855.625,
+            "worst": 1012338671910803.8
+          }
+        },
+        "v49": {
+          "rmse": {
+            "mean": 71.90456821885545,
+            "worst": 166.03556194291406
+          },
+          "mae": {
+            "mean": 55.61865780015061,
+            "worst": 150.5574049918425
+          },
+          "nasa_score": {
+            "mean": 44816389677494.46,
+            "worst": 1012338671910803.8
+          }
+        }
+      },
+      "original_baseline_rmse_failures": []
+    },
+    "fresh_144": {
+      "aggregate": {
+        "baseline": {
+          "rmse": {
+            "mean": 125.05426541465262,
+            "worst": 478.43069947274927
+          },
+          "mae": {
+            "mean": 102.6157540846657,
+            "worst": 467.74477942620047
+          },
+          "nasa_score": {
+            "mean": 7.7674230455752e+48,
+            "worst": 5.523860689184197e+50
+          }
+        },
+        "v47": {
+          "rmse": {
+            "mean": 82.6064425020133,
+            "worst": 143.2946860784377
+          },
+          "mae": {
+            "mean": 65.42572318317204,
+            "worst": 122.02827786220631
+          },
+          "nasa_score": {
+            "mean": 83201810493368.58,
+            "worst": 564164858444456.6
+          }
+        },
+        "v49": {
+          "rmse": {
+            "mean": 82.58727591085594,
+            "worst": 143.2946860784377
+          },
+          "mae": {
+            "mean": 65.35732857958097,
+            "worst": 122.02827786220631
+          },
+          "nasa_score": {
+            "mean": 83200951792183.5,
+            "worst": 564164858444456.6
+          }
+        }
+      },
+      "aggregate_noregression": {
+        "rmse": {
+          "mean": true,
+          "worst": true
+        },
+        "mae": {
+          "mean": true,
+          "worst": true
+        },
+        "nasa_score": {
+          "mean": true,
+          "worst": true
+        }
+      },
+      "original_baseline_rmse_failures": [
+        106,
+        107,
+        130,
+        131
+      ],
+      "same_failures_already_in_v47": [
+        106,
+        107,
+        130,
+        131
+      ],
+      "linux_aggregate_noregression": {
+        "rmse": {
+          "mean": true,
+          "worst": true
+        },
+        "mae": {
+          "mean": true,
+          "worst": true
+        },
+        "nasa_score": {
+          "mean": true,
+          "worst": true
+        }
+      }
+    }
+  },
+  "prediction_speed": {
+    "recovery-qwen-v38": {
+      "1": {
+        "cold_first_seconds": 0.08223060450109188,
+        "warm_mean_ms": 0.09527489801541833,
+        "warm_median_ms": 0.08741699275560677,
+        "warm_p95_ms": 0.14342009744723325,
+        "warm_total_seconds": 0.09756149556778837
+      },
+      "10": {
+        "cold_first_seconds": 0.1338264999940293,
+        "warm_mean_ms": 0.14721147064733486,
+        "warm_median_ms": 0.13685425801668316,
+        "warm_p95_ms": 0.20945626092725422,
+        "warm_total_seconds": 0.1507445459428709
+      }
+    },
+    "c-speed-v49": {
+      "1": {
+        "cold_first_seconds": 0.08953091700095683,
+        "warm_mean_ms": 0.07668852759934452,
+        "warm_median_ms": 0.06861424481030554,
+        "warm_p95_ms": 0.10470624911249604,
+        "warm_total_seconds": 0.0785290522617288
+      },
+      "10": {
+        "cold_first_seconds": 0.10363622949807905,
+        "warm_mean_ms": 0.12326041579058256,
+        "warm_median_ms": 0.11128125333925709,
+        "warm_p95_ms": 0.16308309495798307,
+        "warm_total_seconds": 0.12621866576955654
+      }
+    }
+  },
+  "cold_repeats": {
+    "recovery-qwen-v38": {
+      "1": {
+        "mean": 0.08385540599920205,
+        "median": 0.08362874950398691
+      },
+      "10": {
+        "mean": 0.12446379674656782,
+        "median": 0.12326841648609843
+      }
+    },
+    "c-speed-v49": {
+      "1": {
+        "mean": 0.08876983325899346,
+        "median": 0.08543377050955314
+      },
+      "10": {
+        "mean": 0.09724702623861958,
+        "median": 0.09702900049160235
+      }
+    }
+  },
+  "tests": {
+    "native": 239,
+    "linux": 239
+  },
+  "image": {
+    "tag": "ptr-harness:c-speed-v49-sdk104",
+    "id": "sha256:c6043150edb7a737f3b8998169135a502c6cff997c456c22a87623c181d8ed58",
+    "source_files_verified": 93,
+    "isolated_prediction_passed": true,
+    "max_conservative_parameters": 58742
+  },
+  "ab": {
+    "model_sources_identical": true,
+    "output_parity_passed": true
+  },
+  "source_audit": {
+    "changed": [
+      "contest_submission.py",
+      "source_robust_native.py",
+      "source_baseline_recovery.py",
+      "harness_c_v6/worker.py",
+      "harness_c_v6/model.py"
+    ],
+    "unchanged_count": 80
+  },
+  "limitations": [
+    "Aggregate and worst-case metrics pass; individual perturbation cases can regress versus v47.",
+    "Four new sparse-offset cases miss the original baseline; v47 misses the same four.",
+    "Local public-data evidence does not establish hidden-platform performance."
+  ],
+  "platform_submitted": false,
+  "paid_model_calls": 0,
+  "release": {
+    "image": "ptr-harness:c-speed-v49-sdk104",
+    "validated_image_id": "sha256:c6043150edb7a737f3b8998169135a502c6cff997c456c22a87623c181d8ed58",
+    "release_image_id": "sha256:3136fa970fed0cfc4af4028276a5ae422adc14ac141c69c63405b48933aff055",
+    "only_documentation_changed": [
+      "README.md",
+      "RESEARCH_STATUS.json"
+    ],
+    "executable_sources_and_compiled_library_identical": true,
+    "archive": "artifacts/ptr-harness-c-speed-v49-sdk104.tar",
+    "bytes": 130095616,
+    "sha256": "206d42b450977b74a77e27ca45a1c7e4ba30156d18db7bb70ed81f4bae7ef003",
+    "platform_submitted": false
+  }
+}
