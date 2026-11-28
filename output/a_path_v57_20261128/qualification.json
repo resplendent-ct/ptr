@@ -1,0 +1,130 @@
+{
+  "status": "LOCAL_FULL_PATH_VERIFIED_PLATFORM_UNVERIFIED",
+  "scope": "Full ten-round local SDK replay from official initial model. Public source partitions and simulated recorded route proposals; not private platform stream or real Qwen evidence.",
+  "initial_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+  "runtime_frozen": true,
+  "results": {
+    "development": {
+      "comparison": {
+        "current_macro_f1": {
+          "baseline_mean": 0.7035332384999176,
+          "candidate_mean": 0.8270994727659626,
+          "baseline_worst": 0.5529998490490825,
+          "candidate_worst": 0.647331900241802,
+          "regressed": 0
+        },
+        "historical_macro_f1": {
+          "baseline_mean": 0.7434357341962698,
+          "candidate_mean": 0.9100614557874587,
+          "baseline_worst": 0.5842269375678987,
+          "candidate_worst": 0.8042749267005561,
+          "regressed": 0
+        },
+        "current_accuracy": {
+          "baseline_mean": 0.7999460090419959,
+          "candidate_mean": 0.8952876660800653,
+          "baseline_worst": 0.658273381294964,
+          "candidate_worst": 0.6863468634686347,
+          "regressed": 0
+        },
+        "historical_accuracy": {
+          "baseline_mean": 0.839713601478761,
+          "candidate_mean": 0.9726207886992789,
+          "baseline_worst": 0.6546762589928058,
+          "candidate_worst": 0.912124060150376,
+          "regressed": 0
+        }
+      },
+      "passed": true,
+      "final_method_audit": {
+        "source_bank": true,
+        "frozen_reference": true,
+        "distribution": true,
+        "residual_present": true,
+        "residual_steps": 9,
+        "effective_parameters": 98855,
+        "residual_coef_sha256": "d04b24bfd2ac6999be60abc1a06594bfeb7bee7f7b5ab1f4e0e1d654b7bf8064",
+        "residual_coef_norm": 1.8930621300867099,
+        "allowed_cells": 4,
+        "public_validation_rows": 2225,
+        "public_probability_max_delta": 0.3706998550595604,
+        "public_decisions_changed": 21
+      },
+      "residual_rounds": [
+        9,
+        10
+      ],
+      "maximum_effective_parameters": 98855,
+      "baseline_elapsed_seconds": 88.25037566700485,
+      "candidate_elapsed_seconds": 128.8859010419983
+    },
+    "confirmation_linux": {
+      "comparison": {
+        "current_macro_f1": {
+          "baseline_mean": 0.6735040299779453,
+          "candidate_mean": 0.8062093092548084,
+          "baseline_worst": 0.463696035147648,
+          "candidate_worst": 0.5798935648040507,
+          "regressed": 0
+        },
+        "historical_macro_f1": {
+          "baseline_mean": 0.7234663405261018,
+          "candidate_mean": 0.8948022005285667,
+          "baseline_worst": 0.46878536357259765,
+          "candidate_worst": 0.8015873015873015,
+          "regressed": 1
+        },
+        "current_accuracy": {
+          "baseline_mean": 0.7754602607432743,
+          "candidate_mean": 0.8826512987164236,
+          "baseline_worst": 0.5950704225352113,
+          "candidate_worst": 0.7127659574468085,
+          "regressed": 0
+        },
+        "historical_accuracy": {
+          "baseline_mean": 0.8354646022782684,
+          "candidate_mean": 0.9687828529466882,
+          "baseline_worst": 0.6584507042253521,
+          "candidate_worst": 0.9050279329608939,
+          "regressed": 1
+        }
+      },
+      "passed": true,
+      "final_method_audit": {
+        "source_bank": true,
+        "frozen_reference": true,
+        "distribution": true,
+        "residual_present": true,
+        "residual_steps": 26,
+        "effective_parameters": 98201,
+        "residual_coef_sha256": "6cbf70733965a2deab21cdc677d797c3584d2080b1ce7aea09682b44472b19a4",
+        "residual_coef_norm": 2.1671656264664008,
+        "allowed_cells": 4,
+        "public_validation_rows": 2278,
+        "public_probability_max_delta": 0.46001061855422853,
+        "public_decisions_changed": 30
+      },
+      "residual_rounds": [
+        9,
+        10
+      ],
+      "maximum_effective_parameters": 98201,
+      "baseline_elapsed_seconds": 159.25819148900337,
+      "candidate_elapsed_seconds": 274.57234741700813
+    }
+  },
+  "platform_metrics": null,
+  "platform_improvement_confirmed": false,
+  "formal_runs_started": 0,
+  "limitation": "Total path gain includes newly reached guard/distribution training as well as the residual branch; it is not an isolated residual causal effect.",
+  "verification": {
+    "native_tests": 269,
+    "linux_tests": 269,
+    "image_interface_passed": true,
+    "BC_prediction_parity_passed": true,
+    "image_id": "sha256:96dc82422c2060592d889c65c3cf80400754351eb96268c2351c03ce792223fa",
+    "source_files_verified": 99,
+    "max_effective_parameters": 98855,
+    "max_checkpoint_bytes": 9676652
+  }
+}

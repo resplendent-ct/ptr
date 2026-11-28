@@ -1,0 +1,686 @@
+{
+  "scope": "Local ten-round actual SDK training; recorded or deterministic planner surrogate, public chronological data. NOT platform performance.",
+  "complete": true,
+  "initial_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+  "rounds": [
+    {
+      "round": 1,
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "family": "capacity64",
+      "proposed_family": "capacity64",
+      "experiments": [
+        {
+          "family": "capacity64",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 26
+        },
+        {
+          "family": "shape_pair",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 23
+        },
+        {
+          "family": "margin_features",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 14
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "method_execution": {
+        "before": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 4326
+        },
+        "selected": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 17209
+        },
+        "residual_attempts": 0,
+        "residual_accepted": 0
+      },
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/candidate-linux-797651-recorded/1/candidate/checkpoint.npz",
+      "sha256": "eb621e223be146a6ccd5b135108f7eae6027d347ff916893b867f93d900a7573",
+      "seconds": 5.972335878002923,
+      "current_holdout": null,
+      "historical_holdouts": {}
+    },
+    {
+      "round": 2,
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "family": "fusion_lr1e-05",
+      "proposed_family": "fusion_lr1e-05",
+      "experiments": [
+        {
+          "family": "fusion_lr1e-05",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 16
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "method_execution": {
+        "before": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 17209
+        },
+        "selected": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 17209
+        },
+        "residual_attempts": 0,
+        "residual_accepted": 0
+      },
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/candidate-linux-797651-recorded/1/candidate/checkpoint.npz",
+      "sha256": "eb621e223be146a6ccd5b135108f7eae6027d347ff916893b867f93d900a7573",
+      "seconds": 4.499953085993184,
+      "current_holdout": null,
+      "historical_holdouts": {}
+    },
+    {
+      "round": 3,
+      "train_rows": 957,
+      "validation_rows": 1371,
+      "family": "fusion_lr2e-05",
+      "proposed_family": "fusion_lr2e-05",
+      "experiments": [
+        {
+          "family": "fusion_lr2e-05",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 16
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9310841893250436,
+        "accuracy": 0.9773887673231219
+      },
+      "method_execution": {
+        "before": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 17209
+        },
+        "selected": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 17209
+        },
+        "residual_attempts": 0,
+        "residual_accepted": 0
+      },
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/candidate-linux-797651-recorded/1/candidate/checkpoint.npz",
+      "sha256": "eb621e223be146a6ccd5b135108f7eae6027d347ff916893b867f93d900a7573",
+      "seconds": 6.770220128004439,
+      "current_holdout": {
+        "macro_f1": 0.7924157381608231,
+        "accuracy": 0.955649419218585
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.7924157381608231,
+          "accuracy": 0.955649419218585
+        }
+      }
+    },
+    {
+      "round": 4,
+      "train_rows": 1016,
+      "validation_rows": 1379,
+      "family": "margin_C50_damped",
+      "proposed_family": "margin_C50_damped",
+      "experiments": [
+        {
+          "family": "margin_C50_damped",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 12
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9297978376345215,
+        "accuracy": 0.9760696156635243
+      },
+      "method_execution": {
+        "before": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 17209
+        },
+        "selected": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 17209
+        },
+        "residual_attempts": 0,
+        "residual_accepted": 0
+      },
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/candidate-linux-797651-recorded/1/candidate/checkpoint.npz",
+      "sha256": "eb621e223be146a6ccd5b135108f7eae6027d347ff916893b867f93d900a7573",
+      "seconds": 5.946492793998914,
+      "current_holdout": {
+        "macro_f1": 0.5798935648040507,
+        "accuracy": 0.7127659574468085
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.7924157381608231,
+          "accuracy": 0.955649419218585
+        },
+        "4": {
+          "macro_f1": 0.5798935648040507,
+          "accuracy": 0.7127659574468085
+        }
+      }
+    },
+    {
+      "round": 5,
+      "train_rows": 1072,
+      "validation_rows": 1393,
+      "family": "fusion_lr2e-06",
+      "proposed_family": "fusion_lr2e-06",
+      "experiments": [
+        {
+          "family": "fusion_lr2e-06",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 16
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9281119407913545,
+        "accuracy": 0.9748743718592965
+      },
+      "method_execution": {
+        "before": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 17209
+        },
+        "selected": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 17209
+        },
+        "residual_attempts": 0,
+        "residual_accepted": 0
+      },
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/candidate-linux-797651-recorded/1/candidate/checkpoint.npz",
+      "sha256": "eb621e223be146a6ccd5b135108f7eae6027d347ff916893b867f93d900a7573",
+      "seconds": 7.440808129002107,
+      "current_holdout": {
+        "macro_f1": 0.7741459804051609,
+        "accuracy": 0.9212598425196851
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.7924157381608231,
+          "accuracy": 0.955649419218585
+        },
+        "4": {
+          "macro_f1": 0.5798935648040507,
+          "accuracy": 0.7127659574468085
+        },
+        "5": {
+          "macro_f1": 0.7741459804051609,
+          "accuracy": 0.9212598425196851
+        }
+      }
+    },
+    {
+      "round": 6,
+      "train_rows": 1798,
+      "validation_rows": 1581,
+      "family": "margin_C100_damped",
+      "proposed_family": "margin_C100_damped",
+      "experiments": [
+        {
+          "family": "margin_C100_damped",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 4
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9625924837382865,
+        "accuracy": 0.9772296015180265
+      },
+      "method_execution": {
+        "before": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 17209
+        },
+        "selected": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 18745
+        },
+        "residual_attempts": 0,
+        "residual_accepted": 0
+      },
+      "residual_steps": 0,
+      "effective_parameters": 18745,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/candidate-linux-797651-recorded/6/candidate/checkpoint.npz",
+      "sha256": "c6a3d916073e944a9d2727dfa2fb81db63e36424e5dccfdf20078aa8f82858cb",
+      "seconds": 8.31213625401142,
+      "current_holdout": {
+        "macro_f1": 0.9223835147389366,
+        "accuracy": 0.9704184704184704
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8219661124610739,
+          "accuracy": 0.986272439281943
+        },
+        "4": {
+          "macro_f1": 0.729079721776351,
+          "accuracy": 0.9042553191489362
+        },
+        "5": {
+          "macro_f1": 0.6916188133490686,
+          "accuracy": 0.8976377952755905
+        },
+        "6": {
+          "macro_f1": 0.9223835147389366,
+          "accuracy": 0.9704184704184704
+        }
+      }
+    },
+    {
+      "round": 7,
+      "train_rows": 2941,
+      "validation_rows": 1913,
+      "family": "conditional_drift_isolated_early",
+      "proposed_family": "conditional_drift_isolated_early",
+      "experiments": [
+        {
+          "family": "conditional_drift_isolated_early",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 6
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9018422153033812,
+        "accuracy": 0.9351803450078411
+      },
+      "method_execution": {
+        "before": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 18745
+        },
+        "selected": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 18745
+        },
+        "residual_attempts": 0,
+        "residual_accepted": 0
+      },
+      "residual_steps": 0,
+      "effective_parameters": 18745,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/candidate-linux-797651-recorded/6/candidate/checkpoint.npz",
+      "sha256": "c6a3d916073e944a9d2727dfa2fb81db63e36424e5dccfdf20078aa8f82858cb",
+      "seconds": 16.4638470489881,
+      "current_holdout": {
+        "macro_f1": 0.6658677491448836,
+        "accuracy": 0.7137511693171188
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8219661124610739,
+          "accuracy": 0.986272439281943
+        },
+        "4": {
+          "macro_f1": 0.729079721776351,
+          "accuracy": 0.9042553191489362
+        },
+        "5": {
+          "macro_f1": 0.6916188133490686,
+          "accuracy": 0.8976377952755905
+        },
+        "6": {
+          "macro_f1": 0.9223835147389366,
+          "accuracy": 0.9704184704184704
+        },
+        "7": {
+          "macro_f1": 0.6658677491448836,
+          "accuracy": 0.7137511693171188
+        }
+      }
+    },
+    {
+      "round": 8,
+      "train_rows": 3033,
+      "validation_rows": 1936,
+      "family": "source_pairs_joint_early",
+      "proposed_family": "source_pairs_joint_early",
+      "experiments": [
+        {
+          "family": "source_pairs_joint_early",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 14
+        },
+        {
+          "family": "margin_source_recovery",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 8
+        },
+        {
+          "family": "source_residual_recovery",
+          "accepted": false,
+          "source_residual": true,
+          "epochs": 8
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9805736475402478,
+        "accuracy": 0.9829545454545454
+      },
+      "method_execution": {
+        "before": {
+          "source_bank": false,
+          "frozen_reference": false,
+          "distribution": false,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 18745
+        },
+        "selected": {
+          "source_bank": true,
+          "frozen_reference": true,
+          "distribution": true,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 94394
+        },
+        "residual_attempts": 1,
+        "residual_accepted": 0
+      },
+      "residual_steps": 0,
+      "effective_parameters": 94394,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/candidate-linux-797651-recorded/8/candidate/checkpoint.npz",
+      "sha256": "5e1f843f1e9809f46c2a545c7e4e62d132a5476f3ec5cbbdd6dd7679e38cbb82",
+      "seconds": 87.3034439139883,
+      "current_holdout": {
+        "macro_f1": 0.8170889154584806,
+        "accuracy": 0.8938547486033519
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8234305978198355,
+          "accuracy": 0.989440337909187
+        },
+        "4": {
+          "macro_f1": 0.7886243386243387,
+          "accuracy": 0.9574468085106383
+        },
+        "5": {
+          "macro_f1": 0.8333333333333334,
+          "accuracy": 1.0
+        },
+        "6": {
+          "macro_f1": 0.9797631429650071,
+          "accuracy": 0.9942279942279942
+        },
+        "7": {
+          "macro_f1": 0.9991669328589197,
+          "accuracy": 0.9990645463049579
+        },
+        "8": {
+          "macro_f1": 0.8170889154584806,
+          "accuracy": 0.8938547486033519
+        }
+      }
+    },
+    {
+      "round": 9,
+      "train_rows": 3178,
+      "validation_rows": 1977,
+      "family": "source_residual_recovery",
+      "proposed_family": "source_residual_recovery",
+      "experiments": [
+        {
+          "family": "source_residual_recovery",
+          "accepted": true,
+          "source_residual": true,
+          "epochs": 8
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9796849213103412,
+        "accuracy": 0.9822964087000505
+      },
+      "method_execution": {
+        "before": {
+          "source_bank": true,
+          "frozen_reference": true,
+          "distribution": true,
+          "residual_present": false,
+          "residual_steps": 0,
+          "effective_parameters": 94394
+        },
+        "selected": {
+          "source_bank": true,
+          "frozen_reference": true,
+          "distribution": true,
+          "residual_present": true,
+          "residual_steps": 8,
+          "effective_parameters": 98201,
+          "residual_coef_sha256": "d57c0ffb04ec3d7a9907bbbf2973c00fabc7b6a06c09a57bfcfb0e9766919f90",
+          "residual_coef_norm": 1.557938047221524,
+          "allowed_cells": 0,
+          "public_validation_rows": 1977,
+          "public_probability_max_delta": 0.0,
+          "public_decisions_changed": 0
+        },
+        "residual_attempts": 1,
+        "residual_accepted": 1
+      },
+      "residual_steps": 8,
+      "effective_parameters": 98201,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/candidate-linux-797651-recorded/9/candidate/checkpoint.npz",
+      "sha256": "8d02669cc81e22555b5ed8718e6f57ae2fdad162d294521551520c9c755aef3d",
+      "seconds": 37.4156535170041,
+      "current_holdout": {
+        "macro_f1": 0.9515249497729474,
+        "accuracy": 0.9471830985915493
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8236495936059791,
+          "accuracy": 0.989440337909187
+        },
+        "4": {
+          "macro_f1": 0.7886243386243387,
+          "accuracy": 0.9574468085106383
+        },
+        "5": {
+          "macro_f1": 0.8269851876600957,
+          "accuracy": 0.9921259842519685
+        },
+        "6": {
+          "macro_f1": 0.9782063494306658,
+          "accuracy": 0.9942279942279942
+        },
+        "7": {
+          "macro_f1": 0.998574401519333,
+          "accuracy": 0.9985968194574368
+        },
+        "8": {
+          "macro_f1": 0.8308081531918741,
+          "accuracy": 0.9106145251396648
+        },
+        "9": {
+          "macro_f1": 0.9515249497729474,
+          "accuracy": 0.9471830985915493
+        }
+      }
+    },
+    {
+      "round": 10,
+      "train_rows": 4353,
+      "validation_rows": 2278,
+      "family": "anchored_recovery",
+      "proposed_family": "anchored_recovery",
+      "experiments": [
+        {
+          "family": "anchored_recovery",
+          "accepted": true,
+          "source_residual": true,
+          "epochs": 18
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9688801352442091,
+        "accuracy": 0.974539069359087
+      },
+      "method_execution": {
+        "before": {
+          "source_bank": true,
+          "frozen_reference": true,
+          "distribution": true,
+          "residual_present": true,
+          "residual_steps": 8,
+          "effective_parameters": 98201,
+          "residual_coef_sha256": "d57c0ffb04ec3d7a9907bbbf2973c00fabc7b6a06c09a57bfcfb0e9766919f90",
+          "residual_coef_norm": 1.557938047221524,
+          "allowed_cells": 0,
+          "public_validation_rows": 2278,
+          "public_probability_max_delta": 0.0,
+          "public_decisions_changed": 0
+        },
+        "selected": {
+          "source_bank": true,
+          "frozen_reference": true,
+          "distribution": true,
+          "residual_present": true,
+          "residual_steps": 26,
+          "effective_parameters": 98201,
+          "residual_coef_sha256": "6cbf70733965a2deab21cdc677d797c3584d2080b1ce7aea09682b44472b19a4",
+          "residual_coef_norm": 2.1671656264664008,
+          "allowed_cells": 4,
+          "public_validation_rows": 2278,
+          "public_probability_max_delta": 0.46001061855422853,
+          "public_decisions_changed": 30
+        },
+        "residual_attempts": 1,
+        "residual_accepted": 1
+      },
+      "residual_steps": 26,
+      "effective_parameters": 98201,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/candidate-linux-797651-recorded/10/candidate/checkpoint.npz",
+      "sha256": "6fdef9987be67c8aaa68660b3713b1e3f4ff1edfdb0732ebff7ce101ba5a4152",
+      "seconds": 82.52557545399759,
+      "current_holdout": {
+        "macro_f1": 0.9463540615531841,
+        "accuracy": 0.9463276836158192
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8214912313472023,
+          "accuracy": 0.9873284054910243
+        },
+        "4": {
+          "macro_f1": 0.8015873015873015,
+          "accuracy": 0.9787234042553191
+        },
+        "5": {
+          "macro_f1": 0.8269851876600957,
+          "accuracy": 0.9921259842519685
+        },
+        "6": {
+          "macro_f1": 0.9861444297240314,
+          "accuracy": 0.9949494949494949
+        },
+        "7": {
+          "macro_f1": 0.998574401519333,
+          "accuracy": 0.9985968194574368
+        },
+        "8": {
+          "macro_f1": 0.825756041064439,
+          "accuracy": 0.9050279329608939
+        },
+        "9": {
+          "macro_f1": 0.9515249497729474,
+          "accuracy": 0.9471830985915493
+        },
+        "10": {
+          "macro_f1": 0.9463540615531841,
+          "accuracy": 0.9463276836158192
+        }
+      }
+    }
+  ],
+  "seconds": 274.57234741700813
+}

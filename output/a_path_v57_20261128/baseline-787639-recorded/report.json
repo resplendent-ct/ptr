@@ -1,0 +1,466 @@
+{
+  "scope": "Local ten-round actual SDK training; recorded or deterministic planner surrogate, public chronological data. NOT platform performance.",
+  "complete": true,
+  "initial_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+  "rounds": [
+    {
+      "round": 1,
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "family": "capacity64",
+      "proposed_family": "capacity64",
+      "experiments": [
+        {
+          "family": "capacity64",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 26
+        },
+        {
+          "family": "shape_pair",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 23
+        },
+        {
+          "family": "margin_features",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 14
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/Users/a1234/Documents/ChatGPT/ptr/output/a_path_v57_20261128/baseline-787639-recorded/1/candidate/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "seconds": 2.702113666018704,
+      "current_holdout": null,
+      "historical_holdouts": {}
+    },
+    {
+      "round": 2,
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "family": "fusion_lr1e-05",
+      "proposed_family": "fusion_lr1e-05",
+      "experiments": [
+        {
+          "family": "fusion_lr1e-05",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 16
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/Users/a1234/Documents/ChatGPT/ptr/output/a_path_v57_20261128/baseline-787639-recorded/1/candidate/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "seconds": 1.8093376249889843,
+      "current_holdout": null,
+      "historical_holdouts": {}
+    },
+    {
+      "round": 3,
+      "train_rows": 971,
+      "validation_rows": 1368,
+      "family": "fusion_lr2e-05",
+      "proposed_family": "fusion_lr2e-05",
+      "experiments": [
+        {
+          "family": "fusion_lr2e-05",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 16
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9253380477157601,
+        "accuracy": 0.9736842105263158
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/Users/a1234/Documents/ChatGPT/ptr/output/a_path_v57_20261128/baseline-787639-recorded/1/candidate/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "seconds": 2.985465125006158,
+      "current_holdout": {
+        "macro_f1": 0.7977133171301546,
+        "accuracy": 0.9604700854700855
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.7977133171301546,
+          "accuracy": 0.9604700854700855
+        }
+      }
+    },
+    {
+      "round": 4,
+      "train_rows": 1030,
+      "validation_rows": 1380,
+      "family": "margin_C50_damped",
+      "proposed_family": "margin_C50_damped",
+      "experiments": [
+        {
+          "family": "margin_C50_damped",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 12
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9258066180774663,
+        "accuracy": 0.9739130434782609
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/Users/a1234/Documents/ChatGPT/ptr/output/a_path_v57_20261128/baseline-787639-recorded/1/candidate/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "seconds": 2.7463067919889,
+      "current_holdout": {
+        "macro_f1": 0.6784423179160021,
+        "accuracy": 0.7888888888888889
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.7977133171301546,
+          "accuracy": 0.9604700854700855
+        },
+        "4": {
+          "macro_f1": 0.6784423179160021,
+          "accuracy": 0.7888888888888889
+        }
+      }
+    },
+    {
+      "round": 5,
+      "train_rows": 1099,
+      "validation_rows": 1393,
+      "family": "fusion_lr2e-06",
+      "proposed_family": "fusion_lr2e-06",
+      "experiments": [
+        {
+          "family": "fusion_lr2e-06",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 16
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9240713372713509,
+        "accuracy": 0.9727207465900933
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/Users/a1234/Documents/ChatGPT/ptr/output/a_path_v57_20261128/baseline-787639-recorded/1/candidate/checkpoint.npz",
+      "sha256": "cb0cd8bebad00e90ae7be7d4eed29451231a8e4d8d0cf57cbc2ec8bc0539234c",
+      "seconds": 3.4712368329928722,
+      "current_holdout": {
+        "macro_f1": 0.7858727847286199,
+        "accuracy": 0.9478260869565217
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.7977133171301546,
+          "accuracy": 0.9604700854700855
+        },
+        "4": {
+          "macro_f1": 0.6784423179160021,
+          "accuracy": 0.7888888888888889
+        },
+        "5": {
+          "macro_f1": 0.7858727847286199,
+          "accuracy": 0.9478260869565217
+        }
+      }
+    },
+    {
+      "round": 6,
+      "train_rows": 1853,
+      "validation_rows": 1594,
+      "family": "margin_C100_damped",
+      "proposed_family": "margin_C100_damped",
+      "experiments": [
+        {
+          "family": "margin_C100_damped",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 4
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9628989764945421,
+        "accuracy": 0.9761606022584692
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 18745,
+      "checkpoint": "/Users/a1234/Documents/ChatGPT/ptr/output/a_path_v57_20261128/baseline-787639-recorded/6/candidate/checkpoint.npz",
+      "sha256": "d5ff5b2f715fefd8c5fc73867f52777aa2dda322546ab759861e26795c0fa1b8",
+      "seconds": 4.266182458028197,
+      "current_holdout": {
+        "macro_f1": 0.9080053262751012,
+        "accuracy": 0.971003717472119
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8231400200384648,
+          "accuracy": 0.9871794871794872
+        },
+        "4": {
+          "macro_f1": 0.7719931762484954,
+          "accuracy": 0.9333333333333333
+        },
+        "5": {
+          "macro_f1": 0.762999037999038,
+          "accuracy": 0.9304347826086956
+        },
+        "6": {
+          "macro_f1": 0.9080053262751012,
+          "accuracy": 0.971003717472119
+        }
+      }
+    },
+    {
+      "round": 7,
+      "train_rows": 3008,
+      "validation_rows": 1884,
+      "family": "conditional_drift_isolated_early",
+      "proposed_family": "conditional_drift_isolated_early",
+      "experiments": [
+        {
+          "family": "conditional_drift_isolated_early",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 6
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.8998050408755236,
+        "accuracy": 0.9357749469214437
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 18745,
+      "checkpoint": "/Users/a1234/Documents/ChatGPT/ptr/output/a_path_v57_20261128/baseline-787639-recorded/6/candidate/checkpoint.npz",
+      "sha256": "d5ff5b2f715fefd8c5fc73867f52777aa2dda322546ab759861e26795c0fa1b8",
+      "seconds": 8.505643000011332,
+      "current_holdout": {
+        "macro_f1": 0.647331900241802,
+        "accuracy": 0.6863468634686347
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8231400200384648,
+          "accuracy": 0.9871794871794872
+        },
+        "4": {
+          "macro_f1": 0.7719931762484954,
+          "accuracy": 0.9333333333333333
+        },
+        "5": {
+          "macro_f1": 0.762999037999038,
+          "accuracy": 0.9304347826086956
+        },
+        "6": {
+          "macro_f1": 0.9080053262751012,
+          "accuracy": 0.971003717472119
+        },
+        "7": {
+          "macro_f1": 0.647331900241802,
+          "accuracy": 0.6863468634686347
+        }
+      }
+    },
+    {
+      "round": 8,
+      "train_rows": 3109,
+      "validation_rows": 1905,
+      "family": "source_pairs_joint_early",
+      "proposed_family": "source_pairs_joint_early",
+      "experiments": [
+        {
+          "family": "source_pairs_joint_early",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 16
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.942651162090824,
+        "accuracy": 0.9569553805774278
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 63965,
+      "checkpoint": "/Users/a1234/Documents/ChatGPT/ptr/output/a_path_v57_20261128/baseline-787639-recorded/8/candidate/checkpoint.npz",
+      "sha256": "bc719d737358b693254582dc1beea7c5a54f1dfa9c89d5449e07a5bb718af65f",
+      "seconds": 20.508710166992387,
+      "current_holdout": {
+        "macro_f1": 0.5529998490490825,
+        "accuracy": 0.7034883720930233
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8156053257912093,
+          "accuracy": 0.9818376068376068
+        },
+        "4": {
+          "macro_f1": 0.7244341076367952,
+          "accuracy": 0.8555555555555555
+        },
+        "5": {
+          "macro_f1": 0.6840083724333362,
+          "accuracy": 0.8956521739130435
+        },
+        "6": {
+          "macro_f1": 0.9483663010946856,
+          "accuracy": 0.9851301115241635
+        },
+        "7": {
+          "macro_f1": 0.9005223521298681,
+          "accuracy": 0.8980627306273062
+        },
+        "8": {
+          "macro_f1": 0.5529998490490825,
+          "accuracy": 0.7034883720930233
+        }
+      }
+    },
+    {
+      "round": 9,
+      "train_rows": 3263,
+      "validation_rows": 1943,
+      "family": "hold_clean",
+      "proposed_family": "hold_clean",
+      "experiments": [
+        {
+          "family": "hold_clean",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 18
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9393534543462807,
+        "accuracy": 0.9552238805970149
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 63965,
+      "checkpoint": "/Users/a1234/Documents/ChatGPT/ptr/output/a_path_v57_20261128/baseline-787639-recorded/9/candidate/checkpoint.npz",
+      "sha256": "4af138ebfe63ca8e4a4c0c9ead46bb48de026197c2699d8ce257cf420e280714",
+      "seconds": 16.430061833001673,
+      "current_holdout": {
+        "macro_f1": 0.6094636754810724,
+        "accuracy": 0.658273381294964
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8156053257912093,
+          "accuracy": 0.9818376068376068
+        },
+        "4": {
+          "macro_f1": 0.7431324028056787,
+          "accuracy": 0.8888888888888888
+        },
+        "5": {
+          "macro_f1": 0.7045094302478269,
+          "accuracy": 0.9043478260869565
+        },
+        "6": {
+          "macro_f1": 0.9527372858612443,
+          "accuracy": 0.9858736059479554
+        },
+        "7": {
+          "macro_f1": 0.9029020176224227,
+          "accuracy": 0.9003690036900369
+        },
+        "8": {
+          "macro_f1": 0.5722658332567331,
+          "accuracy": 0.7151162790697675
+        },
+        "9": {
+          "macro_f1": 0.6094636754810724,
+          "accuracy": 0.658273381294964
+        }
+      }
+    },
+    {
+      "round": 10,
+      "train_rows": 4453,
+      "validation_rows": 2225,
+      "family": "anchored_recovery",
+      "proposed_family": "anchored_recovery",
+      "experiments": [
+        {
+          "family": "anchored_recovery",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 18
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.890761354877085,
+        "accuracy": 0.9195505617977529
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 63965,
+      "checkpoint": "/Users/a1234/Documents/ChatGPT/ptr/output/a_path_v57_20261128/baseline-787639-recorded/10/candidate/checkpoint.npz",
+      "sha256": "5ed1960d5b79df01b897a46bf19b6f2e1c6d4c4c35b271f883a58299d1633409",
+      "seconds": 20.43987054200261,
+      "current_holdout": {
+        "macro_f1": 0.6484367371775057,
+        "accuracy": 0.6832706766917294
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8156053257912093,
+          "accuracy": 0.9818376068376068
+        },
+        "4": {
+          "macro_f1": 0.7324547782499727,
+          "accuracy": 0.8888888888888888
+        },
+        "5": {
+          "macro_f1": 0.7045094302478269,
+          "accuracy": 0.9043478260869565
+        },
+        "6": {
+          "macro_f1": 0.9573721724838041,
+          "accuracy": 0.9866171003717472
+        },
+        "7": {
+          "macro_f1": 0.9010012043763002,
+          "accuracy": 0.897140221402214
+        },
+        "8": {
+          "macro_f1": 0.5842269375678987,
+          "accuracy": 0.7209302325581395
+        },
+        "9": {
+          "macro_f1": 0.6038792876756408,
+          "accuracy": 0.6546762589928058
+        },
+        "10": {
+          "macro_f1": 0.6484367371775057,
+          "accuracy": 0.6832706766917294
+        }
+      }
+    }
+  ],
+  "seconds": 88.25037566700485
+}

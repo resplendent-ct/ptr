@@ -1,0 +1,466 @@
+{
+  "scope": "Local ten-round actual SDK training; recorded or deterministic planner surrogate, public chronological data. NOT platform performance.",
+  "complete": true,
+  "initial_sha256": "fd1e08b2aad08b2e9754f9b2dfdc029481c0da7ecdedca0abb0ec6fcc818c757",
+  "rounds": [
+    {
+      "round": 1,
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "family": "capacity64",
+      "proposed_family": "capacity64",
+      "experiments": [
+        {
+          "family": "capacity64",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 26
+        },
+        {
+          "family": "shape_pair",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 23
+        },
+        {
+          "family": "margin_features",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 14
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/baseline-linux-797651-recorded/1/candidate/checkpoint.npz",
+      "sha256": "eb621e223be146a6ccd5b135108f7eae6027d347ff916893b867f93d900a7573",
+      "seconds": 6.123484711977653,
+      "current_holdout": null,
+      "historical_holdouts": {}
+    },
+    {
+      "round": 2,
+      "train_rows": 445,
+      "validation_rows": 1244,
+      "family": "fusion_lr1e-05",
+      "proposed_family": "fusion_lr1e-05",
+      "experiments": [
+        {
+          "family": "fusion_lr1e-05",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 16
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.933014102019492,
+        "accuracy": 0.9790996784565916
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/baseline-linux-797651-recorded/1/candidate/checkpoint.npz",
+      "sha256": "eb621e223be146a6ccd5b135108f7eae6027d347ff916893b867f93d900a7573",
+      "seconds": 4.5196376260137185,
+      "current_holdout": null,
+      "historical_holdouts": {}
+    },
+    {
+      "round": 3,
+      "train_rows": 957,
+      "validation_rows": 1371,
+      "family": "fusion_lr2e-05",
+      "proposed_family": "fusion_lr2e-05",
+      "experiments": [
+        {
+          "family": "fusion_lr2e-05",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 16
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9310841893250436,
+        "accuracy": 0.9773887673231219
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/baseline-linux-797651-recorded/1/candidate/checkpoint.npz",
+      "sha256": "eb621e223be146a6ccd5b135108f7eae6027d347ff916893b867f93d900a7573",
+      "seconds": 6.792455710994545,
+      "current_holdout": {
+        "macro_f1": 0.7924157381608231,
+        "accuracy": 0.955649419218585
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.7924157381608231,
+          "accuracy": 0.955649419218585
+        }
+      }
+    },
+    {
+      "round": 4,
+      "train_rows": 1016,
+      "validation_rows": 1379,
+      "family": "margin_C50_damped",
+      "proposed_family": "margin_C50_damped",
+      "experiments": [
+        {
+          "family": "margin_C50_damped",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 12
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9297978376345215,
+        "accuracy": 0.9760696156635243
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/baseline-linux-797651-recorded/1/candidate/checkpoint.npz",
+      "sha256": "eb621e223be146a6ccd5b135108f7eae6027d347ff916893b867f93d900a7573",
+      "seconds": 6.069872752006631,
+      "current_holdout": {
+        "macro_f1": 0.5798935648040507,
+        "accuracy": 0.7127659574468085
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.7924157381608231,
+          "accuracy": 0.955649419218585
+        },
+        "4": {
+          "macro_f1": 0.5798935648040507,
+          "accuracy": 0.7127659574468085
+        }
+      }
+    },
+    {
+      "round": 5,
+      "train_rows": 1072,
+      "validation_rows": 1393,
+      "family": "fusion_lr2e-06",
+      "proposed_family": "fusion_lr2e-06",
+      "experiments": [
+        {
+          "family": "fusion_lr2e-06",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 16
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9281119407913545,
+        "accuracy": 0.9748743718592965
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 17209,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/baseline-linux-797651-recorded/1/candidate/checkpoint.npz",
+      "sha256": "eb621e223be146a6ccd5b135108f7eae6027d347ff916893b867f93d900a7573",
+      "seconds": 7.496984962024726,
+      "current_holdout": {
+        "macro_f1": 0.7741459804051609,
+        "accuracy": 0.9212598425196851
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.7924157381608231,
+          "accuracy": 0.955649419218585
+        },
+        "4": {
+          "macro_f1": 0.5798935648040507,
+          "accuracy": 0.7127659574468085
+        },
+        "5": {
+          "macro_f1": 0.7741459804051609,
+          "accuracy": 0.9212598425196851
+        }
+      }
+    },
+    {
+      "round": 6,
+      "train_rows": 1798,
+      "validation_rows": 1581,
+      "family": "margin_C100_damped",
+      "proposed_family": "margin_C100_damped",
+      "experiments": [
+        {
+          "family": "margin_C100_damped",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 4
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9625924837382865,
+        "accuracy": 0.9772296015180265
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 18745,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/baseline-linux-797651-recorded/6/candidate/checkpoint.npz",
+      "sha256": "c6a3d916073e944a9d2727dfa2fb81db63e36424e5dccfdf20078aa8f82858cb",
+      "seconds": 8.2562006280059,
+      "current_holdout": {
+        "macro_f1": 0.9223835147389366,
+        "accuracy": 0.9704184704184704
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8219661124610739,
+          "accuracy": 0.986272439281943
+        },
+        "4": {
+          "macro_f1": 0.729079721776351,
+          "accuracy": 0.9042553191489362
+        },
+        "5": {
+          "macro_f1": 0.6916188133490686,
+          "accuracy": 0.8976377952755905
+        },
+        "6": {
+          "macro_f1": 0.9223835147389366,
+          "accuracy": 0.9704184704184704
+        }
+      }
+    },
+    {
+      "round": 7,
+      "train_rows": 2941,
+      "validation_rows": 1913,
+      "family": "conditional_drift_isolated_early",
+      "proposed_family": "conditional_drift_isolated_early",
+      "experiments": [
+        {
+          "family": "conditional_drift_isolated_early",
+          "accepted": false,
+          "source_residual": false,
+          "epochs": 6
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.9018422153033812,
+        "accuracy": 0.9351803450078411
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 18745,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/baseline-linux-797651-recorded/6/candidate/checkpoint.npz",
+      "sha256": "c6a3d916073e944a9d2727dfa2fb81db63e36424e5dccfdf20078aa8f82858cb",
+      "seconds": 16.291785175009863,
+      "current_holdout": {
+        "macro_f1": 0.6658677491448836,
+        "accuracy": 0.7137511693171188
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8219661124610739,
+          "accuracy": 0.986272439281943
+        },
+        "4": {
+          "macro_f1": 0.729079721776351,
+          "accuracy": 0.9042553191489362
+        },
+        "5": {
+          "macro_f1": 0.6916188133490686,
+          "accuracy": 0.8976377952755905
+        },
+        "6": {
+          "macro_f1": 0.9223835147389366,
+          "accuracy": 0.9704184704184704
+        },
+        "7": {
+          "macro_f1": 0.6658677491448836,
+          "accuracy": 0.7137511693171188
+        }
+      }
+    },
+    {
+      "round": 8,
+      "train_rows": 3033,
+      "validation_rows": 1936,
+      "family": "source_pairs_joint_early",
+      "proposed_family": "source_pairs_joint_early",
+      "experiments": [
+        {
+          "family": "source_pairs_joint_early",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 14
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.950650802552636,
+        "accuracy": 0.9612603305785123
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 63311,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/baseline-linux-797651-recorded/8/candidate/checkpoint.npz",
+      "sha256": "c44880b65962e38c8f98ffde3f811aefc554462da66ca11bcf9534558eca3c64",
+      "seconds": 32.802263889985625,
+      "current_holdout": {
+        "macro_f1": 0.463696035147648,
+        "accuracy": 0.664804469273743
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8196189775352288,
+          "accuracy": 0.986272439281943
+        },
+        "4": {
+          "macro_f1": 0.6768542042139853,
+          "accuracy": 0.8723404255319149
+        },
+        "5": {
+          "macro_f1": 0.6218968824602628,
+          "accuracy": 0.905511811023622
+        },
+        "6": {
+          "macro_f1": 0.9421416402919066,
+          "accuracy": 0.9812409812409812
+        },
+        "7": {
+          "macro_f1": 0.9060222675165784,
+          "accuracy": 0.9092609915809168
+        },
+        "8": {
+          "macro_f1": 0.463696035147648,
+          "accuracy": 0.664804469273743
+        }
+      }
+    },
+    {
+      "round": 9,
+      "train_rows": 3178,
+      "validation_rows": 1977,
+      "family": "hold_clean",
+      "proposed_family": "hold_clean",
+      "experiments": [
+        {
+          "family": "hold_clean",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 6
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.939019279826215,
+        "accuracy": 0.9544764795144158
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 63311,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/baseline-linux-797651-recorded/9/candidate/checkpoint.npz",
+      "sha256": "6eeaf2618913fd9d3f09c678aba5fb7d048b0ce9b65a0e379830e3033a71de37",
+      "seconds": 20.821928508987185,
+      "current_holdout": {
+        "macro_f1": 0.562492099381316,
+        "accuracy": 0.5950704225352113
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8196189775352288,
+          "accuracy": 0.986272439281943
+        },
+        "4": {
+          "macro_f1": 0.6768542042139853,
+          "accuracy": 0.8723404255319149
+        },
+        "5": {
+          "macro_f1": 0.6218968824602628,
+          "accuracy": 0.905511811023622
+        },
+        "6": {
+          "macro_f1": 0.9437896711481191,
+          "accuracy": 0.9819624819624819
+        },
+        "7": {
+          "macro_f1": 0.9066814402872106,
+          "accuracy": 0.9097287184284378
+        },
+        "8": {
+          "macro_f1": 0.463696035147648,
+          "accuracy": 0.664804469273743
+        },
+        "9": {
+          "macro_f1": 0.562492099381316,
+          "accuracy": 0.5950704225352113
+        }
+      }
+    },
+    {
+      "round": 10,
+      "train_rows": 4353,
+      "validation_rows": 2278,
+      "family": "anchored_recovery",
+      "proposed_family": "anchored_recovery",
+      "experiments": [
+        {
+          "family": "anchored_recovery",
+          "accepted": true,
+          "source_residual": false,
+          "epochs": 18
+        }
+      ],
+      "public_validation": {
+        "macro_f1": 0.8781990530587608,
+        "accuracy": 0.9073748902546093
+      },
+      "method_execution": null,
+      "residual_steps": 0,
+      "effective_parameters": 63311,
+      "checkpoint": "/workspace/output/a_path_v57_20261128/baseline-linux-797651-recorded/10/candidate/checkpoint.npz",
+      "sha256": "8685c62ce0be86d7e4ae089e74efd64050a91a852c046de66e119cabb9c90af0",
+      "seconds": 39.3522837680066,
+      "current_holdout": {
+        "macro_f1": 0.6271375580407437,
+        "accuracy": 0.6699623352165726
+      },
+      "historical_holdouts": {
+        "3": {
+          "macro_f1": 0.8217374902009441,
+          "accuracy": 0.9883843717001056
+        },
+        "4": {
+          "macro_f1": 0.7133342933256533,
+          "accuracy": 0.8829787234042553
+        },
+        "5": {
+          "macro_f1": 0.6644929517880338,
+          "accuracy": 0.9133858267716536
+        },
+        "6": {
+          "macro_f1": 0.9578827041520319,
+          "accuracy": 0.9848484848484849
+        },
+        "7": {
+          "macro_f1": 0.9081028000291419,
+          "accuracy": 0.9097287184284378
+        },
+        "8": {
+          "macro_f1": 0.46878536357259765,
+          "accuracy": 0.6759776536312849
+        },
+        "9": {
+          "macro_f1": 0.6262575630996683,
+          "accuracy": 0.6584507042253521
+        },
+        "10": {
+          "macro_f1": 0.6271375580407437,
+          "accuracy": 0.6699623352165726
+        }
+      }
+    }
+  ],
+  "seconds": 159.25819148900337
+}
