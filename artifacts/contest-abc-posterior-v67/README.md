@@ -1,0 +1,5 @@
+# v67: conditional C noise restoration
+
+Local candidate based on v66. A remains locked to v57 and B keeps v66 behavior. C fits a compact conditional Gaussian mixture from source training inputs, then fits noise support from the current training inputs. Public validation selects the bounded noise scale and mixture strength with RMSE, MAE and short-life guards. Known constant coordinates are represented implicitly; all learned geometry is counted.
+
+No requests, source rows, IDs or prediction outputs are cached. Current updates do not change inherited weights or Adam state. Local validation has passed: 336 Linux tests and actual-image A/B/C serving contracts. One trial submission is authorized. Full metrics and limitations are in output/posterior_refinement_v67_20261129/qualification.json and docs/v67-C条件先验与试运行说明.md. The full ten-round C mean RMSE decreased from 47.425552 to 47.317563; some synthetic stress cases have small regressions and the new C noise path is slower. No formal run is authorized. The target 28.5/35 is unproven.
