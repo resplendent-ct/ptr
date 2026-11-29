@@ -1,0 +1,10 @@
+from common import *
+import stage_recovery as sr,source_denoising as dn
+from source_life_risk import heads
+P=ROOT/'output/supported_adaptation_v62_20261129';run=json.loads((P/'sdk-supported-adaptation-v62-B-linux-final/report.json').read_text());m=app.backend('B').load(ROOT/run['rounds'][-1]['checkpoint']);_,_,b,data=load('B');tr=data['train'];v=data['validation'];ref=sr.reference_without_expert(m,m.meta['input_alignment']);no=copy.deepcopy(m);state=no.meta['input_alignment'].pop('inactive_denoiser');s=m.meta['source_denoising'];mu=np.asarray(s['mean']);scale=np.asarray(s['scale']);cent=np.asarray(s['centers']);var=np.asarray(s['variance']);zt=(tr['x']-mu)/scale;label=np.sum((zt[:,None]-cent[None])**2,axis=2).argmin(1);life=np.array([tr['y'][label==k].mean() for k in range(16)]);rate=np.array([(tr['y'][label==k]<=30).mean() for k in range(16)]);print('CLUSTERS',list(zip(life.tolist(),rate.tolist())),flush=True)
+def examine(x,y,name,short):
+ p=no.predict(x);p0=ref.predict(x);pnew=m.predict(x);fixed,_=dn.transform(m,x,state);lin,quad,_=heads(ref,fixed);z=(x-mu)/scale;total=var+state['tau']**2;lp=-.5*(np.sum((z[:,None]-cent[None])**2/total[None],axis=2)+np.log(total).sum(1))+np.log(np.asarray(s['weights']));w=np.exp(lp-lp.max(1,keepdims=True));w/=w.sum(1,keepdims=True);a=w@life;r=w@rate;loss=(p-y)**2-(p0-y)**2 if short else (pnew-y)**2-(p-y)**2;ids=np.flatnonzero(y<=30 if short else y>120);ids=ids[np.argsort(loss[ids])[-12:]]
+ print('DATA',name,flush=True)
+ for i in ids:print(dict(y=float(y[i]),parent=float(p[i]),p0=float(p0[i]),v62=float(pnew[i]),risk=float(max(lin[i],quad[i])),cluster_life=float(a[i]),cluster_short=float(r[i])),flush=True)
+noise=app.rows_data([json.loads(l) for l in (P/'sdk-supported-adaptation-v62-B-linux-final/noise/validation.jsonl').read_text().splitlines()],m);examine(noise['x'],noise['y'],'noise-short',True)
+for seed,mag,kind in [(627307,.08,'gain'),(627307,.08,'sparse'),(627301,.01,'gain')]:examine(expert.perturb('B',v['x'],tr['x'],m,seed,mag,kind),v['y'],f'{seed}-{mag}-{kind}',False)

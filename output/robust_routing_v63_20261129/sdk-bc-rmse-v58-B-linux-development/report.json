@@ -1,0 +1,1575 @@
+{
+  "scope": "Local real SDK and actual training; 5 explicit stages, 2 rounds per stage, stage-end selected artifacts only. Deterministic planner surrogate. No paid or platform calls.",
+  "key": "B",
+  "version": "bc-rmse-v58",
+  "stress_seeds": [
+    633101,
+    633107
+  ],
+  "initial_checkpoint": "/workspace/cpu-b-rul-20261110-v1/checkpoint.npz",
+  "initial_sha256": "c7d819fcee9d25459c583b5ffdb35593d4a47b524ed152d0226bf81a283314b4",
+  "rounds": [
+    {
+      "round": 1,
+      "stage": "clean",
+      "family": "log_physics",
+      "before": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "after": {
+        "rmse": 150.6231854204227,
+        "mae": 109.23071448785679
+      },
+      "original_baseline": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "clean_anchor": {
+        "rmse": 150.6231854204227,
+        "mae": 109.23071448785679
+      },
+      "historical": {},
+      "training": {
+        "parent": {
+          "rmse": 681.1598326043113,
+          "mae": 563.1058414514887
+        },
+        "selected": {
+          "rmse": 150.6231854204227,
+          "mae": 109.23071448785679
+        },
+        "best_epoch": 193,
+        "epochs": 193,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 15.536422881996259,
+        "total_seconds": 29.579460056032985,
+        "preparation_seconds": 12.516751212999225,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 335.9182481746757,
+              "mae": 246.38728106139837,
+              "bias": 241.55929003221027
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 360.1662405647303,
+              "mae": 292.56142031697846,
+              "bias": 282.8137589187189
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 755.9567188413696,
+              "mae": 652.4815757609435,
+              "bias": -568.4321486632964
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 253.54147217979212,
+              "mae": 167.37183695919813,
+              "bias": 158.59764341081103
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 257.982921756139,
+              "mae": 179.94081146200844,
+              "bias": 156.96987126405455
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 261.1201927375534,
+              "mae": 215.40489858442143,
+              "bias": -176.1441390705809
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 12,
+          "enforced": false,
+          "tolerance": null,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "course_max_experiments": 8
+      },
+      "training_wall_seconds": 30.883764097990934,
+      "training_process_cpu_seconds": 29.643486822,
+      "projection": {
+        "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+        "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 233753,
+        "candidate": 2339214
+      },
+      "context_bytes": 2340,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/robust_routing_v63_20261129/sdk-bc-rmse-v58-B-linux-development/1/candidate/checkpoint.npz",
+      "sha256": "77713c397face007e6a3aa88c79ceff288a7d96af2b9a4d30eefb9a78c665b77",
+      "stage_index": 1,
+      "stage_end": false,
+      "score_expert": null,
+      "effective_parameters": 66586,
+      "checkpoint_bytes": 1885348,
+      "shortlife": {
+        "rmse": 133.3516758140757,
+        "mae": 83.57623826445504
+      },
+      "harness_peak_rss_bytes": 386281472,
+      "active_model_branches": [
+        "residual_branch",
+        "source_energy_correction",
+        "source_life_risk",
+        "source_quantile_trees",
+        "source_spectral_mix"
+      ]
+    },
+    {
+      "round": 2,
+      "stage": "clean",
+      "family": "source_risk_envelope",
+      "before": {
+        "rmse": 150.6231854204227,
+        "mae": 109.23071448785679
+      },
+      "after": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "original_baseline": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "clean_anchor": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "historical": {},
+      "training": {
+        "parent": {
+          "rmse": 150.6231854204227,
+          "mae": 109.23071448785679
+        },
+        "selected": {
+          "rmse": 146.21324254769812,
+          "mae": 106.30408321612717
+        },
+        "best_epoch": 10,
+        "epochs": 16,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 4.500072335998993,
+        "total_seconds": 8.788663754996378,
+        "preparation_seconds": 3.4320709190214984,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 133.3516758140757,
+              "mae": 83.57623826445504,
+              "bias": 72.17588547496443
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 116.96443319750483,
+              "mae": 95.50377563302693,
+              "bias": 79.59826979526862
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 158.90592025547642,
+              "mae": 114.465150289649,
+              "bias": -20.40417077126832
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 97.55252654405645,
+              "mae": 62.96529409088796,
+              "bias": 51.56494130139734
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 76.85496559783513,
+              "mae": 62.854735800440956,
+              "bias": 38.773764038456434
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 162.15207705292266,
+              "mae": 120.33232033244538,
+              "bias": -35.690543034883
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 8,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 10.454768005001824,
+      "training_process_cpu_seconds": 9.671495721,
+      "projection": {
+        "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+        "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 266651,
+        "candidate": 2495785
+      },
+      "context_bytes": 3166,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/robust_routing_v63_20261129/sdk-bc-rmse-v58-B-linux-development/2/candidate/checkpoint.npz",
+      "sha256": "c2f102e0b90008c28c0289a8aa6ee90d93376e84dd752465f36b1ed190d9e212",
+      "stage_index": 1,
+      "stage_end": true,
+      "score_expert": null,
+      "effective_parameters": 71726,
+      "checkpoint_bytes": 2041919,
+      "shortlife": {
+        "rmse": 99.94276765987837,
+        "mae": 64.34030346155755
+      },
+      "harness_peak_rss_bytes": 386281472,
+      "active_model_branches": [
+        "residual_branch",
+        "source_energy_correction",
+        "source_life_risk",
+        "source_quantile_trees",
+        "source_risk_envelope",
+        "source_spectral_mix"
+      ]
+    },
+    {
+      "round": 3,
+      "stage": "shift",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 718.2835575278116,
+        "mae": 596.5341361998194
+      },
+      "after": {
+        "rmse": 163.9113280162011,
+        "mae": 117.78165836523726
+      },
+      "original_baseline": {
+        "rmse": 836.1740441718653,
+        "mae": 699.6831084412532
+      },
+      "clean_anchor": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 150.6231854204227,
+            "mae": 109.23071448785679
+          },
+          "current": {
+            "rmse": 146.21324254769812,
+            "mae": 106.30408321612717
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 718.2835575278116,
+          "mae": 596.5341361998194
+        },
+        "selected": {
+          "rmse": 163.9113280162011,
+          "mae": 117.78165836523726
+        },
+        "best_epoch": 2,
+        "epochs": 2,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 1.3075898759998381,
+        "total_seconds": 4.423759211029392,
+        "preparation_seconds": 1.1369294169708155,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 17.695057541190227,
+              "mae": 14.544348113107365,
+              "bias": -13.031424273523829
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 125.11653568591768,
+              "mae": 109.8336531223949,
+              "bias": -109.8336531223949
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 822.245359300079,
+              "mae": 758.2104321277791,
+              "bias": -742.899585453245
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 15.953146363896575,
+              "mae": 12.450847318675315,
+              "bias": -6.349691900852993
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 102.86867282534304,
+              "mae": 85.81048454729137,
+              "bias": -53.00208711279749
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 181.10146810101165,
+              "mae": 133.3003174378663,
+              "bias": -43.96094908703536
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "risk_preservation_search": {
+          "candidates": 1072,
+          "feasible": 585,
+          "selected": {
+            "low": 30.0,
+            "high": 201.81513966089148,
+            "fraction": 0.1
+          },
+          "anchor": "original_reference",
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 2128.0881447968422,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 5.8155622109770775,
+      "training_process_cpu_seconds": 5.451410263,
+      "projection": {
+        "train_sha256": "d64bfc9b1206b0d55f40902db893921a3668dd018fcd45282b3db2dc1ba4f676",
+        "validation_sha256": "46795364d1b9b3229630c12315a4e84bd1d6fc171e9a4ab67822db4b268f8166",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 363369,
+        "candidate": 2909239
+      },
+      "context_bytes": 4115,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/robust_routing_v63_20261129/sdk-bc-rmse-v58-B-linux-development/3/candidate/checkpoint.npz",
+      "sha256": "83d135477c257df05ecca80c074e378ed6112228f083b669b9de92c67da675d1",
+      "stage_index": 2,
+      "stage_end": false,
+      "score_expert": null,
+      "effective_parameters": 74498,
+      "checkpoint_bytes": 2455373,
+      "shortlife": {
+        "rmse": 15.953146363896575,
+        "mae": 12.450847318675315
+      },
+      "harness_peak_rss_bytes": 386281472,
+      "active_model_branches": [
+        "input_alignment",
+        "residual_branch",
+        "source_energy_correction",
+        "source_life_risk",
+        "source_quantile_trees",
+        "source_risk_envelope",
+        "source_spectral_mix"
+      ]
+    },
+    {
+      "round": 4,
+      "stage": "shift",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 163.9113280162011,
+        "mae": 117.78165836523726
+      },
+      "after": {
+        "rmse": 161.85306381715324,
+        "mae": 116.16860608229862
+      },
+      "original_baseline": {
+        "rmse": 836.1740441718653,
+        "mae": 699.6831084412532
+      },
+      "clean_anchor": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 150.6231854204227,
+            "mae": 109.23071448785679
+          },
+          "current": {
+            "rmse": 146.21324254769812,
+            "mae": 106.30408321612717
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 163.9113280162011,
+          "mae": 117.78165836523726
+        },
+        "selected": {
+          "rmse": 161.85306381715324,
+          "mae": 116.16860608229862
+        },
+        "best_epoch": 2,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 3.9894611269701272,
+        "total_seconds": 7.494013835967053,
+        "preparation_seconds": 1.1661869999952614,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 15.953146363896575,
+              "mae": 12.450847318675315,
+              "bias": -6.349691900852993
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 102.86867282534304,
+              "mae": 85.81048454729137,
+              "bias": -53.00208711279749
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 181.10146810101165,
+              "mae": 133.3003174378663,
+              "bias": -43.96094908703536
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 15.945781432517427,
+              "mae": 12.451441173699433,
+              "bias": -6.28929802551303
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 101.47813009916874,
+              "mae": 84.59302658753731,
+              "bias": -43.971825534101676
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 178.83983265550438,
+              "mae": 131.47259127764028,
+              "bias": -35.23955186357155
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 8,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 180.81288930861373,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 9.09846721199574,
+      "training_process_cpu_seconds": 8.530661504999998,
+      "projection": {
+        "train_sha256": "d64bfc9b1206b0d55f40902db893921a3668dd018fcd45282b3db2dc1ba4f676",
+        "validation_sha256": "46795364d1b9b3229630c12315a4e84bd1d6fc171e9a4ab67822db4b268f8166",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 383210,
+        "candidate": 2909239
+      },
+      "context_bytes": 2174,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/robust_routing_v63_20261129/sdk-bc-rmse-v58-B-linux-development/4/candidate/checkpoint.npz",
+      "sha256": "055f2635694f69f77d4446d359817f2cf4cd1dd935437cce79dc8996e90fa2b4",
+      "stage_index": 2,
+      "stage_end": true,
+      "score_expert": null,
+      "effective_parameters": 74498,
+      "checkpoint_bytes": 2455373,
+      "shortlife": {
+        "rmse": 15.945781432517427,
+        "mae": 12.451441173699433
+      },
+      "harness_peak_rss_bytes": 387469312,
+      "active_model_branches": [
+        "input_alignment",
+        "residual_branch",
+        "source_energy_correction",
+        "source_life_risk",
+        "source_quantile_trees",
+        "source_risk_envelope",
+        "source_spectral_mix"
+      ]
+    },
+    {
+      "round": 5,
+      "stage": "noise",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 912.3838231030529,
+        "mae": 545.9559590036954
+      },
+      "after": {
+        "rmse": 912.3838231030529,
+        "mae": 545.9559590036954
+      },
+      "original_baseline": {
+        "rmse": 680.9347226765631,
+        "mae": 563.2459317487193
+      },
+      "clean_anchor": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 150.6231854204227,
+            "mae": 109.23071448785679
+          },
+          "current": {
+            "rmse": 146.21324254769812,
+            "mae": 106.30408321612717
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 163.9113280162011,
+            "mae": 117.78165836523726
+          },
+          "current": {
+            "rmse": 161.85306381715324,
+            "mae": 116.16860608229862
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 912.3838231030529,
+          "mae": 545.9559590036954
+        },
+        "selected": {
+          "rmse": 912.3838231030529,
+          "mae": 545.9559590036954
+        },
+        "best_epoch": 0,
+        "epochs": 6,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 4.112525293952785,
+        "total_seconds": 11.237857797008473,
+        "preparation_seconds": 3.548865459917579,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 169.9928183878324,
+              "mae": 68.49711644239305,
+              "bias": 51.85952964122585
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 592.675454240419,
+              "mae": 288.9751425968743,
+              "bias": 229.88757789260302
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 1004.4609989591063,
+              "mae": 643.7437824551312,
+              "bias": 44.30629057305689
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 169.9928183878324,
+              "mae": 68.49711644239305,
+              "bias": 51.85952964122585
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 592.675454240419,
+              "mae": 288.9751425968743,
+              "bias": 229.88757789260302
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 1004.4609989591063,
+              "mae": 643.7437824551312,
+              "bias": 44.30629057305689
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "risk_preservation_search": {
+          "candidates": 2143,
+          "feasible": 0,
+          "selected": null,
+          "anchor": "original_reference",
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 202.6321259846261,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "calibration_backtracking": {
+          "bounded_fractions": [
+            1.0,
+            0.5,
+            0.25
+          ],
+          "same_parent": true,
+          "selected_fraction": null,
+          "attempts": [
+            {
+              "fraction": 1.0,
+              "epochs": 2,
+              "best_epoch": 0,
+              "selected": {
+                "rmse": 912.3838231030529,
+                "mae": 545.9559590036954
+              }
+            },
+            {
+              "fraction": 0.5,
+              "epochs": 2,
+              "best_epoch": 0,
+              "selected": {
+                "rmse": 912.3838231030529,
+                "mae": 545.9559590036954
+              }
+            },
+            {
+              "fraction": 0.25,
+              "epochs": 2,
+              "best_epoch": 0,
+              "selected": {
+                "rmse": 912.3838231030529,
+                "mae": 545.9559590036954
+              }
+            }
+          ]
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 12.016568339022342,
+      "training_process_cpu_seconds": 11.828502666999995,
+      "projection": {
+        "train_sha256": "87e06613b4e8daa7ea40c2cd0389467caadb5ec20cdceb40c6be927c59efd067",
+        "validation_sha256": "68f52b0708499b5178388b489c6704bde7ce300bd145f0e4bb3caffdfc1f7502",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 482127,
+        "candidate": 0
+      },
+      "context_bytes": 2843,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/robust_routing_v63_20261129/sdk-bc-rmse-v58-B-linux-development/4/candidate/checkpoint.npz",
+      "sha256": "055f2635694f69f77d4446d359817f2cf4cd1dd935437cce79dc8996e90fa2b4",
+      "stage_index": 3,
+      "stage_end": false,
+      "score_expert": null,
+      "effective_parameters": 74498,
+      "checkpoint_bytes": 2455373,
+      "shortlife": {
+        "rmse": 169.9928183878324,
+        "mae": 68.49711644239305
+      },
+      "harness_peak_rss_bytes": 387469312,
+      "active_model_branches": [
+        "input_alignment",
+        "residual_branch",
+        "source_energy_correction",
+        "source_life_risk",
+        "source_quantile_trees",
+        "source_risk_envelope",
+        "source_spectral_mix"
+      ]
+    },
+    {
+      "round": 6,
+      "stage": "noise",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 912.3838231030529,
+        "mae": 545.9559590036954
+      },
+      "after": {
+        "rmse": 912.3838231030529,
+        "mae": 545.9559590036954
+      },
+      "original_baseline": {
+        "rmse": 680.9347226765631,
+        "mae": 563.2459317487193
+      },
+      "clean_anchor": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 150.6231854204227,
+            "mae": 109.23071448785679
+          },
+          "current": {
+            "rmse": 146.21324254769812,
+            "mae": 106.30408321612717
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 163.9113280162011,
+            "mae": 117.78165836523726
+          },
+          "current": {
+            "rmse": 161.85306381715324,
+            "mae": 116.16860608229862
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 912.3838231030529,
+          "mae": 545.9559590036954
+        },
+        "selected": {
+          "rmse": 912.3838231030529,
+          "mae": 545.9559590036954
+        },
+        "best_epoch": 0,
+        "epochs": 4,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 1.9496628339984454,
+        "total_seconds": 4.3520481690065935,
+        "preparation_seconds": 1.1406791679910384,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 169.9928183878324,
+              "mae": 68.49711644239305,
+              "bias": 51.85952964122585
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 592.675454240419,
+              "mae": 288.9751425968743,
+              "bias": 229.88757789260302
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 1004.4609989591063,
+              "mae": 643.7437824551312,
+              "bias": 44.30629057305689
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 169.9928183878324,
+              "mae": 68.49711644239305,
+              "bias": 51.85952964122585
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 592.675454240419,
+              "mae": 288.9751425968743,
+              "bias": 229.88757789260302
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 1004.4609989591063,
+              "mae": 643.7437824551312,
+              "bias": 44.30629057305689
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 202.6321259846261,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 5.106972586014308,
+      "training_process_cpu_seconds": 5.004622247,
+      "projection": {
+        "train_sha256": "87e06613b4e8daa7ea40c2cd0389467caadb5ec20cdceb40c6be927c59efd067",
+        "validation_sha256": "68f52b0708499b5178388b489c6704bde7ce300bd145f0e4bb3caffdfc1f7502",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 497281,
+        "candidate": 0
+      },
+      "context_bytes": 2174,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/robust_routing_v63_20261129/sdk-bc-rmse-v58-B-linux-development/4/candidate/checkpoint.npz",
+      "sha256": "055f2635694f69f77d4446d359817f2cf4cd1dd935437cce79dc8996e90fa2b4",
+      "stage_index": 3,
+      "stage_end": true,
+      "score_expert": null,
+      "effective_parameters": 74498,
+      "checkpoint_bytes": 2455373,
+      "shortlife": {
+        "rmse": 169.9928183878324,
+        "mae": 68.49711644239305
+      },
+      "harness_peak_rss_bytes": 388386816,
+      "active_model_branches": [
+        "input_alignment",
+        "residual_branch",
+        "source_energy_correction",
+        "source_life_risk",
+        "source_quantile_trees",
+        "source_risk_envelope",
+        "source_spectral_mix"
+      ]
+    },
+    {
+      "round": 7,
+      "stage": "other",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 802.4183745516794,
+        "mae": 668.9621539534782
+      },
+      "after": {
+        "rmse": 168.94456507057225,
+        "mae": 120.67586947487692
+      },
+      "original_baseline": {
+        "rmse": 831.6556161385279,
+        "mae": 691.987951807528
+      },
+      "clean_anchor": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 150.6231854204227,
+            "mae": 109.23071448785679
+          },
+          "current": {
+            "rmse": 146.21324254769812,
+            "mae": 106.30408321612717
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 163.9113280162011,
+            "mae": 117.78165836523726
+          },
+          "current": {
+            "rmse": 161.85306381715324,
+            "mae": 116.16860608229862
+          }
+        },
+        "noise": {
+          "anchor": {
+            "rmse": 912.3838231030529,
+            "mae": 545.9559590036954
+          },
+          "current": {
+            "rmse": 912.3838231030529,
+            "mae": 545.9559590036954
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 802.4183745516794,
+          "mae": 668.9621539534782
+        },
+        "selected": {
+          "rmse": 168.94456507057225,
+          "mae": 120.67586947487692
+        },
+        "best_epoch": 2,
+        "epochs": 2,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 1.4624030830455013,
+        "total_seconds": 4.823373834951781,
+        "preparation_seconds": 1.1459965839749202,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 18.451856777766697,
+              "mae": 14.790625586686375,
+              "bias": -12.823857769313145
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 127.37137305458994,
+              "mae": 112.1107288919741,
+              "bias": -112.1107288919741
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 919.0010427339586,
+              "mae": 853.0874261334632,
+              "bias": -853.0874261334632
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 16.875724330740162,
+              "mae": 12.933702781724852,
+              "bias": -5.48827949864153
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 106.34274329081781,
+              "mae": 89.62945056341806,
+              "bias": -58.67527556059646
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 186.61581726689658,
+              "mae": 136.1440831348756,
+              "bias": -39.36701422969304
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "risk_preservation_search": {
+          "candidates": 2143,
+          "feasible": 1140,
+          "selected": {
+            "low": 30.0,
+            "high": 210.75025924479593,
+            "fraction": 0.1
+          },
+          "anchor": "previous_calibration",
+          "validation_selects_fixed_grid": true,
+          "extra_optimizer_epochs": 0
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 2200.404344210746,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 6.309729252010584,
+      "training_process_cpu_seconds": 6.108972793999996,
+      "projection": {
+        "train_sha256": "1538422b47e59a2f5edcc63dab96dc7c9e6eb4911148eb3d8841745b05d53259",
+        "validation_sha256": "8f53b5aae5e42bbfe8969bc23c35a81cd052547c7420c8e205b262d45320b082",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 593717,
+        "candidate": 3274019
+      },
+      "context_bytes": 2840,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/robust_routing_v63_20261129/sdk-bc-rmse-v58-B-linux-development/7/candidate/checkpoint.npz",
+      "sha256": "57f4c90558052c443a84db5923ca42db0599640299041757b0869306b6f038da",
+      "stage_index": 4,
+      "stage_end": false,
+      "score_expert": null,
+      "effective_parameters": 77270,
+      "checkpoint_bytes": 2820153,
+      "shortlife": {
+        "rmse": 16.875724330740162,
+        "mae": 12.933702781724852
+      },
+      "harness_peak_rss_bytes": 396251136,
+      "active_model_branches": [
+        "input_alignment",
+        "residual_branch",
+        "source_energy_correction",
+        "source_life_risk",
+        "source_quantile_trees",
+        "source_risk_envelope",
+        "source_spectral_mix"
+      ]
+    },
+    {
+      "round": 8,
+      "stage": "other",
+      "family": "risk_continue",
+      "before": {
+        "rmse": 168.94456507057225,
+        "mae": 120.67586947487692
+      },
+      "after": {
+        "rmse": 166.97019460822008,
+        "mae": 119.29933490535133
+      },
+      "original_baseline": {
+        "rmse": 831.6556161385279,
+        "mae": 691.987951807528
+      },
+      "clean_anchor": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "historical": {
+        "clean": {
+          "anchor": {
+            "rmse": 150.6231854204227,
+            "mae": 109.23071448785679
+          },
+          "current": {
+            "rmse": 146.21324254769812,
+            "mae": 106.30408321612717
+          }
+        },
+        "shift": {
+          "anchor": {
+            "rmse": 163.9113280162011,
+            "mae": 117.78165836523726
+          },
+          "current": {
+            "rmse": 161.85306381715324,
+            "mae": 116.16860608229862
+          }
+        },
+        "noise": {
+          "anchor": {
+            "rmse": 912.3838231030529,
+            "mae": 545.9559590036954
+          },
+          "current": {
+            "rmse": 912.3838231030529,
+            "mae": 545.9559590036954
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 168.94456507057225,
+          "mae": 120.67586947487692
+        },
+        "selected": {
+          "rmse": 166.97019460822008,
+          "mae": 119.29933490535133
+        },
+        "best_epoch": 8,
+        "epochs": 8,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 3.8880412519793026,
+        "total_seconds": 7.678745461977087,
+        "preparation_seconds": 1.0581417920184322,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "life_range_diagnostics": {
+          "parent": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 16.875724330740162,
+              "mae": 12.933702781724852,
+              "bias": -5.48827949864153
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 106.34274329081781,
+              "mae": 89.62945056341806,
+              "bias": -58.67527556059646
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 186.61581726689658,
+              "mae": 136.1440831348756,
+              "bias": -39.36701422969304
+            }
+          ],
+          "selected": [
+            {
+              "lower": 0,
+              "upper": 30,
+              "samples": 93,
+              "rmse": 16.853645990922562,
+              "mae": 12.880245934479653,
+              "bias": -5.395974958875383
+            },
+            {
+              "lower": 30,
+              "upper": 240,
+              "samples": 312,
+              "rmse": 103.99449930485032,
+              "mae": 86.74859467680393,
+              "bias": -48.92117735370229
+            },
+            {
+              "lower": 240,
+              "upper": null,
+              "samples": 1274,
+              "rmse": 184.58716886783708,
+              "mae": 135.03937118918012,
+              "bias": -20.488689948090443
+            }
+          ],
+          "global_gain_with_range_regression_epochs": 0,
+          "enforced": true,
+          "tolerance": 0.03,
+          "scope": "0-30 minute RMSE guard, if configured; other ranges reported separately"
+        },
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 7032,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 185.0826977878665,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 9.270032129948959,
+      "training_process_cpu_seconds": 9.045283655000006,
+      "projection": {
+        "train_sha256": "1538422b47e59a2f5edcc63dab96dc7c9e6eb4911148eb3d8841745b05d53259",
+        "validation_sha256": "8f53b5aae5e42bbfe8969bc23c35a81cd052547c7420c8e205b262d45320b082",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 613549,
+        "candidate": 3274020
+      },
+      "context_bytes": 2177,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/robust_routing_v63_20261129/sdk-bc-rmse-v58-B-linux-development/8/candidate/checkpoint.npz",
+      "sha256": "1d35037c6c0bc03d033002e379d6787668d09c315217cd5c3b02808060ca20dc",
+      "stage_index": 4,
+      "stage_end": true,
+      "score_expert": null,
+      "effective_parameters": 77270,
+      "checkpoint_bytes": 2820154,
+      "shortlife": {
+        "rmse": 16.853645990922562,
+        "mae": 12.880245934479653
+      },
+      "harness_peak_rss_bytes": 405643264,
+      "active_model_branches": [
+        "input_alignment",
+        "residual_branch",
+        "source_energy_correction",
+        "source_life_risk",
+        "source_quantile_trees",
+        "source_risk_envelope",
+        "source_spectral_mix"
+      ]
+    },
+    {
+      "round": 9,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "after": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "original_baseline": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "clean_anchor": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "rmse": 163.9113280162011,
+            "mae": 117.78165836523726
+          },
+          "current": {
+            "rmse": 161.85306381715324,
+            "mae": 116.16860608229862
+          }
+        },
+        "noise": {
+          "anchor": {
+            "rmse": 912.3838231030529,
+            "mae": 545.9559590036954
+          },
+          "current": {
+            "rmse": 912.3838231030529,
+            "mae": 545.9559590036954
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 168.94456507057225,
+            "mae": 120.67586947487692
+          },
+          "current": {
+            "rmse": 166.97019460822008,
+            "mae": 119.29933490535133
+          }
+        }
+      },
+      "training": null,
+      "training_wall_seconds": 0.6968477509799413,
+      "training_process_cpu_seconds": 0.6528798049999978,
+      "projection": {
+        "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+        "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 615927,
+        "candidate": 0
+      },
+      "context_bytes": 1425,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/robust_routing_v63_20261129/sdk-bc-rmse-v58-B-linux-development/8/candidate/checkpoint.npz",
+      "sha256": "1d35037c6c0bc03d033002e379d6787668d09c315217cd5c3b02808060ca20dc",
+      "stage_index": 5,
+      "stage_end": false,
+      "score_expert": null,
+      "effective_parameters": 77270,
+      "checkpoint_bytes": 2820154,
+      "shortlife": {
+        "rmse": 99.94276765987837,
+        "mae": 64.34030346155755
+      },
+      "harness_peak_rss_bytes": 405643264,
+      "active_model_branches": [
+        "input_alignment",
+        "residual_branch",
+        "source_energy_correction",
+        "source_life_risk",
+        "source_quantile_trees",
+        "source_risk_envelope",
+        "source_spectral_mix"
+      ]
+    },
+    {
+      "round": 10,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "after": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "original_baseline": {
+        "rmse": 681.1598326043113,
+        "mae": 563.1058414514887
+      },
+      "clean_anchor": {
+        "rmse": 146.21324254769812,
+        "mae": 106.30408321612717
+      },
+      "historical": {
+        "shift": {
+          "anchor": {
+            "rmse": 163.9113280162011,
+            "mae": 117.78165836523726
+          },
+          "current": {
+            "rmse": 161.85306381715324,
+            "mae": 116.16860608229862
+          }
+        },
+        "noise": {
+          "anchor": {
+            "rmse": 912.3838231030529,
+            "mae": 545.9559590036954
+          },
+          "current": {
+            "rmse": 912.3838231030529,
+            "mae": 545.9559590036954
+          }
+        },
+        "other": {
+          "anchor": {
+            "rmse": 168.94456507057225,
+            "mae": 120.67586947487692
+          },
+          "current": {
+            "rmse": 166.97019460822008,
+            "mae": 119.29933490535133
+          }
+        }
+      },
+      "training": null,
+      "training_wall_seconds": 0.7640235000289977,
+      "training_process_cpu_seconds": 0.7156718620000078,
+      "projection": {
+        "train_sha256": "724ecf1a4b1d846eaa642f5faeb1c1da6ba064acd21fac499fddf1afb6d3d44c",
+        "validation_sha256": "8cab1737bd2a4c432a0f1049c4364048bfc2eaa5a96c3588faf02b680b37154a",
+        "train_rows": 7032,
+        "validation_rows": 1679,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 618293,
+        "candidate": 0
+      },
+      "context_bytes": 1423,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/robust_routing_v63_20261129/sdk-bc-rmse-v58-B-linux-development/8/candidate/checkpoint.npz",
+      "sha256": "1d35037c6c0bc03d033002e379d6787668d09c315217cd5c3b02808060ca20dc",
+      "stage_index": 5,
+      "stage_end": true,
+      "score_expert": null,
+      "effective_parameters": 77270,
+      "checkpoint_bytes": 2820154,
+      "shortlife": {
+        "rmse": 99.94276765987837,
+        "mae": 64.34030346155755
+      },
+      "harness_peak_rss_bytes": 405643264,
+      "active_model_branches": [
+        "input_alignment",
+        "residual_branch",
+        "source_energy_correction",
+        "source_life_risk",
+        "source_quantile_trees",
+        "source_risk_envelope",
+        "source_spectral_mix"
+      ]
+    }
+  ],
+  "seconds": 96.96547037700657
+}
