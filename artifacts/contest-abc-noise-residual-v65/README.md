@@ -1,0 +1,9 @@
+# v65: C noise RMSE adaptation with B/C runtime reuse
+
+A remains locked to v57. B preserves v63 mathematics and reuses its native prediction. C retains v63 predictions outside a numeric noise gate, and adds a compact nonnegative median residual fitted using current public training labels. A majority of source-constant sensors must be invalid, standardized constant-sensor energy must lie within current-training support, and all standardized sensors must stay within the training maximum envelope. A bounded strength is selected only if current validation RMSE improves, MAE and short-life RMSE/MAE do not regress, and the existing host guard accepts it.
+
+The adapter fits absolute-error loss and applies only nonnegative corrections, avoiding additional downward bias under gain drift. The adapter adds 96 histogram-boosted trees with at most 7 leaves each. Every fitted weight, threshold and support statistic is counted by the total parameter checker. Inherited backbone and Adam state are untouched; the training record reports real boosting iterations and zero inherited optimizer steps. No identifiers, training rows, hidden labels, cross-request prediction cache or inference-batch statistics are used. C calibration memories preserve the adapter on subsequent stages. When offered by the numeric noise diagnosis, this bounded adapter is tried before affine recalibration.
+
+B/C runtime fixes pass one-query analysis between branches and reuse one base prediction. C source sensor fitting reuses its Gram matrix. These are independent of drift recovery scores. The noise recovery threshold and total target 28.5 remain unproven. Local scoring uses supplied 2026-11-29 arithmetic; official reference models and frozen peer efficiency ranks are unavailable. Local tests use the real SDK with an explicitly deterministic planning surrogate.
+
+Final evidence: ../../output/noise_residual_v65_20261129/qualification.json

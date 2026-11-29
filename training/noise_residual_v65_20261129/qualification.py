@@ -1,0 +1,20 @@
+import json,hashlib
+from pathlib import Path
+import official_scoring as scoring
+R=Path(__file__).resolve().parents[2];O=R/'output/noise_residual_v65_20261129';V64=R/'output/rule_recovery_v64_20261129'
+old=json.loads((O/'sdk-rule-recovery-v64-C-linux-release/report.json').read_text());new=json.loads((O/'sdk-noise-residual-v65-C-linux-release/report.json').read_text());assert len(old['rounds'])==len(new['rounds'])==10
+stages=lambda run:[r for r in run['rounds'] if r['stage_end']]
+def score(run):
+ ss=stages(run);final=run['rounds'][-1];hist=final['historical'];return scoring.package('C',[r['after']['rmse'] for r in ss],[r['original_baseline']['rmse'] for r in ss],[r['clean_anchor']['rmse'] for r in ss],[1,2,3,4],[(d['anchor']['rmse'],d['current']['rmse']) for d in hist.values()])
+a=stages(old);b=stages(new);assert sum(r['after']['rmse'] for r in b)<sum(r['after']['rmse'] for r in a)
+for p,q in zip(old['rounds'],new['rounds']):
+ for metric in ('rmse','mae'):assert q['shortlife'][metric]<=p['shortlife'][metric]+1e-8
+ for h in q['historical'].values():assert h['current']['rmse']<=h['anchor']['rmse']+1e-8
+q=dict(version='noise-residual-v65',target_total35=28.5,target_achieved=False,scope='Real SDK, native Linux images, ten rounds, five explicitly defined local stages, independent new corruption seeds; deterministic planner surrogate. Same public validation cohort, not hidden data.',platform_improvement_confirmed=False,formal_runs_started=0,submission_gate='RMSE improvement required; runtime alone insufficient',C=dict(stress_seeds=new['stress_seeds'],parent='rule-recovery-v64, identical v63 prediction mathematics',parent_stage_rmse=[r['after']['rmse'] for r in a],candidate_stage_rmse=[r['after']['rmse'] for r in b],parent_mean_rmse=sum(r['after']['rmse'] for r in a)/5,candidate_mean_rmse=sum(r['after']['rmse'] for r in b)/5,parent_training_wall_seconds=sum(r['training_wall_seconds'] for r in old['rounds']),candidate_training_wall_seconds=sum(r['training_wall_seconds'] for r in new['rounds']),parent_cpu_seconds=sum(r['training_process_cpu_seconds'] for r in old['rounds']),candidate_cpu_seconds=sum(r['training_process_cpu_seconds'] for r in new['rounds']),all_ten_round_short_rmse_mae_nonregressing=True,all_historical_batches_nonregressing=True,first_noise_probe=new['rounds'][4]['family'],score_parent=score(old),score_candidate=score(new)))
+q['score_scope']='Published arithmetic; baseline measurements are actual local frozen baseline; reference metrics are restored-clean local proxies, NOT official reference models. Stage/event boundaries are explicit local schedule, NOT official frozen boundaries. Resource batch/rank unknown; no official total asserted.'
+q['B']=json.loads((V64/'qualification.json').read_text())['comparisons']['B'];q['B']['scope']='v63/v64 same mathematics and matched ten-round Linux source replay; v65 B source unchanged and final image interface/latency checked separately.'
+for name in ('positive-broad-check','positive-fresh-confirmation'):
+ r=json.loads((O/(name+'.json')).read_text());assert r['summary']['candidate_mean']<r['summary']['parent_mean'];assert r['summary']['candidate_worst']<=r['summary']['parent_worst'];q[name]=r['summary']
+q['tests']=dict(linux_unit_tests=328,published_score_rule_tests=6)
+q['limitations']=['RMSE improvement is small; total 28.5 is not achieved or established.','C noise recovery threshold remains unmet; recovery-stage score is unchanged.','Fresh perturbations reuse the public validation cohort, not an independent hidden cohort.','B gains this release are runtime improvements; B RMSE is unchanged.','One frozen fresh perturbation has a 0.00001293 RMSE regression; aggregate and worst values improve or stay equal.','Broad C short-life RMSE has tiny increases (maximum about 0.0198%); all ten actual replay rounds protect short-life RMSE and MAE.','Platform latency includes startup, host calls and planning; model microbenchmarks do not predict total platform runtime.']
+(O/'qualification.json').write_text(json.dumps(q,indent=2)+'\n');print(json.dumps(q['C'],indent=2))

@@ -1,0 +1,1250 @@
+{
+  "scope": "Local real SDK and actual training; 5 explicit stages, 2 rounds per stage, stage-end selected artifacts only. Deterministic planner surrogate. No paid or platform calls.",
+  "key": "C",
+  "version": "rule-recovery-v64",
+  "stress_seeds": [
+    650101,
+    650107
+  ],
+  "initial_checkpoint": "/workspace/cpu-c-guide-20261110-v1/checkpoint.npz",
+  "initial_sha256": "98ec6e30e38aee56ca15b7d624a8f412226d46fe97b170667a567601c700bc4e",
+  "rounds": [
+    {
+      "round": 1,
+      "stage": "clean",
+      "family": "condition_capacity",
+      "before": {
+        "rmse": 52.86857256611151,
+        "mae": 38.89982982666355,
+        "nasa_score": 5823439325.342464
+      },
+      "after": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "original_baseline": {
+        "rmse": 52.86857256611151,
+        "mae": 38.89982982666355,
+        "nasa_score": 5823439325.342464
+      },
+      "clean_anchor": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "historical": {},
+      "training": {
+        "parent": {
+          "rmse": 52.86857256611151,
+          "mae": 38.89982982666355,
+          "nasa_score": 5823439325.342464
+        },
+        "selected": {
+          "rmse": 46.05654734194114,
+          "mae": 32.39960020881875,
+          "nasa_score": 1515020264.664936
+        },
+        "best_epoch": 23,
+        "epochs": 23,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 4.263256414560601e-14,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 73.22913703299128,
+        "total_seconds": 94.92107837594813,
+        "preparation_seconds": 20.667096759018023,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "source_refinement": {
+          "seed": 490081,
+          "rows": 65536,
+          "rate": 0.1,
+          "ridge": 1000.0,
+          "passes": 2,
+          "loss": "current_mixture_squared_error",
+          "source_sha256": "ee3008fa4498222d7eb5bad60c04cd34aa9b26ebbef039533bd8b884c4944b1e",
+          "maximum_leaf_change": 2.0129529802926456,
+          "before": {
+            "rmse": 46.14014563262229,
+            "mae": 32.45301947798347,
+            "nasa_score": 1545185385.3394887
+          },
+          "after": {
+            "rmse": 46.0668018811601,
+            "mae": 32.39639329918965,
+            "nasa_score": 1533910970.804864
+          },
+          "accepted": true,
+          "source_only": true
+        },
+        "consistency_proof": {
+          "before": {
+            "rmse": 46.0668018811601,
+            "mae": 32.39639329918965,
+            "nasa_score": 1533910970.804864
+          },
+          "after": {
+            "rmse": 46.0668018811601,
+            "mae": 32.39639329918965,
+            "nasa_score": 1533910970.804864
+          },
+          "accepted": true,
+          "source_only": true
+        },
+        "score_expert_proof": {
+          "accepted": true,
+          "selected": {
+            "amount": 1.0,
+            "clean": {
+              "rmse": 46.0668018811601,
+              "mae": 32.39639329918965
+            },
+            "allowed": true,
+            "mean_gain": 0.5403570548672404,
+            "worst_gain": -0.4283981410072756,
+            "score": 2.701785274336202
+          },
+          "parent": {
+            "amount": 0.0,
+            "clean": {
+              "rmse": 46.0668018811601,
+              "mae": 32.39639329918965
+            },
+            "allowed": true,
+            "mean_gain": 0.2914859011784319,
+            "worst_gain": -0.0024594379217746805,
+            "score": 1.4574295058921596
+          },
+          "alternatives": [
+            {
+              "amount": 0.0,
+              "clean": {
+                "rmse": 46.0668018811601,
+                "mae": 32.39639329918965
+              },
+              "allowed": true,
+              "mean_gain": 0.2914859011784319,
+              "worst_gain": -0.0024594379217746805,
+              "score": 1.4574295058921596
+            },
+            {
+              "amount": 0.25,
+              "clean": {
+                "rmse": 46.0668018811601,
+                "mae": 32.39639329918965
+              },
+              "allowed": true,
+              "mean_gain": 0.4033104839428716,
+              "worst_gain": 0.048588179354385086,
+              "score": 2.0975327186383335
+            },
+            {
+              "amount": 0.5,
+              "clean": {
+                "rmse": 46.0668018811601,
+                "mae": 32.39639329918965
+              },
+              "allowed": true,
+              "mean_gain": 0.48561695924506915,
+              "worst_gain": -0.02994533028393505,
+              "score": 2.428084796225346
+            },
+            {
+              "amount": 0.75,
+              "clean": {
+                "rmse": 46.0668018811601,
+                "mae": 32.39639329918965
+              },
+              "allowed": true,
+              "mean_gain": 0.5331206555571422,
+              "worst_gain": -0.19081584502934248,
+              "score": 2.665603277785711
+            },
+            {
+              "amount": 1.0,
+              "clean": {
+                "rmse": 46.0668018811601,
+                "mae": 32.39639329918965
+              },
+              "allowed": true,
+              "mean_gain": 0.5403570548672404,
+              "worst_gain": -0.4283981410072756,
+              "score": 2.701785274336202
+            }
+          ],
+          "reference": "inherited predictor on restored clean inputs; local proxy only",
+          "scoring_weights": {
+            "average": 5.0,
+            "worst": 1.6666666666666667
+          },
+          "selection_rows": 2048,
+          "scenarios": 25,
+          "excluded": [],
+          "selection_uses_public_validation": true,
+          "fit_and_selection_seconds": 29.310194970981684
+        },
+        "sensor_repair_proof": {
+          "parent": {
+            "rmse": 46.0668018811601,
+            "mae": 32.39639329918965,
+            "nasa_score": 1533910970.804864
+          },
+          "candidate": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          },
+          "accepted": true,
+          "source_only": true,
+          "quantile": 0.995,
+          "amount": 0.5
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 98.91469391901046,
+      "training_process_cpu_seconds": 98.094569651,
+      "projection": {
+        "train_sha256": "2bfedcae3e74f9b67c9ff029e79232f7da140f3cdbe53f23d079ef83a09c25f4",
+        "validation_sha256": "e1988d34f35c4c8d50e8c726abe1dafbb89f984b299032fb500437610a275bf5",
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 57443,
+        "candidate": 2114635
+      },
+      "context_bytes": 1457,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/noise_residual_v65_20261129/sdk-rule-recovery-v64-C-linux-release/1/candidate/checkpoint.npz",
+      "sha256": "a898efdd77d440ab68e931f47a9784e2a16effeb89246471fcc1a5c9e9e15f82",
+      "stage_index": 1,
+      "stage_end": false,
+      "score_expert": 1.0,
+      "effective_parameters": 43162,
+      "checkpoint_bytes": 1668808,
+      "shortlife": {
+        "rmse": 11.730972582734793,
+        "mae": 7.740990074671261,
+        "nasa_score": 38790.33183489102
+      },
+      "harness_peak_rss_bytes": 1207734272,
+      "active_model_branches": []
+    },
+    {
+      "round": 2,
+      "stage": "clean",
+      "family": "condition_capacity",
+      "before": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "after": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "original_baseline": {
+        "rmse": 52.86857256611151,
+        "mae": 38.89982982666355,
+        "nasa_score": 5823439325.342464
+      },
+      "clean_anchor": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "historical": {},
+      "training": {
+        "parent": {
+          "rmse": 46.05654734194114,
+          "mae": 32.39960020881875,
+          "nasa_score": 1515020264.664936
+        },
+        "selected": {
+          "rmse": 46.05654734194114,
+          "mae": 32.39960020881875,
+          "nasa_score": 1515020264.664936
+        },
+        "best_epoch": 0,
+        "epochs": 6,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 8.801929962995928,
+        "total_seconds": 14.933684548013844,
+        "preparation_seconds": 5.819557794020511,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 18.055934340984095,
+      "training_process_cpu_seconds": 17.929820090999996,
+      "projection": {
+        "train_sha256": "2bfedcae3e74f9b67c9ff029e79232f7da140f3cdbe53f23d079ef83a09c25f4",
+        "validation_sha256": "e1988d34f35c4c8d50e8c726abe1dafbb89f984b299032fb500437610a275bf5",
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 68909,
+        "candidate": 0
+      },
+      "context_bytes": 1921,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/noise_residual_v65_20261129/sdk-rule-recovery-v64-C-linux-release/1/candidate/checkpoint.npz",
+      "sha256": "a898efdd77d440ab68e931f47a9784e2a16effeb89246471fcc1a5c9e9e15f82",
+      "stage_index": 1,
+      "stage_end": true,
+      "score_expert": 1.0,
+      "effective_parameters": 43162,
+      "checkpoint_bytes": 1668808,
+      "shortlife": {
+        "rmse": 11.730972582734793,
+        "mae": 7.740990074671261,
+        "nasa_score": 38790.33183489102
+      },
+      "harness_peak_rss_bytes": 1836867584,
+      "active_model_branches": []
+    },
+    {
+      "round": 3,
+      "stage": "shift",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 67.0433335807499,
+        "mae": 52.65842040399116,
+        "nasa_score": 141194582913.72327
+      },
+      "after": {
+        "rmse": 46.185766962953394,
+        "mae": 32.461308515645335,
+        "nasa_score": 1568407562.2043633
+      },
+      "original_baseline": {
+        "rmse": 61.18620483181234,
+        "mae": 50.60989999833596,
+        "nasa_score": 3584048346.9979877
+      },
+      "clean_anchor": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "historical": {
+        "1": {
+          "anchor": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          },
+          "current": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 67.0433335807499,
+          "mae": 52.65842040399116,
+          "nasa_score": 141194582913.72327
+        },
+        "selected": {
+          "rmse": 46.185766962953394,
+          "mae": 32.461308515645335,
+          "nasa_score": 1568407562.2043633
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 2.820406542974524,
+        "total_seconds": 15.817930507997517,
+        "preparation_seconds": 4.021432043984532,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 113089,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 213.60211616179367,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 21.2843380519771,
+      "training_process_cpu_seconds": 20.85363252000002,
+      "projection": {
+        "train_sha256": "7d37263656e2cb598973fc71e141e7b9f5bf4b050d396babeebd25d8f40c8caf",
+        "validation_sha256": "bfdf88f8cf674850bde4168aa520833c247647ba37193f0d854aab09e20fbc9c",
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 150948,
+        "candidate": 2925663
+      },
+      "context_bytes": 2456,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/noise_residual_v65_20261129/sdk-rule-recovery-v64-C-linux-release/3/candidate/checkpoint.npz",
+      "sha256": "025f81a3d87f2dd80bf1f6d3017e4fb49f79a2800eadee7310562a92c8b1ee4b",
+      "stage_index": 2,
+      "stage_end": false,
+      "score_expert": 1.0,
+      "effective_parameters": 49947,
+      "checkpoint_bytes": 2479836,
+      "shortlife": {
+        "rmse": 11.705231034200166,
+        "mae": 7.722218220293757,
+        "nasa_score": 38786.578039225315
+      },
+      "harness_peak_rss_bytes": 1969258496,
+      "active_model_branches": [
+        "input_alignment"
+      ]
+    },
+    {
+      "round": 4,
+      "stage": "shift",
+      "family": "condition_capacity",
+      "before": {
+        "rmse": 46.185766962953394,
+        "mae": 32.461308515645335,
+        "nasa_score": 1568407562.2043633
+      },
+      "after": {
+        "rmse": 46.185766962953394,
+        "mae": 32.461308515645335,
+        "nasa_score": 1568407562.2043633
+      },
+      "original_baseline": {
+        "rmse": 61.18620483181234,
+        "mae": 50.60989999833596,
+        "nasa_score": 3584048346.9979877
+      },
+      "clean_anchor": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "historical": {
+        "1": {
+          "anchor": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          },
+          "current": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 46.185766962953394,
+          "mae": 32.461308515645335,
+          "nasa_score": 1568407562.2043633
+        },
+        "selected": {
+          "rmse": 46.185766962953394,
+          "mae": 32.461308515645335,
+          "nasa_score": 1568407562.2043633
+        },
+        "best_epoch": 0,
+        "epochs": 6,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 9.046743838000111,
+        "total_seconds": 20.174051799986046,
+        "preparation_seconds": 4.803844252019189,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 113089,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 0.0,
+          "affine_update_is_not_zero_effect_migration": false
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 24.07768905197736,
+      "training_process_cpu_seconds": 23.772831610999987,
+      "projection": {
+        "train_sha256": "7d37263656e2cb598973fc71e141e7b9f5bf4b050d396babeebd25d8f40c8caf",
+        "validation_sha256": "bfdf88f8cf674850bde4168aa520833c247647ba37193f0d854aab09e20fbc9c",
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 163213,
+        "candidate": 0
+      },
+      "context_bytes": 2009,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/noise_residual_v65_20261129/sdk-rule-recovery-v64-C-linux-release/3/candidate/checkpoint.npz",
+      "sha256": "025f81a3d87f2dd80bf1f6d3017e4fb49f79a2800eadee7310562a92c8b1ee4b",
+      "stage_index": 2,
+      "stage_end": true,
+      "score_expert": 1.0,
+      "effective_parameters": 49947,
+      "checkpoint_bytes": 2479836,
+      "shortlife": {
+        "rmse": 11.705231034200166,
+        "mae": 7.722218220293757,
+        "nasa_score": 38786.578039225315
+      },
+      "harness_peak_rss_bytes": 1977638912,
+      "active_model_branches": [
+        "input_alignment"
+      ]
+    },
+    {
+      "round": 5,
+      "stage": "noise",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 52.94725067163607,
+        "mae": 38.47587799199254,
+        "nasa_score": 5100723201.171296
+      },
+      "after": {
+        "rmse": 52.94725067163607,
+        "mae": 38.47587799199254,
+        "nasa_score": 5100723201.171296
+      },
+      "original_baseline": {
+        "rmse": 56.2101661327661,
+        "mae": 41.8175006311569,
+        "nasa_score": 15970277389.774246
+      },
+      "clean_anchor": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "historical": {
+        "1": {
+          "anchor": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          },
+          "current": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          }
+        },
+        "2": {
+          "anchor": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          },
+          "current": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 52.94725067163607,
+          "mae": 38.47587799199254,
+          "nasa_score": 5100723201.171296
+        },
+        "selected": {
+          "rmse": 52.94725067163607,
+          "mae": 38.47587799199254,
+          "nasa_score": 5100723201.171296
+        },
+        "best_epoch": 0,
+        "epochs": 2,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 3.2467192100011744,
+        "total_seconds": 17.86407650698675,
+        "preparation_seconds": 6.771036337013356,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 113089,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 0.0,
+          "affine_update_is_not_zero_effect_migration": false
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 22.08772009302629,
+      "training_process_cpu_seconds": 21.691283604000006,
+      "projection": {
+        "train_sha256": "0ad3fe4419c7234a039e9cbe6eb5a67054d48e7da26805772a632b7b9267eaed",
+        "validation_sha256": "04e7c75c2d236d4b170570e01d87066aa5bf3259fff67136fb6ff575382b752a",
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 245379,
+        "candidate": 0
+      },
+      "context_bytes": 2510,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/noise_residual_v65_20261129/sdk-rule-recovery-v64-C-linux-release/3/candidate/checkpoint.npz",
+      "sha256": "025f81a3d87f2dd80bf1f6d3017e4fb49f79a2800eadee7310562a92c8b1ee4b",
+      "stage_index": 3,
+      "stage_end": false,
+      "score_expert": 1.0,
+      "effective_parameters": 49947,
+      "checkpoint_bytes": 2479836,
+      "shortlife": {
+        "rmse": 20.679073696533646,
+        "mae": 14.100155079279903,
+        "nasa_score": 537488.8419794334
+      },
+      "harness_peak_rss_bytes": 2000613376,
+      "active_model_branches": [
+        "input_alignment"
+      ]
+    },
+    {
+      "round": 6,
+      "stage": "noise",
+      "family": "clean_polish",
+      "before": {
+        "rmse": 52.94725067163607,
+        "mae": 38.47587799199254,
+        "nasa_score": 5100723201.171296
+      },
+      "after": {
+        "rmse": 52.94725067163607,
+        "mae": 38.47587799199254,
+        "nasa_score": 5100723201.171296
+      },
+      "original_baseline": {
+        "rmse": 56.2101661327661,
+        "mae": 41.8175006311569,
+        "nasa_score": 15970277389.774246
+      },
+      "clean_anchor": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "historical": {
+        "1": {
+          "anchor": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          },
+          "current": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          }
+        },
+        "2": {
+          "anchor": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          },
+          "current": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 52.94725067163607,
+          "mae": 38.47587799199254,
+          "nasa_score": 5100723201.171296
+        },
+        "selected": {
+          "rmse": 52.94725067163607,
+          "mae": 38.47587799199254,
+          "nasa_score": 5100723201.171296
+        },
+        "best_epoch": 0,
+        "epochs": 6,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 9.21961737901438,
+        "total_seconds": 24.007717052008957,
+        "preparation_seconds": 7.002118794014677,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 113089,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 0.0,
+          "affine_update_is_not_zero_effect_migration": false
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 28.207426678971387,
+      "training_process_cpu_seconds": 27.98623650899998,
+      "projection": {
+        "train_sha256": "0ad3fe4419c7234a039e9cbe6eb5a67054d48e7da26805772a632b7b9267eaed",
+        "validation_sha256": "04e7c75c2d236d4b170570e01d87066aa5bf3259fff67136fb6ff575382b752a",
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 257436,
+        "candidate": 0
+      },
+      "context_bytes": 2018,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/noise_residual_v65_20261129/sdk-rule-recovery-v64-C-linux-release/3/candidate/checkpoint.npz",
+      "sha256": "025f81a3d87f2dd80bf1f6d3017e4fb49f79a2800eadee7310562a92c8b1ee4b",
+      "stage_index": 3,
+      "stage_end": true,
+      "score_expert": 1.0,
+      "effective_parameters": 49947,
+      "checkpoint_bytes": 2479836,
+      "shortlife": {
+        "rmse": 20.679073696533646,
+        "mae": 14.100155079279903,
+        "nasa_score": 537488.8419794334
+      },
+      "harness_peak_rss_bytes": 2000613376,
+      "active_model_branches": [
+        "input_alignment"
+      ]
+    },
+    {
+      "round": 7,
+      "stage": "other",
+      "family": "sensor_recalibration",
+      "before": {
+        "rmse": 74.99067538584818,
+        "mae": 60.804770879770025,
+        "nasa_score": 223817753467.22723
+      },
+      "after": {
+        "rmse": 46.062923728573104,
+        "mae": 32.40175684951838,
+        "nasa_score": 1516224490.5236115
+      },
+      "original_baseline": {
+        "rmse": 130.9634347435558,
+        "mae": 108.87441622784836,
+        "nasa_score": 1932242351284397.2
+      },
+      "clean_anchor": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "historical": {
+        "1": {
+          "anchor": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          },
+          "current": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          }
+        },
+        "2": {
+          "anchor": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          },
+          "current": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          }
+        },
+        "3": {
+          "anchor": {
+            "rmse": 52.94725067163607,
+            "mae": 38.47587799199254,
+            "nasa_score": 5100723201.171296
+          },
+          "current": {
+            "rmse": 52.94725067163607,
+            "mae": 38.47587799199254,
+            "nasa_score": 5100723201.171296
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 74.99067538584818,
+          "mae": 60.804770879770025,
+          "nasa_score": 223817753467.22723
+        },
+        "selected": {
+          "rmse": 46.062923728573104,
+          "mae": 32.40175684951838,
+          "nasa_score": 1516224490.5236115
+        },
+        "best_epoch": 1,
+        "epochs": 2,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 2.9045251259813085,
+        "total_seconds": 16.651388339989353,
+        "preparation_seconds": 4.207235209993087,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 113089,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 214.68814109423505,
+          "affine_update_is_not_zero_effect_migration": true
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 21.996359800978098,
+      "training_process_cpu_seconds": 21.718687335000027,
+      "projection": {
+        "train_sha256": "0d77dfa937928042f5115bf9282cc2888c5b5c46e548cadb14b68536dcd20826",
+        "validation_sha256": "86ece4cbe5ca02e20fc44f15142563fc7b661dd99171c83343c1ec4f5732863c",
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 339468,
+        "candidate": 3699837
+      },
+      "context_bytes": 2496,
+      "model_calls": 1,
+      "uploads": 2,
+      "checkpoint": "output/noise_residual_v65_20261129/sdk-rule-recovery-v64-C-linux-release/7/candidate/checkpoint.npz",
+      "sha256": "814b8eb40cf90ddf43ab17310923229b4baab74143370f7bc2c9d3f57c923c4d",
+      "stage_index": 4,
+      "stage_end": false,
+      "score_expert": 1.0,
+      "effective_parameters": 56732,
+      "checkpoint_bytes": 3254010,
+      "shortlife": {
+        "rmse": 11.722110425052271,
+        "mae": 7.73855646060016,
+        "nasa_score": 38742.73808041128
+      },
+      "harness_peak_rss_bytes": 2000703488,
+      "active_model_branches": [
+        "input_alignment"
+      ]
+    },
+    {
+      "round": 8,
+      "stage": "other",
+      "family": "condition_capacity",
+      "before": {
+        "rmse": 46.062923728573104,
+        "mae": 32.40175684951838,
+        "nasa_score": 1516224490.5236115
+      },
+      "after": {
+        "rmse": 46.062923728573104,
+        "mae": 32.40175684951838,
+        "nasa_score": 1516224490.5236115
+      },
+      "original_baseline": {
+        "rmse": 130.9634347435558,
+        "mae": 108.87441622784836,
+        "nasa_score": 1932242351284397.2
+      },
+      "clean_anchor": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "historical": {
+        "1": {
+          "anchor": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          },
+          "current": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          }
+        },
+        "2": {
+          "anchor": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          },
+          "current": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          }
+        },
+        "3": {
+          "anchor": {
+            "rmse": 52.94725067163607,
+            "mae": 38.47587799199254,
+            "nasa_score": 5100723201.171296
+          },
+          "current": {
+            "rmse": 52.94725067163607,
+            "mae": 38.47587799199254,
+            "nasa_score": 5100723201.171296
+          }
+        }
+      },
+      "training": {
+        "parent": {
+          "rmse": 46.062923728573104,
+          "mae": 32.40175684951838,
+          "nasa_score": 1516224490.5236115
+        },
+        "selected": {
+          "rmse": 46.062923728573104,
+          "mae": 32.40175684951838,
+          "nasa_score": 1516224490.5236115
+        },
+        "best_epoch": 0,
+        "epochs": 6,
+        "dictionary_growth": null,
+        "source_view_proof": null,
+        "nasa_guard_enforced": false,
+        "reference_reproduction": false,
+        "migration_max_delta": 0.0,
+        "optimizer_preserved": true,
+        "search_complete": true,
+        "seconds": 9.27964929601876,
+        "total_seconds": 20.44629671802977,
+        "preparation_seconds": 4.192217459960375,
+        "budget_seconds": 600.0,
+        "group_source": null,
+        "grouped_augmentation_enabled": false,
+        "input_calibration": {
+          "source_only": true,
+          "reference_rows": 113089,
+          "initial_backbone_and_optimizer_preserved": true,
+          "calibration_prediction_delta": 0.0,
+          "affine_update_is_not_zero_effect_migration": false
+        },
+        "course_max_experiments": 2
+      },
+      "training_wall_seconds": 24.87257738603512,
+      "training_process_cpu_seconds": 24.645638846999987,
+      "projection": {
+        "train_sha256": "0d77dfa937928042f5115bf9282cc2888c5b5c46e548cadb14b68536dcd20826",
+        "validation_sha256": "86ece4cbe5ca02e20fc44f15142563fc7b661dd99171c83343c1ec4f5732863c",
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 351711,
+        "candidate": 0
+      },
+      "context_bytes": 2004,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/noise_residual_v65_20261129/sdk-rule-recovery-v64-C-linux-release/7/candidate/checkpoint.npz",
+      "sha256": "814b8eb40cf90ddf43ab17310923229b4baab74143370f7bc2c9d3f57c923c4d",
+      "stage_index": 4,
+      "stage_end": true,
+      "score_expert": 1.0,
+      "effective_parameters": 56732,
+      "checkpoint_bytes": 3254010,
+      "shortlife": {
+        "rmse": 11.722110425052271,
+        "mae": 7.73855646060016,
+        "nasa_score": 38742.73808041128
+      },
+      "harness_peak_rss_bytes": 2009731072,
+      "active_model_branches": [
+        "input_alignment"
+      ]
+    },
+    {
+      "round": 9,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "after": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "original_baseline": {
+        "rmse": 52.86857256611151,
+        "mae": 38.89982982666355,
+        "nasa_score": 5823439325.342464
+      },
+      "clean_anchor": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "historical": {
+        "1": {
+          "anchor": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          },
+          "current": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          }
+        },
+        "2": {
+          "anchor": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          },
+          "current": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          }
+        },
+        "3": {
+          "anchor": {
+            "rmse": 52.94725067163607,
+            "mae": 38.47587799199254,
+            "nasa_score": 5100723201.171296
+          },
+          "current": {
+            "rmse": 52.94725067163607,
+            "mae": 38.47587799199254,
+            "nasa_score": 5100723201.171296
+          }
+        },
+        "4": {
+          "anchor": {
+            "rmse": 46.062923728573104,
+            "mae": 32.40175684951838,
+            "nasa_score": 1516224490.5236115
+          },
+          "current": {
+            "rmse": 46.062923728573104,
+            "mae": 32.40175684951838,
+            "nasa_score": 1516224490.5236115
+          }
+        }
+      },
+      "training": null,
+      "training_wall_seconds": 3.851792501984164,
+      "training_process_cpu_seconds": 3.725712503000011,
+      "projection": {
+        "train_sha256": "2bfedcae3e74f9b67c9ff029e79232f7da140f3cdbe53f23d079ef83a09c25f4",
+        "validation_sha256": "e1988d34f35c4c8d50e8c726abe1dafbb89f984b299032fb500437610a275bf5",
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 354111,
+        "candidate": 0
+      },
+      "context_bytes": 1213,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/noise_residual_v65_20261129/sdk-rule-recovery-v64-C-linux-release/7/candidate/checkpoint.npz",
+      "sha256": "814b8eb40cf90ddf43ab17310923229b4baab74143370f7bc2c9d3f57c923c4d",
+      "stage_index": 5,
+      "stage_end": false,
+      "score_expert": 1.0,
+      "effective_parameters": 56732,
+      "checkpoint_bytes": 3254010,
+      "shortlife": {
+        "rmse": 11.730972582734793,
+        "mae": 7.740990074671261,
+        "nasa_score": 38790.33183489102
+      },
+      "harness_peak_rss_bytes": 2009731072,
+      "active_model_branches": [
+        "input_alignment"
+      ]
+    },
+    {
+      "round": 10,
+      "stage": "clean",
+      "family": "retain_parent",
+      "before": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "after": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "original_baseline": {
+        "rmse": 52.86857256611151,
+        "mae": 38.89982982666355,
+        "nasa_score": 5823439325.342464
+      },
+      "clean_anchor": {
+        "rmse": 46.05654734194114,
+        "mae": 32.39960020881875,
+        "nasa_score": 1515020264.664936
+      },
+      "historical": {
+        "1": {
+          "anchor": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          },
+          "current": {
+            "rmse": 46.05654734194114,
+            "mae": 32.39960020881875,
+            "nasa_score": 1515020264.664936
+          }
+        },
+        "2": {
+          "anchor": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          },
+          "current": {
+            "rmse": 46.185766962953394,
+            "mae": 32.461308515645335,
+            "nasa_score": 1568407562.2043633
+          }
+        },
+        "3": {
+          "anchor": {
+            "rmse": 52.94725067163607,
+            "mae": 38.47587799199254,
+            "nasa_score": 5100723201.171296
+          },
+          "current": {
+            "rmse": 52.94725067163607,
+            "mae": 38.47587799199254,
+            "nasa_score": 5100723201.171296
+          }
+        },
+        "4": {
+          "anchor": {
+            "rmse": 46.062923728573104,
+            "mae": 32.40175684951838,
+            "nasa_score": 1516224490.5236115
+          },
+          "current": {
+            "rmse": 46.062923728573104,
+            "mae": 32.40175684951838,
+            "nasa_score": 1516224490.5236115
+          }
+        }
+      },
+      "training": null,
+      "training_wall_seconds": 3.591927335015498,
+      "training_process_cpu_seconds": 3.537944324000023,
+      "projection": {
+        "train_sha256": "2bfedcae3e74f9b67c9ff029e79232f7da140f3cdbe53f23d079ef83a09c25f4",
+        "validation_sha256": "e1988d34f35c4c8d50e8c726abe1dafbb89f984b299032fb500437610a275bf5",
+        "train_rows": 113089,
+        "validation_rows": 23049,
+        "physical_groups_available": false
+      },
+      "upload_bytes": {
+        "state": 356498,
+        "candidate": 0
+      },
+      "context_bytes": 1209,
+      "model_calls": 1,
+      "uploads": 1,
+      "checkpoint": "output/noise_residual_v65_20261129/sdk-rule-recovery-v64-C-linux-release/7/candidate/checkpoint.npz",
+      "sha256": "814b8eb40cf90ddf43ab17310923229b4baab74143370f7bc2c9d3f57c923c4d",
+      "stage_index": 5,
+      "stage_end": true,
+      "score_expert": 1.0,
+      "effective_parameters": 56732,
+      "checkpoint_bytes": 3254010,
+      "shortlife": {
+        "rmse": 11.730972582734793,
+        "mae": 7.740990074671261,
+        "nasa_score": 38790.33183489102
+      },
+      "harness_peak_rss_bytes": 2009731072,
+      "active_model_branches": [
+        "input_alignment"
+      ]
+    }
+  ],
+  "seconds": 292.2000456309761
+}
